@@ -1,259 +1,51 @@
 {
  "id": "municipal_archive",
  "name_key": "LOC_ARCHIVE",
- "palette": "echo_corridor",
- "options": {
-  "outdoors": false,
-  "in_place": true
- },
- "layout": {
-  "generator": "room",
-  "width": 8,
-  "height": 11,
-  "door_x": 3
- },
- "nodes": [
-  {
-   "kind": "furn",
-   "furn": "world_map",
-   "x": 80,
-   "y": 44
-  },
-  {
-   "kind": "furn",
-   "furn": "filing_cabinet",
-   "x": 104,
-   "y": 66
-  },
-  {
-   "kind": "furn",
-   "furn": "counter_left",
-   "x": 96,
-   "y": 156
-  },
-  {
-   "kind": "furn",
-   "furn": "rug_blue",
-   "x": 64,
-   "y": 148
-  },
-  {
-   "kind": "prop",
-   "name": "Shelf1",
-   "tex": "@library/57.png",
-   "x": 32,
-   "y": 64,
-   "col": [
-    30,
-    10
-   ],
-   "off": [
-    0,
-    -5
-   ],
-   "color": "#8a5a30"
-  },
-  {
-   "kind": "prop",
-   "name": "ShelfRow1",
-   "tex": "@library/74.png",
-   "x": 32,
-   "y": 124,
-   "col": [
-    28,
-    10
-   ],
-   "off": [
-    0,
-    -5
-   ],
-   "color": "#8a5a30"
-  },
-  {
-   "kind": "prop",
-   "name": "CensusCabinet",
-   "tex": "@library/40.png",
-   "x": 56,
-   "y": 64,
-   "col": [
-    16,
-    8
-   ],
-   "off": [
-    0,
-    -4
-   ],
-   "color": "#8090a0",
-   "children": [
-    "Shimmer"
-   ]
-  },
-  {
-   "kind": "prop",
-   "name": "ReadingDesk",
-   "tex": "@library/25.png",
-   "x": 88,
-   "y": 104,
-   "col": [
-    32,
-    10
-   ],
-   "off": [
-    0,
-    -5
-   ],
-   "color": "#a07040"
-  },
-  {
-   "kind": "prop",
-   "name": "Globe",
-   "tex": "@library/34.png",
-   "x": 60,
-   "y": 118,
-   "col": [
-    10,
-    6
-   ],
-   "off": [
-    0,
-    -3
-   ],
-   "color": "#4080c0"
-  },
-  {
-   "kind": "spawn",
-   "name": "Entrance",
-   "id": "entrance",
-   "x": 64,
-   "y": 148,
-   "facing": [
-    0,
-    -1
-   ]
-  },
-  {
-   "kind": "door",
-   "name": "WayOut",
-   "id": "door_archive_exit",
-   "x": 64,
-   "y": 170,
-   "area": [
-    30,
-    10
-   ],
-   "scene": "greyford_block",
-   "spawn": "archive_front",
-   "prompt": "PROMPT_EXIT"
-  },
-  {
-   "kind": "inspect",
-   "name": "CabinetUse",
-   "id": "inspect_census_cabinet",
-   "x": 56,
-   "y": 72,
-   "area": [
-    20,
-    10
-   ],
-   "priority": 20,
-   "dialogue": "census_cabinet"
-  },
-  {
-   "kind": "inspect",
-   "name": "ShelvesLook",
-   "id": "inspect_archive_shelves",
-   "x": 32,
-   "y": 130,
-   "area": [
-    28,
-    10
-   ],
-   "dialogue": "archive_shelves"
-  },
-  {
-   "kind": "anchor",
-   "name": "A_desk",
-   "id": "desk",
-   "x": 88,
-   "y": 84
-  },
-  {
-   "kind": "prop",
-   "name": "StairsDown",
-   "tex": "@basement/240.png",
-   "x": 24,
-   "y": 158,
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "color": "#4a3a30",
-   "show_if": {
-    "flag": "act.act3"
-   }
-  },
-  {
-   "kind": "door",
-   "name": "KeepersStairs",
-   "id": "door_archive_keepers",
-   "x": 24,
-   "y": 150,
-   "area": [
-    20,
-    14
-   ],
-   "scene": "keepers_rooms",
-   "spawn": "stairs",
-   "prompt": "PROMPT_STAIRS_DOWN",
-   "show_if": {
-    "flag": "act.act3"
-   }
-  },
-  {
-   "kind": "spawn",
-   "name": "KeepersReturn",
-   "id": "keepers_return",
-   "x": 44,
-   "y": 150,
-   "facing": [
-    1,
-    0
-   ]
-  },
-  {
-   "kind": "inspect",
-   "name": "MapLook",
-   "id": "inspect_archive_map",
-   "x": 80,
-   "y": 54,
-   "area": [
-    30,
-    10
-   ],
-   "lines": [
-    "FLAVOR_ARCHIVE_MAP"
-   ]
-  },
-  {
-   "kind": "inspect",
-   "name": "CounterLook",
-   "id": "inspect_archive_counter",
-   "x": 96,
-   "y": 150,
-   "area": [
-    30,
-    12
-   ],
-   "lines": [
-    "FLAVOR_ARCHIVE_COUNTER"
-   ]
-  }
+ "palette": "municipal_archive",
+ "options": {"outdoors": false, "layout_version": 1},
+ "layout": [
+  "#################",
+  "#WWWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwwww#",
+  "#oooooofffoooooo#",
+  "#oooooofffoooooo#",
+  "#oooooofffoooooo#",
+  "#oooooofffrrrrrr#",
+  "#oooooofffrrrrrr#",
+  "#oooooofffrrrrrr#",
+  "#fffffffffffffff#",
+  "#sssssssssssssss#",
+  "#sssssssssssssss#",
+  "#ssssssseeesssss#",
+  "#################"
  ],
- "dress": {
-  "theme": "office"
- }
+ "nodes": [
+  {"kind": "furn", "furn": "window_wide", "x": 37, "y": 62},
+  {"kind": "furn", "furn": "world_map", "x": 136, "y": 46},
+  {"kind": "furn", "furn": "window_wide", "x": 203, "y": 62},
+  {"kind": "prop", "name": "Shelf1", "tex": "@library/57.png", "x": 68, "y": 75, "col": [30, 10], "off": [0, -5], "color": "#8a5a30"},
+  {"kind": "prop", "name": "CensusCabinet", "tex": "@library/40.png", "x": 99, "y": 75, "col": [16, 8], "off": [0, -4], "color": "#8090a0", "children": ["Shimmer"]},
+  {"kind": "furn", "furn": "bookcase_e", "x": 168, "y": 75},
+  {"kind": "furn", "furn": "bookcase", "x": 238, "y": 75},
+  {"kind": "prop", "name": "ShelfRow1", "tex": "@library/74.png", "x": 60, "y": 121, "col": [28, 10], "off": [0, -5], "color": "#8a5a30"},
+  {"kind": "furn", "furn": "reading_desk", "x": 190, "y": 124},
+  {"kind": "furn", "furn": "reading_desk", "x": 232, "y": 124},
+  {"kind": "furn", "furn": "chair_wood", "x": 190, "y": 140},
+  {"kind": "furn", "furn": "chair_wood", "x": 232, "y": 140},
+  {"kind": "prop", "name": "Globe", "tex": "@library/34.png", "x": 245, "y": 93, "col": [10, 6], "off": [0, -3], "color": "#4080c0"},
+  {"kind": "furn", "furn": "counter_left", "x": 189, "y": 182},
+  {"kind": "furn", "furn": "counter_right", "x": 221, "y": 182},
+  {"kind": "furn", "furn": "plant_tall", "x": 244, "y": 197},
+  {"kind": "furn", "furn": "plant_tall", "x": 27, "y": 150},
+  {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 136, "y": 197, "facing": [0, -1]},
+  {"kind": "door", "name": "WayOut", "id": "door_archive_exit", "x": 136, "y": 205, "area": [30, 10], "scene": "greyford_block", "spawn": "archive_front", "prompt": "PROMPT_EXIT"},
+  {"kind": "inspect", "name": "CabinetUse", "id": "inspect_census_cabinet", "x": 99, "y": 84, "area": [20, 10], "priority": 20, "dialogue": "census_cabinet", "prompt": "ARCHIVE_PROMPT_CENSUS"},
+  {"kind": "inspect", "name": "ShelvesLook", "id": "inspect_archive_shelves", "x": 61, "y": 132, "area": [28, 10], "dialogue": "archive_shelves", "prompt": "ARCHIVE_PROMPT_SHIP_REGISTER"},
+  {"kind": "anchor", "name": "A_desk", "id": "desk", "x": 190, "y": 102},
+  {"kind": "prop", "name": "StairsDown", "tex": "@basement/240.png", "x": 39, "y": 196, "col": [0, 0], "off": [0, 0], "color": "#4a3a30", "show_if": {"flag": "act.act3"}},
+  {"kind": "door", "name": "KeepersStairs", "id": "door_archive_keepers", "x": 41, "y": 199, "area": [20, 14], "scene": "keepers_rooms", "spawn": "stairs", "prompt": "PROMPT_STAIRS_DOWN", "show_if": {"flag": "act.act3"}},
+  {"kind": "spawn", "name": "KeepersReturn", "id": "keepers_return", "x": 70, "y": 195, "facing": [1, 0]},
+  {"kind": "inspect", "name": "MapLook", "id": "inspect_archive_map", "x": 136, "y": 59, "area": [30, 10], "lines": ["FLAVOR_ARCHIVE_MAP"]},
+  {"kind": "inspect", "name": "CounterLook", "id": "inspect_archive_counter", "x": 208, "y": 193, "area": [30, 12], "lines": ["FLAVOR_ARCHIVE_COUNTER"]}
+ ]
 }

@@ -25,22 +25,25 @@ script = ExtResource("1_loc")
 location_id = &"municipal_archive"
 name_key = "LOC_ARCHIVE"
 outdoors = false
-in_place = true
+layout_version = 1
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "echo_corridor"
-layout = "########
-#WWWWWW#
-#wwwwww#
-#ffffff#
-#ffffff#
-#ffffff#
-#ffffff#
-#ffffff#
-#ffffff#
-#ffffff#
-###ff###"
+palette_id = "municipal_archive"
+layout = "#################
+#WWWWWWWWWWWWWWW#
+#wwwwwwwwwwwwwww#
+#oooooofffoooooo#
+#oooooofffoooooo#
+#oooooofffoooooo#
+#oooooofffrrrrrr#
+#oooooofffrrrrrr#
+#oooooofffrrrrrr#
+#fffffffffffffff#
+#sssssssssssssss#
+#sssssssssssssss#
+#ssssssseeesssss#
+#################"
 
 [node name="FloorDecor" type="Node2D" parent="."]
 
@@ -51,42 +54,32 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
-[node name="WorldMap_80_44" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(80, 44)
+[node name="WindowWide_37_62" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(37, 62)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_423.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="WorldMap_136_46" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(136, 46)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_31.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
-[node name="FilingCabinet_104_66" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(104, 66)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_40.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(13, 8)
-collision_offset = Vector2(-0.5, -5)
-casts_shadow = true
-
-[node name="CounterLeft_96_156" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(96, 156)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_49.png"
+[node name="WindowWide_203_62" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(203, 62)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_423.png"
 placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(19, 12)
-collision_offset = Vector2(5.5, -17)
-casts_shadow = true
-
-[node name="RugBlue_64_148" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(64, 148)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_236.png"
-placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Shelf1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(32, 64)
+position = Vector2(68, 75)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_57.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.541,0.353,0.188, 1)
@@ -94,17 +87,8 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -5)
 casts_shadow = true
 
-[node name="ShelfRow1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(32, 124)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_74.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.541,0.353,0.188, 1)
-collision_size = Vector2(28, 10)
-collision_offset = Vector2(0, -5)
-casts_shadow = true
-
 [node name="CensusCabinet" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(56, 64)
+position = Vector2(99, 75)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_40.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.502,0.565,0.627, 1)
@@ -115,17 +99,71 @@ casts_shadow = true
 [node name="Shimmer" type="Node" parent="Entities/CensusCabinet"]
 script = ExtResource("9_shimmer")
 
-[node name="ReadingDesk" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(88, 104)
+[node name="BookcaseE_168_75" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(168, 75)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_71.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(23, 10)
+collision_offset = Vector2(0.5, -12)
+casts_shadow = true
+
+[node name="Bookcase_238_75" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(238, 75)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_55.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(23, 10)
+collision_offset = Vector2(-0.5, -12)
+casts_shadow = true
+
+[node name="ShelfRow1" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(60, 121)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_74.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.353,0.188, 1)
+collision_size = Vector2(28, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="ReadingDesk_190_124" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(190, 124)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_25.png"
 placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.627,0.439,0.251, 1)
-collision_size = Vector2(24, 10)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(26, 10)
 collision_offset = Vector2(0, -6)
 casts_shadow = true
 
+[node name="ReadingDesk_232_124" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(232, 124)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_25.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(26, 10)
+collision_offset = Vector2(0, -6)
+casts_shadow = true
+
+[node name="ChairWood_190_140" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(190, 140)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_92.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(10, 6)
+collision_offset = Vector2(0, -12)
+casts_shadow = true
+
+[node name="ChairWood_232_140" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(232, 140)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_92.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(10, 6)
+collision_offset = Vector2(0, -12)
+casts_shadow = true
+
 [node name="Globe" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(60, 118)
+position = Vector2(245, 93)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_34.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.251,0.502,0.753, 1)
@@ -133,14 +171,50 @@ collision_size = Vector2(10, 6)
 collision_offset = Vector2(0, -3)
 casts_shadow = true
 
+[node name="CounterLeft_189_182" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(189, 182)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_49.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(19, 12)
+collision_offset = Vector2(5.5, -17)
+casts_shadow = true
+
+[node name="CounterRight_221_182" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(221, 182)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_52.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(19, 12)
+collision_offset = Vector2(-5.5, -17)
+casts_shadow = true
+
+[node name="PlantTall_244_197" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(244, 197)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_17.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(12, 6)
+collision_offset = Vector2(0, -10)
+casts_shadow = true
+
+[node name="PlantTall_27_150" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(27, 150)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_17.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(12, 6)
+collision_offset = Vector2(0, -10)
+casts_shadow = true
+
 [node name="Entrance" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(64, 148)
+position = Vector2(136, 197)
 script = ExtResource("4_spawn")
 spawn_id = &"entrance"
 facing = Vector2(0, -1)
 
 [node name="WayOut" type="Area2D" parent="Entities"]
-position = Vector2(64, 170)
+position = Vector2(136, 205)
 script = ExtResource("6_door")
 interaction_id = &"door_archive_exit"
 area_size = Vector2(30, 10)
@@ -149,27 +223,29 @@ target_scene_id = &"greyford_block"
 target_spawn_id = &"archive_front"
 
 [node name="CabinetUse" type="Area2D" parent="Entities"]
-position = Vector2(56, 72)
+position = Vector2(99, 84)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_census_cabinet"
 area_size = Vector2(20, 16)
+prompt_key = "ARCHIVE_PROMPT_CENSUS"
 interaction_priority = 20
 dialogue_id = &"census_cabinet"
 
 [node name="ShelvesLook" type="Area2D" parent="Entities"]
-position = Vector2(32, 130)
+position = Vector2(61, 132)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_archive_shelves"
 area_size = Vector2(28, 16)
+prompt_key = "ARCHIVE_PROMPT_SHIP_REGISTER"
 dialogue_id = &"archive_shelves"
 
 [node name="A_desk" type="Marker2D" parent="NpcAnchors"]
-position = Vector2(88, 84)
+position = Vector2(190, 102)
 script = ExtResource("11_anchor")
 anchor_id = &"desk"
 
 [node name="StairsDown" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(24, 158)
+position = Vector2(39, 196)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_240.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.290,0.227,0.188, 1)
@@ -181,7 +257,7 @@ script = ExtResource("10_cond")
 show_if = {"flag": "act.act3"}
 
 [node name="KeepersStairs" type="Area2D" parent="Entities"]
-position = Vector2(24, 150)
+position = Vector2(41, 199)
 script = ExtResource("6_door")
 interaction_id = &"door_archive_keepers"
 area_size = Vector2(20, 14)
@@ -194,20 +270,20 @@ script = ExtResource("10_cond")
 show_if = {"flag": "act.act3"}
 
 [node name="KeepersReturn" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(44, 150)
+position = Vector2(70, 195)
 script = ExtResource("4_spawn")
 spawn_id = &"keepers_return"
 facing = Vector2(1, 0)
 
 [node name="MapLook" type="Area2D" parent="Entities"]
-position = Vector2(80, 54)
+position = Vector2(136, 59)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_archive_map"
 area_size = Vector2(30, 16)
 lines = PackedStringArray("FLAVOR_ARCHIVE_MAP")
 
 [node name="CounterLook" type="Area2D" parent="Entities"]
-position = Vector2(96, 150)
+position = Vector2(208, 193)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_archive_counter"
 area_size = Vector2(30, 16)

@@ -1,4 +1,6 @@
 {
+  "ARCHIVE_PROMPT_CENSUS": {"en": "Census records", "ru": "Переписные ведомости"},
+  "ARCHIVE_PROMPT_SHIP_REGISTER": {"en": "Harbour registers", "ru": "Портовые регистры"},
   "FLAVOR_ROOM_WINDOW": {"en": "Across the street someone's kitchen light comes on and goes off again, as if they'd forgotten what they came in for. Greyford does that: it remembers halfway.", "ru": "Через улицу в чьей-то кухне вспыхивает свет и тут же гаснет, будто хозяин забыл, зачем вошёл. Грейфорд вообще такой: вспоминает наполовину."},
   "FLAVOR_ROOM_ARMCHAIR": {"en": "The armchair has been sat in by so many tenants that it has opinions. It sighs when you lean back, then settles, like a dog that has decided you'll do.", "ru": "В этом кресле пересидело столько жильцов, что у него появилось собственное мнение. Когда откидываетесь, оно вздыхает, а потом успокаивается, как пёс, решивший, что вы сгодитесь."},
   "FLAVOR_ARCHIVE_MAP": {"en": "A map of the county from 1958. Lantern Row is on it, drawn in the same ink as every other street, as if nobody had any reason yet to doubt it.", "ru": "Карта графства 1958 года. Фонарный ряд на ней есть: та же тушь, что и у других улиц, будто ни у кого ещё не было причин в нём сомневаться."},
