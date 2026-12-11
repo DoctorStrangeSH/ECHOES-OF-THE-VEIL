@@ -80,7 +80,7 @@ func exercise() -> void:
 		return
 	var gym := SceneFlow.current_location as Location
 	var pl := gym.player
-	expect(SceneFlow.open_world == null and gym.ground.get_used_rect().size == Vector2i(25, 18), "gym has dedicated 25×18 room")
+	expect(SceneFlow.open_world == null and gym.ground.get_used_rect().size == Vector2i(25, 16), "gym has compact 25×16 layout")
 	expect((gym._npcs[&"sol_okafor"] as Npc).anchor_id == &"coach", "Sol is at the desk in the morning")
 	var runner := gym._npcs.get(&"gym_runner") as Npc
 	var second_treadmill := gym.get_node("Entities/SecondTreadmillLook") as InspectInteractable
@@ -101,7 +101,18 @@ func exercise() -> void:
 		expect(DialogueService.current_id == &"gym_runner" and runner._sprite.animation == &"idle", "runner stops to talk")
 		DialogueService.end()
 		expect(runner._sprite.animation == &"run", "runner resumes after the conversation")
-	await walk_axis(pl, 1, 166)
+	var surfaces: Array[Vector3i] = []
+	for tile in [Vector2i(2, 6), Vector2i(10, 6), Vector2i(19, 6), Vector2i(12, 9), Vector2i(2, 13), Vector2i(18, 13)]:
+		var atlas := gym.ground.get_cell_atlas_coords(tile)
+		var sample := Vector3i(gym.ground.get_cell_source_id(tile), atlas.x, atlas.y)
+		if not surfaces.has(sample):
+			surfaces.append(sample)
+	expect(surfaces.size() == 6, "cardio, weights, boxing, corridor, lobby and studio use distinct surfaces")
+	await walk_axis(pl, 0, 315)
+	await walk_axis(pl, 1, 233)
+	expect(await focus(pl, &"inspect_gym_stretch"), "stretching area can be reached from the foyer")
+	await walk_axis(pl, 0, 200)
+	await walk_axis(pl, 1, 149)
 	await walk_axis(pl, 0, 48)
 	await walk_axis(pl, 1, 121)
 	expect(await focus(pl, &"inspect_gym_treadmill"), "walk from entrance to treadmill with normal input and focus")
@@ -117,7 +128,7 @@ func exercise() -> void:
 		await get_tree().process_frame
 	expect(WorldClock.minute_of_day == m + 30 and Progression.xp == xp + 10, "run spends 30 minutes and grants 10 XP")
 
-	await walk_axis(pl, 1, 168)
+	await walk_axis(pl, 1, 149)
 	await walk_axis(pl, 0, 293)
 	await walk_axis(pl, 1, 134)
 	expect(await focus(pl, &"inspect_gym_bag"), "boxing bay is connected and the bag has normal focus")
@@ -165,15 +176,15 @@ func exercise() -> void:
 	gym = SceneFlow.current_location as Location
 	pl = gym.player
 	expect(pl.position.is_equal_approx(Vector2(293, 134)) and pl.facing == Vector2.LEFT, "new save retains local pose")
-	GameState.set_flag(&"layout_version.gym", 1)
+	GameState.set_flag(&"layout_version.gym", 2)
 	pl.place(Vector2(40, 74), Vector2.RIGHT)
 	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"gym"), "load earlier floor plan")
 	gym = SceneFlow.current_location as Location
 	pl = gym.player
-	expect(pl.position.is_equal_approx(Vector2(200, 260)) and GameState.has_flag(&"gym.saw_notice"), "old save safely reaches entrance without losing story flags")
+	expect(pl.position.is_equal_approx(Vector2(200, 225)) and GameState.has_flag(&"gym.saw_notice"), "old save safely reaches entrance without losing story flags")
 	WorldClock.advance_minutes(30)
 	expect(gym._npcs.is_empty(), "staff and athletes leave after closing")
-	await walk_axis(pl, 1, 265)
+	await walk_axis(pl, 1, 233)
 	expect(await focus(pl, &"door_gym_exit"), "exit focus remains accessible after closing")
 	await use_key()
 	expect(await entered(&"market_street") and GameState.current_spawn_id == &"gym_front", "exit returns to the gym facade")
