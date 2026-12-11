@@ -67,6 +67,11 @@ func exercise() -> void:
 	WorldClock._check_period()
 	await get_tree().process_frame
 	expect(stop != null and not stop.can_interact(null), "ordinary dry noon does not make the tram appear")
+	WorldClock.wait_until_hour(18)
+	await get_tree().process_frame
+	expect(stop != null and stop.can_interact(null) and QuestGuide.when_ok(QuestGuide.target(&"case_rosalind")), "stop and guide both allow a dry evening")
+	WorldClock.wait_until_hour(12)
+	await get_tree().process_frame
 	WorldClock._set_weather("rain")
 	await get_tree().process_frame
 	expect(stop != null and stop.can_interact(null), "rain is a real alternative to dusk")
@@ -87,6 +92,27 @@ func exercise() -> void:
 	expect(Journal.independent_sources(&"incidents_share_mark") == 2 and Journal.form_hypothesis(&"incidents_share_mark"), "two independent recovery clues make a valid deduction")
 	expect(QuestGuide.target(&"case_two_maps").get("npc", "") == "theo_marsh", "the missing room no longer blocks the map")
 	expect(choose_line(&"theo", "THEO_ASK_CLOSED_MAP") and Journal.has_evidence(&"e_two_maps"), "Theo hands over the same map, not a free stage switch")
+	WorldClock.wait_until_hour(23)
+	await get_tree().process_frame
+	var late_guide := QuestGuide.target(&"case_two_maps")
+	expect(late_guide.get("scene") == "rented_room" and late_guide.get("node") == "DeskNote",
+		"when Mara is away, the guide sends the player to the real desk note")
+	var rented := (load("res://scenes/locations/rented_room.tscn") as PackedScene).instantiate()
+	var desk := rented.find_child("DeskNote", true, false) as InspectInteractable
+	if desk != null:
+		desk.interact(null)
+		for i in 8:
+			if not DialogueService.is_active:
+				break
+			DialogueService.advance()
+		DialogueService.end()
+	expect(Journal.has_evidence(&"e_landlord_note") and Journal.can_form(&"halloway_drew_map"),
+		"reading the desk note is sufficient without talking to Mara")
+	rented.free()
+	# Reset just the optional evidence to check Mara's independent route.
+	Journal.found.erase(&"e_landlord_note")
+	WorldClock.wait_until_hour(13)
+	await get_tree().process_frame
 	expect(QuestGuide.target(&"case_two_maps").get("npc", "") == "mara_venn", "handwriting sends players to a real remaining source")
 	GameState.set_flag(&"met.mara_venn")
 	expect(choose_line(&"mara", "MARA_ASK_HAND"), "Mara's dialogue supplies a comparison")

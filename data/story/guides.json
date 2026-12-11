@@ -197,6 +197,17 @@
      },
      "npc": "mara_venn",
      "note": "GUIDE_NOTE_COMPARE"
+    },
+    {
+     "if": {
+      "all": [
+       {"not_evidence": "e_rent_book"},
+       {"not_evidence": "e_landlord_note"}
+      ]
+     },
+     "scene": "rented_room",
+     "node": "DeskNote",
+     "note": "GUIDE_NOTE_COMPARE_DESK"
     }
    ]
   },
