@@ -3735,6 +3735,31 @@
       "next": "stamp1"
      },
      {
+      "text": "PIKE_ASK_SEALED_STORE",
+      "if": {
+       "quest_stage": [
+        "case_two_maps",
+        "incidents"
+       ],
+       "all": [
+        {
+         "all": [
+          {
+           "quest_failed": "case_storeroom"
+          },
+          {
+           "not_evidence": "e_storeroom_mark"
+          },
+          {
+           "not_evidence": "e_sealed_store_permit"
+          }
+         ]
+        }
+       ]
+      },
+      "next": "sealed_store_permit"
+     },
+     {
       "text": "BYE",
       "next": null
      }
@@ -3994,6 +4019,16 @@
    "stamp_ok": {
     "speaker": "NPC_PIKE",
     "text": "PIKE_STAMP_OK",
+    "next": "hub"
+   },
+   "sealed_store_permit": {
+    "speaker": "NPC_PIKE",
+    "text": "PIKE_SEALED_STORE_PERMIT",
+    "effects": [
+     {
+      "add_evidence": "e_sealed_store_permit"
+     }
+    ],
     "next": "hub"
    }
   }

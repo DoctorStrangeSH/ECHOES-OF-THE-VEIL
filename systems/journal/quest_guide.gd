@@ -62,7 +62,7 @@ static func target(case_id: StringName) -> Dictionary:
 			continue
 		if next.is_empty():
 			next = lead
-		if when_ok(lead) and scene_of(lead) != &"":
+		if when_ok(lead) and (scene_of(lead) != &"" or (not lead.has("npc") and not lead.has("scene") and lead.has("note"))):
 			return lead
 	return next
 

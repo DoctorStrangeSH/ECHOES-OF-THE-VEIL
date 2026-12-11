@@ -34,10 +34,24 @@
       "text": "OBJ_TM_MARKS",
       "progress": [
        {
-        "evidence": "e_storeroom_mark"
+        "any": [
+         {
+          "evidence": "e_storeroom_mark"
+         },
+         {
+          "evidence": "e_sealed_store_permit"
+         }
+        ]
        },
        {
-        "evidence": "e_house_mark"
+        "any": [
+         {
+          "evidence": "e_house_mark"
+         },
+         {
+          "evidence": "e_theo_wall_rubbing"
+         }
+        ]
        },
        {
         "evidence": "e_census_page"
@@ -58,10 +72,24 @@
       "optional": true,
       "progress": [
        {
-        "evidence": "e_storeroom_mark"
+        "any": [
+         {
+          "evidence": "e_storeroom_mark"
+         },
+         {
+          "evidence": "e_sealed_store_permit"
+         }
+        ]
        },
        {
-        "evidence": "e_house_mark"
+        "any": [
+         {
+          "evidence": "e_house_mark"
+         },
+         {
+          "evidence": "e_theo_wall_rubbing"
+         }
+        ]
        },
        {
         "evidence": "e_census_page"
@@ -315,6 +343,22 @@
    "source_name": "SRC_RENT_BOOK",
    "title": "EV_RENT_BOOK_TITLE",
    "body": "EV_RENT_BOOK_BODY"
+  },
+  "e_sealed_store_permit": {
+   "case": "case_two_maps",
+   "kind": "recorded",
+   "source": "storeroom",
+   "source_name": "SRC_PIKE_PERMIT",
+   "title": "EV_SEALED_STORE_TITLE",
+   "body": "EV_SEALED_STORE_BODY"
+  },
+  "e_theo_wall_rubbing": {
+   "case": "case_two_maps",
+   "kind": "recorded",
+   "source": "new_room",
+   "source_name": "SRC_THEO_RUBBING",
+   "title": "EV_THEO_RUBBING_TITLE",
+   "body": "EV_THEO_RUBBING_BODY"
   }
  },
  "hypotheses": {
@@ -326,7 +370,9 @@
    "requires_any": [
     "e_storeroom_mark",
     "e_house_mark",
-    "e_census_page"
+    "e_census_page",
+    "e_sealed_store_permit",
+    "e_theo_wall_rubbing"
    ],
    "min_any": 2,
    "corroborate_sources": 3,
