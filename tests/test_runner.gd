@@ -798,9 +798,11 @@ func test_dodge_cancels_a_charged_blow_without_releasing_it() -> void:
 	player.set_physics_process(false)
 	await get_tree().physics_frame
 	Input.action_press(&"attack")
-	player._hold_start = player._now() - Player.CHARGE_FULL - 0.1
-	player._update_charge()
-	check(player._charge >= 1.0, "holding attack charges a heavy blow")
+	# Establish a fully charged attack without backdating below the -1 sentinel
+	# on a fast CI runner. This test exercises interruption and release.
+	player._hold_start = player._now()
+	player._set_charge(1.0)
+	check(Input.is_action_pressed(&"attack") and player._charge == 1.0, "attack is still held at full charge")
 	player._dodge()
 	player._update_charge()
 	check(player._dodge_time > 0.0 and player._charge == 0.0 and player._hold_start < 0.0, "dodge clears the pending charge")
@@ -810,8 +812,8 @@ func test_dodge_cancels_a_charged_blow_without_releasing_it() -> void:
 	check(player._attack_ready_at == 0.0, "releasing the cancelled charge does not fire it later")
 	player._dodge_time = 0.0
 	Input.action_press(&"attack")
-	player._hold_start = player._now() - Player.CHARGE_FULL - 0.1
-	player._update_charge()
+	player._hold_start = player._now()
+	player._set_charge(1.0)
 	Input.action_release(&"attack")
 	player._update_charge()
 	check(player._attack_ready_at > player._now(), "an uninterrupted charge still fires the heavy attack on release")
