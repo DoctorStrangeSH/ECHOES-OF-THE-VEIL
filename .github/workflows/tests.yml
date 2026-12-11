@@ -65,6 +65,13 @@ jobs:
           grep -Fx "GYM: 0 failed" gym.log
           ! grep -E "SCRIPT ERROR|GYM FAIL" gym.log
 
+      - name: Archive clues, Act III doors and save migration
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/archive_routes_test.tscn 2>&1 | tee archive.log
+          grep -Fx "ARCHIVE: 0 failed" archive.log
+          ! grep -E "SCRIPT ERROR|ARCHIVE FAIL" archive.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log
