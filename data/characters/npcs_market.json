@@ -44,14 +44,67 @@
   "schedule": [
    {
     "period": [
-     "morning",
-     "afternoon",
-     "evening"
+     "morning"
     ],
     "scene": "gym",
     "anchor": "coach",
     "facing": "down",
-    "activity": "work"
+    "activity": "look"
+   },
+   {
+    "period": [
+     "afternoon"
+    ],
+    "scene": "gym",
+    "anchor": "coach_strength",
+    "facing": "left",
+    "activity": "look"
+   },
+   {
+    "period": [
+     "evening"
+    ],
+    "scene": "gym",
+    "anchor": "coach_ring",
+    "facing": "left",
+    "activity": "look"
+   }
+  ]
+ },
+ "gym_runner": {
+  "name": "NPC_GYM_RUNNER",
+  "premade": "Premade_Character_03",
+  "color": "#497d75",
+  "dialogue": "gym_runner",
+  "schedule": [
+   {
+    "period": [
+     "morning",
+     "afternoon"
+    ],
+    "scene": "gym",
+    "anchor": "gym_run_belt",
+    "facing": "up",
+    "activity": "gym_run"
+   }
+  ]
+ },
+ "gym_boxer": {
+  "name": "NPC_GYM_BOXER",
+  "premade": "Premade_Character_15",
+  "color": "#9d7168",
+  "dialogue": "gym_boxer",
+  "schedule": [
+   {
+    "period": [
+     "afternoon",
+     "evening"
+    ],
+    "scene": "gym",
+    "anchor": "gym_box_station",
+    "facing": "right",
+    "activity": "gym_box",
+    "equipment": "NpcHeavyBag"
    }
   ]
  }

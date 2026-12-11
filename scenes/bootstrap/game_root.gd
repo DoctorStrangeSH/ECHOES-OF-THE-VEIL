@@ -73,7 +73,11 @@ func _on_screen_requested(screen: String) -> void:
 		await DialogueService.dialogue_ended
 		await get_tree().process_frame
 	if screen == "train:gym":
-		_train()
+		_train(60, 25, "GYM_TRAINED")
+	elif screen == "train:gym_cardio":
+		_train(30, 10, "GYM_CARDIO_DONE")
+	elif screen == "train:gym_bag":
+		_train(45, 18, "GYM_BAG_DONE")
 	elif screen == "cook":
 		CookMenu.instance.open()
 	elif screen == "map:travel":
@@ -152,13 +156,18 @@ func hide_menu() -> void:
 		child.queue_free()
 
 
-## A session at Sol's gym: an hour, some sweat, experience once a day.
-func _train() -> void:
+## All three stations share one training slot per day.
+func _train(minutes: int, xp: int, result_key: String) -> void:
+	if GameState.current_scene_id != &"gym" or SceneFlow.is_transitioning:
+		return
+	if WorldClock.minute_of_day < 6 * 60 or WorldClock.minute_of_day + minutes > 22 * 60:
+		EventHub.toast_requested.emit(tr("GYM_CLOSING"))
+		return
 	var flag := &"gym.trained_day"
 	if int(GameState.get_flag(flag, -1)) == WorldClock.day:
 		EventHub.toast_requested.emit(tr("GYM_ALREADY"))
 		return
 	GameState.set_flag(flag, WorldClock.day)
-	WorldClock.advance_minutes(60)
-	Progression.add_xp(25)
-	EventHub.toast_requested.emit(tr("GYM_TRAINED"))
+	WorldClock.advance_minutes(minutes)
+	Progression.add_xp(xp)
+	EventHub.toast_requested.emit(tr(result_key))

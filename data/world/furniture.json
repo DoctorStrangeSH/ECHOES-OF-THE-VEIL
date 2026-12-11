@@ -460,6 +460,34 @@
   "tex": "@kitchen/99.png",
   "depth": 10
  },
+ "gym_loaded_rack": {
+  "tex": "@gym/167.png",
+  "depth": 10
+ },
+ "gym_full_mirror": {
+  "tex": "@gym/117.png",
+  "depth": 0,
+  "layer": "FloorDecor"
+ },
+ "gym_kettlebell": {
+  "tex": "@gym/106.png",
+  "depth": 7
+ },
+ "gym_rubber_mat": {
+  "tex": "@gym/196.png",
+  "depth": 0,
+  "layer": "FloorDecor"
+ },
+ "gym_noticeboard": {
+  "tex": "@library/33.png",
+  "depth": 0,
+  "layer": "FloorDecor"
+ },
+ "gym_team_photo": {
+  "tex": "@bedroom/427.png",
+  "depth": 0,
+  "layer": "FloorDecor"
+ },
  "punching_bag": {
   "tex": "@gym/64.png",
   "depth": 8
@@ -517,5 +545,18 @@
   "tex": "@gym/195.png",
   "depth": 0,
   "layer": "FloorDecor"
+ },
+ "gym_stretch_mat": {
+  "tex": "@gym/198.png",
+  "depth": 0,
+  "layer": "FloorDecor"
+ },
+ "gym_weight_plates": {
+  "tex": "@gym/165.png",
+  "depth": 8
+ },
+ "gym_small_weights": {
+  "tex": "@gym/172.png",
+  "depth": 7
  }
 }

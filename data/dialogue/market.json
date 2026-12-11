@@ -286,6 +286,14 @@
       "next": "photo1"
      },
      {
+      "text": "GYM_ASK_NOTICE",
+      "if": {
+       "flag": "gym.saw_notice",
+       "not_flag": "gym.asked_notice"
+      },
+      "next": "notice"
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -333,6 +341,119 @@
       ]
      }
     ]
+   },
+   "notice": {
+    "speaker": "NPC_SOL",
+    "text": "GYM_SOL_NOTICE",
+    "next": "hub",
+    "effects": [
+     {
+      "set_flag": "gym.asked_notice"
+     }
+    ]
+   }
+  }
+ },
+ "gym_cardio": {
+  "start": "station",
+  "nodes": {
+   "station": {
+    "text": "FLAVOR_GYM_TREADMILL",
+    "choices": [
+     {
+      "text": "GYM_CHOICE_CARDIO",
+      "effects": [
+       {
+        "open_screen": "train:gym_cardio"
+       }
+      ],
+      "next": null
+     },
+     {
+      "text": "MARKET_BYE",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ "gym_bag": {
+  "start": "station",
+  "nodes": {
+   "station": {
+    "text": "FLAVOR_GYM_BAG",
+    "choices": [
+     {
+      "text": "GYM_CHOICE_BAG",
+      "effects": [
+       {
+        "open_screen": "train:gym_bag"
+       }
+      ],
+      "next": null
+     },
+     {
+      "text": "MARKET_BYE",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ "gym_notice": {
+  "start": "board",
+  "nodes": {
+   "board": {
+    "text": "GYM_NOTICE",
+    "effects": [
+     {
+      "set_flag": "gym.saw_notice"
+     }
+    ],
+    "next": null
+   }
+  }
+ },
+ "gym_bike": {
+  "start": "station",
+  "nodes": {
+   "station": {
+    "text": "GYM_BIKE_LOOK",
+    "choices": [
+     {
+      "text": "GYM_CHOICE_BIKE",
+      "effects": [
+       {
+        "open_screen": "train:gym_cardio"
+       }
+      ],
+      "next": null
+     },
+     {
+      "text": "MARKET_BYE",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ "gym_runner": {
+  "start": "say",
+  "nodes": {
+   "say": {
+    "speaker": "NPC_GYM_RUNNER",
+    "text": "GYM_NPC_RUNNER",
+    "next": null
+   }
+  }
+ },
+ "gym_boxer": {
+  "start": "say",
+  "nodes": {
+   "say": {
+    "speaker": "NPC_GYM_BOXER",
+    "text": "GYM_NPC_BOXER",
+    "next": null
    }
   }
  }

@@ -28,6 +28,9 @@ const TINT_KEYS := [
 @export var fixed_tint: Color = Color(0, 0, 0, 0)
 ## Extra tiles of camera room beyond the ground (useful for small rooms).
 @export var camera_margin_tiles: int = 0
+## Bump for a redesigned standalone interior whose old coordinates no longer fit.
+## Earlier saves keep their progress and arrive at the normal entrance.
+@export var layout_version: int = 0
 ## Music piece for this place (assets/music/<id>.ogg); empty picks by
 ## time of day and indoors. Region option "music".
 @export var music: String = ""
@@ -241,7 +244,9 @@ func _refresh_npcs(animate: bool = true) -> void:
 			npc.npc_id = id
 			npc.facing = NpcRegistry.facing_of(entry) as LayeredCharacterSprite.Dir
 			npc._target = npc.position
-			npc.set_activity(String(entry.get("activity", "")))
+			var equipment_name := String(entry.get("equipment", ""))
+			var equipment := entities.get_node_or_null(NodePath(equipment_name)) as WorldProp if not equipment_name.is_empty() else null
+			npc.set_activity(String(entry.get("activity", "")), equipment)
 			_npcs[id] = npc
 			if room_mode:
 				npc.collision_layer = LAYER_ROOM
@@ -302,6 +307,11 @@ func _update_tint() -> void:
 
 
 func _place_player() -> void:
+	if layout_version > 0:
+		var key := StringName("layout_version." + String(location_id))
+		if int(GameState.get_flag(key, 0)) < layout_version:
+			GameState.pending_position = null
+			GameState.set_flag(key, layout_version)
 	if GameState.pending_position is Vector2:
 		player.place(GameState.pending_position, GameState.pending_facing)
 		GameState.pending_position = null

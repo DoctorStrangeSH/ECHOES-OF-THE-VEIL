@@ -58,6 +58,13 @@ jobs:
           grep -Fx "ACT I ROUTES: 0 failed" act-one.log
           ! grep -E "SCRIPT ERROR|ACT I FAIL" act-one.log
 
+      - name: Gym doors, stations, schedule and save compatibility
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/gym_routes_test.tscn 2>&1 | tee gym.log
+          grep -Fx "GYM: 0 failed" gym.log
+          ! grep -E "SCRIPT ERROR|GYM FAIL" gym.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log

@@ -233,7 +233,7 @@ def shadowless(p):
     return best[len(ART) + 1:]
 
 
-_P = {k: [shadowless(x) for x in v] for k, v in _P.items()}
+_DRESS_TEXTURES = {}
 THEMES = {
     'home': ['pic', 'shelf', 'collage', 'pic', 'lamp', 'shelf', 'pic', 'lights'],
     'shop': ['board', 'shelf', 'pic', 'bunting', 'shelf', 'pic'],
@@ -247,6 +247,8 @@ THEMES = {
 def dress(nodes, layout, opts, rid):
     """Extra props: hangings along every free stretch of the back wall and
     plants in free floor corners. Deterministic for a given room."""
+    if not _DRESS_TEXTURES:
+        _DRESS_TEXTURES.update({k: [shadowless(x) for x in v] for k, v in _P.items()})
     rows = layout.split('\n')
     wall_rows = [y for y, r in enumerate(rows) if 'W' in r or 'w' in r]
     if not wall_rows:
@@ -298,10 +300,10 @@ def dress(nodes, layout, opts, rid):
             for i in range(slots):
                 kind = theme[k % len(theme)]
                 k += 1
-                tex = _P[kind][k % len(_P[kind])]
+                tex = _DRESS_TEXTURES[kind][k % len(_DRESS_TEXTURES[kind])]
                 w, h = size(tex)
                 if w > width - 2:
-                    tex = _P['pic'][k % len(_P['pic'])]
+                    tex = _DRESS_TEXTURES['pic'][k % len(_DRESS_TEXTURES['pic'])]
                     w, h = size(tex)
                     if w > width - 2:
                         continue
@@ -326,7 +328,7 @@ def dress(nodes, layout, opts, rid):
             clear = clear and all(abs(n['x'] - sx) > 26 or abs(n['y'] - sy) > 26 for n in nodes
                                   if n['kind'] in ('door', 'spawn', 'inspect', 'rest', 'anchor', 'pickup'))
             if clear:
-                tex = _P['plant'][(seed + placed) % len(_P['plant'])]
+                tex = _DRESS_TEXTURES['plant'][(seed + placed) % len(_DRESS_TEXTURES['plant'])]
                 out.append({'kind': 'prop', 'name': 'DressPlant%d' % placed, 'tex': tex, 'x': sx, 'y': sy,
                             'col': [10, 6], 'off': [0, -3], 'color': '#3f6f4f'})
                 boxes.append((sx - 8, sy - 24, sx + 8, sy))

@@ -25,23 +25,27 @@ script = ExtResource("1_loc")
 location_id = &"gym"
 name_key = "LOC_GYM"
 outdoors = false
-in_place = true
+layout_version = 3
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "echo_corridor"
-layout = "########
-#WWWWWW#
-#wwwwww#
-#ffffff#
-#ffffff#
-#ffffff#
-#ffffff#
-#ffffff#
-#ffffff#
-#ffffff#
-#ffffff#
-#####ff#"
+palette_id = "gym"
+layout = "#########################
+#JWWWWWWWWWWWWWWWWWWWWWH#
+#jwwwwwwwwwwwwwwwwwwwwwh#
+#rrrrrrrfeeeeeeefbdddddb#
+#rrrrrrrfeeeeeeefbdddddb#
+#rrrrrrrfeeeeeeefbdddddb#
+#rrrrrrrfeeeeeeefbdddddb#
+#rrrrrrrfeeeeeeefbbbbbbb#
+#rrrrrrrfeeeeeeeffffffff#
+#fffffffffffffffffffffff#
+#WWWWWHffffffffJWWWWWWWW#
+#wwwwwhffffffffjwwwwwwww#
+#llllllfffffffffmmmmmmmm#
+#llllllfffffffffmmmmmmmm#
+#llllllfffcccfffmmmmmmmm#
+#########################"
 
 [node name="FloorDecor" type="Node2D" parent="."]
 
@@ -52,35 +56,117 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
-[node name="DumbbellRack_32_72" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(32, 72)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_166.png"
+[node name="WindowWide_52_55" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(52, 55)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_423.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Window_111_55" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(111, 55)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_421.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="WindowWide_304_55" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(304, 55)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_423.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Window_354_55" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(354, 55)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_421.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="GymFullMirror_168_48" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(168, 48)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_117.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="GymFullMirror_200_48" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(200, 48)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_117.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="GymFullMirror_232_48" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(232, 48)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_117.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="GymNoticeboard_38_192" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(38, 192)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_33.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Treadmill_48_97" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(48, 97)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_186.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(20, 14)
+collision_offset = Vector2(0, -14)
+casts_shadow = true
+
+[node name="NpcTreadmill" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(82, 97)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_186.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(20, 14)
+collision_offset = Vector2(0, -14)
+casts_shadow = true
+
+[node name="ExerciseBike_112_97" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(112, 97)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_188.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(16, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="GymLoadedRack_157_82" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(157, 82)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_167.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
 collision_size = Vector2(29, 10)
 collision_offset = Vector2(0.5, -14)
 casts_shadow = true
 
-[node name="Treadmill_64_72" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(64, 72)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_186.png"
-placeholder_size = Vector2i(32, 48)
+[node name="GymLoadedRack_239_82" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(239, 82)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_167.png"
+placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(20, 14)
-collision_offset = Vector2(0, -14)
+collision_size = Vector2(29, 10)
+collision_offset = Vector2(0.5, -14)
 casts_shadow = true
 
-[node name="Treadmill_96_72" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(96, 72)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_186.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(20, 14)
-collision_offset = Vector2(0, -14)
-casts_shadow = true
-
-[node name="BenchPress_32_124" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(32, 124)
+[node name="BenchPress_157_118" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(157, 118)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_97.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -88,25 +174,26 @@ collision_size = Vector2(26, 12)
 collision_offset = Vector2(1, -13)
 casts_shadow = true
 
-[node name="WeightMachine_96_124" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(96, 124)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_92.png"
+[node name="LegPress_198_118" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(198, 118)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_95.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(29, 14)
-collision_offset = Vector2(0.5, -9)
+collision_size = Vector2(18, 14)
+collision_offset = Vector2(0, -8)
 casts_shadow = true
 
-[node name="GymMat_56_150" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(56, 150)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_197.png"
-placeholder_size = Vector2i(32, 16)
+[node name="CableMachine_239_118" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(239, 118)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_91.png"
+placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
+collision_size = Vector2(20, 12)
+collision_offset = Vector2(0, -7)
+casts_shadow = true
 
-[node name="PunchingBag_24_164" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(24, 164)
+[node name="PunchingBag_293_108" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(293, 108)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_64.png"
 placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -114,8 +201,8 @@ collision_size = Vector2(14, 8)
 collision_offset = Vector2(0, -11)
 casts_shadow = true
 
-[node name="PunchingBagB_44_164" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(44, 164)
+[node name="NpcHeavyBag" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(337, 108)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_66.png"
 placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -123,36 +210,232 @@ collision_size = Vector2(14, 8)
 collision_offset = Vector2(0, -11)
 casts_shadow = true
 
+[node name="GymRubberMat_293_115" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(293, 115)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_196.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="GymRubberMat_337_115" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(337, 115)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_196.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="PlantBig_29_230" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(29, 230)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_13.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(16, 8)
+collision_offset = Vector2(0, -13)
+casts_shadow = true
+
+[node name="GymTeamPhoto_83_190" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(83, 190)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_427.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="GymKettlebell_228_135" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(228, 135)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_106.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(9, 7)
+collision_offset = Vector2(-0.5, -8.5)
+
+[node name="CheckoutLow_61_225" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(61, 225)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/16_Grocery_Store_Singles_Shadowless/Grocery_Store_Singles_Shadowless_170.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(26, 12)
+collision_offset = Vector2(2, -7)
+casts_shadow = true
+
+[node name="GymStretchMat_280_226" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(280, 226)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_198.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="GymStretchMat_316_226" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(316, 226)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_198.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="GymStretchMat_352_226" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(352, 226)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_198.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="GymSmallWeights_215_85" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(215, 85)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_172.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(13, 7)
+collision_offset = Vector2(0.5, -7.5)
+casts_shadow = true
+
+[node name="GymBall_365_215" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(365, 215)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_74.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(16, 6)
+collision_offset = Vector2(-1, -12)
+casts_shadow = true
+
+[node name="GymWeightPlates_182_92" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(182, 92)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_165.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(26, 8)
+collision_offset = Vector2(1, -4)
+casts_shadow = true
+
 [node name="TreadmillLook" type="Area2D" parent="Entities"]
-position = Vector2(80, 80)
+position = Vector2(48, 103)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_gym_treadmill"
-area_size = Vector2(40, 16)
-lines = PackedStringArray("FLAVOR_GYM_TREADMILL")
+area_size = Vector2(24, 16)
+prompt_key = "GYM_PROMPT_CARDIO"
+interaction_priority = 10
+dialogue_id = &"gym_cardio"
 
 [node name="BagLook" type="Area2D" parent="Entities"]
-position = Vector2(34, 170)
+position = Vector2(293, 116)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_gym_bag"
-area_size = Vector2(40, 16)
-lines = PackedStringArray("FLAVOR_GYM_BAG")
+area_size = Vector2(24, 16)
+prompt_key = "GYM_PROMPT_BAG"
+interaction_priority = 10
+dialogue_id = &"gym_bag"
+
+[node name="SecondTreadmillLook" type="Area2D" parent="Entities"]
+position = Vector2(82, 103)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_gym_treadmill_2"
+area_size = Vector2(24, 16)
+prompt_key = "GYM_PROMPT_CARDIO"
+interaction_priority = 10
+dialogue_id = &"gym_cardio"
+
+[node name="Condition" type="Node" parent="Entities/SecondTreadmillLook"]
+script = ExtResource("10_cond")
+show_if = {"not": {"period": ["morning", "afternoon"]}}
+
+[node name="BikeLook" type="Area2D" parent="Entities"]
+position = Vector2(112, 106)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_gym_bike"
+area_size = Vector2(24, 16)
+prompt_key = "GYM_PROMPT_BIKE"
+interaction_priority = 10
+dialogue_id = &"gym_bike"
+
+[node name="SecondBagLook" type="Area2D" parent="Entities"]
+position = Vector2(337, 116)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_gym_bag_2"
+area_size = Vector2(24, 16)
+prompt_key = "GYM_PROMPT_BAG"
+interaction_priority = 10
+dialogue_id = &"gym_bag"
+
+[node name="Condition" type="Node" parent="Entities/SecondBagLook"]
+script = ExtResource("10_cond")
+show_if = {"not": {"period": ["afternoon", "evening"]}}
+
+[node name="NoticeLook" type="Area2D" parent="Entities"]
+position = Vector2(38, 201)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_gym_notice"
+area_size = Vector2(24, 16)
+prompt_key = "GYM_PROMPT_NOTICE"
+dialogue_id = &"gym_notice"
+
+[node name="WeightsLook" type="Area2D" parent="Entities"]
+position = Vector2(157, 129)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_gym_weights"
+area_size = Vector2(24, 16)
+lines = PackedStringArray("GYM_WEIGHTS")
+
+[node name="KettlebellLook" type="Area2D" parent="Entities"]
+position = Vector2(229, 141)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_gym_kettlebell"
+area_size = Vector2(24, 16)
+lines = PackedStringArray("GYM_KETTLEBELL")
+
+[node name="PhotoLook" type="Area2D" parent="Entities"]
+position = Vector2(83, 198)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_gym_photo"
+area_size = Vector2(24, 16)
+lines = PackedStringArray("GYM_PHOTO_LOOK")
+
+[node name="StretchLook" type="Area2D" parent="Entities"]
+position = Vector2(316, 232)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_gym_stretch"
+area_size = Vector2(26, 16)
+lines = PackedStringArray("GYM_STRETCH")
 
 [node name="A_coach" type="Marker2D" parent="NpcAnchors"]
-position = Vector2(64, 104)
+position = Vector2(61, 204)
 script = ExtResource("11_anchor")
 anchor_id = &"coach"
 
+[node name="A_coach_strength" type="Marker2D" parent="NpcAnchors"]
+position = Vector2(208, 141)
+script = ExtResource("11_anchor")
+anchor_id = &"coach_strength"
+
+[node name="A_coach_ring" type="Marker2D" parent="NpcAnchors"]
+position = Vector2(358, 133)
+script = ExtResource("11_anchor")
+anchor_id = &"coach_ring"
+
+[node name="A_gym_run_belt" type="Marker2D" parent="NpcAnchors"]
+position = Vector2(82, 86)
+script = ExtResource("11_anchor")
+anchor_id = &"gym_run_belt"
+
+[node name="A_gym_box_station" type="Marker2D" parent="NpcAnchors"]
+position = Vector2(323, 105)
+script = ExtResource("11_anchor")
+anchor_id = &"gym_box_station"
+
 [node name="Entrance" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(96, 164)
+position = Vector2(200, 225)
 script = ExtResource("4_spawn")
 spawn_id = &"entrance"
 facing = Vector2(0, -1)
 
 [node name="ExitDoor" type="Area2D" parent="Entities"]
-position = Vector2(96, 186)
+position = Vector2(200, 236)
 script = ExtResource("6_door")
 interaction_id = &"door_gym_exit"
-area_size = Vector2(30, 10)
+area_size = Vector2(31, 10)
 prompt_key = "PROMPT_EXIT"
 target_scene_id = &"market_street"
 target_spawn_id = &"gym_front"
