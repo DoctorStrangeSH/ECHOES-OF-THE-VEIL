@@ -382,7 +382,42 @@
  },
  "case_misplaced": {
   "ward": {
-   "npc": "ivo_calder"
+   "leads": [
+    {
+     "if": {
+      "any": [
+       {"flag": "ward.ivo_invite"},
+       {"flag": "ward.nadiya_invite"},
+       {"flag": "ward.timetable"},
+       {"flag": "ward.open"}
+      ]
+     },
+     "scene": "greyford_block",
+     "node": "WardGate",
+     "period": ["evening", "night"],
+     "note": "GUIDE_WARD_GATE"
+    },
+    {
+     "if": {
+      "not_flag": "ward.ivo_refused",
+      "not": {"any": [{"flag": "ward.ivo_invite"}, {"flag": "ward.nadiya_invite"}, {"flag": "ward.timetable"}, {"flag": "ward.open"}]}
+     },
+     "npc": "ivo_calder",
+     "note": "GUIDE_WARD_IVO"
+    },
+    {
+     "if": {"not": {"any": [{"flag": "ward.ivo_invite"}, {"flag": "ward.nadiya_invite"}, {"flag": "ward.timetable"}, {"flag": "ward.open"}]}},
+     "npc": "nadiya_sol",
+     "note": "GUIDE_WARD_NADIYA"
+    },
+    {
+     "scene": "greyford_block",
+     "node": "HarbourTimetable",
+     "if": {"not": {"any": [{"flag": "ward.ivo_invite"}, {"flag": "ward.nadiya_invite"}, {"flag": "ward.timetable"}, {"flag": "ward.open"}]}},
+     "period": ["evening", "night"],
+     "note": "GUIDE_WARD_TIMETABLE"
+    }
+   ]
   },
   "residents": {
    "scene": "echo_ward",

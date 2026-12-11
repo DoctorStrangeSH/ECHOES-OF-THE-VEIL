@@ -93,7 +93,7 @@
   "CASE_LH2_SETTLED": {"en": "You told Theo it was old plans. No new rooms have appeared since.", "ru": "Вы сказали Тео, что дело в старых планах. Новых комнат с тех пор не появлялось."},
   "CASE_MP_TITLE": {"en": "The People We Misplaced", "ru": "Люди, которых мы потеряли"},
   "CASE_MP_SUMMARY": {"en": "The pencil map ends in a neighbourhood that isn't there: the Ward.", "ru": "Карандашная карта заканчивается кварталом, которого нет: Палатой."},
-  "CASE_MP_WARD": {"en": "Find out what the Ward is. Ivo Calder knows more than he says.", "ru": "Выяснить, что такое Палата. Иво Калдер знает больше, чем говорит."},
+  "CASE_MP_WARD": {"en": "Ivo Calder and Nadiya Sol speak of the Ward as if they've been there. Ships aren't the only things that leave the harbour after dusk.", "ru": "Иво Калдер и Надия Соль говорят о Палате так, словно бывали там. После наступления вечера из гавани уходят не только суда."},
   "EV_SR_MARK_TITLE": {"en": "ROOK & DAUGHTER, and the mark", "ru": "«РУК И ДОЧЬ» и знак"},
   "EV_SR_MARK_BODY": {"en": "Crates in the echo of Jonah's storeroom are stencilled ROOK & DAUGHTER — REPAIRS, with three lines meeting at a point.", "ru": "Ящики в эхе кладовой Джоны помечены трафаретом «РУК И ДОЧЬ — РЕМОНТ» и знаком из трёх линий, сходящихся в точку."},
   "EV_LEDGER_TITLE": {"en": "Counted by R. Rook, aged 12", "ru": "Посчитала Р. Рук, 12 лет"},
