@@ -79,6 +79,13 @@ jobs:
           grep -Fx "ROOK SHOP: 0 failed" rook-shop.log
           ! grep -E "SCRIPT ERROR|ROOK SHOP FAIL" rook-shop.log
 
+      - name: Pell's Bakery trade, seating and save migration
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/bakery_routes_test.tscn 2>&1 | tee bakery.log
+          grep -Fx "BAKERY: 0 failed" bakery.log
+          ! grep -E "SCRIPT ERROR|BAKERY FAIL" bakery.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log
