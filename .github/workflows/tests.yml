@@ -86,6 +86,14 @@ jobs:
           grep -Fx "BAKERY: 0 failed" bakery.log
           ! grep -E "SCRIPT ERROR|BAKERY FAIL" bakery.log
 
+      - name: The Mooring cafe routes
+        shell: bash
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/cafe_routes_test.tscn 2>&1 | tee cafe.log
+          grep -Fx "CAFE: 0 failed" cafe.log
+          ! grep -E "SCRIPT ERROR|CAFE FAIL" cafe.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log

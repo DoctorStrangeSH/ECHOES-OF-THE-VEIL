@@ -1,0 +1,143 @@
+extends Node
+## Exercise The Mooring café through its live door, shop dialogue and saves.
+const ROOT := preload("res://scenes/bootstrap/game_root.tscn")
+var failed := 0
+
+
+func _ready() -> void:
+	exercise.call_deferred()
+
+
+func expect(ok: bool, label: String) -> void:
+	print(("CAFE OK: " if ok else "CAFE FAIL: ") + label)
+	failed += int(not ok)
+
+
+func entered(id: StringName) -> bool:
+	for i in 300:
+		if SceneFlow.current_location is Location and SceneFlow.current_location.location_id == id and not SceneFlow.is_transitioning:
+			return true
+		await get_tree().process_frame
+	return false
+
+
+func walk_axis(pl: Player, axis: int, target: float) -> void:
+	var positive := pl.position[axis] < target
+	var actions := [&"move_left", &"move_right"] if axis == 0 else [&"move_up", &"move_down"]
+	var action: StringName = actions[int(positive)]
+	Input.action_press(action)
+	for i in 260:
+		if (pl.position[axis] >= target) if positive else (pl.position[axis] <= target):
+			break
+		await get_tree().physics_frame
+	Input.action_release(action)
+	for i in 8:
+		await get_tree().physics_frame
+
+
+func focus(pl: Player, id: StringName) -> bool:
+	for i in 8:
+		await get_tree().physics_frame
+	return is_instance_valid(pl._focused) and pl._focused.interaction_id == id
+
+
+func use_key() -> void:
+	for i in 5:
+		await get_tree().physics_frame
+	var event := InputEventAction.new()
+	event.action = &"interact"
+	event.pressed = true
+	Input.parse_input_event(event)
+	await get_tree().process_frame
+	event = InputEventAction.new()
+	event.action = &"interact"
+	event.pressed = false
+	Input.parse_input_event(event)
+	for i in 5:
+		await get_tree().process_frame
+
+
+func finish_dialogue() -> void:
+	for i in 12:
+		if not DialogueService.is_active:
+			return
+		DialogueService.advance()
+		await get_tree().process_frame
+
+
+func exercise() -> void:
+	SaveService.save_dir = "user://cafe-test-%s" % Time.get_ticks_usec()
+	add_child(ROOT.instantiate())
+	for i in 60:
+		await get_tree().process_frame
+	SceneFlow.begin_new_game({"name": "Cafe fixture"})
+	if not await entered(&"greyford_block"):
+		get_tree().quit(1)
+		return
+	if DialogueService.is_active:
+		DialogueService.end()
+	SceneFlow.travel(&"market_street", &"cafe_front")
+	if not await entered(&"market_street"):
+		get_tree().quit(1)
+		return
+	var street := SceneFlow.current_location
+	var street_player := SceneFlow.open_world.player
+	var door := street.get_node("Entities/CafeDoor") as DoorInteractable
+	WorldClock.wait_until_hour(23)
+	expect(not door.enabled, "cafe still closes at night")
+	WorldClock.wait_until_hour(15)
+	expect(door.enabled, "cafe opens during the day")
+	door.interact(street_player)
+	if not await entered(&"cafe"):
+		get_tree().quit(1)
+		return
+	var room := SceneFlow.current_location as Location
+	var pl := room.player
+	expect(SceneFlow.open_world == null and room.ground.get_used_rect().size == Vector2i(17, 14), "the cafe has a dedicated interior")
+	expect(room._npcs.has(&"lou_ferrante"), "Lou is working the afternoon shift")
+	await walk_axis(pl, 0, 194)
+	await walk_axis(pl, 1, 111)
+	expect(await focus(pl, &"talk_lou_ferrante"), "Lou is reachable from the main aisle")
+	GameState.set_flag(&"met.lou")
+	var screens: Array[String] = []
+	var record := func(screen: String) -> void: screens.append(screen)
+	EventHub.screen_requested.connect(record)
+	await use_key()
+	expect(DialogueService.current_id == &"lou", "normal interaction opens Lou's dialogue")
+	DialogueService.choose(0)
+	for i in 8:
+		await get_tree().process_frame
+	expect(screens.has("shop:cafe"), "Lou still opens the real cafe shop menu")
+	EventHub.screen_requested.disconnect(record)
+	(get_child(0).get_node("Work") as WorkScreen).close()
+	DialogueService.end()
+	pl.place(Vector2(195, 142), Vector2.LEFT)
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "the new cafe reloads")
+	room = SceneFlow.current_location as Location
+	pl = room.player
+	expect(pl.position.is_equal_approx(Vector2(195, 142)) and pl.facing == Vector2.LEFT, "the current save preserves position and facing")
+	await walk_axis(pl, 0, 229)
+	await walk_axis(pl, 1, 95)
+	expect(await focus(pl, &"inspect_cafe_radio"), "the radio is reachable beside the counter")
+	await use_key()
+	expect(DialogueService.current_id == &"_lines", "the radio opens its original text")
+	await finish_dialogue()
+	await walk_axis(pl, 1, 143)
+	await walk_axis(pl, 0, 92)
+	await walk_axis(pl, 1, 89)
+	expect(await focus(pl, &"inspect_cafe_board"), "the menu can be read from the customer side")
+	await use_key()
+	expect(DialogueService.current_id == &"_lines", "the menu opens its original text")
+	await finish_dialogue()
+	GameState.set_flag(&"layout_version.cafe", 0)
+	pl.place(Vector2(96, 164), Vector2.RIGHT)
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "the old layout save reloads")
+	room = SceneFlow.current_location as Location
+	pl = room.player
+	expect(pl.position.is_equal_approx(Vector2(136, 198)) and GameState.has_flag(&"met.lou"), "migration preserves dialogue state and returns to the doorway")
+	await walk_axis(pl, 1, 203)
+	expect(await focus(pl, &"door_cafe_exit"), "the new entrance has a reachable exit")
+	await use_key()
+	expect(await entered(&"market_street") and GameState.current_spawn_id == &"cafe_front", "the exit returns to the original facade")
+	print("CAFE: %d failed" % failed)
+	get_tree().quit(int(failed > 0))

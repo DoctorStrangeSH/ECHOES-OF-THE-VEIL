@@ -1,164 +1,45 @@
 {
  "id": "cafe",
  "name_key": "LOC_CAFE",
- "palette": "rented_room",
- "options": {
-  "outdoors": false,
-  "in_place": true
- },
- "layout": {
-  "generator": "room",
-  "width": 8,
-  "height": 12,
-  "door_x": 3
- },
- "nodes": [
-  {
-   "kind": "furn",
-   "furn": "window",
-   "x": 32,
-   "y": 62
-  },
-  {
-   "kind": "furn",
-   "furn": "coffee_machine",
-   "x": 64,
-   "y": 62
-  },
-  {
-   "kind": "furn",
-   "furn": "fridge_b",
-   "x": 80,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "radiogram",
-   "x": 104,
-   "y": 66
-  },
-  {
-   "kind": "furn",
-   "furn": "display_counter",
-   "x": 40,
-   "y": 96
-  },
-  {
-   "kind": "furn",
-   "furn": "display_counter",
-   "x": 72,
-   "y": 96
-  },
-  {
-   "kind": "furn",
-   "furn": "table_cloth_pink",
-   "x": 32,
-   "y": 132
-  },
-  {
-   "kind": "furn",
-   "furn": "stool_wood_b",
-   "x": 56,
-   "y": 134
-  },
-  {
-   "kind": "furn",
-   "furn": "table_cloth_pink",
-   "x": 96,
-   "y": 132
-  },
-  {
-   "kind": "furn",
-   "furn": "stool_wood",
-   "x": 72,
-   "y": 132
-  },
-  {
-   "kind": "furn",
-   "furn": "rug_pink",
-   "x": 64,
-   "y": 164
-  },
-  {
-   "kind": "furn",
-   "furn": "lamp_cream",
-   "x": 24,
-   "y": 172
-  },
-  {
-   "kind": "furn",
-   "furn": "plant_small",
-   "x": 104,
-   "y": 174
-  },
-  {
-   "kind": "inspect",
-   "name": "BoardLook",
-   "id": "inspect_cafe_board",
-   "x": 48,
-   "y": 58,
-   "area": [
-    40,
-    10
-   ],
-   "lines": [
-    "FLAVOR_CAFE_BOARD"
-   ]
-  },
-  {
-   "kind": "inspect",
-   "name": "CafeRadioLook",
-   "id": "inspect_cafe_radio",
-   "x": 104,
-   "y": 74,
-   "area": [
-    24,
-    10
-   ],
-   "lines": [
-    "FLAVOR_CAFE_RADIO"
-   ]
-  },
-  {
-   "template": "anchors",
-   "points": {
-    "counter": [
-     56,
-     78
-    ],
-    "regular": [
-     72,
-     142
-    ]
-   }
-  },
-  {
-   "kind": "spawn",
-   "name": "Entrance",
-   "id": "entrance",
-   "x": 64,
-   "y": 164,
-   "facing": [
-    0,
-    -1
-   ]
-  },
-  {
-   "kind": "door",
-   "name": "ExitDoor",
-   "id": "door_cafe_exit",
-   "x": 64,
-   "y": 186,
-   "area": [
-    30,
-    10
-   ],
-   "scene": "market_street",
-   "spawn": "cafe_front",
-   "prompt": "PROMPT_EXIT"
-  }
+ "palette": "mooring_cafe",
+ "options": {"outdoors": false, "layout_version": 1},
+ "layout": [
+  "#################",
+  "#WWWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwwww#",
+  "#ssssssccccccooo#",
+  "#ssssssccccccooo#",
+  "#ssssssccccccooo#",
+  "#ssssssccccccooo#",
+  "#sssssoooooooooo#",
+  "#sssssoooooooooo#",
+  "#sssssoooooooooo#",
+  "#sssssoooooooooo#",
+  "#ooooooooooooooo#",
+  "#ttttttteetttttt#",
+  "#################"
  ],
- "dress": {
-  "theme": "cafe"
- }
+ "nodes": [
+  {"kind": "furn", "furn": "window_wide", "x": 49, "y": 62},
+  {"kind": "furn", "furn": "blackboard", "x": 93, "y": 66},
+  {"kind": "furn", "furn": "coffee_machine", "x": 133, "y": 68},
+  {"kind": "furn", "furn": "fridge_b", "x": 184, "y": 70},
+  {"kind": "furn", "furn": "radiogram", "x": 230, "y": 72},
+  {"kind": "furn", "furn": "counter_left", "x": 131, "y": 113},
+  {"kind": "furn", "furn": "counter_right", "x": 163, "y": 113},
+  {"kind": "furn", "furn": "table_cloth_white", "x": 47, "y": 107},
+  {"kind": "furn", "furn": "chair_wood", "x": 25, "y": 121},
+  {"kind": "furn", "furn": "chair_wood_b", "x": 70, "y": 121},
+  {"kind": "furn", "furn": "table_cloth_white", "x": 47, "y": 155},
+  {"kind": "furn", "furn": "chair_wood", "x": 25, "y": 169},
+  {"kind": "furn", "furn": "chair_wood_b", "x": 70, "y": 169},
+  {"kind": "furn", "furn": "rug_blue", "x": 220, "y": 177},
+  {"kind": "furn", "furn": "armchair_red", "x": 220, "y": 165},
+  {"kind": "furn", "furn": "plant_small", "x": 244, "y": 171},
+  {"kind": "inspect", "name": "BoardLook", "id": "inspect_cafe_board", "x": 93, "y": 78, "area": [24, 10], "lines": ["FLAVOR_CAFE_BOARD"], "prompt": "CAFE_PROMPT_BOARD"},
+  {"kind": "inspect", "name": "CafeRadioLook", "id": "inspect_cafe_radio", "x": 230, "y": 84, "area": [24, 10], "lines": ["FLAVOR_CAFE_RADIO"], "prompt": "CAFE_PROMPT_RADIO"},
+  {"template": "anchors", "points": {"counter": [178, 107], "regular": [65, 155]}},
+  {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 136, "y": 198, "facing": [0, -1]},
+  {"kind": "door", "name": "ExitDoor", "id": "door_cafe_exit", "x": 136, "y": 204, "area": [30, 10], "scene": "market_street", "spawn": "cafe_front", "prompt": "PROMPT_EXIT"}
+ ]
 }

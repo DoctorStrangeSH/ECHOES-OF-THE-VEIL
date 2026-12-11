@@ -26,6 +26,8 @@
   "BAKERY_PROMPT_OVEN": {"en": "Bakery ovens", "ru": "Пекарские печи"},
   "FLAVOR_BAKERY_BREAD": {"en": "The trays are full of loaves still deciding whether to cool. One is shaped like a sleeping cat; the label beside it says NOT FOR SALE, HE'S RESTING.", "ru": "На подносах караваи, которые ещё решают, остывать им или нет. Один слеплен в форме спящего кота, и табличка рядом гласит: «НЕ ПРОДАЁТСЯ, ОН ОТДЫХАЕТ»."},
   "FLAVOR_BAKERY_OVEN": {"en": "The ovens tick as they warm. Someone has chalked a line of numbers on the wall beside them, a tally of mornings, and the last one is today's.", "ru": "Печи потрескивают, нагреваясь. На стене рядом мелом выписан столбик чисел, счёт утрам, и последнее из них — сегодняшнее."},
+  "CAFE_PROMPT_BOARD": {"en": "Read the menu", "ru": "Прочитать меню"},
+  "CAFE_PROMPT_RADIO": {"en": "Examine the radio", "ru": "Осмотреть радио"},
   "FLAVOR_CAFE_BOARD": {"en": "Today's flavours, in Lou's tidy capitals: VANILLA. HAZELNUT. SEA SALT. At the bottom, in smaller letters: ASK ABOUT THE BLUE ONE AND I'LL ASK YOU TO LEAVE.", "ru": "Вкусы дня ровными заглавными буквами Лу: «ВАНИЛЬ. ФУНДУК. МОРСКАЯ СОЛЬ». Внизу мельче: «СПРОСИТЕ ПРО ГОЛУБОЕ, И Я ПОПРОШУ ВАС УЙТИ»."},
   "FLAVOR_CAFE_RADIO": {"en": "The radio is old enough to have opinions about music. Its dial has stopped between two stations, and neither of them broadcasts any more.", "ru": "Радио такое старое, что у него есть собственное мнение о музыке. Стрелка застыла между двумя станциями, и ни одна из них больше не вещает."},
   "FLAVOR_MARKET_MUSIC": {"en": "A violin in the window has no strings. A card says: STRINGS ON REQUEST. SOME TUNES SHOULD BE ASKED FOR.", "ru": "В витрине скрипка без струн. На карточке: «СТРУНЫ ПО ЗАПРОСУ. НЕКОТОРЫЕ МЕЛОДИИ НУЖНО ПОПРОСИТЬ»."},
