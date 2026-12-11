@@ -1,5 +1,5 @@
 {
- "_doc": "Quest guide (R0, D-064): where and when each stage/objective happens, for the 'detailed' guidance setting. Key: stage or stage/objective. Fields: npc (follows their schedule) or scene + node (a node name, or a list: first visible wins); period (string or list) and or_rain; note (extra text key). Incidents are guided from data/world/incidents.json.",
+ "_doc": "Quest guide (R0, D-064): where and when each stage/objective happens, for the 'detailed' guidance setting. Key: stage or stage/objective. Fields: npc (follows their schedule) or scene + node (a node name, or a list: first visible wins); period (string or list) and or_rain; note (extra text key). An entry can offer ordered leads with if conditions, preferring leads available now. Incidents are guided from data/world/incidents.json.",
  "case_door": {
   "start": {
    "scene": "greyford_block",
@@ -7,8 +7,7 @@
    "note": "GUIDE_NOTE_DOOR_ASK"
   },
   "decide": {
-   "scene": "greyford_block",
-   "node": "ImpossibleDoorUse"
+   "note": "GUIDE_NOTE_DOOR_DECIDE"
   },
   "inside": {
    "scene": "echo_lantern_row"
@@ -18,8 +17,20 @@
    "node": "ImpossibleDoorUse"
   },
   "start/ask": {
-   "npc": "edda_halloway",
-   "note": "GUIDE_NOTE_DOOR_WHO"
+   "leads": [
+    {
+     "if": {"not_evidence": "e_halloway_lantern_row"},
+     "npc": "edda_halloway",
+     "period": ["morning", "afternoon"],
+     "note": "GUIDE_NOTE_DOOR_EDDA"
+    },
+    {
+     "if": {"not_evidence": "e_mara_lantern_row"},
+     "npc": "mara_venn",
+     "period": ["morning", "afternoon", "evening"],
+     "note": "GUIDE_NOTE_DOOR_MARA"
+    }
+   ]
   },
   "start/link": {
    "note": "GUIDE_NOTE_LINK"

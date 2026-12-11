@@ -44,6 +44,13 @@ jobs:
       - name: Unit tests
         run: ./godot --headless --path . res://tests/test_runner.tscn
 
+      - name: Save and open-world restore regression
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/save_world_test.tscn 2>&1 | tee save-world.log
+          grep -Fx "SAVE WORLD: 0 failed" save-world.log
+          ! grep -E "SCRIPT ERROR|SAVE WORLD FAIL" save-world.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log

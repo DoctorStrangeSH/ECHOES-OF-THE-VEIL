@@ -77,6 +77,26 @@ func enter_game_from_state() -> void:
 	await _enter_location(GameState.current_scene_id)
 
 
+## Reloading is not ordinary travel. Rebuild the world from the disk snapshot
+## instead of keeping streamed nodes from the abandoned timeline.
+func restore_save(payload: Dictionary) -> bool:
+	if is_transitioning or not is_instance_valid(_root):
+		return false
+	_restore_location(payload)
+	return true
+
+
+func _restore_location(payload: Dictionary) -> void:
+	var scene_id := StringName(payload["scene_id"])
+	await _transition(func() -> void:
+		_clear_world()
+		GameState.from_dict(payload)
+		_swap_to_location(scene_id)
+	)
+	GameState.set_flag(StringName("visited." + String(scene_id)))
+	location_entered.emit(scene_id)
+
+
 ## Moves the player to another location through a door/exit.
 func travel(scene_id: StringName, spawn_id: StringName) -> void:
 	if is_transitioning:
@@ -141,7 +161,7 @@ func _swap_to_location(scene_id: StringName) -> void:
 			open_world.name = "OpenWorld"
 			_root.world.add_child(open_world)
 		if as_room:
-			open_world.enter_room(scene_id, GameState.current_spawn_id, GameState.pending_position, null, false)
+			open_world.enter_room(scene_id, GameState.current_spawn_id, GameState.pending_position, null, false, GameState.pending_facing)
 		else:
 			if open_world.room != null:
 				open_world._close_room(false)
