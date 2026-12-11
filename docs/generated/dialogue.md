@@ -1498,19 +1498,70 @@ flowchart TD
   sol_intro1 --> sol_intro2
   sol_intro2["intro2<br/>Sol Okafor: 'First rule here: nobody is behind. Second rule…"]
   sol_intro2 --> sol_hub
-  sol_hub["hub<br/>Sol Okafor: Sol wipes down a bench that nobody has used yet…"]
+  sol_hub["hub<br/>Sol Okafor: Sol glances over the gym. “The gear is for ever…"]
   sol_hub_end_0(["end"])
-  sol_hub -->|"'Put me through an hour.'"| sol_hub_end_0
+  sol_hub -->|"'Train with Sol · 60 min / 25…"| sol_hub_end_0
   sol_hub -->|"(Strength 4) Lift the old ket… ⟨{stat_at_least: [strength, 4], not_flag…⟩"| sol_lift
   sol_hub -->|"(Perception 3) Ask about the … ⟨{stat_at_least: [perception, 3], not_fl…⟩"| sol_photo1
-  sol_hub_end_3(["end"])
-  sol_hub -->|"'I'll be off.'"| sol_hub_end_3
+  sol_hub -->|"Why are the names crossed out? ⟨{flag: gym.saw_notice, not_flag: gym.as…⟩"| sol_notice
+  sol_hub_end_4(["end"])
+  sol_hub -->|"'I'll be off.'"| sol_hub_end_4
   sol_lift["lift<br/>Sol Okafor: The kettlebell leaves the floor with a sound li…"]
   sol_lift --> sol_hub
   sol_photo1["photo1<br/>Sol Okafor: Behind the counter, half hidden by a calendar, …"]
   sol_photo1 --> sol_photo2
   sol_photo2["photo2<br/>Sol Okafor: 'Annie. My grandmother. That sign is her name, …"]
   sol_photo2 --> sol_hub
+  sol_notice["notice<br/>Sol Okafor: “Their families asked me to. The city put them …"]
+  sol_notice --> sol_hub
+```
+
+### gym_cardio
+
+```mermaid
+flowchart TD
+  gym_cardio_START(("start"))
+  gym_cardio_START --> gym_cardio_station
+  gym_cardio_station["station<br/>The treadmills face a mirror, so everyone runni…"]
+  gym_cardio_station_end_0(["end"])
+  gym_cardio_station -->|"Run · 30 min / 10 XP"| gym_cardio_station_end_0
+  gym_cardio_station_end_1(["end"])
+  gym_cardio_station -->|"'I'll be off.'"| gym_cardio_station_end_1
+```
+
+### gym_bag
+
+```mermaid
+flowchart TD
+  gym_bag_START(("start"))
+  gym_bag_START --> gym_bag_station
+  gym_bag_station["station<br/>The punching bag has been patched with tape so …"]
+  gym_bag_station_end_0(["end"])
+  gym_bag_station -->|"Work the bag · 45 min / 18 XP"| gym_bag_station_end_0
+  gym_bag_station_end_1(["end"])
+  gym_bag_station -->|"'I'll be off.'"| gym_bag_station_end_1
+```
+
+### gym_notice
+
+```mermaid
+flowchart TD
+  gym_notice_START(("start"))
+  gym_notice_START --> gym_notice_board
+  gym_notice_board["board<br/>06:00–22:00. Beneath the hours, someone pencill…"]
+```
+
+### gym_bike
+
+```mermaid
+flowchart TD
+  gym_bike_START(("start"))
+  gym_bike_START --> gym_bike_station
+  gym_bike_station["station<br/>The chain clicks, once per turn. The odometer s…"]
+  gym_bike_station_end_0(["end"])
+  gym_bike_station -->|"Cycle · 30 min / 10 XP"| gym_bike_station_end_0
+  gym_bike_station_end_1(["end"])
+  gym_bike_station -->|"'I'll be off.'"| gym_bike_station_end_1
 ```
 
 ## mill_hill.json

@@ -44,13 +44,29 @@
   "schedule": [
    {
     "period": [
-     "morning",
-     "afternoon",
-     "evening"
+     "morning"
     ],
     "scene": "gym",
     "anchor": "coach",
     "facing": "down",
+    "activity": "work"
+   },
+   {
+    "period": [
+     "afternoon"
+    ],
+    "scene": "gym",
+    "anchor": "coach_strength",
+    "facing": "left",
+    "activity": "work"
+   },
+   {
+    "period": [
+     "evening"
+    ],
+    "scene": "gym",
+    "anchor": "coach_ring",
+    "facing": "left",
     "activity": "work"
    }
   ]

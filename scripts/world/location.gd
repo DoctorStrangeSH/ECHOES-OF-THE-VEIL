@@ -28,6 +28,9 @@ const TINT_KEYS := [
 @export var fixed_tint: Color = Color(0, 0, 0, 0)
 ## Extra tiles of camera room beyond the ground (useful for small rooms).
 @export var camera_margin_tiles: int = 0
+## Bump for a redesigned standalone interior whose old coordinates no longer fit.
+## Earlier saves keep their progress and arrive at the normal entrance.
+@export var layout_version: int = 0
 ## Music piece for this place (assets/music/<id>.ogg); empty picks by
 ## time of day and indoors. Region option "music".
 @export var music: String = ""
@@ -302,6 +305,11 @@ func _update_tint() -> void:
 
 
 func _place_player() -> void:
+	if layout_version > 0:
+		var key := StringName("layout_version." + String(location_id))
+		if int(GameState.get_flag(key, 0)) < layout_version:
+			GameState.pending_position = null
+			GameState.set_flag(key, layout_version)
 	if GameState.pending_position is Vector2:
 		player.place(GameState.pending_position, GameState.pending_facing)
 		GameState.pending_position = null
