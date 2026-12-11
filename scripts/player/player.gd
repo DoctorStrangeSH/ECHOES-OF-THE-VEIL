@@ -358,6 +358,9 @@ func _dodge() -> void:
 	_dodge_time = DODGE_TIME
 	_dodge_ready_at = now + DODGE_COOLDOWN * Inventory.stat("dodge_cooldown_mult")
 	_action_anim_time = 0.0
+	_hold_start = -1.0
+	if _charge > 0.0:
+		_set_charge(0.0)
 	_knockback = Vector2.ZERO
 	health.grant_invulnerability(DODGE_IFRAMES)
 	Sfx.play(&"dodge")
@@ -509,7 +512,9 @@ func _place_focus_mark() -> void:
 func _update_charge() -> void:
 	if _hold_start < 0.0:
 		return
-	if Input.is_action_pressed(&"attack") and not _is_blocked() and _dodge_time <= 0.0:
+	# Interruptions cancel a charge; only an actual release while free can fire it.
+	var interrupted := _is_blocked() or _dodge_time > 0.0
+	if Input.is_action_pressed(&"attack") and not interrupted:
 		var t := _now() - _hold_start
 		if t > CHARGE_START:
 			var was := _charge
@@ -521,7 +526,7 @@ func _update_charge() -> void:
 	var full := _charge >= 1.0
 	_hold_start = -1.0
 	_set_charge(0.0)
-	if full and not _is_blocked():
+	if full and not interrupted:
 		_heavy()
 
 

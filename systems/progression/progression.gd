@@ -140,7 +140,8 @@ func add_xp(amount: int) -> void:
 func raise(s: String) -> bool:
 	if points <= 0 or not s in STATS or get_stat(s) >= MAX_STAT:
 		return false
-	stats[s] = get_stat(s) + 1
+	# Talent bonuses are already added by get_stat(); keep only spent points in the base.
+	stats[s] = int(stats.get(s, 1)) + 1
 	points -= 1
 	changed.emit()
 	EventHub.player_stats_changed.emit()

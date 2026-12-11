@@ -789,6 +789,39 @@ func test_combat_depth() -> void:
 	await get_tree().process_frame
 
 
+func test_dodge_cancels_a_charged_blow_without_releasing_it() -> void:
+	GameState.reset_for_new_game()
+	GameState.is_playing = true
+	var player := (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
+	add_child(player)
+	player.combat_enabled = true
+	player.set_physics_process(false)
+	await get_tree().physics_frame
+	Input.action_press(&"attack")
+	# Establish a fully charged attack without backdating below the -1 sentinel
+	# on a fast CI runner. This test exercises interruption and release.
+	player._hold_start = player._now()
+	player._set_charge(1.0)
+	check(Input.is_action_pressed(&"attack") and player._charge == 1.0, "attack is still held at full charge")
+	player._dodge()
+	player._update_charge()
+	check(player._dodge_time > 0.0 and player._charge == 0.0 and player._hold_start < 0.0, "dodge clears the pending charge")
+	check(player._attack_ready_at == 0.0 and player._action_anim_time == 0.0, "no heavy attack fires or consumes cooldown during dodge")
+	Input.action_release(&"attack")
+	player._update_charge()
+	check(player._attack_ready_at == 0.0, "releasing the cancelled charge does not fire it later")
+	player._dodge_time = 0.0
+	Input.action_press(&"attack")
+	player._hold_start = player._now()
+	player._set_charge(1.0)
+	Input.action_release(&"attack")
+	player._update_charge()
+	check(player._attack_ready_at > player._now(), "an uninterrupted charge still fires the heavy attack on release")
+	player.queue_free()
+	GameState.is_playing = false
+	await get_tree().process_frame
+
+
 func test_boss_balance_and_threats() -> void:
 	var room := Node2D.new()
 	add_child(room)
@@ -1607,6 +1640,38 @@ func test_quest_guide_says_where_and_when() -> void:
 	GameState.reset_for_new_game()
 
 
+func test_door_guide_tracks_uncollected_available_leads() -> void:
+	GameState.reset_for_new_game()
+	WorldClock.reset()
+	Journal.start_case(&"case_door")
+	check(QuestGuide.target(&"case_door").get("node", "") == "ImpossibleDoorUse", "the door is the first action")
+	Journal.add_evidence(&"e_door_observed")
+	WorldClock.wait_until_hour(9)
+	check(QuestGuide.target(&"case_door").get("npc", "") == "edda_halloway", "a fresh lead is marked")
+	Journal.add_evidence(&"e_halloway_lantern_row")
+	var mara := QuestGuide.target(&"case_door")
+	check(mara.get("npc", "") == "mara_venn" and QuestGuide.when_ok(mara), "the used clue stops pointing at Edda")
+	WorldClock.wait_until_hour(23)
+	mara = QuestGuide.target(&"case_door")
+	check(mara.get("npc", "") == "mara_venn" and not QuestGuide.when_ok(mara), "at night point to the missing source, not a collected one")
+	check(QuestGuide.describe(mara).contains("T"), "the unavailable lead has a wait hint")
+	Journal.add_evidence(&"e_mara_lantern_row")
+	check(Journal.can_form(&"lantern_row_fragment"), "the two established sources still unlock the hypothesis")
+	check(QuestGuide.target(&"case_door").get("note", "") == "GUIDE_NOTE_LINK", "after the clues the next action is the journal")
+	Journal.form_hypothesis(&"lantern_row_fragment")
+	var decision := QuestGuide.target(&"case_door")
+	check(decision.get("note", "") == "GUIDE_NOTE_DOOR_DECIDE" and not decision.has("node"), "the decision guide gives choices instead of picking the door")
+
+	GameState.reset_for_new_game()
+	WorldClock.reset()
+	Journal.start_case(&"case_door")
+	Journal.add_evidence(&"e_door_observed")
+	WorldClock.wait_until_hour(19)
+	check(QuestGuide.target(&"case_door").get("npc", "") == "mara_venn", "prefer an available evening lead even if Edda's clue is first")
+	GameState.reset_for_new_game()
+	WorldClock.reset()
+
+
 func test_every_open_step_has_a_guide() -> void:
 	for id: StringName in Journal.case_defs:
 		if String(id).begins_with("case_inc_"):
@@ -1766,6 +1831,26 @@ func test_progression_levels_points_and_stats() -> void:
 	check(Progression.level == 3 and Progression.get_stat("strength") == 7, "progression survives a save")
 	var env := {"schema_version": 8, "payload": {"journal": {"cases": {"a": {"status": "done"}, "b": {"status": "done"}}}}}
 	check(int(SaveService.migrate(env)["payload"]["progression"]["level"]) == 3, "old saves get levels for their closed cases")
+	GameState.reset_for_new_game()
+	GameState.is_playing = false
+
+
+func test_progression_raising_a_stat_does_not_store_talent_bonuses() -> void:
+	GameState.reset_for_new_game()
+	GameState.is_playing = true
+	Progression.add_xp(Progression.xp_to_next(1) + Progression.xp_to_next(2))
+	check(Progression.learn("tracker/keen_eye"), "learn the perception talent through earned progression")
+	var old_total := Progression.get_stat("perception")
+	check(Progression.raise("perception"), "spend a point from the character sheet")
+	check(Progression.get_stat("perception") == old_total + 1 and Progression.points == 1, "one point increases effective perception by exactly one")
+	var payload := GameState.to_dict()
+	GameState.reset_for_new_game()
+	GameState.from_dict(payload)
+	check(Progression.get_stat("perception") == old_total + 1 and int(Progression.stats["perception"]) == 2, "save keeps base points separate from the talent")
+	Progression.stats["perception"] = Progression.MAX_STAT - 3
+	check(Progression.raise("perception") and Progression.get_stat("perception") == Progression.MAX_STAT, "one point reaches the spending cap without overshooting")
+	Progression.points = 1
+	check(not Progression.raise("perception") and Progression.points == 1, "cap refuses further spending")
 	GameState.reset_for_new_game()
 	GameState.is_playing = false
 

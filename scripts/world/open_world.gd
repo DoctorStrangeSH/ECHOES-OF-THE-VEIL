@@ -350,12 +350,15 @@ func can_open_room(id: StringName) -> bool:
 
 ## Opens a room in place. `door` is the street door used (null when arriving
 ## by loading a save or a story jump); `local_pos` a saved position in it.
-func enter_room(id: StringName, spawn_id: StringName, local_pos: Variant = null, door: DoorInteractable = null, animate := true) -> void:
+func enter_room(id: StringName, spawn_id: StringName, local_pos: Variant = null, door: DoorInteractable = null, animate := true, saved_facing := Vector2.UP) -> void:
 	if room != null:
 		_close_room(false)
 	var street := _street_of(id)
-	if door == null:
-		place_player(street, &"", null, Vector2.DOWN)
+	if door == null and _pieces.has(String(street)):
+		# Load the street mesh to locate the door without visiting it or firing
+		# street story triggers during a saved-room restore.
+		var street_rect: Rect2 = _pieces[String(street)]["rect"]
+		_stream(street_rect.get_center(), true)
 		door = _street_door(id)
 	if door == null:
 		push_warning("OpenWorld: no street door into %s" % id)
@@ -395,6 +398,7 @@ func enter_room(id: StringName, spawn_id: StringName, local_pos: Variant = null,
 	var face := Vector2.UP
 	if local_pos is Vector2:
 		at = r.global_position + Vector2(local_pos)
+		face = saved_facing
 	else:
 		var sp := r.find_spawn(spawn_id)
 		at = sp.global_position if sp != null else _room_door_at - Vector2(0, 24)

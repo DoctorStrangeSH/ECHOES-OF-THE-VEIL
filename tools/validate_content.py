@@ -528,21 +528,33 @@ for cid, g in GUIDES.items():
         if oid and oid not in {o['id'] for o in cdef.get('objectives', {}).get(st, [])}:
             err(f'guide {cid}: unknown objective {gkey}')
         where = f'guide {cid}/{gkey}'
-        if 'npc' in t and t['npc'] not in N:
-            err(f'{where}: unknown npc {t["npc"]}')
-        if 'scene' in t:
-            if t['scene'] not in LOCS:
-                err(f'{where}: unknown scene {t["scene"]}')
-            for nm in (t['node'] if isinstance(t.get('node'), list) else ([t['node']] if 'node' in t else [])):
-                if nm not in _region_nodes(t['scene']):
-                    err(f'{where}: no node {nm} in {t["scene"]}')
-        for pr in (t['period'] if isinstance(t.get('period'), list) else ([t['period']] if 'period' in t else [])):
-            if pr not in ('morning', 'afternoon', 'evening', 'night'):
-                err(f'{where}: bad period {pr}')
-        if 'note' in t:
-            key(t['note'], where)
-        if not any(k in t for k in ('npc', 'scene', 'note')):
-            err(f'{where}: guide says nothing')
+        leads = t.get('leads', [t])
+        if not isinstance(leads, list) or not leads:
+            err(f'{where}: expected a nonempty leads list')
+            continue
+        for lead in leads:
+            if not isinstance(lead, dict):
+                err(f'{where}: lead must be an object')
+                continue
+            if 'leads' in t:
+                walk(lead.get('if', {}), where)
+                if not any(k in lead for k in ('npc', 'scene')):
+                    err(f'{where}: each lead needs an npc or scene')
+            if 'npc' in lead and lead['npc'] not in N:
+                err(f'{where}: unknown npc {lead["npc"]}')
+            if 'scene' in lead:
+                if lead['scene'] not in LOCS:
+                    err(f'{where}: unknown scene {lead["scene"]}')
+                for nm in (lead['node'] if isinstance(lead.get('node'), list) else ([lead['node']] if 'node' in lead else [])):
+                    if nm not in _region_nodes(lead['scene']):
+                        err(f'{where}: no node {nm} in {lead["scene"]}')
+            for pr in (lead['period'] if isinstance(lead.get('period'), list) else ([lead['period']] if 'period' in lead else [])):
+                if pr not in ('morning', 'afternoon', 'evening', 'night'):
+                    err(f'{where}: bad period {pr}')
+            if 'note' in lead:
+                key(lead['note'], where)
+            if not any(k in lead for k in ('npc', 'scene', 'note')):
+                err(f'{where}: guide says nothing')
 
 # --- scenes ----------------------------------------------------------------
 spawns = {loc: set(re.findall(r'spawn_id = &"([^"]+)"', t)) for loc, t in LOCS.items()}

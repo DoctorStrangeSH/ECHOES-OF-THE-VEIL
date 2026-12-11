@@ -51,9 +51,20 @@ static func target(case_id: StringName) -> Dictionary:
 			return {"npc": d.get("npc", "")}
 	var by_case: Dictionary = _guides.get(String(case_id), {})
 	var oid := current_objective_id(case_id)
-	if oid != "" and by_case.has(stage + "/" + oid):
-		return by_case[stage + "/" + oid]
-	return by_case.get(stage, {})
+	var guide: Dictionary = by_case.get(stage, {})
+	if oid != "":
+		guide = by_case.get(stage + "/" + oid, guide)
+	if not guide.has("leads"):
+		return guide
+	var next: Dictionary = {}
+	for lead: Dictionary in guide["leads"]:
+		if not StoryRules.evaluate(lead.get("if", {})):
+			continue
+		if next.is_empty():
+			next = lead
+		if when_ok(lead) and scene_of(lead) != &"":
+			return lead
+	return next
 
 
 static func when_ok(g: Dictionary) -> bool:
