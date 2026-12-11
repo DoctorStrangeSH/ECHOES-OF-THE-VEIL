@@ -51,6 +51,13 @@ jobs:
           grep -Fx "SAVE WORLD: 0 failed" save-world.log
           ! grep -E "SCRIPT ERROR|SAVE WORLD FAIL" save-world.log
 
+      - name: Act I alternate leads and deadlines
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/act_one_routes_test.tscn 2>&1 | tee act-one.log
+          grep -Fx "ACT I ROUTES: 0 failed" act-one.log
+          ! grep -E "SCRIPT ERROR|ACT I FAIL" act-one.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log

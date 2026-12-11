@@ -14,15 +14,17 @@ flowchart TD
   theo_START -->|"{has_item: letter_theo}"| theo_dead_letter1
   theo_intro1["intro1<br/>Theo Marsh: An old man in a knitted cardigan is working a t…"]
   theo_intro1 --> theo_intro2
-  theo_intro2["intro2<br/>Theo Marsh: 'Theo Marsh. The yellow house, ground floor. My…"]
+  theo_intro2["intro2<br/>Theo Marsh: 'The yellow house. I used to put the kettle on …"]
   theo_intro2 --> theo_hub
   theo_hub["hub<br/>Theo Marsh: 'The kettle's on.' He sighs. 'It's just a long …"]
   theo_hub -->|"How many rooms now? ⟨{quest_stage: [case_larger_house, measu…⟩"| theo_rooms
   theo_hub -->|"What's behind the newest door? ⟨{quest_stage: [case_larger_house, room]}⟩"| theo_newroom
   theo_hub -->|"I've been in the newest room. ⟨{quest_stage: [case_larger_house, tell]}⟩"| theo_tell1
   theo_hub -->|"How is the flat? ⟨{quest_done: case_larger_house}⟩"| theo_after
-  theo_hub_end_4(["end"])
-  theo_hub -->|"Goodbye."| theo_hub_end_4
+  theo_hub -->|"Did anything stay behind when… ⟨{quest_stage: [case_two_maps, incidents…⟩"| theo_closed_room_rubbing
+  theo_hub -->|"Was there a map in the room? ⟨{quest_stage: [case_two_maps, map], all…⟩"| theo_closed_room_map
+  theo_hub_end_6(["end"])
+  theo_hub -->|"Goodbye."| theo_hub_end_6
   theo_rooms["rooms<br/>Theo Marsh: 'Four, while my wife was alive. Then five.' The…"]
   theo_rooms --> theo_hub
   theo_newroom["newroom<br/>Theo Marsh: 'I don't go in there.' He answers too quickly. …"]
@@ -39,6 +41,10 @@ flowchart TD
   theo_dead_letter2["dead_letter2<br/>Theo Marsh: Ellie. «Wait by the door, I won't be long.» I w…"]
   theo_dead_letter2 --> theo_dead_letter3
   theo_dead_letter3["dead_letter3<br/>Theo Marsh: Theo folds the letter carefully. 'I'll keep it …"]
+  theo_closed_room_rubbing["closed_room_rubbing<br/>Theo Marsh: 'This was on the floor on my side. I rubbed pen…"]
+  theo_closed_room_rubbing --> theo_hub
+  theo_closed_room_map["closed_room_map<br/>Theo Marsh: 'When the door was gone, this was still under t…"]
+  theo_closed_room_map --> theo_hub
 ```
 
 ### theo_corridor
@@ -1953,7 +1959,7 @@ flowchart TD
   jonah_sister1 --> jonah_sister2
   jonah_sister2["sister2<br/>Jonah Rook: 'I had a sister. Rosalind. Older than me. In '8…"]
   jonah_sister2 --> jonah_sister3
-  jonah_sister3["sister3<br/>Jonah Rook: 'When it rains, or after dark, the tram bell ri…"]
+  jonah_sister3["sister3<br/>Jonah Rook: 'The harbour bell rings in the rain. I've heard…"]
   jonah_sister3 --> jonah_sister4
   jonah_sister4["sister4<br/>Jonah Rook: 'And take this. You'll want something better th…"]
   jonah_sister_remind["sister_remind<br/>Jonah Rook: 'Evenings, nights, rain. The stop by the harbou…"]
@@ -1987,7 +1993,7 @@ flowchart TD
   jonah_ship --> jonah_hub
   jonah_strange1["strange1<br/>Jonah Rook: Jonah stops hammering. 'Funny you should ask. M…"]
   jonah_strange1 --> jonah_strange2
-  jonah_strange2["strange2<br/>Jonah Rook: 'Thirty years that was Dad's storeroom. And at …"]
+  jonah_strange2["strange2<br/>Jonah Rook: 'Last night I heard a crate scrape across the f…"]
   jonah_strange2 --> jonah_hub
   jonah_sr1["sr1<br/>Jonah Rook: You tell him about the crates. ROOK & DAUGHTER.…"]
   jonah_sr1 --> jonah_sr2
@@ -2249,8 +2255,9 @@ flowchart TD
   pike_hub -->|"Hand Agnes Venn's file to Civ… ⟨{has_item: agnes_file}⟩"| pike_file1
   pike_hub -->|"Has the council heard about t… ⟨{flag: ward.open, not_flag: pike.ward_t…⟩"| pike_ward_pike
   pike_hub -->|"Did the council keep anything… ⟨{quest_stage: [case_rook_and_rook, stam…⟩"| pike_stamp1
-  pike_hub_end_6(["end"])
-  pike_hub -->|"Goodbye."| pike_hub_end_6
+  pike_hub -->|"Who signed off on the wall at… ⟨{quest_stage: [case_two_maps, incidents…⟩"| pike_sealed_store_permit
+  pike_hub_end_7(["end"])
+  pike_hub -->|"Goodbye."| pike_hub_end_7
   pike_confirm["confirm<br/>If you report it, Civic Renewal will take the d…"]
   pike_confirm -->|"Report it"| pike_report1
   pike_confirm -->|"Never mind"| pike_hub
@@ -2280,6 +2287,8 @@ flowchart TD
   pike_stamp1 -->|"Not now."| pike_hub
   pike_stamp_ok["stamp_ok<br/>Warden Dana Pike: She hands the stamp over in a paper bag with a …"]
   pike_stamp_ok --> pike_hub
+  pike_sealed_store_permit["sealed_store_permit<br/>Warden Dana Pike: 'The brickwork is staying. But look at the old …"]
+  pike_sealed_store_permit --> pike_hub
 ```
 
 ### echo_woman

@@ -538,8 +538,8 @@ for cid, g in GUIDES.items():
                 continue
             if 'leads' in t:
                 walk(lead.get('if', {}), where)
-                if not any(k in lead for k in ('npc', 'scene')):
-                    err(f'{where}: each lead needs an npc or scene')
+                if not any(k in lead for k in ('npc', 'scene', 'note')):
+                    err(f'{where}: each lead needs an npc, scene, or note')
             if 'npc' in lead and lead['npc'] not in N:
                 err(f'{where}: unknown npc {lead["npc"]}')
             if 'scene' in lead:

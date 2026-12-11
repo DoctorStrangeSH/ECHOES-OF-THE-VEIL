@@ -7,7 +7,7 @@ Solid arrows: declared stage transitions. Dotted: fail-forward help the game giv
 
 ```mermaid
 flowchart LR
-  case_two_maps_incidents["incidents<br/>Look into the incidents: ask Jonah if a…"]
+  case_two_maps_incidents["incidents<br/>Follow any two of three leads: the Rook…"]
   case_two_maps_map["map<br/>The same mark is in every incident. Fin…"]
   case_two_maps_hand["hand<br/>A pencil map of streets that don't exis…"]
   case_two_maps_turn["turn<br/>The handwriting is Mrs Halloway's. Show…"]

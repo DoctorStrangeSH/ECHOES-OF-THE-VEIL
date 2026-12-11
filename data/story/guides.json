@@ -19,15 +19,26 @@
   "start/ask": {
    "leads": [
     {
-     "if": {"not_evidence": "e_halloway_lantern_row"},
+     "if": {
+      "not_evidence": "e_halloway_lantern_row"
+     },
      "npc": "edda_halloway",
-     "period": ["morning", "afternoon"],
+     "period": [
+      "morning",
+      "afternoon"
+     ],
      "note": "GUIDE_NOTE_DOOR_EDDA"
     },
     {
-     "if": {"not_evidence": "e_mara_lantern_row"},
+     "if": {
+      "not_evidence": "e_mara_lantern_row"
+     },
      "npc": "mara_venn",
-     "period": ["morning", "afternoon", "evening"],
+     "period": [
+      "morning",
+      "afternoon",
+      "evening"
+     ],
      "note": "GUIDE_NOTE_DOOR_MARA"
     }
    ]
@@ -139,14 +150,176 @@
    "note": "GUIDE_NOTE_LINK"
   },
   "map": {
-   "scene": "theo_new_room",
-   "node": "DeskLook"
+   "leads": [
+    {
+     "if": {
+      "quest_failed": "case_larger_house"
+     },
+     "npc": "theo_marsh",
+     "note": "GUIDE_MAP_OUTSIDE"
+    },
+    {
+     "if": {
+      "not": {
+       "quest_failed": "case_larger_house"
+      }
+     },
+     "scene": "theo_new_room",
+     "node": "DeskLook"
+    }
+   ]
   },
   "hand": {
-   "note": "GUIDE_NOTE_COMPARE"
+   "leads": [
+    {
+     "if": {
+      "any": [
+       {
+        "evidence": "e_rent_book"
+       },
+       {
+        "evidence": "e_landlord_note"
+       }
+      ]
+     },
+     "note": "GUIDE_NOTE_LINK"
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "not_evidence": "e_rent_book"
+       },
+       {
+        "not_evidence": "e_landlord_note"
+       }
+      ]
+     },
+     "npc": "mara_venn",
+     "note": "GUIDE_NOTE_COMPARE"
+    }
+   ]
   },
   "turn": {
    "npc": "edda_halloway"
+  },
+  "incidents/marks": {
+   "leads": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest_failed": "case_storeroom"
+       },
+       {
+        "not_evidence": "e_storeroom_mark"
+       },
+       {
+        "not_evidence": "e_sealed_store_permit"
+       }
+      ]
+     },
+     "npc": "dana_pike",
+     "note": "GUIDE_PIKE_SEAL"
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "quest_failed": "case_larger_house"
+       },
+       {
+        "not_evidence": "e_house_mark"
+       },
+       {
+        "not_evidence": "e_theo_wall_rubbing"
+       }
+      ]
+     },
+     "npc": "theo_marsh",
+     "note": "GUIDE_THEO_RUBBING"
+    },
+    {
+     "if": {
+      "not_quest_started": "case_storeroom",
+      "not_evidence": "e_storeroom_mark"
+     },
+     "npc": "jonah_rook",
+     "note": "GUIDE_JONAH_STORE"
+    },
+    {
+     "if": {
+      "quest_active": "case_storeroom",
+      "not_evidence": "e_storeroom_mark"
+     },
+     "scene": "greyford_block",
+     "node": [
+      "StoreroomDoor",
+      "StoreroomWall"
+     ],
+     "period": [
+      "evening",
+      "night"
+     ],
+     "note": "GUIDE_JONAH_NIGHT"
+    },
+    {
+     "if": {
+      "not_quest_started": "case_larger_house",
+      "not_evidence": "e_house_mark"
+     },
+     "npc": "theo_marsh",
+     "note": "GUIDE_THEO_COUNT"
+    },
+    {
+     "if": {
+      "quest_stage": [
+       "case_larger_house",
+       "measure"
+      ],
+      "not_evidence": "e_house_mark"
+     },
+     "scene": "theo_flat",
+     "node": "CorridorEnd",
+     "note": "GUIDE_THEO_COUNT"
+    },
+    {
+     "if": {
+      "quest_stage": [
+       "case_larger_house",
+       "room"
+      ],
+      "not_evidence": "e_house_mark"
+     },
+     "scene": "theo_new_room",
+     "node": "BedLook"
+    },
+    {
+     "if": {
+      "not_quest_started": "case_rosalind",
+      "not_evidence": "e_census_page"
+     },
+     "npc": "jonah_rook",
+     "note": "GUIDE_JONAH_ROSALIND"
+    },
+    {
+     "if": {
+      "quest_stage": [
+       "case_rosalind",
+       "start"
+      ],
+      "not_evidence": "e_census_page"
+     },
+     "scene": "greyford_block",
+     "node": "GhostTramStopUse",
+     "period": [
+      "evening",
+      "night"
+     ],
+     "or_rain": true,
+     "note": "GUIDE_TRAM_BELL"
+    }
+   ]
   }
  },
  "case_storeroom": {

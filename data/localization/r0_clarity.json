@@ -23,9 +23,9 @@
   "GUIDE_NOTE_LATER": {"en": "This thread continues later in the story.", "ru": "Эта линия продолжится позже по сюжету."},
   "GUIDE_NOTE_BELL_PARTS": {"en": "Clapper: Lantern Row platform (by the ghost tram). Wire: Mrs Halloway. Relay: the Office or the Open Hand.", "ru": "Язычок: платформа «Фонарный ряд» (через призрачный трамвай). Провод: миссис Холлоуэй. Реле: Управление или Открытая Ладонь."},
   "GUIDE_NOTE_LETTERS": {"en": "Mrs Halloway, the emergency box on the Lantern Row platform, and Ivo.", "ru": "Миссис Холлоуэй, аварийный ящик на платформе «Фонарный ряд» и Иво."},
-  "GUIDE_NOTE_THREE_PLACES": {"en": "Jonah's storeroom (after dark), Theo's flat in the yellow house, the tram stop that appears in the rain.", "ru": "Кладовая Джоны (после темноты), квартира Тео в жёлтом доме, остановка, которая появляется в дождь."},
+  "GUIDE_NOTE_THREE_PLACES": {"en": "Pick two leads. The storeroom stirs after dark; Theo is at the yellow house. For the tram, speak to Jonah before going to the harbour.", "ru": "Начните с двух зацепок. Кладовая оживает к темноте, Тео живёт в жёлтом доме. Прежде чем идти к остановке, поговорите с Джоной."},
   "GUIDE_NOTE_LINK": {"en": "Open the journal (Tab): a button under the case's steps puts what you've found together.", "ru": "Откройте журнал (Tab): кнопка под шагами дела свяжет найденные улики."},
-  "GUIDE_NOTE_COMPARE": {"en": "Compare it with notes you've found; Mara may help.", "ru": "Сравните с найденными записками. Мара может помочь."},
+  "GUIDE_NOTE_COMPARE": {"en": "Ask Mara about the writing in the margins.", "ru": "Спросите Мару о почерке в заметках на полях."},
   "GUIDE_NOTE_RESIDENTS": {"en": "Bea at the bakery, Abel on the pier, Ellie by number eleven.", "ru": "Би в пекарне, Эйбел на причале, Элли у одиннадцатого дома."},
   "GUIDE_NOTE_BRING_JONAH": {"en": "Ask Jonah to come with you first.", "ru": "Сначала позовите Джону с собой."},
   "GUIDE_NOTE_SITES": {"en": "Three doors at the bottom of the Ward street: hospital, kitchen, station. Weigh each testimony.", "ru": "Три двери внизу улицы Палаты: больница, кухня, станция. Оцените каждое свидетельство."},
@@ -88,5 +88,13 @@
   "INV_MOUSE_HINT": {"en": "Double-click to use or wear. Drag to rearrange, or onto the hero's slots.", "ru": "Двойной щелчок — использовать или надеть. Перетаскивайте вещи, чтобы разложить их, или на ячейки героя."},
   "CAR_TAKE_WHEEL": {"en": "Drive (E gets you out wherever you stop)", "ru": "Сесть за руль (E — выйти, где остановитесь)"},
   "TOAST_DRIVING": {"en": "Behind the wheel. E to get out.", "ru": "Вы за рулём. E — выйти из машины."},
-  "PROMPT_PARKED_CAR": {"en": "Your car", "ru": "Ваша машина"}
+  "PROMPT_PARKED_CAR": {"en": "Your car", "ru": "Ваша машина"},
+  "GUIDE_PIKE_SEAL": {"en": "The storeroom is sealed. Pike may have the old paperwork.", "ru": "Кладовая заложена кирпичом. У Пайк могут остаться старые бумаги."},
+  "GUIDE_THEO_RUBBING": {"en": "Theo may have kept something from the room that vanished.", "ru": "Может быть, у Тео осталось что-то из исчезнувшей комнаты."},
+  "GUIDE_JONAH_STORE": {"en": "Ask Jonah what happened to his storeroom.", "ru": "Спросите Джону, что случилось с кладовой."},
+  "GUIDE_JONAH_NIGHT": {"en": "Listen at the side of Rook Repairs after dark.", "ru": "Прислушайтесь у боковой стены мастерской Рука с наступлением темноты."},
+  "GUIDE_THEO_COUNT": {"en": "Ask Theo to show you the corridor in the yellow house.", "ru": "Попросите Тео показать коридор в жёлтом доме."},
+  "GUIDE_JONAH_ROSALIND": {"en": "Ask Jonah about Rosalind before looking for the tram.", "ru": "Прежде чем искать трамвай, поговорите с Джоной о Розалинде."},
+  "GUIDE_TRAM_BELL": {"en": "Listen by the old stop at dusk, at night, or in the rain.", "ru": "Прислушайтесь у старой остановки вечером, ночью или в дождь."},
+  "GUIDE_MAP_OUTSIDE": {"en": "The room is gone. Ask Theo what was left outside it.", "ru": "Комната исчезла. Спросите Тео, что осталось снаружи."}
 }
