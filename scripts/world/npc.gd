@@ -79,6 +79,9 @@ func fade_out_and_free() -> void:
 func set_activity(a: String, equipment: WorldProp = null) -> void:
 	activity = a
 	_exercise_prop = equipment
+	# On the treadmill the body is above the belt, not behind the machine.
+	# The feet and collision stay on the authored belt anchor.
+	_sprite.z_index = 1 if activity == "gym_run" else 0
 	_home = position
 	_rng.seed = hash(npc_id)
 	_next = _rng.randf_range(1.0, 4.0)

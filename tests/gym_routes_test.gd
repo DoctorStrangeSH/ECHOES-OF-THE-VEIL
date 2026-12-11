@@ -89,6 +89,8 @@ func exercise() -> void:
 		"morning runner uses the right treadmill; player has a free treadmill")
 	if is_instance_valid(runner):
 		var run_at := runner.position
+		expect(runner._sprite.z_index > (gym.get_node("Entities/NpcTreadmill") as WorldProp)._sprite.z_index,
+			"runner is visible above the treadmill housing")
 		var motions: Array[int] = []
 		runner._sprite.animation_frame_changed.connect(func(anim: StringName, frame: int) -> void:
 			if anim == &"run": motions.append(frame))

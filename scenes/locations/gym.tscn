@@ -272,8 +272,8 @@ collision_size = Vector2(16, 6)
 collision_offset = Vector2(-1, -12)
 casts_shadow = true
 
-[node name="GymWeightPlates_185_81" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(185, 81)
+[node name="GymWeightPlates_193_92" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(193, 92)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_165.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -386,7 +386,7 @@ script = ExtResource("11_anchor")
 anchor_id = &"coach_ring"
 
 [node name="A_gym_run_belt" type="Marker2D" parent="NpcAnchors"]
-position = Vector2(82, 82)
+position = Vector2(82, 86)
 script = ExtResource("11_anchor")
 anchor_id = &"gym_run_belt"
 
