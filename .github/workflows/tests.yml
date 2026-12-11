@@ -72,6 +72,13 @@ jobs:
           grep -Fx "ARCHIVE: 0 failed" archive.log
           ! grep -E "SCRIPT ERROR|ARCHIVE FAIL" archive.log
 
+      - name: Rook Repairs story gate, walkable interactions and save migration
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/rook_shop_routes_test.tscn 2>&1 | tee rook-shop.log
+          grep -Fx "ROOK SHOP: 0 failed" rook-shop.log
+          ! grep -E "SCRIPT ERROR|ROOK SHOP FAIL" rook-shop.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log

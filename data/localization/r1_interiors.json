@@ -11,7 +11,11 @@
   "FLAVOR_KEEPERS_MAP": {"en": "The Keepers' map of Greyford has more streets than the town does. Each extra one is pinned with a little paper flag, and every flag carries a date.", "ru": "На карте Хранителей у Грейфорда больше улиц, чем у самого города. В каждую лишнюю воткнут бумажный флажок, и на каждом флажке дата."},
   "LOC_ROOK_SHOP": {"en": "Rook Repairs & Hardware", "ru": "«Рук: ремонт и инструменты»"},
   "PROMPT_ENTER_SHOP": {"en": "Go in", "ru": "Войти"},
-  "FLAVOR_SHOP_WORKBENCH": {"en": "A radio lies open on the bench like a patient. Every valve is labelled in two hands: a careful old one, and Jonah's, which tries to copy it.", "ru": "На верстаке, как пациент на столе, лежит вскрытый радиоприёмник. Каждая лампа подписана двумя почерками: старым и аккуратным, и почерком Джоны, который пытается ему подражать."},
+  "SHOP_PROMPT_WORKBENCH": {"en": "Repair bench", "ru": "Ремонтный верстак"},
+  "SHOP_PROMPT_RADIO": {"en": "Radio", "ru": "Радиоприёмник"},
+  "SHOP_PROMPT_CLOCK": {"en": "Family clock", "ru": "Семейные часы"},
+  "SHOP_PROMPT_DISPLAY": {"en": "Parts chest", "ru": "Ящик с деталями"},
+  "FLAVOR_SHOP_WORKBENCH": {"en": "A receiver diagram lies open on the bench. Every valve is labelled in two hands: a careful old one, and Jonah's, which tries to copy it.", "ru": "На верстаке развёрнута схема радиоприёмника. Каждая лампа подписана двумя почерками: старым и аккуратным, и почерком Джоны, который пытается ему подражать."},
   "FLAVOR_SHOP_RADIO": {"en": "The shop radio is tuned between two stations. If you stand still long enough, the hiss starts to sound like someone reading out a list.", "ru": "Радио в лавке настроено между двумя станциями. Если постоять неподвижно, шипение начинает походить на голос, зачитывающий список."},
   "FLAVOR_SHOP_CLOCK": {"en": "ROOK & ROOK, says the brass plate on the clock. Someone has polished the second ROOK so often that it is brighter than the first.", "ru": "«РУК И РУК», гласит латунная табличка на часах. Второе «РУК» натирали так часто, что оно блестит ярче первого."},
   "FLAVOR_SHOP_DISPLAY": {"en": "Fuses, washers, a tray of keys that open nothing in particular. A card reads: FOUND IN THE WALLS. ASK BEFORE YOU TAKE ONE.", "ru": "Предохранители, шайбы, поднос ключей, которые ничего конкретного не открывают. На карточке: «НАЙДЕНО В СТЕНАХ. ПРЕЖДЕ ЧЕМ ВЗЯТЬ, СПРОСИТЕ»."}
