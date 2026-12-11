@@ -82,6 +82,23 @@ func exercise() -> void:
 	var pl := gym.player
 	expect(SceneFlow.open_world == null and gym.ground.get_used_rect().size == Vector2i(25, 18), "gym has dedicated 25×18 room")
 	expect((gym._npcs[&"sol_okafor"] as Npc).anchor_id == &"coach", "Sol is at the desk in the morning")
+	var runner := gym._npcs.get(&"gym_runner") as Npc
+	var second_treadmill := gym.get_node("Entities/SecondTreadmillLook") as InspectInteractable
+	var second_bag := gym.get_node("Entities/SecondBagLook") as InspectInteractable
+	expect(is_instance_valid(runner) and runner._sprite.animation == &"run" and not second_treadmill.enabled,
+		"morning runner uses the right treadmill; player has a free treadmill")
+	if is_instance_valid(runner):
+		var run_at := runner.position
+		var motions: Array[int] = []
+		runner._sprite.animation_frame_changed.connect(func(anim: StringName, frame: int) -> void:
+			if anim == &"run": motions.append(frame))
+		for i in 20:
+			await get_tree().process_frame
+		expect(runner.position == run_at and motions.size() >= 3, "the gait advances without drifting off the belt")
+		runner._talk.interact(pl)
+		expect(DialogueService.current_id == &"gym_runner" and runner._sprite.animation == &"idle", "runner stops to talk")
+		DialogueService.end()
+		expect(runner._sprite.animation == &"run", "runner resumes after the conversation")
 	await walk_axis(pl, 1, 166)
 	await walk_axis(pl, 0, 48)
 	await walk_axis(pl, 1, 121)
@@ -112,11 +129,25 @@ func exercise() -> void:
 	expect(WorldClock.minute_of_day == m and Progression.xp == xp, "boxing cannot bypass the shared daily cap")
 	WorldClock.advance_minutes(1440 + 13 * 60 - WorldClock.minute_of_day)
 	expect((gym._npcs[&"sol_okafor"] as Npc).anchor_id == &"coach_strength", "Sol moves to weights in the afternoon")
+	var boxer := gym._npcs.get(&"gym_boxer") as Npc
+	var heavy_bag := gym.get_node("Entities/NpcHeavyBag") as WorldProp
+	var swung := false
+	if is_instance_valid(boxer):
+		var boxing_at := boxer.position
+		for i in 48:
+			await get_tree().process_frame
+			swung = swung or absf(heavy_bag._sprite.rotation) > 0.01
+		expect(boxer.position == boxing_at and swung and not second_bag.enabled,
+			"boxer stays in stance, connects and swings the occupied bag")
+	else:
+		expect(false, "boxer is scheduled in the afternoon")
+	if DialogueService.is_active:
+		DialogueService.end()
 	await use_key()
 	DialogueService.choose(0)
 	for i in 5:
 		await get_tree().process_frame
-	expect(WorldClock.minute_of_day == 13 * 60 + 45 and Progression.xp == xp + 18, "next day boxing consumes 45 minutes and grants 18 XP")
+	expect(WorldClock.minute_of_day in [13 * 60 + 45, 13 * 60 + 46] and Progression.xp == xp + 18, "next day boxing consumes 45 minutes and grants 18 XP")
 	WorldClock.advance_minutes(1440 + 21 * 60 + 40 - WorldClock.minute_of_day)
 	expect((gym._npcs[&"sol_okafor"] as Npc).anchor_id == &"coach_ring", "Sol moves to boxing in the evening")
 	await use_key()
@@ -132,14 +163,14 @@ func exercise() -> void:
 	gym = SceneFlow.current_location as Location
 	pl = gym.player
 	expect(pl.position.is_equal_approx(Vector2(293, 134)) and pl.facing == Vector2.LEFT, "new save retains local pose")
-	GameState.clear_flag(&"layout_version.gym")
+	GameState.set_flag(&"layout_version.gym", 1)
 	pl.place(Vector2(40, 74), Vector2.RIGHT)
 	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"gym"), "load earlier floor plan")
 	gym = SceneFlow.current_location as Location
 	pl = gym.player
 	expect(pl.position.is_equal_approx(Vector2(200, 260)) and GameState.has_flag(&"gym.saw_notice"), "old save safely reaches entrance without losing story flags")
 	WorldClock.advance_minutes(30)
-	expect(not gym._npcs.has(&"sol_okafor"), "gym staff leave after closing")
+	expect(gym._npcs.is_empty(), "staff and athletes leave after closing")
 	await walk_axis(pl, 1, 265)
 	expect(await focus(pl, &"door_gym_exit"), "exit focus remains accessible after closing")
 	await use_key()

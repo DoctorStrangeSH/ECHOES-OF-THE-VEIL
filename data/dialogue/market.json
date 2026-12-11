@@ -436,5 +436,25 @@
     ]
    }
   }
+ },
+ "gym_runner": {
+  "start": "say",
+  "nodes": {
+   "say": {
+    "speaker": "NPC_GYM_RUNNER",
+    "text": "GYM_NPC_RUNNER",
+    "next": null
+   }
+  }
+ },
+ "gym_boxer": {
+  "start": "say",
+  "nodes": {
+   "say": {
+    "speaker": "NPC_GYM_BOXER",
+    "text": "GYM_NPC_BOXER",
+    "next": null
+   }
+  }
  }
 }

@@ -57,6 +57,23 @@ var _shadow: Sprite2D
 var _light: PointLight2D
 var _fade := 1.0
 var _tall := false
+var _swing: Tween
+
+
+## A hung prop reacts around the supplied hook. Collision stays at its base.
+func swing_from(pivot: Vector2, angle: float) -> void:
+	if _sprite == null:
+		return
+	if _swing != null and _swing.is_valid():
+		_swing.kill()
+	var rotate_about := func(value: float) -> void:
+		_sprite.rotation = value
+		_sprite.position = pivot - pivot.rotated(value)
+	_swing = create_tween().set_trans(Tween.TRANS_SINE)
+	_swing.tween_method(rotate_about, _sprite.rotation, angle, 0.10)
+	_swing.tween_method(rotate_about, angle, -angle * 0.45, 0.18)
+	_swing.tween_method(rotate_about, -angle * 0.45, angle * 0.20, 0.16)
+	_swing.tween_method(rotate_about, angle * 0.20, 0.0, 0.14)
 
 
 func _ready() -> void:

@@ -1522,7 +1522,7 @@ flowchart TD
 flowchart TD
   gym_cardio_START(("start"))
   gym_cardio_START --> gym_cardio_station
-  gym_cardio_station["station<br/>The treadmills face a mirror, so everyone runni…"]
+  gym_cardio_station["station<br/>The right belt is worn smooth down the middle. …"]
   gym_cardio_station_end_0(["end"])
   gym_cardio_station -->|"Run · 30 min / 10 XP"| gym_cardio_station_end_0
   gym_cardio_station_end_1(["end"])
@@ -1562,6 +1562,24 @@ flowchart TD
   gym_bike_station -->|"Cycle · 30 min / 10 XP"| gym_bike_station_end_0
   gym_bike_station_end_1(["end"])
   gym_bike_station -->|"'I'll be off.'"| gym_bike_station_end_1
+```
+
+### gym_runner
+
+```mermaid
+flowchart TD
+  gym_runner_START(("start"))
+  gym_runner_START --> gym_runner_say
+  gym_runner_say["say<br/>Nell Ward: I run before my shift. The treadmill on the lef…"]
+```
+
+### gym_boxer
+
+```mermaid
+flowchart TD
+  gym_boxer_START(("start"))
+  gym_boxer_START --> gym_boxer_say
+  gym_boxer_say["say<br/>Rory Bell: Give me one more round on the blue bag. The red…"]
 ```
 
 ## mill_hill.json

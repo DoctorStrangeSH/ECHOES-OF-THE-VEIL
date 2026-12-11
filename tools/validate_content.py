@@ -607,12 +607,17 @@ for e, locs in enemy_ids.items():
         err(f'enemy_id {e} used more than once ({", ".join(locs)}): defeat flags would collide')
 for nid, n in N.items():
     for e in n.get('schedule', []):
-        if e.get('activity', '') not in ('', 'look', 'read', 'phone', 'work'):
+        if e.get('activity', '') not in ('', 'look', 'read', 'phone', 'work', 'gym_run', 'gym_box'):
             err(f'npc {nid}: unknown activity {e.get("activity")}')
         if e.get('scene') not in LOCS:
             err(f'npc {nid}: schedule scene {e.get("scene")} does not exist')
         elif e.get('anchor') not in anchors[e['scene']]:
             err(f'npc {nid}: anchor {e.get("anchor")} not in {e["scene"]}')
+        elif e.get('activity') == 'gym_box':
+            prop = e.get('equipment')
+            scene_text = LOCS[e['scene']]
+            if not isinstance(prop, str) or not re.fullmatch(r'[A-Za-z0-9_]+', prop) or f'[node name="{prop}" parent="Entities" instance=ExtResource("3_prop")]' not in scene_text:
+                err(f'npc {nid}: boxing needs a named WorldProp in {e["scene"]}/Entities')
 
 # --- check collected references --------------------------------------------
 def screen_ok(s):

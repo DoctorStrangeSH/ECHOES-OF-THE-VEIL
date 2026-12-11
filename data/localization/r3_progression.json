@@ -12,7 +12,7 @@
   "SOL_PHOTO_2": {"en": "\"Annie. My grandmother. That sign is her name, in capitals, because her mother told her to say it loud enough that the men would have to write it down. They didn't. She shouted anyway, every November, until she died.\"", "ru": "«Энни. Моя бабушка. На табличке её имя, заглавными буквами: мать велела ей произносить его так громко, чтобы те люди были вынуждены его записать. Они не записали. А она всё равно кричала его каждый ноябрь, до самой смерти»."},
   "GYM_TRAINED": {"en": "An hour of Sol counting your breaths for you. Your legs file a complaint; your lungs, for once, don't.", "ru": "Час, пока Сол считает за вас вдохи. Ноги подают жалобу, а лёгкие на этот раз молчат."},
   "GYM_ALREADY": {"en": "\"One hour a day,\" says Sol. \"The second hour is just pride.\"", "ru": "«По часу в день, — говорит Сол. — Второй час — это уже гордыня»."},
-  "FLAVOR_GYM_TREADMILL": {"en": "The treadmills face a mirror, so everyone running can watch themselves not arriving anywhere, very sincerely.", "ru": "Беговые дорожки смотрят в зеркало, и каждый бегущий может видеть, как он очень старательно никуда не прибегает."},
+  "FLAVOR_GYM_TREADMILL": {"en": "The right belt is worn smooth down the middle. Sol marks the incline with white tape.", "ru": "Правая лента стёрлась посередине. Сол пометил наклон белой полоской изоленты."},
   "FLAVOR_GYM_BAG": {"en": "The punching bag has been patched with tape so many times that it is mostly tape. Someone has drawn a small smile on it in marker, which seems unfair.", "ru": "Боксёрская груша столько раз заклеена изолентой, что почти из неё и состоит. Кто-то нарисовал на ней маркером маленькую улыбку, и это кажется нечестным."},
   "GYM_PROMPT_CARDIO": {
     "en": "Check the treadmill",
@@ -65,10 +65,11 @@
     "en": "The leg press has no numbers. Sol marked the stops with two strips of blue tape.",
     "ru": "На тренажёре для ног нет цифр. Сол отметил упоры двумя полосками синей ленты."
   },
-  "GYM_LOCKERS": {
-    "en": "A towel is tucked into the handle of locker twelve. A name is stitched into it, but the locker label is blank.",
-    "ru": "На ручке двенадцатого шкафчика висит полотенце с вышитым именем. На самом шкафчике табличка пустая."
-  },
+  "NPC_GYM_RUNNER": {"en": "Nell Ward", "ru": "Нелл Уорд"},
+  "NPC_GYM_BOXER": {"en": "Rory Bell", "ru": "Рори Белл"},
+  "GYM_NPC_RUNNER": {"en": "I run before my shift. The treadmill on the left is free.", "ru": "Я бегаю перед сменой. Левая дорожка свободна."},
+  "GYM_NPC_BOXER": {"en": "Give me one more round on the blue bag. The red one’s free.", "ru": "Я ещё раунд на синей груше. Красная свободна."},
+  "GYM_STRETCH": {"en": "Mats and a stability ball. Sol keeps this corner clear so nobody has to stretch in the aisle.", "ru": "Коврики и мяч для упражнений. Сол оставляет здесь место, чтобы не растягиваться в проходе."},
   "GYM_KETTLEBELL": {
     "en": "A deep gouge in the handle fits a door latch, not a hand. Ask Sol about it.",
     "ru": "Вмятина на ручке как раз под дверную щеколду, а не под ладонь. Можно спросить Сола."

@@ -244,7 +244,9 @@ func _refresh_npcs(animate: bool = true) -> void:
 			npc.npc_id = id
 			npc.facing = NpcRegistry.facing_of(entry) as LayeredCharacterSprite.Dir
 			npc._target = npc.position
-			npc.set_activity(String(entry.get("activity", "")))
+			var equipment_name := String(entry.get("equipment", ""))
+			var equipment := entities.get_node_or_null(NodePath(equipment_name)) as WorldProp if not equipment_name.is_empty() else null
+			npc.set_activity(String(entry.get("activity", "")), equipment)
 			_npcs[id] = npc
 			if room_mode:
 				npc.collision_layer = LAYER_ROOM
