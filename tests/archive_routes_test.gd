@@ -65,6 +65,15 @@ func finish_dialogue() -> void:
 		await get_tree().process_frame
 
 
+func choose(key: String) -> bool:
+	for i in DialogueService._visible_choices.size():
+		if DialogueService._visible_choices[i].get("text") == key:
+			DialogueService.choose(i)
+			await get_tree().process_frame
+			return true
+	return false
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://archive-test-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -109,6 +118,39 @@ func exercise() -> void:
 	await use_key()
 	await finish_dialogue()
 	expect(Inventory.count(&"agnes_file") == 1, "reading the cabinet again does not duplicate the file")
+
+	# Simulate bringing the page kept after Jonah's decision into the archive.
+	GameState.set_flag(&"met.mara_venn")
+	Journal.start_case(&"case_rosalind")
+	Inventory.add(&"ledger_page", 1)
+	Journal.add_evidence(&"e_census_page")
+	Journal.complete_case(&"case_rosalind", &"spared")
+	await walk_axis(pl, 1, 103)
+	await walk_axis(pl, 0, 176)
+	expect(await focus(pl, &"talk_mara_venn"), "walk to Mara from the cabinet")
+	await use_key()
+	expect(DialogueService._node.get("text") == "MARA_FILE_ASK", "Mara still asks about Agnes's file first")
+	expect(not await choose("MARA_GIVE_PAGE"), "the page cannot be offered before Jonah's spared flag")
+	DialogueService.end()
+	GameState.set_flag(&"rosalind.spared")
+	await use_key()
+	expect(await choose("MARA_GIVE_PAGE"), "Mara accepts the optional page without resolving Agnes's file")
+	if DialogueService._visible_choices.is_empty():
+		await finish_dialogue()
+	DialogueService.end()
+	expect(not Inventory.has(&"ledger_page") and Inventory.count(&"paper_lantern") == 1, "Mara keeps the physical page and gives one charm")
+	expect(Journal.has_evidence(&"e_census_page") and Journal.has_evidence(&"e_rosalind_archived"), "both the clue and its fate are recorded in Rosalind's journal")
+	expect(Journal.cases[&"case_rosalind"].get("outcome") == "spared" and Journal.case_stage(&"case_eleventh") == &"choice" and Inventory.has(&"agnes_file"), "neither original decision has been overwritten")
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"municipal_archive"), "Mara's handoff survives loading")
+	room = SceneFlow.current_location as Location
+	pl = room.player
+	expect(GameState.has_flag(&"rosalind.archived") and Journal.has_evidence(&"e_rosalind_archived"), "the archive note survives loading")
+	await use_key()
+	expect(DialogueService._node.get("text") == "MARA_FILE_ASK" and not await choose("MARA_GIVE_PAGE") and Inventory.count(&"paper_lantern") == 1, "Agnes's original choice remains and the charm cannot be repeated")
+	var agnes_answers: Array = DialogueService._visible_choices.map(func(choice): return choice["text"])
+	expect(agnes_answers == ["MARA_FILE_SHOW", "MARA_FILE_SEAL", "MARA_FILE_LIE"], "all three Agnes dispositions remain available in their original order")
+	DialogueService.end()
+	await walk_axis(pl, 0, 101)
 
 	Journal.start_case(&"case_lighthouse")
 	Journal.set_case_stage(&"case_lighthouse", &"watch")

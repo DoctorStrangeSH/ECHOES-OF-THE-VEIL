@@ -368,6 +368,14 @@
     "page"
    ]
   },
+  "e_rosalind_archived": {
+   "case": "case_rosalind",
+   "kind": "observed",
+   "source": "mara_venn",
+   "source_name": "NPC_MARA",
+   "title": "EV_ROSALIND_ARCHIVED_TITLE",
+   "body": "EV_ROSALIND_ARCHIVED_BODY"
+  },
   "e_agnes_file": {
    "case": "case_eleventh",
    "kind": "recorded",

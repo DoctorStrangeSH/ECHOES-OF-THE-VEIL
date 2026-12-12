@@ -2011,6 +2011,7 @@ flowchart TD
   mara_arch_wait["arch_wait<br/>Mara Venn: 'Back wall. Drawer L.' She doesn't look up from…"]
   mara_arch_wait --> mara_hub
   mara_file_ask["file_ask<br/>Mara Venn: 'Well?' Her voice is very even. 'Did you find h…"]
+  mara_file_ask -->|"Give Mara the Census page ⟨{has_item: ledger_page, flag: rosalind.…⟩"| mara_page1
   mara_file_ask -->|"Give her the file"| mara_show1
   mara_file_ask -->|"'Let's read it together — the…"| mara_seal1
   mara_file_ask -->|"'The drawer was empty.'"| mara_lie1
