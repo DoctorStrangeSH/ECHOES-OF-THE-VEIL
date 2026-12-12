@@ -22,6 +22,7 @@ errors, notes = [], []
 # Original work generated in this repo may be tracked: the soundtrack.
 ORIGINAL = re.compile(r'^assets/music/[a-z0-9_]+\.ogg$')
 ORIGINAL_PROPS = {
+    'assets/original/passenger-sign.png': '1b2d43e3257d4e9a7032754ab0560b3341a7531bd7840243fbb51d7160c82a88',
     'assets/original/park-match-board.png': '4fd8359bf06059a4e97b42e536c02b22911dd04da23588bf230c209caeaa09d1',
     'assets/original/okafor-bag-rail.png': '929a7736dc18750a2b0fd577a5c021e63ea32f41832323709466add4cef4d620',
     'assets/original/okafor-bench.png': '4f8b789e3a3be87aa724a0bede6ab98f6e922c25ddfbf62c980a19da996c126f',

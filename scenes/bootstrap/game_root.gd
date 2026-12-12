@@ -91,6 +91,8 @@ func _on_screen_requested(screen: String) -> void:
 		world_map.open("ferry")
 	elif screen == "world:air":
 		world_map.open("air")
+	elif screen == "world:plane":
+		world_map.open("plane")
 	elif screen == "drive":
 		var pl := get_tree().get_first_node_in_group(&"player") as Player
 		if pl != null and SceneFlow.open_world != null:

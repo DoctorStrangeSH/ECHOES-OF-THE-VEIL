@@ -16,6 +16,7 @@ var LOCATIONS: Dictionary = DataFiles.location_scenes()
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 const CHARACTER_CREATOR := "res://scenes/ui/character_creator.tscn"
 const FADE_TIME := 0.25
+const PASSENGER_VIEW := preload("res://scripts/ui/passenger_flight.gd")
 
 var is_transitioning := false
 var current_location: Node = null
@@ -98,7 +99,7 @@ func _restore_location(payload: Dictionary) -> void:
 
 
 ## Moves the player to another location through a door/exit.
-func travel(scene_id: StringName, spawn_id: StringName) -> void:
+func travel(scene_id: StringName, spawn_id: StringName, passenger_destination := "", heading := 1.0) -> void:
 	if is_transitioning:
 		return
 	if not has_location(scene_id):
@@ -122,21 +123,23 @@ func travel(scene_id: StringName, spawn_id: StringName) -> void:
 	GameState.current_scene_id = scene_id
 	GameState.current_spawn_id = spawn_id
 	GameState.pending_position = null
-	await _enter_location(scene_id)
+	await _enter_location(scene_id, passenger_destination, heading)
 
 
 func _after_enter(scene_id: StringName) -> void:
 	GameState.set_flag(StringName("visited." + String(scene_id)))
 
 
-func _enter_location(scene_id: StringName) -> void:
+func _enter_location(scene_id: StringName, passenger_destination := "", heading := 1.0) -> void:
 	if not has_location(scene_id):
 		push_error("SceneFlow: unknown location '%s', falling back to new-game start" % scene_id)
 		scene_id = GameState.NEW_GAME_SCENE
 		GameState.current_scene_id = scene_id
 		GameState.current_spawn_id = GameState.NEW_GAME_SPAWN
 		GameState.pending_position = null
-	await _transition(_swap_to_location.bind(scene_id))
+	await _transition(_swap_to_location.bind(scene_id), passenger_destination, heading)
+	if not passenger_destination.is_empty():
+		EventHub.toast_requested.emit(tr("TRAVEL_ARRIVED") % passenger_destination)
 	GameState.set_flag(StringName("visited." + String(scene_id)))
 	location_entered.emit(scene_id)
 
@@ -200,7 +203,7 @@ func _clear_world() -> void:
 	current_location = null
 
 
-func _transition(swap: Callable) -> void:
+func _transition(swap: Callable, passenger_destination := "", heading := 1.0) -> void:
 	if _root == null:
 		push_error("SceneFlow: GameRoot not registered")
 		return
@@ -208,6 +211,18 @@ func _transition(swap: Callable) -> void:
 	transition_started.emit()
 	get_tree().paused = false
 	await _tween_fade(1.0)
+	if not passenger_destination.is_empty():
+		var cabin_layer := CanvasLayer.new()
+		cabin_layer.layer = 101
+		add_child(cabin_layer)
+		var view := PASSENGER_VIEW.new()
+		view.name = "PassengerWindow"
+		view.destination = passenger_destination
+		view.heading = heading
+		cabin_layer.add_child(view)
+		await view.finished
+		cabin_layer.hide()
+		cabin_layer.queue_free()
 	swap.call()
 	await get_tree().process_frame
 	await _tween_fade(0.0)

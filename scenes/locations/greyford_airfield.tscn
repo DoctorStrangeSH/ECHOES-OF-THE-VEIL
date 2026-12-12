@@ -79,6 +79,27 @@ collision_size = Vector2(120, 40)
 collision_offset = Vector2(0, -20)
 casts_shadow = true
 
+[node name="PassengerSign" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(526, 217)
+texture_path = "res://assets/original/passenger-sign.png"
+placeholder_size = Vector2i(24, 28)
+placeholder_color = Color(0.580,0.455,0.353, 1)
+collision_size = Vector2(10, 4)
+collision_offset = Vector2(0, -2)
+casts_shadow = true
+
+[node name="PassengerBoard" parent="Entities" instance=ExtResource("18_screen")]
+position = Vector2(526, 222)
+interaction_id = &"use_passenger_board"
+screen = "world:plane"
+prompt_key = "PROMPT_PASSENGER"
+
+[node name="PassengerArrive" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(526, 238)
+script = ExtResource("4_spawn")
+spawn_id = &"passenger_gate"
+facing = Vector2(0, -1)
+
 [node name="FlightDesk" parent="Entities" instance=ExtResource("18_screen")]
 position = Vector2(440, 222)
 interaction_id = &"use_air_desk"

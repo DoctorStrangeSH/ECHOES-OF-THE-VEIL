@@ -72,6 +72,13 @@ jobs:
           grep -Eq '^FERRY TIMETABLE: [0-9]+ checks, 0 failed$' ferry.log
           ! grep -E "SCRIPT ERROR|FERRY FAIL" ferry.log
 
+      - name: Passenger flight, cabin transition, and next-day return
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/passenger_flight_test.tscn 2>&1 | tee passenger-flight.log
+          grep -Eq '^PLANE PASSENGER: [0-9]+ checks, 0 failed$' passenger-flight.log
+          ! grep -E "SCRIPT ERROR|PLANE FAIL" passenger-flight.log
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail

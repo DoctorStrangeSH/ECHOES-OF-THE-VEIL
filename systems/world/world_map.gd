@@ -89,7 +89,10 @@ static func travel(to: String, mode := "coach") -> bool:
 	Inventory.money -= fare
 	WorldClock.advance_minutes(int(route.get("wait", 0)) + int(route.get("minutes", 60)))
 	GameState.set_flag(StringName("travel.visited.%s" % to))
-	EventHub.toast_requested.emit(String(TranslationServer.translate("TRAVEL_ARRIVED")) % TranslationServer.translate(String(cities()[to]["name"])))
-	SceneFlow.travel(StringName(arrive[0]), StringName(arrive[1]))
+	var name := String(TranslationServer.translate(String(cities()[to]["name"])))
+	if mode != "plane":
+		EventHub.toast_requested.emit(String(TranslationServer.translate("TRAVEL_ARRIVED")) % name)
+	var caption := name if mode == "plane" else ""
+	SceneFlow.travel(StringName(arrive[0]), StringName(arrive[1]), caption, 1.0 if to != HOME else -1.0)
 	_boarding = false
 	return true
