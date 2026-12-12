@@ -1,0 +1,9 @@
+{
+  "ATLAS_LEAVE": {"en": "Depart", "ru": "Отправиться"},
+  "ATLAS_FARE": {"en": "£%d · %d min", "ru": "£%d · %d мин"},
+  "ATLAS_SHORT": {"en": "Short by £%d", "ru": "Не хватает £%d"},
+  "ATLAS_TRAVEL_KEYS": {"en": "←/→ choose · E depart · Esc back", "ru": "←/→ выбор · E в путь · Esc назад"},
+  "ATLAS_BUS": {"en": "Greyford · Route 11", "ru": "Грейфорд · маршрут 11"},
+  "ATLAS_UNAVAILABLE": {"en": "No direct route", "ru": "Прямого маршрута нет"},
+  "ATLAS_CAR": {"en": "Drive · %d min", "ru": "На машине · %d мин"}
+}

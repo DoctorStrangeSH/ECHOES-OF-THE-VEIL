@@ -5,6 +5,7 @@ extends CanvasLayer
 ## keys (Tab, I, C, M, Esc) open it on their tab and switch between tabs while
 ## it is open; Esc closes it. Every tab can be clicked.
 
+const Desk := preload("res://scripts/ui/field_ui.gd")
 const TABS: Array[String] = ["journal", "inventory", "character", "map", "game"]
 const KEYS := {"journal": &"journal", "inventory": &"inventory", "character": &"character", "map": &"map", "game": &"pause"}
 ## Window rect shared by every tab (480x270 base): room for the tab strip.
@@ -40,6 +41,7 @@ func _ready() -> void:
 	_strip.position = Vector2(WINDOW_LEFT + 4, 5)
 	for tab in TABS:
 		var b := Button.new()
+		Desk.desk_button(b, true)
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.pressed.connect(open.bind(tab))
@@ -47,6 +49,7 @@ func _ready() -> void:
 		_strip.add_child(b)
 		_buttons[tab] = b
 	var close_b := Button.new()
+	Desk.desk_button(close_b, true)
 	close_b.text = "✕"
 	close_b.focus_mode = Control.FOCUS_NONE
 	close_b.tooltip_text = tr("MENU_CLOSE")
@@ -58,13 +61,15 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var open_tab := current_tab()
-	_strip.visible = open_tab != ""
-	if open_tab != _current:
+	var was_visible := _strip.visible
+	_strip.visible = open_tab != "" and not _overlay_open()
+	if open_tab != _current or (_strip.visible and not was_visible):
 		_current = open_tab
 		_refresh()
 
 
 func _refresh() -> void:
+	(_buttons["close"] as Button).tooltip_text = tr("MENU_CLOSE")
 	for tab in TABS:
 		var b: Button = _buttons[tab]
 		b.text = tr("TAB_" + tab.to_upper())
@@ -107,6 +112,8 @@ func can_open() -> bool:
 
 
 func open(tab: String) -> void:
+	if _overlay_open():
+		return
 	if not can_open() and current_tab() == "":
 		return
 	var now := current_tab()
@@ -137,6 +144,10 @@ func _input(event: InputEvent) -> void:
 	if now == "" and (get_tree().paused or not can_open()):
 		return
 	if now != "" and _overlay_open():
+		var pause_page := _screen("game") as PauseMenu
+		if pause_page.confirming() and event.is_action_pressed(&"pause"):
+			get_viewport().set_input_as_handled()
+			pause_page.cancel_confirmation()
 		return
 	for tab in TABS:
 		if event.is_action_pressed(KEYS[tab]):
@@ -150,7 +161,10 @@ func _input(event: InputEvent) -> void:
 
 ## Something opened on top of a tab (settings from the Game tab).
 func _overlay_open() -> bool:
-	for n in _root.get_node("PauseMenu").get_children():
+	var pause_page := _screen("game") as PauseMenu
+	if pause_page.confirming():
+		return true
+	for n in pause_page.get_children():
 		if n is SettingsScreen and n.is_open():
 			return true
 	return false

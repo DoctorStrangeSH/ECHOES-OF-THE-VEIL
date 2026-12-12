@@ -150,6 +150,27 @@ jobs:
           grep -Fx "KIT failures: 0" field-kit.log
           ! grep -E "SCRIPT ERROR|KIT FAIL" field-kit.log
 
+      - name: Field menu tab routes and pause boundaries
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/field_menu_routes_test.tscn 2>&1 | tee field-menu-routes.log
+          grep -Fx "TAB ROUTE failures: 0" field-menu-routes.log
+          ! grep -E "SCRIPT ERROR|TAB ROUTE FAIL" field-menu-routes.log
+
+      - name: Greyford pause, dialogs, audio and preferences
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/greyford_pause_test.tscn 2>&1 | tee greyford-pause.log
+          grep -Fx "PAUSE failures: 0" greyford-pause.log
+          ! grep -E "SCRIPT ERROR|PAUSE FAIL" greyford-pause.log
+
+      - name: Greyford atlas and explicit travel
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/field_routes_test.tscn 2>&1 | tee field-routes.log
+          grep -Fx "ROUTES failures: 0" field-routes.log
+          ! grep -E "SCRIPT ERROR|ROUTES FAIL" field-routes.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log
