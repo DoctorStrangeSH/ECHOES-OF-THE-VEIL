@@ -44,8 +44,8 @@
   "ru": "«Мама держала звонок, пока тесто под пальцем не осядет. Один длинный. В сумерках печи гасли, и на связь выходило кафе»."
  },
  "BOAT_LEAD_NELL": {
-  "en": "“Dad answered with two quick taps of a spoon. I’ve forgotten his voice. If you hear it at Lou’s, I’d like the first listen. Alone.”",
-  "ru": "«Папа дважды быстро стучал ложкой. Я уже не помню его голос. Если услышите у Лу, дайте мне послушать первой. Одной»."
+  "en": "“Dad answered with two quick taps of a spoon. I’ve forgotten his voice. If you hear it at Lou’s, I’d like the first listen. Alone.” “The harbour office still has the log.”",
+  "ru": "«Папа дважды быстро стучал ложкой. Я уже не помню его голос. Если услышите у Лу, дайте мне послушать первой. Одной». «А журнал всё ещё в конторе гавани»."
  },
  "BOAT_RECALL_MARTHA": {
   "en": "The bakery signal again?",
@@ -130,5 +130,49 @@
  "BOAT_NELL_PRIVATE": {
   "en": "“Thank you. I thought I’d forgotten his laugh. Turns out I do it exactly the same.”",
   "ru": "«Спасибо. Думала, что забыла его смех. А я ведь смеюсь точь-в-точь как он»."
+ },
+ "LOC_HARBOUR_OFFICE": {
+  "en": "Harbour office",
+  "ru": "Контора гавани"
+ },
+ "OFFICE_WEATHER": {
+  "en": "The brass needle is stuck. Someone has pinned today’s forecast underneath: “Look out the window.”",
+  "ru": "Латунная стрелка заела. Под ней кнопкой приколот прогноз на сегодня: «Выгляни в окно»."
+ },
+ "OFFICE_REGISTER": {
+  "en": "Forty boat names, eleven drawers still in use. The others have little paper boats folded from notices of closure.",
+  "ru": "Сорок названий судов. В ходу ещё одиннадцать папок. В остальных бумажные кораблики, сложенные из приказов о списании."
+ },
+ "OFFICE_OLD": {
+  "en": "November 1962. Bread boat, twelve aboard. The return column is empty. In the margin: “Ask at the Mooring. Their radio stayed on.”",
+  "ru": "Ноябрь 1962-го. Хлебный катер, на борту двенадцать человек. Графа «Возвращение» пуста. На полях: «Спросить в кафе „Причал“. У них работало радио»."
+ },
+ "OFFICE_OPEN": {
+  "en": "Dispatch book, November 1962. “At dusk, call from the ovens first. Listen for the crew’s reply.” Below it, twelve names with no time of arrival.",
+  "ru": "Журнал за ноябрь 1962-го. «В сумерках первый вызов от печей. Дождаться ответа команды». Ниже двенадцать имён без отметки о прибытии."
+ },
+ "OFFICE_OFFER": {
+  "en": "A blank line beside the twelve names. Agatha has left a pencil for witnesses. You can record what you heard without naming the family.",
+  "ru": "Против двенадцати имён пустая строка. Агата оставила карандаш для свидетелей. Можно записать услышанное, не упоминая семью."
+ },
+ "OFFICE_SIGN": {
+  "en": "Add a note: “Heard by radio: all twelve home.”",
+  "ru": "Дополнить: «По радио сообщили: все двенадцать дома»."
+ },
+ "OFFICE_LEAVE": {
+  "en": "Leave the entry as it is.",
+  "ru": "Оставить запись как есть."
+ },
+ "OFFICE_AMENDED": {
+  "en": "Beneath the official blank, a line in your own hand: “Heard by radio: all twelve home.”",
+  "ru": "Под пустой казённой графой вашей рукой приписано: «По радио сообщили: все двенадцать дома»."
+ },
+ "OFFICE_ASK": {
+  "en": "Did you see the note in the log?",
+  "ru": "Вы видели приписку в журнале?"
+ },
+ "OFFICE_AGATHA": {
+  "en": "“I did. The town struck them off in ink. One line in pencil, and I know where to start looking.”",
+  "ru": "«Видела. Город вычеркнул их чернилами. А теперь у меня одна карандашная строчка, и я знаю, откуда начать поиски»."
  }
 }

@@ -251,6 +251,10 @@
  ],
  "greyford_harbour": [
   {
+   "node": "OfficeDoor",
+   "to": "harbour_office"
+  },
+  {
    "node": "ToTunnels",
    "to": "salt_stair"
   }
@@ -265,6 +269,12 @@
   {
    "node": "ExitDoor",
    "to": "market_street"
+  }
+ ],
+ "harbour_office": [
+  {
+   "node": "ExitDoor",
+   "to": "greyford_harbour"
   }
  ],
  "keepers_rooms": [

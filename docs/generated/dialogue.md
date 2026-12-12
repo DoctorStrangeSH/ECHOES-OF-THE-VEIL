@@ -1292,8 +1292,9 @@ flowchart TD
   agatha_hub -->|"I could look at the engine. ⟨{all: [{not_flag: ferry.running}, {not_…⟩"| agatha_fix
   agatha_hub -->|"How's the ferry? ⟨{flag: ferry.running}⟩"| agatha_running
   agatha_hub -->|"Tell me about the harbour."| agatha_harbour
-  agatha_hub_end_4(["end"])
-  agatha_hub -->|"'I'll be off.'"| agatha_hub_end_4
+  agatha_hub -->|"Did you see the note in the l… ⟨{flag: air.correction}⟩"| agatha_log
+  agatha_hub_end_5(["end"])
+  agatha_hub -->|"'I'll be off.'"| agatha_hub_end_5
   agatha_ferry["ferry<br/>Agatha Moss: 'St Carrow's an island two hours out. Fishermen…"]
   agatha_ferry --> agatha_hub
   agatha_harbour["harbour<br/>Agatha Moss: 'Forty boats here when I was a girl. Eleven now…"]
@@ -1302,6 +1303,8 @@ flowchart TD
   agatha_fix --> agatha_hub
   agatha_running["running<br/>Agatha Moss: 'Running, thanks to you. Tickets at the board b…"]
   agatha_running --> agatha_hub
+  agatha_log["log<br/>Agatha Moss: “I did. The town struck them off in ink. One li…"]
+  agatha_log --> agatha_hub
 ```
 
 ## last_broadcast.json
@@ -1342,6 +1345,24 @@ flowchart TD
   last_broadcast_decide -->|"Let go of the dial."| last_broadcast_decide_end_2
   last_broadcast_music["music<br/>The café sings along. Where the tape skips, the…"]
   last_broadcast_quiet["quiet<br/>The speaker is silent. In the box marked “Nell”…"]
+```
+
+### pilot_log
+
+```mermaid
+flowchart TD
+  pilot_log_START(("start"))
+  pilot_log_START --> pilot_log_old
+  pilot_log_START -->|"{flag: air.correction}"| pilot_log_amended
+  pilot_log_START -->|"{quest_done: case_last_broadcast}"| pilot_log_offer
+  pilot_log_START -->|"{quest_active: case_last_broadcast}"| pilot_log_open
+  pilot_log_old["old<br/>November 1962. Bread boat, twelve aboard. The r…"]
+  pilot_log_open["open<br/>Dispatch book, November 1962. “At dusk, call fr…"]
+  pilot_log_offer["offer<br/>A blank line beside the twelve names. Agatha ha…"]
+  pilot_log_offer -->|"Add a note: “Heard by radio: …"| pilot_log_amended
+  pilot_log_offer_end_1(["end"])
+  pilot_log_offer -->|"Leave the entry as it is."| pilot_log_offer_end_1
+  pilot_log_amended["amended<br/>Beneath the official blank, a line in your own …"]
 ```
 
 ## lighthouse.json

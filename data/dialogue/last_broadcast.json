@@ -178,5 +178,66 @@
     "next": null
    }
   }
+ },
+ "pilot_log": {
+  "start": "old",
+  "entries": [
+   {
+    "if": {
+     "flag": "air.correction"
+    },
+    "node": "amended"
+   },
+   {
+    "if": {
+     "quest_done": "case_last_broadcast"
+    },
+    "node": "offer"
+   },
+   {
+    "if": {
+     "quest_active": "case_last_broadcast"
+    },
+    "node": "open"
+   }
+  ],
+  "nodes": {
+   "old": {
+    "text": "OFFICE_OLD",
+    "next": null
+   },
+   "open": {
+    "text": "OFFICE_OPEN",
+    "next": null
+   },
+   "offer": {
+    "text": "OFFICE_OFFER",
+    "choices": [
+     {
+      "text": "OFFICE_SIGN",
+      "next": "amended",
+      "effects": [
+       {
+        "set_flag": "air.correction"
+       },
+       {
+        "relationship": [
+         "agatha_moss",
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "text": "OFFICE_LEAVE",
+      "next": null
+     }
+    ]
+   },
+   "amended": {
+    "text": "OFFICE_AMENDED",
+    "next": null
+   }
+  }
  }
 }

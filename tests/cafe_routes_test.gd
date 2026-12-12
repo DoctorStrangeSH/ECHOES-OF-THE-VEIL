@@ -234,3 +234,46 @@ func broadcast_route() -> void:
 		DialogueService.end()
 		expect(await ask(&"lou_ferrante", "BOAT_AFTER"), "Lou reacts on a repeat visit")
 		expect(GameState.get_relationship(&"nell_goodwin") == before + (0 if share else 2) and GameState.get_relationship(&"lou_ferrante") == lou + int(share) and GameState.get_relationship(&"martha_pell") == martha + int(share), "relationships change once, including after reload")
+		await office_route()
+
+
+func office_route() -> void:
+	WorldClock.wait_until_hour(14)
+	SceneFlow.travel(&"greyford_harbour", &"office_front")
+	if not await entered(&"greyford_harbour"):
+		expect(false, "arrive at the office")
+		return
+	var pl := SceneFlow.open_world.player
+	expect(await focus(pl, &"door_harbour_office"), "the caravan steps focus the new office door")
+	await use_key()
+	if not await entered(&"harbour_office"):
+		expect(false, "enter the harbour office")
+		return
+	expect(CityMap.district_of(&"harbour_office") == "harbour", "city map knows the office")
+	pl = (SceneFlow.current_location as Location).player
+	await walk_axis(pl, 1, 108)
+	await walk_axis(pl, 0, 85)
+	expect(await focus(pl, &"inspect_pilot_log"), "reach the open log from the entrance")
+	var before := GameState.get_relationship(&"agatha_moss")
+	await use_key()
+	expect(choose_line("OFFICE_LEAVE") and not GameState.has_flag(&"air.correction"), "the log can be left untouched")
+	await use_key()
+	expect(choose_line("OFFICE_SIGN"), "record only the radio report")
+	DialogueService.end()
+	if not (SaveService.save_game(3) == OK and SaveService.load_game(3) and await entered(&"harbour_office")):
+		expect(false, "reload inside the office")
+		return
+	pl = (SceneFlow.current_location as Location).player
+	await use_key()
+	expect(DialogueService._node.get("text") == "OFFICE_AMENDED" and DialogueService._visible_choices.is_empty(), "the annotation survives and cannot be submitted twice")
+	DialogueService.end()
+	await walk_axis(pl, 0, 96)
+	await walk_axis(pl, 1, 143)
+	expect(await focus(pl, &"door_office_exit"), "walk back to the door")
+	await use_key()
+	if not await entered(&"greyford_harbour"):
+		expect(false, "exit back to the quay")
+		return
+	expect(GameState.current_spawn_id == &"office_front", "return to the same steps")
+	expect(await ask(&"agatha_moss", "OFFICE_ASK") and GameState.get_relationship(&"agatha_moss") == before + 1, "Agatha acknowledges the log once")
+	expect(await ask(&"agatha_moss", "AGATHA_ASK_FERRY"), "the original ferry topic is intact")

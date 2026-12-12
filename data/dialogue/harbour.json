@@ -280,6 +280,13 @@
       "next": "harbour"
      },
      {
+      "text": "OFFICE_ASK",
+      "next": "log",
+      "if": {
+       "flag": "air.correction"
+      }
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -303,6 +310,11 @@
    "running": {
     "speaker": "NPC_AGATHA",
     "text": "AGATHA_RUNNING",
+    "next": "hub"
+   },
+   "log": {
+    "speaker": "NPC_AGATHA",
+    "text": "OFFICE_AGATHA",
     "next": "hub"
    }
   }
