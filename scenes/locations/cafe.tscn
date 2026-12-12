@@ -25,25 +25,26 @@ script = ExtResource("1_loc")
 location_id = &"cafe"
 name_key = "LOC_CAFE"
 outdoors = false
-layout_version = 2
+layout_version = 3
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
 palette_id = "mooring_cafe"
-layout = "#################
-#JWWWWWWWWWWWWWH#
-#jwwwwwwwwwwwwwh#
-#ooooooccccccooo#
-#ooooooccccccooo#
-#ooooooccccccooo#
-#ooooooccccccooo#
-#ooooooooooooooo#
-#ooooooooooooooo#
-#ooooooooooooooo#
-#ooooooooooooooo#
-#ooooooooooooooo#
-#oooooooeeoooooo#
-#################"
+layout = "#####################
+#JWWWWWWWWWWWWWWWWWH#
+#jwwwwwwwwwwwwwwwwwh#
+#oooooocccccccoooooo#
+#oooooocccccccoooooo#
+#obbbbocccccccobbbbo#
+#obbbbocccccccobbbbo#
+#obbbbocccccccobbbbo#
+#ooooooooooooooooooo#
+#ooooooooooooobbbbbo#
+#obbbboooooooobbbbbo#
+#obbbboooooooobbbbbo#
+#obbbboooooooooooooo#
+##oooooooeeoooooooo##
+#####################"
 
 [node name="FloorDecor" type="Node2D" parent="."]
 
@@ -54,16 +55,80 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
-[node name="WindowWide_54_60" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(54, 60)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_423.png"
+[node name="WestBayStart" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(40, 64)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_421.png"
 placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.541,0.478,0.416, 1)
+placeholder_color = Color(0.541,0.498,0.600, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
+region = Rect2(0, 0, 32, 48)
 
-[node name="Blackboard_92_63" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(92, 63)
+[node name="WestBayGlassA" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(64, 64)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_421.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(16, 0, 16, 48)
+
+[node name="WestBayGlassB" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(80, 64)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_421.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(16, 0, 16, 48)
+
+[node name="WestBayEnd" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(96, 64)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_422.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(0, 0, 16, 48)
+
+[node name="EastBayStart" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(248, 64)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_423.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(0, 0, 32, 48)
+
+[node name="EastBayGlassA" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(272, 64)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_423.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(16, 0, 16, 48)
+
+[node name="EastBayGlassB" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(288, 64)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_423.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(16, 0, 16, 48)
+
+[node name="EastBayEnd" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(304, 64)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_424.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(0, 0, 16, 48)
+
+[node name="BackMenu" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(164, 56)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_36.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -71,7 +136,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="CoffeeBase" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(135, 67)
+position = Vector2(126, 77)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_121.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -79,7 +144,7 @@ collision_size = Vector2(27, 10)
 collision_offset = Vector2(0.5, -17)
 
 [node name="CoffeeMaker" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(135, 54)
+position = Vector2(126, 65)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_177.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -87,7 +152,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="CupStation" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(165, 67)
+position = Vector2(157, 77)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_101.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -95,8 +160,8 @@ collision_size = Vector2(25, 10)
 collision_offset = Vector2(-0.5, -5)
 casts_shadow = true
 
-[node name="FridgeB_192_69" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(192, 69)
+[node name="StoreChiller" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(191, 77)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_164.png"
 placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -104,17 +169,16 @@ collision_size = Vector2(11, 10)
 collision_offset = Vector2(-1.5, -6)
 casts_shadow = true
 
-[node name="Radiogram_230_72" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(230, 72)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_89.png"
-placeholder_size = Vector2i(16, 48)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(13, 8)
-collision_offset = Vector2(0.5, -13)
-casts_shadow = true
+[node name="TeaShelf" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(220, 66)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_486.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
 
 [node name="DisplayStart" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(113, 114)
+position = Vector2(115, 122)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_21.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -123,7 +187,7 @@ collision_offset = Vector2(0.5, -6)
 casts_shadow = true
 
 [node name="DisplayVanilla" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(129, 114)
+position = Vector2(131, 122)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_30.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -132,7 +196,7 @@ collision_offset = Vector2(0, -6)
 casts_shadow = true
 
 [node name="DisplaySorbet" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(145, 114)
+position = Vector2(147, 122)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_27.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -141,7 +205,7 @@ collision_offset = Vector2(0, -6)
 casts_shadow = true
 
 [node name="DisplayEnd" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(161, 114)
+position = Vector2(163, 122)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_23.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -149,8 +213,172 @@ collision_size = Vector2(13, 12)
 collision_offset = Vector2(-0.5, -6)
 casts_shadow = true
 
-[node name="PlantSmall_26_79" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(26, 79)
+[node name="Till" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(187, 123)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/16_Grocery_Store_Singles_Shadowless/Grocery_Store_Singles_Shadowless_170.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(26, 12)
+collision_offset = Vector2(2, -7)
+casts_shadow = true
+
+[node name="WindowPlant" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(26, 80)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_13.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(16, 8)
+collision_offset = Vector2(0, -13)
+casts_shadow = true
+
+[node name="WestBench0" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(50, 91)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_4.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(14, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="WestBench1" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(66, 91)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_5.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(14, 10)
+collision_offset = Vector2(0, -7)
+casts_shadow = true
+
+[node name="WestBench2" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(82, 91)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_6.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(14, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="WestLowTable" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(66, 122)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_29.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(28, 9)
+collision_offset = Vector2(0, -7.5)
+casts_shadow = true
+
+[node name="WestCup" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(61, 114)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_399.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="EastBench0" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(256, 93)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_4.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(14, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="EastBench1" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(272, 93)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_5.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(14, 10)
+collision_offset = Vector2(0, -7)
+casts_shadow = true
+
+[node name="EastBench2" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(288, 93)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_6.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(14, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="EastLowTable" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(272, 124)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_29.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(28, 9)
+collision_offset = Vector2(0, -7.5)
+casts_shadow = true
+
+[node name="EastCup" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(267, 116)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_399.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="WestLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(91, 99)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_82.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.92, 0.70, 0.45, 1)
+light_offset = Vector2(0, -20)
+light_radius = 47
+
+[node name="RadioSideboard" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(296, 155)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_89.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(13, 8)
+collision_offset = Vector2(0.5, -13)
+casts_shadow = true
+
+[node name="RadioLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(232, 157)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_87.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.92, 0.70, 0.45, 1)
+light_offset = Vector2(0, -20)
+light_radius = 49
+
+[node name="RadioSeat" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(244, 172)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_206.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(20, 8)
+collision_offset = Vector2(0, -15)
+casts_shadow = true
+
+[node name="RadioSeatTwo" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(287, 186)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_206.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(20, 8)
+collision_offset = Vector2(0, -15)
+casts_shadow = true
+
+[node name="RadioLowTable" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(265, 185)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_34.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(28, 8)
+collision_offset = Vector2(0, -7)
+casts_shadow = true
+
+[node name="EntryPlant" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(209, 209)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_15.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -158,8 +386,17 @@ collision_size = Vector2(10, 6)
 collision_offset = Vector2(0, -15)
 casts_shadow = true
 
-[node name="WindowTable" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(52, 106)
+[node name="PublicMenu" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(99, 129)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_74.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(10, 6)
+collision_offset = Vector2(0, -3)
+casts_shadow = true
+
+[node name="FrontTable" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(65, 188)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_75.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -167,8 +404,8 @@ collision_size = Vector2(10, 12)
 collision_offset = Vector2(0, -6)
 casts_shadow = true
 
-[node name="WindowChairWest" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(35, 108)
+[node name="FrontChairWest" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(48, 190)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_77.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -176,70 +413,8 @@ collision_size = Vector2(9, 6)
 collision_offset = Vector2(-0.5, -7)
 casts_shadow = true
 
-[node name="WindowChairEast" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(69, 108)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_76.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(9, 6)
-collision_offset = Vector2(0.5, -7)
-casts_shadow = true
-
-[node name="DiningTable" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(52, 163)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_75.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(10, 12)
-collision_offset = Vector2(0, -6)
-casts_shadow = true
-
-[node name="DiningChairWest" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(35, 165)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_77.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(9, 6)
-collision_offset = Vector2(-0.5, -7)
-casts_shadow = true
-
-[node name="DiningChairEast" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(69, 165)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_76.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(9, 6)
-collision_offset = Vector2(0.5, -7)
-casts_shadow = true
-
-[node name="RugBlue_229_177" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(229, 177)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_236.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="RadioTable" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(229, 163)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_75.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(10, 12)
-collision_offset = Vector2(0, -6)
-casts_shadow = true
-
-[node name="RadioChairWest" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(212, 165)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_77.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(9, 6)
-collision_offset = Vector2(-0.5, -7)
-casts_shadow = true
-
-[node name="RadioChairEast" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(246, 165)
+[node name="FrontChairEast" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(82, 190)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_76.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -248,7 +423,7 @@ collision_offset = Vector2(0.5, -7)
 casts_shadow = true
 
 [node name="BoardLook" type="Area2D" parent="Entities"]
-position = Vector2(93, 78)
+position = Vector2(99, 137)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_cafe_board"
 area_size = Vector2(24, 16)
@@ -256,31 +431,31 @@ prompt_key = "CAFE_PROMPT_BOARD"
 lines = PackedStringArray("FLAVOR_CAFE_BOARD")
 
 [node name="CafeRadioLook" type="Area2D" parent="Entities"]
-position = Vector2(230, 84)
+position = Vector2(294, 163)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_cafe_radio"
-area_size = Vector2(24, 16)
+area_size = Vector2(25, 16)
 prompt_key = "CAFE_PROMPT_RADIO"
 dialogue_id = &"last_broadcast"
 
 [node name="A_counter" type="Marker2D" parent="NpcAnchors"]
-position = Vector2(178, 107)
+position = Vector2(209, 112)
 script = ExtResource("11_anchor")
 anchor_id = &"counter"
 
 [node name="A_regular" type="Marker2D" parent="NpcAnchors"]
-position = Vector2(69, 167)
+position = Vector2(67, 140)
 script = ExtResource("11_anchor")
 anchor_id = &"regular"
 
 [node name="Entrance" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(136, 198)
+position = Vector2(160, 214)
 script = ExtResource("4_spawn")
 spawn_id = &"entrance"
 facing = Vector2(0, -1)
 
 [node name="ExitDoor" type="Area2D" parent="Entities"]
-position = Vector2(136, 204)
+position = Vector2(160, 222)
 script = ExtResource("6_door")
 interaction_id = &"door_cafe_exit"
 area_size = Vector2(30, 10)

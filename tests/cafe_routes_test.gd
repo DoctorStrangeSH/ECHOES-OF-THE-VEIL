@@ -94,7 +94,14 @@ func exercise() -> void:
 		return
 	var room := SceneFlow.current_location as Location
 	var pl := room.player
-	expect(SceneFlow.open_world == null and room.ground.get_used_rect().size == Vector2i(17, 14), "the cafe has a dedicated interior")
+	expect(SceneFlow.open_world == null and room.ground.get_used_rect().size == Vector2i(21, 15), "the cafe has a dedicated interior")
+	for prefix in ["WestBay", "EastBay"]:
+		var left := room.get_node_or_null("FloorDecor/" + prefix + "Start") as WorldProp
+		var glass_a := room.get_node_or_null("FloorDecor/" + prefix + "GlassA") as WorldProp
+		var glass_b := room.get_node_or_null("FloorDecor/" + prefix + "GlassB") as WorldProp
+		var right := room.get_node_or_null("FloorDecor/" + prefix + "End") as WorldProp
+		var has_parts := left != null and glass_a != null and glass_b != null and right != null
+		expect(has_parts and left.region.size.x == 32 and left.position.x + 24 == glass_a.position.x and glass_a.position + Vector2(16, 0) == glass_b.position and glass_b.position + Vector2(16, 0) == right.position and right.position.y == left.position.y and right.region.size.x == 16, prefix + " is one 80px window with both jambs and matched pane seams")
 	var display_parts: Array[WorldProp] = []
 	for prop_name in ["DisplayStart", "DisplayVanilla", "DisplaySorbet", "DisplayEnd"]:
 		var part := room.get_node_or_null("Entities/" + prop_name) as WorldProp
@@ -113,8 +120,9 @@ func exercise() -> void:
 	var palette := TilePainter.load_palette("mooring_cafe")
 	expect(palette["o"] != palette["c"] and palette["o"]["grid"] == [2.0, 2.0], "seating and service have separate continuous surfaces")
 	expect(room._npcs.has(&"lou_ferrante"), "Lou is working the afternoon shift")
-	await walk_axis(pl, 0, 194)
-	await walk_axis(pl, 1, 111)
+	await walk_axis(pl, 1, 196)
+	await walk_axis(pl, 0, 221)
+	await walk_axis(pl, 1, 124)
 	expect(await focus(pl, &"talk_lou_ferrante"), "Lou is reachable from the main aisle")
 	GameState.set_flag(&"met.lou")
 	var screens: Array[String] = []
@@ -129,31 +137,31 @@ func exercise() -> void:
 	EventHub.screen_requested.disconnect(record)
 	(get_child(0).get_node("Work") as WorkScreen).close()
 	DialogueService.end()
-	pl.place(Vector2(195, 142), Vector2.LEFT)
+	pl.place(Vector2(220, 147), Vector2.LEFT)
 	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "the new cafe reloads")
 	room = SceneFlow.current_location as Location
 	pl = room.player
-	expect(pl.position.is_equal_approx(Vector2(195, 142)) and pl.facing == Vector2.LEFT, "the current save preserves position and facing")
-	await walk_axis(pl, 0, 229)
-	await walk_axis(pl, 1, 95)
+	expect(pl.position.is_equal_approx(Vector2(220, 147)) and pl.facing == Vector2.LEFT, "the current save preserves position and facing")
+	await walk_axis(pl, 1, 134)
+	await walk_axis(pl, 0, 285)
+	await walk_axis(pl, 1, 152)
 	expect(await focus(pl, &"inspect_cafe_radio"), "the radio is reachable beside the counter")
 	await use_key()
 	expect(DialogueService.current_id == &"last_broadcast" and DialogueService._node.text == "FLAVOR_CAFE_RADIO", "the radio keeps its first description")
 	expect(choose_line("BOAT_STOP") and Journal.case_status(BROADCAST) == Journal.STATUS_NONE, "declining keeps the case available")
-	await walk_axis(pl, 1, 143)
-	await walk_axis(pl, 0, 92)
-	await walk_axis(pl, 1, 89)
+	await walk_axis(pl, 1, 139)
+	await walk_axis(pl, 0, 100)
 	expect(await focus(pl, &"inspect_cafe_board"), "the menu can be read from the customer side")
 	await use_key()
 	expect(DialogueService.current_id == &"_lines", "the menu opens its original text")
 	await finish_dialogue()
-	GameState.set_flag(&"layout_version.cafe", 1)
+	GameState.set_flag(&"layout_version.cafe", 2)
 	pl.place(Vector2(96, 164), Vector2.RIGHT)
-	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "the version-one layout save reloads")
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "the version-two layout save reloads")
 	room = SceneFlow.current_location as Location
 	pl = room.player
-	expect(pl.position.is_equal_approx(Vector2(136, 198)) and GameState.has_flag(&"met.lou"), "migration preserves dialogue state and returns to the doorway")
-	await walk_axis(pl, 1, 203)
+	expect(pl.position.is_equal_approx(Vector2(160, 214)) and GameState.has_flag(&"met.lou"), "migration preserves dialogue state and returns to the doorway")
+	await walk_axis(pl, 1, 219)
 	expect(await focus(pl, &"door_cafe_exit"), "the new entrance has a reachable exit")
 	await use_key()
 	expect(await entered(&"market_street") and GameState.current_spawn_id == &"cafe_front", "the exit returns to the original facade")
