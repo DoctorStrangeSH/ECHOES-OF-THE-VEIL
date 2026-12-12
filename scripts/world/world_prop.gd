@@ -45,6 +45,8 @@ extends StaticBody2D
 @export var light_color: Color = Color(0, 0, 0, 0)
 @export var light_offset: Vector2 = Vector2.ZERO
 @export var light_radius: float = 48.0
+## Optional story condition for the light alone; the sprite remains visible.
+@export var light_show_if: Dictionary = {}
 ## Casts a sun shadow outdoors (tall solid things). Set by the build tool.
 @export var casts_shadow: bool = false
 
@@ -137,6 +139,12 @@ func _ready() -> void:
 		_light.position = light_offset
 		add_child(_light, false, Node.INTERNAL_MODE_BACK)
 		Lighting.place_light(_light)
+		if not light_show_if.is_empty():
+			_light.visible = StoryRules.evaluate(light_show_if)
+			var condition := Node.new()
+			condition.set_script(preload("res://scripts/world/conditional_visibility.gd"))
+			condition.set("show_if", light_show_if)
+			_light.add_child(condition, false, Node.INTERNAL_MODE_BACK)
 
 
 ## Fades while the player stands behind it, so nobody is ever lost behind a
