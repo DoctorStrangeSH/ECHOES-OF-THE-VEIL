@@ -126,5 +126,50 @@ func exercise() -> void:
 	DialogueService.end()
 	await get_tree().process_frame
 	expect(Journal.case_stage(&"case_misplaced") == &"depot" and depot != null and depot.enabled, "reporting opens the depot without any optional choices")
+	# Start at the end of the fight, as if the player came without a companion.
+	GameState.set_flag(&"depot.cleared")
+	GameState.set_flag(&"boss.conductor.defeated")
+	GameState.set_flag(&"met.jonah_rook")
+	WorldClock.wait_until_hour(23)
+	SceneFlow.travel(&"depot_platform", &"from_hall")
+	expect(await entered(&"depot_platform"), "the platform can be revisited without Jonah")
+	await finish_dialogue()
+	expect(talk_to(SceneFlow.current_location as Location, &"rosalind_rook") and choose_current("ROS_SAY_BRING"),
+		"Rosalind lets the player choose to bring Jonah after arriving alone")
+	await finish_dialogue()
+	guide = QuestGuide.target(&"case_misplaced")
+	expect(guide.get("npc") == "jonah_rook" and not QuestGuide.when_ok(guide) and guide.get("note") == "GUIDE_NOTE_FIND_JONAH",
+		"at night the guide gives the next available time and place rather than a dead end")
+	expect(QuestGuide.scene_of(guide) == &"" and Party.companion == &"", "no false marker or automatic recruitment at night")
+	WorldClock.wait_until_hour(6)
+	SceneFlow.travel(&"greyford_block", &"ward_return")
+	expect(await entered(&"greyford_block"), "the harbour can be reached in the morning")
+	await finish_dialogue()
+	var morning_target := QuestGuide.target(&"case_misplaced")
+	expect(QuestGuide.when_ok(morning_target) and QuestGuide.scene_of(morning_target) == &"greyford_block",
+		"at six the guide points to Jonah's actual morning location")
+	expect(talk_to(SceneFlow.current_location as Location, &"jonah_rook") and choose_current("COMPANION_ASK"),
+		"Jonah can be invited through dialogue without having done his side quests")
+	await finish_dialogue()
+	guide = QuestGuide.target(&"case_misplaced")
+	expect(Party.is_companion(&"jonah_rook") and guide.get("npc") == "rosalind_rook" and not guide.has("note"),
+		"once Jonah joins, the marker returns to Rosalind without asking to recruit him again")
+	SceneFlow.travel(&"depot_platform", &"from_hall")
+	expect(await entered(&"depot_platform"), "both can return to the platform")
+	await finish_dialogue()
+	expect(talk_to(SceneFlow.current_location as Location, &"rosalind_rook"), "reunion starts through the real Rosalind interaction")
+	await finish_dialogue()
+	expect(Journal.case_status(&"case_misplaced") == Journal.STATUS_DONE and GameState.has_flag(&"rosalind.reunited"),
+		"delayed reunion completes the case")
 	print("WARD ROUTE: %d failed" % failed)
 	get_tree().quit(int(failed > 0))
+
+
+func finish_dialogue() -> void:
+	for i in 12:
+		if not DialogueService.is_active or not DialogueService._visible_choices.is_empty():
+			break
+		DialogueService.advance()
+		await get_tree().process_frame
+	DialogueService.end()
+	await get_tree().process_frame

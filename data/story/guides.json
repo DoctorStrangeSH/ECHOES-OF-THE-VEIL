@@ -452,11 +452,20 @@
    "npc": "rosalind_rook"
   },
   "bring": {
-   "npc": "rosalind_rook",
-   "note": "GUIDE_NOTE_BRING_JONAH"
+   "npc": "rosalind_rook"
   },
   "bring/jonah": {
-   "npc": "jonah_rook"
+   "leads": [
+    {
+     "npc": "jonah_rook",
+     "if": {"period": ["morning", "afternoon", "evening"]}
+    },
+    {
+     "npc": "jonah_rook",
+     "period": "morning",
+     "note": "GUIDE_NOTE_FIND_JONAH"
+    }
+   ]
   }
  },
  "case_kindness": {
