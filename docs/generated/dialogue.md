@@ -1025,7 +1025,7 @@ flowchart TD
   cav_sacks_START(("start"))
   cav_sacks_START --> cav_sacks_plain
   cav_sacks_START -->|"{quest_done: case_dead_letters}"| cav_sacks_after
-  cav_sacks_plain["plain<br/>Grey mail sacks, stencilled «GREYFORD: RETURNED…"]
+  cav_sacks_plain["plain<br/>Canvas mail sacks, stencilled «GREYFORD: RETURN…"]
   cav_sacks_after["after<br/>The sacks of returned mail. One of them sits a …"]
 ```
 
