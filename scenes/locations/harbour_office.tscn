@@ -153,6 +153,21 @@ area_size = Vector2(22, 16)
 prompt_key = "PROMPT_READ"
 lines = PackedStringArray("OFFICE_REGISTER")
 
+[node name="ManifestStand" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(124, 107)
+texture_path = "res://assets/original/port-manifest.png"
+placeholder_size = Vector2i(24, 24)
+placeholder_color = Color(0.533,0.404,0.278, 1)
+collision_size = Vector2(18, 8)
+collision_offset = Vector2(0, -4)
+casts_shadow = true
+
+[node name="ManifestUse" parent="Entities" instance=ExtResource("18_screen")]
+position = Vector2(124, 110)
+interaction_id = &"use_port_manifest"
+screen = "port_shift"
+prompt_key = "PROMPT_PORT_MANIFEST"
+
 [node name="Entrance" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(96, 138)
 script = ExtResource("4_spawn")

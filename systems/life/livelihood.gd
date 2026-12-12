@@ -14,6 +14,14 @@ const JOBS_PER_DAY := 3
 const MAX_ACTIVE_JOBS := 2
 const RENT := 15
 const RENT_EVERY_DAYS := 7
+const PORT_OPEN := 8 * 60
+const PORT_CLOSE := 17 * 60
+const PORT_SHIFT_MINUTES := 50
+const PORT_BASE_PAY := 12
+const PORT_BONUS := 4
+const PORT_RECEIPT := &"harbour.shift_receipt"
+const PORT_MARKS := ["A-17", "B-24", "C-36", "D-42", "E-58", "F-63"]
+const PORT_DESTINATIONS := ["CITY_CAVENMOUTH", "CITY_ASHBRIDGE", "LOC_NORTH_QUAY"]
 
 var job_defs: Dictionary = {}
 var upgrade_defs: Dictionary = {}
@@ -165,6 +173,56 @@ func complete(id: StringName) -> void:
 	add_repair_xp(int(d.get("xp", 1)))
 	EventHub.toast_requested.emit(tr("TOAST_JOB_DONE") % tr(d.get("name", "")))
 	changed.emit()
+
+
+# --- Harbour freight -------------------------------------------------------------
+
+func port_receipt() -> Dictionary:
+	var receipt: Variant = GameState.get_flag(PORT_RECEIPT, {})
+	if receipt is Dictionary and int(receipt.get("day", -1)) == WorldClock.day:
+		return receipt
+	return {}
+
+
+func can_work_port() -> bool:
+	return GameState.current_scene_id == &"harbour_office" and not SceneFlow.is_transitioning \
+		and WorldClock.minute_of_day >= PORT_OPEN and WorldClock.minute_of_day < PORT_CLOSE \
+		and port_receipt().is_empty()
+
+
+## Stable manifest for each day, not rerolled by reopening or reloading.
+## The crate tags are deliberately shown in a different order than the list.
+func port_docket(day: int) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(day * 28499 + 71)
+	var pool := PORT_MARKS.duplicate()
+	var manifest: Array[Dictionary] = []
+	for destination: String in PORT_DESTINATIONS:
+		manifest.append({"mark": pool.pop_at(rng.randi_range(0, pool.size() - 1)), "route": destination})
+	var fault := rng.randi_range(0, manifest.size() - 1)
+	var tags: Array[Dictionary] = []
+	for i in manifest.size():
+		var j := (i + 1 + day % 2) % manifest.size()
+		var route: String = manifest[j]["route"] if j != fault else manifest[(j + 1) % manifest.size()]["route"]
+		tags.append({"mark": manifest[j]["mark"], "route": route})
+	return {"manifest": manifest, "tags": tags, "fault_mark": manifest[fault]["mark"]}
+
+
+func finish_port_shift(mark: String, expected_day: int) -> Dictionary:
+	if expected_day != WorldClock.day or not can_work_port():
+		return {}
+	var docket := port_docket(expected_day)
+	if not (docket["tags"] as Array).any(func(tag: Dictionary) -> bool: return tag["mark"] == mark):
+		return {}
+	var correct: bool = mark == docket["fault_mark"]
+	var pay := PORT_BASE_PAY + (PORT_BONUS if correct else 0)
+	var receipt := {"day": expected_day, "pay": pay, "correct": correct, "fault_mark": docket["fault_mark"]}
+	# Mark before paying or moving the world clock; signals can refresh the screen.
+	GameState.set_flag(PORT_RECEIPT, receipt)
+	Inventory.add_money(pay)
+	WorldClock.advance_minutes(PORT_SHIFT_MINUTES)
+	changed.emit()
+	return receipt
 
 
 # --- Home -------------------------------------------------------------------------

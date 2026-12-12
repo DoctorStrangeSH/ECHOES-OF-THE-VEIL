@@ -79,6 +79,13 @@ jobs:
           grep -Eq '^PLANE PASSENGER: [0-9]+ checks, 0 failed$' passenger-flight.log
           ! grep -E "SCRIPT ERROR|PLANE FAIL" passenger-flight.log
 
+      - name: Port wages, fishing gear, and the first passenger ticket
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/port_payday_test.tscn 2>&1 | tee port-payday.log
+          grep -Eq '^PORT PAYDAY: [0-9]+ checks, 0 failed$' port-payday.log
+          ! grep -E "SCRIPT ERROR|PORT FAIL" port-payday.log
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail
