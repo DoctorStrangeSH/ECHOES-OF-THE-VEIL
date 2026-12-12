@@ -365,6 +365,18 @@ flowchart LR
   case_inc_patrol_START(("start")) --> case_inc_patrol_clear
 ```
 
+## case_last_broadcast — The Bread Boat
+
+```mermaid
+flowchart LR
+  case_last_broadcast_listen["listen<br/>Lou points across the street. “Martha’s…"]
+  case_last_broadcast_dial["dial<br/>The set in the Mooring only answers at …"]
+  case_last_broadcast_listen --> case_last_broadcast_dial
+  case_last_broadcast_out_private(["outcome: private<br/>The speaker is silent. In the…"])
+  case_last_broadcast_out_public(["outcome: public<br/>The café sings along. Where t…"])
+  case_last_broadcast_START(("start")) --> case_last_broadcast_listen
+```
+
 ## case_lighthouse — The Light That Counts
 
 ```mermaid

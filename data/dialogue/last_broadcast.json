@@ -1,0 +1,182 @@
+{
+ "last_broadcast": {
+  "entries": [
+   {
+    "if": {
+     "quest_outcome": [
+      "case_last_broadcast",
+      "private"
+     ]
+    },
+    "node": "quiet"
+   },
+   {
+    "if": {
+     "quest_outcome": [
+      "case_last_broadcast",
+      "public"
+     ]
+    },
+    "node": "music"
+   },
+   {
+    "if": {
+     "all": [
+      {
+       "quest_stage": [
+        "case_last_broadcast",
+        "dial"
+       ]
+      },
+      {
+       "period": "evening"
+      }
+     ]
+    },
+    "node": "tune"
+   },
+   {
+    "if": {
+     "quest_stage": [
+      "case_last_broadcast",
+      "dial"
+     ]
+    },
+    "node": "early"
+   },
+   {
+    "if": {
+     "quest_stage": [
+      "case_last_broadcast",
+      "listen"
+     ]
+    },
+    "node": "listen"
+   }
+  ],
+  "start": "intro",
+  "nodes": {
+   "intro": {
+    "text": "FLAVOR_CAFE_RADIO",
+    "next": "signal"
+   },
+   "signal": {
+    "text": "BOAT_SIGNAL",
+    "next": null,
+    "choices": [
+     {
+      "text": "BOAT_ACCEPT",
+      "next": "listen",
+      "effects": [
+       {
+        "quest_start": "case_last_broadcast"
+       }
+      ]
+     },
+     {
+      "text": "BOAT_STOP",
+      "next": null
+     }
+    ]
+   },
+   "listen": {
+    "text": "BOAT_LISTEN",
+    "next": null
+   },
+   "early": {
+    "text": "BOAT_EARLY",
+    "next": null
+   },
+   "tune": {
+    "text": "BOAT_TUNE",
+    "next": null,
+    "choices": [
+     {
+      "text": "BOAT_SHORT",
+      "next": "wrong"
+     },
+     {
+      "text": "BOAT_LONG",
+      "next": "voice"
+     },
+     {
+      "text": "BOAT_DOUBLE",
+      "next": "wrong"
+     },
+     {
+      "text": "BOAT_STOP",
+      "next": null
+     }
+    ]
+   },
+   "wrong": {
+    "text": "BOAT_WRONG",
+    "next": "tune"
+   },
+   "voice": {
+    "text": "BOAT_VOICE",
+    "next": "decide"
+   },
+   "decide": {
+    "text": "BOAT_DECIDE",
+    "next": null,
+    "choices": [
+     {
+      "text": "BOAT_SHARE",
+      "next": "music",
+      "effects": [
+       {
+        "quest_complete": [
+         "case_last_broadcast",
+         "public"
+        ]
+       },
+       {
+        "relationship": [
+         "martha_pell",
+         1
+        ]
+       },
+       {
+        "relationship": [
+         "lou_ferrante",
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "text": "BOAT_KEEP",
+      "next": "quiet",
+      "effects": [
+       {
+        "quest_complete": [
+         "case_last_broadcast",
+         "private"
+        ]
+       },
+       {
+        "relationship": [
+         "nell_goodwin",
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "text": "BOAT_STOP",
+      "next": null
+     }
+    ]
+   },
+   "music": {
+    "text": "BOAT_MUSIC",
+    "next": null
+   },
+   "quiet": {
+    "text": "BOAT_QUIET",
+    "next": null
+   }
+  }
+ }
+}

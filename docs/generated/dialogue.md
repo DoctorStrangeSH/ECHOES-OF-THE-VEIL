@@ -1244,8 +1244,12 @@ flowchart TD
   nell_hub -->|"What bites round here?"| nell_fish
   nell_hub -->|"You look like you haven't sle… ⟨{not_quest_started: case_salt_tunnels}⟩"| nell_k1
   nell_hub -->|"About the knocking under the … ⟨{quest_active: case_salt_tunnels}⟩"| nell_k_again
-  nell_hub_end_4(["end"])
-  nell_hub -->|"'I'll be off.'"| nell_hub_end_4
+  nell_hub -->|"How did the bread boat answer? ⟨{quest_stage: [case_last_broadcast, lis…⟩"| nell_air_lead
+  nell_hub -->|"What came after the bell? ⟨{quest_stage: [case_last_broadcast, dia…⟩"| nell_air_recall
+  nell_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| nell_air_public
+  nell_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| nell_air_private
+  nell_hub_end_8(["end"])
+  nell_hub -->|"'I'll be off.'"| nell_hub_end_8
   nell_fish["fish<br/>Nell Goodwin: 'Mackerel by day, cod when it feels like it, co…"]
   nell_fish --> nell_hub
   nell_k1["k1<br/>Nell Goodwin: 'Haven't. Three nights now. Three knocks under …"]
@@ -1262,6 +1266,14 @@ flowchart TD
   nell_salt_done --> nell_salt_done2
   nell_salt_done2["salt_done2<br/>Under the mackerel, folded small, are forty pou…"]
   nell_salt_done2 --> nell_hub
+  nell_air_lead["air_lead<br/>Nell Goodwin: “Dad answered with two quick taps of a spoon. I…"]
+  nell_air_lead --> nell_hub
+  nell_air_recall["air_recall<br/>Nell Goodwin: “Dad answered with two quick taps of a spoon. I…"]
+  nell_air_recall --> nell_hub
+  nell_air_public["air_public<br/>Nell Goodwin: “Everyone on the quay calls me ‘sweetheart’ now…"]
+  nell_air_public --> nell_hub
+  nell_air_private["air_private<br/>Nell Goodwin: “Thank you. I thought I’d forgotten his laugh. …"]
+  nell_air_private --> nell_hub
 ```
 
 ### agatha
@@ -1290,6 +1302,46 @@ flowchart TD
   agatha_fix --> agatha_hub
   agatha_running["running<br/>Agatha Moss: 'Running, thanks to you. Tickets at the board b…"]
   agatha_running --> agatha_hub
+```
+
+## last_broadcast.json
+
+### last_broadcast
+
+```mermaid
+flowchart TD
+  last_broadcast_START(("start"))
+  last_broadcast_START --> last_broadcast_intro
+  last_broadcast_START -->|"{quest_outcome: [case_last_broadcast, p…"| last_broadcast_quiet
+  last_broadcast_START -->|"{quest_outcome: [case_last_broadcast, p…"| last_broadcast_music
+  last_broadcast_START -->|"{all: [{quest_stage: [case_last_broadca…"| last_broadcast_tune
+  last_broadcast_START -->|"{quest_stage: [case_last_broadcast, dia…"| last_broadcast_early
+  last_broadcast_START -->|"{quest_stage: [case_last_broadcast, lis…"| last_broadcast_listen
+  last_broadcast_intro["intro<br/>The radio is old enough to have opinions about …"]
+  last_broadcast_intro --> last_broadcast_signal
+  last_broadcast_signal["signal<br/>The needle twitches. “November, sixty-two. Brea…"]
+  last_broadcast_signal -->|"Ask Lou who remembers the boa…"| last_broadcast_listen
+  last_broadcast_signal_end_1(["end"])
+  last_broadcast_signal -->|"Let go of the dial."| last_broadcast_signal_end_1
+  last_broadcast_listen["listen<br/>Lou points across the street. “Martha’s mum pac…"]
+  last_broadcast_early["early<br/>The set in the Mooring only answers at dusk. Th…"]
+  last_broadcast_tune["tune<br/>There are three scratches on the dial. How did …"]
+  last_broadcast_tune -->|"Two short, one long."| last_broadcast_wrong
+  last_broadcast_tune -->|"One long, two short."| last_broadcast_voice
+  last_broadcast_tune -->|"Two long, two short."| last_broadcast_wrong
+  last_broadcast_tune_end_3(["end"])
+  last_broadcast_tune -->|"Let go of the dial."| last_broadcast_tune_end_3
+  last_broadcast_wrong["wrong<br/>A teaspoon rattles in an empty cup. The needle …"]
+  last_broadcast_wrong --> last_broadcast_tune
+  last_broadcast_voice["voice<br/>“All twelve home. Nell, sweetheart, the end pie…"]
+  last_broadcast_voice --> last_broadcast_decide
+  last_broadcast_decide["decide<br/>Lou whispers, “Half the room lost someone that …"]
+  last_broadcast_decide -->|"Play it for the room."| last_broadcast_music
+  last_broadcast_decide -->|"Save the tape for Nell."| last_broadcast_quiet
+  last_broadcast_decide_end_2(["end"])
+  last_broadcast_decide -->|"Let go of the dial."| last_broadcast_decide_end_2
+  last_broadcast_music["music<br/>The café sings along. Where the tape skips, the…"]
+  last_broadcast_quiet["quiet<br/>The speaker is silent. In the box marked “Nell”…"]
 ```
 
 ## lighthouse.json
@@ -1446,8 +1498,12 @@ flowchart TD
   martha_hub -->|"'What's new?' ⟨{not_flag: martha.talk2, flag: martha.t…⟩"| martha_talk2
   martha_hub -->|"'What's new?' ⟨{not_flag: martha.talk3, flag: martha.t…⟩"| martha_talk3
   martha_hub -->|"What's this farm for sale? ⟨{not_quest_started: case_brook_farm}⟩"| martha_farm1
-  martha_hub_end_5(["end"])
-  martha_hub -->|"'I'll be off.'"| martha_hub_end_5
+  martha_hub -->|"How did the bakery call the b… ⟨{quest_stage: [case_last_broadcast, lis…⟩"| martha_air_lead
+  martha_hub -->|"The bakery signal again? ⟨{quest_stage: [case_last_broadcast, dia…⟩"| martha_air_recall
+  martha_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| martha_air_public
+  martha_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| martha_air_private
+  martha_hub_end_9(["end"])
+  martha_hub -->|"'I'll be off.'"| martha_hub_end_9
   martha_talk1["talk1<br/>Martha Pell: 'Every eleventh of November I leave a loaf on t…"]
   martha_talk1 --> martha_hub
   martha_talk2["talk2<br/>Martha Pell: 'My mother kept the shop in sixty-two. Men with…"]
@@ -1458,6 +1514,14 @@ flowchart TD
   martha_farm1 --> martha_farm2
   martha_farm2["farm2<br/>Martha Pell: 'Margaret died last autumn. Since then Hugh har…"]
   martha_farm2 --> martha_hub
+  martha_air_lead["air_lead<br/>Martha Pell: “Mum held the bell down until the dough sank un…"]
+  martha_air_lead --> martha_hub
+  martha_air_recall["air_recall<br/>Martha Pell: “Mum held the bell down until the dough sank un…"]
+  martha_air_recall --> martha_hub
+  martha_air_public["air_public<br/>Martha Pell: “Someone sang Mum’s part. For a second I though…"]
+  martha_air_public --> martha_hub
+  martha_air_private["air_private<br/>Martha Pell: “Tell Nell I’ll keep the end piece warm.”"]
+  martha_air_private --> martha_hub
 ```
 
 ### lou
@@ -1477,14 +1541,23 @@ flowchart TD
   lou_hub -->|"'What's new?' ⟨{not_flag: lou.talk1}⟩"| lou_talk1
   lou_hub -->|"'What's new?' ⟨{not_flag: lou.talk2, flag: lou.talk1}⟩"| lou_talk2
   lou_hub -->|"'What's new?' ⟨{not_flag: lou.talk3, flag: lou.talk2}⟩"| lou_talk3
-  lou_hub_end_4(["end"])
-  lou_hub -->|"'I'll be off.'"| lou_hub_end_4
+  lou_hub -->|"Why is the dial tied down? ⟨{not_quest_started: case_last_broadcast}⟩"| lou_air_offer
+  lou_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| lou_air_public
+  lou_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| lou_air_private
+  lou_hub_end_7(["end"])
+  lou_hub -->|"'I'll be off.'"| lou_hub_end_7
   lou_talk1["talk1<br/>Lou Ferrante: 'At closing time that radio plays songs from 19…"]
   lou_talk1 --> lou_hub
   lou_talk2["talk2<br/>Lou Ferrante: 'A regular of mine orders two cocoas every Thur…"]
   lou_talk2 --> lou_hub
   lou_talk3["talk3<br/>Lou Ferrante: 'Dev, the keeper in the gardens? My nephew. If …"]
   lou_talk3 --> lou_hub
+  lou_air_offer["air_offer<br/>Lou Ferrante: “Last time I turned it, somebody asked if the b…"]
+  lou_air_offer --> lou_hub
+  lou_air_public["air_public<br/>Lou Ferrante: “We do the last verse ourselves now. There’s al…"]
+  lou_air_public --> lou_hub
+  lou_air_private["air_private<br/>Lou Ferrante: “I put headphones by the counter. She can liste…"]
+  lou_air_private --> lou_hub
 ```
 
 ### sol
