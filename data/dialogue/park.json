@@ -3,7 +3,21 @@
   "entries": [
    {
     "if": {
-     "not_flag": "met.kid_hoops"
+     "scene": "cafe",
+     "weather": "rain"
+    },
+    "node": "rain"
+   },
+   {
+    "if": {
+     "scene": "cafe"
+    },
+    "node": "cafe"
+   },
+   {
+    "if": {
+     "not_flag": "met.kid_hoops",
+     "scene": "greyford_park"
     },
     "node": "intro1"
    }
@@ -30,19 +44,156 @@
     "text": "KID_HOOPS_R",
     "choices": [
      {
-      "text": "SPORT_CHOICE_PLAY",
+      "text": "PARK_KIT_CHALLENGE",
+      "next": null,
+      "if": {
+       "scene": "greyford_park",
+       "not": {
+        "weather": "rain"
+       },
+       "period": [
+        "morning",
+        "afternoon"
+       ]
+      },
       "effects": [
        {
-        "open_screen": "sport:basketball"
+        "open_screen": "sport:hoops_challenge"
        }
-      ],
-      "next": null
+      ]
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "win",
+      "if": {
+       "flag_equals": [
+        "park.kit.result",
+        "win"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "draw",
+      "if": {
+       "flag_equals": [
+        "park.kit.result",
+        "draw"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "loss",
+      "if": {
+       "flag_equals": [
+        "park.kit.result",
+        "loss"
+       ]
+      }
      },
      {
       "text": "SPORT_CHOICE_LATER",
       "next": null
      }
     ]
+   },
+   "rain": {
+    "speaker": "NPC_KID_HOOPS",
+    "text": "PARK_KIT_RAIN",
+    "next": null,
+    "choices": [
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "win",
+      "if": {
+       "flag_equals": [
+        "park.kit.result",
+        "win"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "draw",
+      "if": {
+       "flag_equals": [
+        "park.kit.result",
+        "draw"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "loss",
+      "if": {
+       "flag_equals": [
+        "park.kit.result",
+        "loss"
+       ]
+      }
+     },
+     {
+      "text": "SPORT_CHOICE_LATER",
+      "next": null
+     }
+    ]
+   },
+   "cafe": {
+    "speaker": "NPC_KID_HOOPS",
+    "text": "PARK_KIT_CAFE",
+    "next": null,
+    "choices": [
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "win",
+      "if": {
+       "flag_equals": [
+        "park.kit.result",
+        "win"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "draw",
+      "if": {
+       "flag_equals": [
+        "park.kit.result",
+        "draw"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "loss",
+      "if": {
+       "flag_equals": [
+        "park.kit.result",
+        "loss"
+       ]
+      }
+     },
+     {
+      "text": "SPORT_CHOICE_LATER",
+      "next": null
+     }
+    ]
+   },
+   "win": {
+    "speaker": "NPC_KID_HOOPS",
+    "text": "PARK_KIT_AFTER_WIN",
+    "next": null
+   },
+   "draw": {
+    "speaker": "NPC_KID_HOOPS",
+    "text": "PARK_KIT_AFTER_DRAW",
+    "next": null
+   },
+   "loss": {
+    "speaker": "NPC_KID_HOOPS",
+    "text": "PARK_KIT_AFTER_LOSS",
+    "next": null
    }
   }
  },
@@ -50,7 +201,21 @@
   "entries": [
    {
     "if": {
-     "not_flag": "met.park_keeper"
+     "scene": "cafe",
+     "weather": "rain"
+    },
+    "node": "rain"
+   },
+   {
+    "if": {
+     "scene": "cafe"
+    },
+    "node": "cafe"
+   },
+   {
+    "if": {
+     "not_flag": "met.park_keeper",
+     "scene": "greyford_park"
     },
     "node": "intro1"
    }
@@ -78,34 +243,189 @@
     "choices": [
      {
       "text": "MATCH_CHOICE",
+      "next": null,
       "if": {
-       "period": [
-        "morning",
-        "afternoon",
-        "evening"
-       ]
+       "scene": "greyford_park",
+       "not": {
+        "weather": "rain"
+       },
+       "period": "afternoon"
       },
       "effects": [
        {
         "open_screen": "match:football"
        }
-      ],
-      "next": null
+      ]
      },
      {
       "text": "SPORT_CHOICE_PENALTIES",
+      "next": null,
+      "if": {
+       "scene": "greyford_park",
+       "not": {
+        "weather": "rain"
+       },
+       "period": "afternoon"
+      },
       "effects": [
        {
         "open_screen": "sport:football"
        }
-      ],
-      "next": null
+      ]
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "win",
+      "if": {
+       "flag_equals": [
+        "park.dev.result",
+        "win"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "draw",
+      "if": {
+       "flag_equals": [
+        "park.dev.result",
+        "draw"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "loss",
+      "if": {
+       "flag_equals": [
+        "park.dev.result",
+        "loss"
+       ]
+      }
      },
      {
       "text": "SPORT_CHOICE_LATER",
       "next": null
      }
     ]
+   },
+   "rain": {
+    "speaker": "NPC_PARK_KEEPER",
+    "text": "PARK_DEV_RAIN",
+    "next": null,
+    "choices": [
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "win",
+      "if": {
+       "flag_equals": [
+        "park.dev.result",
+        "win"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "draw",
+      "if": {
+       "flag_equals": [
+        "park.dev.result",
+        "draw"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "loss",
+      "if": {
+       "flag_equals": [
+        "park.dev.result",
+        "loss"
+       ]
+      }
+     },
+     {
+      "text": "SPORT_CHOICE_LATER",
+      "next": null
+     }
+    ]
+   },
+   "cafe": {
+    "speaker": "NPC_PARK_KEEPER",
+    "text": "PARK_DEV_CAFE",
+    "next": null,
+    "choices": [
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "win",
+      "if": {
+       "flag_equals": [
+        "park.dev.result",
+        "win"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "draw",
+      "if": {
+       "flag_equals": [
+        "park.dev.result",
+        "draw"
+       ]
+      }
+     },
+     {
+      "text": "PARK_TALK_LAST_GAME",
+      "next": "loss",
+      "if": {
+       "flag_equals": [
+        "park.dev.result",
+        "loss"
+       ]
+      }
+     },
+     {
+      "text": "SPORT_CHOICE_LATER",
+      "next": null
+     }
+    ]
+   },
+   "win": {
+    "speaker": "NPC_PARK_KEEPER",
+    "text": "PARK_DEV_AFTER_WIN",
+    "next": null
+   },
+   "draw": {
+    "speaker": "NPC_PARK_KEEPER",
+    "text": "PARK_DEV_AFTER_DRAW",
+    "next": null
+   },
+   "loss": {
+    "speaker": "NPC_PARK_KEEPER",
+    "text": "PARK_DEV_AFTER_LOSS",
+    "next": null
+   }
+  }
+ },
+ "park_notice": {
+  "start": "clear",
+  "entries": [
+   {
+    "if": {
+     "weather": "rain"
+    },
+    "node": "rain"
+   }
+  ],
+  "nodes": {
+   "clear": {
+    "text": "PARK_BOARD_CLEAR",
+    "next": null
+   },
+   "rain": {
+    "text": "PARK_BOARD_RAIN",
+    "next": null
    }
   }
  }

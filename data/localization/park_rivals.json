@@ -1,0 +1,86 @@
+{
+ "PARK_GAME_LATER": {
+  "en": "Not now. The games run in dry daylight; check the board by the gardens gate.",
+  "ru": "Сейчас не играют. Матчи идут в сухую погоду до вечера. Расписание у входа в сквер."
+ },
+ "PARK_MATCH_LEFT": {
+  "en": "You left the game. No result was recorded.",
+  "ru": "Вы вышли из игры. Результат не засчитан."
+ },
+ "PARK_KIT_CHALLENGE": {
+  "en": "“Five shots each?”",
+  "ru": "«По пять бросков каждому?»"
+ },
+ "PARK_KIT_SCORE": {
+  "en": "Kit: %d",
+  "ru": "Кит: %d"
+ },
+ "PARK_HOOPS_WIN": {
+  "en": "You %d · Kit %d. Kit asks for a rematch.",
+  "ru": "Вы %d · Кит %d. Кит просит реванш."
+ },
+ "PARK_HOOPS_DRAW": {
+  "en": "You %d · Kit %d. Even.",
+  "ru": "Вы %d · Кит %d. Ничья."
+ },
+ "PARK_HOOPS_LOSS": {
+  "en": "You %d · Kit %d. Kit takes this one.",
+  "ru": "Вы %d · Кит %d. Победа Кита."
+ },
+ "PARK_TALK_LAST_GAME": {
+  "en": "Talk about our last game.",
+  "ru": "Поговорить о прошлой игре."
+ },
+ "PARK_KIT_RAIN": {
+  "en": "“I tried one shot before noon. The ball didn’t bounce. Neither, apparently, did I.”",
+  "ru": "«До обеда попробовал бросить разок. Мяч в луже не отскочил. Я, кстати, тоже»."
+ },
+ "PARK_KIT_CAFE": {
+  "en": "Kit has drawn a hoop on the corner of a napkin. The ball is a coffee stain.",
+  "ru": "Кит нарисовал на углу салфетки кольцо. Вместо мяча — пятно от кофе."
+ },
+ "PARK_KIT_AFTER_WIN": {
+  "en": "“Fine. That last one was good. Next time I’m taking the dry end of the court.”",
+  "ru": "«Ладно. Последний бросок был хорош. В следующий раз я занимаю сухую половину»."
+ },
+ "PARK_KIT_AFTER_DRAW": {
+  "en": "“A draw means I can say I never lost. Please don’t ask how many times I won.”",
+  "ru": "«Ничья значит, что я ни разу не проиграл. Только не спрашивай, сколько раз выиграл»."
+ },
+ "PARK_KIT_AFTER_LOSS": {
+  "en": "“You got closer each time. Five more on the next dry day?”",
+  "ru": "«С каждым броском было ближе. В следующий сухой день ещё по пять?»"
+ },
+ "PARK_DEV_RAIN": {
+  "en": "Dev hangs his wet keeper’s gloves over the back of a chair. “The pitch can wait. Lou’s put the kettle on.”",
+  "ru": "Дев вешает мокрые вратарские перчатки на спинку стула. «Поле подождёт. Лу уже поставил чайник»."
+ },
+ "PARK_DEV_CAFE": {
+  "en": "“I’m keeping goal for a mug of cocoa now. If I spill it, Lou won’t let me forget.”",
+  "ru": "«Сегодня я вратарь у кружки какао. Пролью — Лу мне ещё долго припоминать будет»."
+ },
+ "PARK_DEV_AFTER_WIN": {
+  "en": "“You got through us fair and square. You’re not getting that much room next time.”",
+  "ru": "«Честно прошли нашу защиту. В следующий раз столько места не дам»."
+ },
+ "PARK_DEV_AFTER_DRAW": {
+  "en": "“That was some save at the end. Doesn’t matter whose. It deserved a round of cocoa.”",
+  "ru": "«Вот это был сейв под конец. Неважно чей. За такое стоит взять по кружке какао»."
+ },
+ "PARK_DEV_AFTER_LOSS": {
+  "en": "“We won the scoreline. You won the last five minutes. I’d play that again.”",
+  "ru": "«Мы выиграли по счёту. Вы выиграли последние пять минут. Я бы сыграл ещё»."
+ },
+ "PARK_BOARD_PROMPT": {
+  "en": "Read the match board",
+  "ru": "Прочитать расписание игр"
+ },
+ "PARK_BOARD_CLEAR": {
+  "en": "QUAY GARDENS. Five shots with Kit before six; football with Dev after noon. After six, look for both at the Mooring.",
+  "ru": "ПРИЧАЛЬНЫЙ СКВЕР. Пять бросков с Китом до шести. Футбол с Девом после полудня. После шести оба в «Причале»."
+ },
+ "PARK_BOARD_RAIN": {
+  "en": "COURTS CLOSED. Meet Kit and Dev at the Mooring after noon. No fixtures lost: we play on the next dry day.",
+  "ru": "ПЛОЩАДКИ ЗАКРЫТЫ. Кит и Дев после полудня в «Причале». Матчи не отменены: играем в следующий сухой день."
+ }
+}

@@ -42,17 +42,17 @@ ggggggggggggggggsssggggggggggggggggggggggggg
 ggggggggggggggggsssggggggggggggggggggggggggg
 ggggggggggggggggsssggggggggggggggggggggggggg
 ggggggggggggggggsssggggggggggggggggggggggggg
-sssssssssssssssssssssssssssssssggggggggggggg
-sssssssssssssssssssssssssssssssggggggggggggg
-sssssssssssssssssssssssssssssssggggggggggggg
-gggggggggggggbbbbbbbbbgggggggggggggggggggggg
-gggggggggggggbbbbbbbbbgggggggggggggggggggggg
-gggggggggggggbbbbbbbbbgggggggggggggggggggggg
-gggggggggggggbbbbbbbbbgggggggggggggggggggggg
-gggggggggggggbbbbbbbbbgggggggggggggggggggggg
-gggggggggggggbbbbbbbbbgggggggggggggggggggggg
-gggggggggggggbbbbbbbbbgggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggg
+sssssssssssssssssssssssssssssssssssssssssssg
+sssssssssssssssssssssssssssssssssssssssssssg
+sssssssssssssssssssssssssssssssssssssssssggg
+ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
+ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
+ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
+ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
+ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
+ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
+ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
+ggggggggssgggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggg
@@ -390,11 +390,19 @@ interaction_id = &"use_basketball"
 screen = "sport:basketball"
 prompt_key = "PROMPT_PLAY"
 
+[node name="Condition" type="Node" parent="Entities/BasketballUse"]
+script = ExtResource("10_cond")
+show_if = {"not": {"weather": "rain"}, "period": ["morning", "afternoon", "evening"]}
+
 [node name="SoccerUse" parent="Entities" instance=ExtResource("18_screen")]
 position = Vector2(600, 476)
 interaction_id = &"use_football"
 screen = "sport:football"
 prompt_key = "PROMPT_PLAY"
+
+[node name="Condition" type="Node" parent="Entities/SoccerUse"]
+script = ExtResource("10_cond")
+show_if = {"not": {"weather": "rain"}, "period": "afternoon"}
 
 [node name="CoffeeLook" type="Area2D" parent="Entities"]
 position = Vector2(376, 212)
@@ -462,3 +470,38 @@ position = Vector2(312, 146)
 script = ExtResource("4_spawn")
 spawn_id = &"bus_stop"
 facing = Vector2(0, 1)
+
+[node name="MatchBoard" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(318, 69)
+texture_path = "res://assets/original/park-match-board.png"
+placeholder_size = Vector2i(30, 31)
+placeholder_color = Color(0.588,0.471,0.329, 1)
+collision_size = Vector2(23, 8)
+collision_offset = Vector2(0, -6)
+casts_shadow = true
+
+[node name="MatchBoardLook" type="Area2D" parent="Entities"]
+position = Vector2(318, 76)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_park_notice"
+area_size = Vector2(30, 16)
+prompt_key = "PARK_BOARD_PROMPT"
+dialogue_id = &"park_notice"
+
+[node name="TouchlineWest" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(549, 232)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
+placeholder_size = Vector2i(48, 32)
+placeholder_color = Color(0.416,0.541,0.353, 1)
+collision_size = Vector2(44, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="TouchlineEast" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(654, 232)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
+placeholder_size = Vector2i(48, 32)
+placeholder_color = Color(0.416,0.541,0.353, 1)
+collision_size = Vector2(44, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true

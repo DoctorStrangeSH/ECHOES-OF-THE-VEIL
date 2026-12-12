@@ -119,12 +119,16 @@ func _kickoff() -> void:
 	for b in bots:
 		b["pos"] = _home_pos(b["home"])
 	if player != null:
-		player.global_position = CENTER + Vector2(0, 30)
+		player.global_position = _world.to_global(CENTER + Vector2(0, 30))
+		player.velocity = Vector2.ZERO
 	_pause = KICKOFF_PAUSE
 
 
 func _physics_process(delta: float) -> void:
 	if not running:
+		return
+	if not is_instance_valid(player) or not ParkSports.outdoor_open() or not FIELD.grow(40.0).has_point(_world.to_local(player.global_position)):
+		cancel()
 		return
 	if _pause > 0.0:
 		_pause -= delta
@@ -143,7 +147,7 @@ func _physics_process(delta: float) -> void:
 func _update_player_touch(_delta: float) -> void:
 	if player == null:
 		return
-	var feet := player.global_position
+	var feet := _world.to_local(player.global_position)
 	var d := ball_pos.distance_to(feet)
 	if d < 9.0 and player.velocity.length() > 10.0:
 		ball_vel = player.velocity.normalized() * maxf(DRIBBLE, player.velocity.length() * 1.05)
@@ -290,9 +294,20 @@ func finish() -> void:
 		line = tr("MATCH_DRAW") % [our, their]
 	else:
 		line = tr("MATCH_LOST") % [our, their]
+	var result := "win" if our > their else ("draw" if our == their else "loss")
+	ParkSports.record(&"park_keeper", result)
 	Progression.add_xp(15 if our > their else (6 if our == their else 3))
 	EventHub.toast_requested.emit(line)
 	ended.emit(our, their)
+	_cleanup()
+	queue_free()
+
+
+func cancel() -> void:
+	if not running:
+		return
+	running = false
+	EventHub.toast_requested.emit(tr("PARK_MATCH_LEFT"))
 	_cleanup()
 	queue_free()
 
