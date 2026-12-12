@@ -30,7 +30,11 @@ func exercise() -> void:
 	if not has_data:
 		quit(1)
 		return
-	check(data_files.location_scenes().size() == 55 and ResourceLoader.exists("res://scenes/locations/municipal_archive.tscn") and ResourceLoader.exists("res://assets/title/greyford.webp"), "55 locations and original title artwork are in the package")
+	var locations: Dictionary = data_files.location_scenes()
+	check(locations.size() >= 58 and ResourceLoader.exists("res://scenes/locations/municipal_archive.tscn") and ResourceLoader.exists("res://assets/title/greyford.webp"), "the world roster and original title artwork are in the package")
+	for id: StringName in [&"millwood_caravan", &"millwood_lookout", &"millwood_tackle"]:
+		var scene_path: String = locations.get(id, "")
+		check(not scene_path.is_empty() and ResourceLoader.exists(scene_path) and FileAccess.file_exists("res://data/regions/%s.json" % id), "%s scene and region data are in the package" % id)
 	check(not ResourceLoader.exists("res://tests/archive_routes_test.tscn"), "development tests do not ship")
 	if "require-art" in OS.get_cmdline_user_args():
 		var art := load("res://systems/content/asset_library.gd")
