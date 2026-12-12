@@ -4,7 +4,7 @@
 Always (CI, no art needed):
   * the public repository tracks no image/audio/archive files from the LimeZu
     packs (their license forbids redistribution) — only assets/audio/sfx/*.wav,
-    which tools/generate_sfx.py synthesises, and the assets/limezu submodule link;
+    generated audio, the pinned Greyford title painting and the assets/limezu link;
 Only when the private art submodule is present (assets/limezu):
   * every texture a scene, palette or data file references exists;
   * a prop's placeholder size matches the real texture (so the game looks the
@@ -13,7 +13,7 @@ Only when the private art submodule is present (assets/limezu):
 
 Usage: python3 tools/validate_assets.py
 """
-import glob, json, os, re, subprocess, sys
+import hashlib, glob, json, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 os.chdir(ROOT)
@@ -31,6 +31,12 @@ except Exception:  # noqa: BLE001 - not a git checkout (e.g. exported folder)
 for f in tracked:
     if f.startswith(ART + '/'):
         errors.append(f'{f}: art pack files must live only in the private submodule')
+    elif f == 'assets/title/greyford.webp':
+        # Original Greyford illustration, generated for this project, not pack art.
+        # Pin the exact bytes; no other bitmap or replacement is permitted.
+        with open(f, 'rb') as art_file:
+            if hashlib.sha256(art_file.read()).hexdigest() != 'b493936ee9d1dc8bdc85d9168a14be0014c37388eb457b2bed47a0aeabb82481':
+                errors.append(f'{f}: unexpected title artwork; verify rights before updating the hash')
     elif ORIGINAL.match(f):
         pass  # our own generated music (tools/music/compose.py)
     elif BINARY.search(f):
