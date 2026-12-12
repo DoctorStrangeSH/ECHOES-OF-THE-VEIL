@@ -383,7 +383,7 @@ flowchart LR
 flowchart LR
   case_lighthouse_ask["ask<br/>Ask Hester Ashby what the lighthouse is…"]
   case_lighthouse_watch["watch<br/>Watch the lamp from the end of the sea …"]
-  case_lighthouse_registry["registry<br/>Find out what answers to seven. The har…"]
+  case_lighthouse_registry["registry<br/>Find out what answers to seven. Check t…"]
   case_lighthouse_answer["answer<br/>Tell Hester what the light is counting."]
   case_lighthouse_ask --> case_lighthouse_watch
   case_lighthouse_watch --> case_lighthouse_registry
@@ -394,7 +394,7 @@ flowchart LR
   case_lighthouse_START(("start")) --> case_lighthouse_ask
 ```
 
-Evidence that advances this case: `e_flash_count`, `e_ship_register`
+Evidence that advances this case: `e_flash_count`, `e_ship_register`, `e_ship_register_lifeboat`
 
 ## case_abbey_lights — Lights in the Abbey
 

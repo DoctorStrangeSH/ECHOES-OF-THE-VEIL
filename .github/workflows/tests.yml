@@ -185,6 +185,13 @@ jobs:
           grep -Fx "CAFE: 0 failed" cafe.log
           ! grep -E "SCRIPT ERROR|CAFE FAIL" cafe.log
 
+      - name: Lighthouse escape from the locked archive route
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/lighthouse_locker_test.tscn 2>&1 | tee lighthouse.log
+          grep -Fx "LIGHTHOUSE: 0 failed" lighthouse.log
+          ! grep -E "SCRIPT ERROR|LIGHTHOUSE FAIL" lighthouse.log
+
       - name: Greyford title and save choice
         run: |
           set -o pipefail

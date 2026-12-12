@@ -136,8 +136,18 @@
    "period": "night"
   },
   "registry": {
-   "scene": "municipal_archive",
-   "node": "ShelvesLook"
+   "leads": [
+    {
+     "if": {"flag": "archive.key"},
+     "scene": "municipal_archive",
+     "node": "ShelvesLook"
+    },
+    {
+     "scene": "lighthouse_point",
+     "node": "LifeboatLocker",
+     "note": "GUIDE_LH_LOCKER"
+    }
+   ]
   },
   "answer": {
    "npc": "hester_ashby"
