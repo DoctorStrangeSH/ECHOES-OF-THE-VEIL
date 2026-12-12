@@ -1,6 +1,7 @@
 {
   "LOC_THE_ANCHOR": {"en": "The anchor", "ru": "Якорь"},
-  "PROMPT_ANCHOR": {"en": "Down to the anchor", "ru": "Вниз, к якорю"},
+  "PROMPT_ANCHOR_TO_KEEPERS": {"en": "Return to the Keepers’ rooms", "ru": "Вернуться в зал Хранителей"},
+  "PROMPT_ANCHOR": {"en": "Descend to the Anchor", "ru": "Спуститься к Якорю"},
   "NPC_WREN": {"en": "Director Elias Wren", "ru": "Директор Элиас Рен"},
   "BOSS_DIRECTOR": {"en": "Director Elias Wren", "ru": "Директор Элиас Рен"},
   "ANCHOR_ASK": {"en": "Will you stand with me at the anchor?", "ru": "Встанешь со мной у якоря?"},

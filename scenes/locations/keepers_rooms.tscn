@@ -166,6 +166,9 @@ placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.627,0.565,0.753, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
+light_color = Color(0.56, 0.63, 1.00, 1)
+light_offset = Vector2(0, 0)
+light_radius = 34
 
 [node name="Shimmer" type="Node" parent="Entities/AnchorFrame"]
 script = ExtResource("9_shimmer")
