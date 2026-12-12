@@ -72,7 +72,7 @@ y_sort_enabled = true
 [node name="NpcAnchors" type="Node2D" parent="."]
 
 [node name="Boat1" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(136, 150)
+position = Vector2(144, 150)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Boat_1_Down_1.png"
 placeholder_size = Vector2i(32, 64)
 placeholder_color = Color(0.627,0.376,0.251, 1)
@@ -88,7 +88,7 @@ collision_size = Vector2(90, 40)
 collision_offset = Vector2(0, -24)
 
 [node name="Boat2" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(600, 150)
+position = Vector2(624, 150)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Boat_2_Left_1.png"
 placeholder_size = Vector2i(80, 32)
 placeholder_color = Color(0.251,0.502,0.753, 1)
@@ -96,7 +96,7 @@ collision_size = Vector2(56, 20)
 collision_offset = Vector2(6, -13)
 
 [node name="Boat3" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(520, 90)
+position = Vector2(528, 90)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Boat_1_Up_2.png"
 placeholder_size = Vector2i(32, 64)
 placeholder_color = Color(0.627,0.376,0.251, 1)
@@ -104,7 +104,7 @@ collision_size = Vector2(24, 40)
 collision_offset = Vector2(0, -24)
 
 [node name="Bollard1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(88, 190)
+position = Vector2(80, 208)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Props_3.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.314,0.314,0.314, 1)
@@ -112,7 +112,7 @@ collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
 
 [node name="Bollard2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(104, 190)
+position = Vector2(144, 208)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Props_3.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.314,0.314,0.314, 1)
@@ -136,7 +136,7 @@ collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
 
 [node name="Bollard5" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(616, 200)
+position = Vector2(616, 208)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Props_3.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.314,0.314,0.314, 1)
@@ -144,7 +144,7 @@ collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
 
 [node name="Buoy" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(344, 196)
+position = Vector2(368, 212)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Life_Buoy_1.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.878,0.251,0.251, 1)
@@ -153,7 +153,7 @@ collision_offset = Vector2(-0.5, -8)
 casts_shadow = true
 
 [node name="Crates1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(176, 224)
+position = Vector2(128, 220)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Crates_2.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.541,0.376,0.251, 1)
@@ -161,7 +161,7 @@ collision_size = Vector2(14, 8)
 collision_offset = Vector2(0, -4)
 
 [node name="Crates2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(520, 226)
+position = Vector2(464, 226)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Crates_4.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.376,0.251, 1)
@@ -170,7 +170,7 @@ collision_offset = Vector2(-0.5, -5)
 casts_shadow = true
 
 [node name="Barrel1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(540, 224)
+position = Vector2(492, 224)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_2.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.541,0.376,0.251, 1)
@@ -178,7 +178,7 @@ collision_size = Vector2(12, 6)
 collision_offset = Vector2(0, -3)
 
 [node name="StallA" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(120, 296)
+position = Vector2(72, 272)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Market_Stand_Yellow_Example_16x16.png"
 placeholder_size = Vector2i(80, 80)
 placeholder_color = Color(0.878,0.753,0.251, 1)
@@ -187,7 +187,7 @@ collision_offset = Vector2(0, -7)
 casts_shadow = true
 
 [node name="StallB" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(232, 296)
+position = Vector2(184, 272)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Market_Stand_Yellow_Example_16x16.png"
 placeholder_size = Vector2i(80, 80)
 placeholder_color = Color(0.878,0.753,0.251, 1)
@@ -196,7 +196,7 @@ collision_offset = Vector2(0, -7)
 casts_shadow = true
 
 [node name="FishSign" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(176, 282)
+position = Vector2(128, 262)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Fish_Sign_Market_Stand_16x16.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.251,0.502,0.753, 1)
@@ -204,7 +204,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="FishCrate1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(74, 300)
+position = Vector2(288, 272)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Fish_Crate_1.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
@@ -213,7 +213,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="FishCrate2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(290, 300)
+position = Vector2(320, 272)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Fish_Crate_5.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
@@ -222,7 +222,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="FishCrate3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(330, 290)
+position = Vector2(352, 272)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Fish_Crate_3.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
@@ -231,13 +231,13 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Fishmonger" parent="Entities" instance=ExtResource("18_screen")]
-position = Vector2(120, 304)
+position = Vector2(72, 280)
 interaction_id = &"use_fishmonger"
 screen = "shop:fishmonger"
 prompt_key = "PROMPT_FISHMONGER"
 
 [node name="HarbourOffice" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(560, 300)
+position = Vector2(560, 276)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mobile_House_Small_1.png"
 placeholder_size = Vector2i(96, 96)
 placeholder_color = Color(0.541,0.498,0.600, 1)
@@ -246,7 +246,7 @@ collision_offset = Vector2(0, -20)
 casts_shadow = true
 
 [node name="OfficeDoor" type="Area2D" parent="Entities"]
-position = Vector2(552, 306)
+position = Vector2(552, 282)
 script = ExtResource("6_door")
 interaction_id = &"door_harbour_office"
 area_size = Vector2(24, 14)
@@ -255,7 +255,7 @@ target_scene_id = &"harbour_office"
 target_spawn_id = &"entrance"
 
 [node name="OfficeFront" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(552, 316)
+position = Vector2(552, 292)
 script = ExtResource("4_spawn")
 spawn_id = &"office_front"
 facing = Vector2(0, 1)
@@ -287,7 +287,7 @@ screen = "fish:harbour"
 prompt_key = "PROMPT_FISH"
 
 [node name="FishBucket" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(96, 88)
+position = Vector2(103, 88)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Fish_Bucket_2.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
@@ -296,7 +296,7 @@ collision_offset = Vector2(0, -3)
 casts_shadow = true
 
 [node name="Lamp1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(24, 300)
+position = Vector2(16, 272)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -308,7 +308,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(200, 300)
+position = Vector2(260, 276)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -320,7 +320,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(376, 300)
+position = Vector2(376, 276)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -332,7 +332,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(480, 300)
+position = Vector2(480, 276)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -453,12 +453,12 @@ script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
 
 [node name="A_stall" type="Marker2D" parent="NpcAnchors"]
-position = Vector2(176, 298)
+position = Vector2(184, 282)
 script = ExtResource("11_anchor")
 anchor_id = &"stall"
 
 [node name="A_office" type="Marker2D" parent="NpcAnchors"]
-position = Vector2(600, 316)
+position = Vector2(600, 292)
 script = ExtResource("11_anchor")
 anchor_id = &"office"
 

@@ -51,7 +51,7 @@
    "kind": "prop",
    "name": "Boat1",
    "tex": "@vehicle/Boat_1_Down_1.png",
-   "x": 136,
+   "x": 144,
    "y": 150,
    "color": "#a06040",
    "col": [
@@ -85,7 +85,7 @@
    "kind": "prop",
    "name": "Boat2",
    "tex": "@vehicle/Boat_2_Left_1.png",
-   "x": 600,
+   "x": 624,
    "y": 150,
    "color": "#4080c0",
    "col": [
@@ -102,7 +102,7 @@
    "kind": "prop",
    "name": "Boat3",
    "tex": "@vehicle/Boat_1_Up_2.png",
-   "x": 520,
+   "x": 528,
    "y": 90,
    "color": "#a06040",
    "col": [
@@ -119,8 +119,8 @@
    "kind": "prop",
    "name": "Bollard1",
    "tex": "@camp/Pier_Props_3.png",
-   "x": 88,
-   "y": 190,
+   "x": 80,
+   "y": 208,
    "color": "#505050",
    "col": [
     6,
@@ -135,8 +135,8 @@
    "kind": "prop",
    "name": "Bollard2",
    "tex": "@camp/Pier_Props_3.png",
-   "x": 104,
-   "y": 190,
+   "x": 144,
+   "y": 208,
    "color": "#505050",
    "col": [
     6,
@@ -184,7 +184,7 @@
    "name": "Bollard5",
    "tex": "@camp/Pier_Props_3.png",
    "x": 616,
-   "y": 200,
+   "y": 208,
    "color": "#505050",
    "col": [
     6,
@@ -199,8 +199,8 @@
    "kind": "prop",
    "name": "Buoy",
    "tex": "@camp/Life_Buoy_1.png",
-   "x": 344,
-   "y": 196,
+   "x": 368,
+   "y": 212,
    "color": "#e04040",
    "col": [
     6,
@@ -215,8 +215,8 @@
    "kind": "prop",
    "name": "Crates1",
    "tex": "@camp/Pier_Crates_2.png",
-   "x": 176,
-   "y": 224,
+   "x": 128,
+   "y": 220,
    "color": "#8a6040",
    "col": [
     14,
@@ -231,7 +231,7 @@
    "kind": "prop",
    "name": "Crates2",
    "tex": "@camp/Pier_Crates_4.png",
-   "x": 520,
+   "x": 464,
    "y": 226,
    "color": "#8a6040",
    "col": [
@@ -247,7 +247,7 @@
    "kind": "prop",
    "name": "Barrel1",
    "tex": "@camp/Pier_Barrel_2.png",
-   "x": 540,
+   "x": 492,
    "y": 224,
    "color": "#8a6040",
    "col": [
@@ -263,8 +263,8 @@
    "kind": "prop",
    "name": "StallA",
    "tex": "@farm/Market_Stand_Yellow_Example_16x16.png",
-   "x": 120,
-   "y": 296,
+   "x": 72,
+   "y": 272,
    "color": "#e0c040",
    "col": [
     70,
@@ -279,8 +279,8 @@
    "kind": "prop",
    "name": "StallB",
    "tex": "@farm/Market_Stand_Yellow_Example_16x16.png",
-   "x": 232,
-   "y": 296,
+   "x": 184,
+   "y": 272,
    "color": "#e0c040",
    "col": [
     70,
@@ -295,8 +295,8 @@
    "kind": "prop",
    "name": "FishSign",
    "tex": "@farm/Fish_Sign_Market_Stand_16x16.png",
-   "x": 176,
-   "y": 282,
+   "x": 128,
+   "y": 262,
    "color": "#4080c0",
    "col": [
     0,
@@ -311,8 +311,8 @@
    "kind": "prop",
    "name": "FishCrate1",
    "tex": "@camp/Fish_Crate_1.png",
-   "x": 74,
-   "y": 300,
+   "x": 288,
+   "y": 272,
    "color": "#6080a0",
    "col": [
     24,
@@ -327,8 +327,8 @@
    "kind": "prop",
    "name": "FishCrate2",
    "tex": "@camp/Fish_Crate_5.png",
-   "x": 290,
-   "y": 300,
+   "x": 320,
+   "y": 272,
    "color": "#6080a0",
    "col": [
     24,
@@ -343,8 +343,8 @@
    "kind": "prop",
    "name": "FishCrate3",
    "tex": "@camp/Fish_Crate_3.png",
-   "x": 330,
-   "y": 290,
+   "x": 352,
+   "y": 272,
    "color": "#6080a0",
    "col": [
     24,
@@ -359,8 +359,8 @@
    "kind": "screen",
    "name": "Fishmonger",
    "id": "use_fishmonger",
-   "x": 120,
-   "y": 304,
+   "x": 72,
+   "y": 280,
    "screen": "shop:fishmonger",
    "prompt": "PROMPT_FISHMONGER"
   },
@@ -368,7 +368,7 @@
    "template": "building",
    "tex": "@camp/Mobile_House_Small_1.png",
    "x": 560,
-   "y": 300,
+   "y": 276,
    "name": "HarbourOffice",
    "depth": 40,
    "inset": 8
@@ -378,7 +378,7 @@
    "name": "OfficeDoor",
    "id": "door_harbour_office",
    "x": 552,
-   "y": 306,
+   "y": 282,
    "area": [
     24,
     14
@@ -392,7 +392,7 @@
    "name": "OfficeFront",
    "id": "office_front",
    "x": 552,
-   "y": 316,
+   "y": 292,
    "facing": [
     0,
     1
@@ -445,7 +445,7 @@
    "kind": "prop",
    "name": "FishBucket",
    "tex": "@camp/Fish_Bucket_2.png",
-   "x": 96,
+   "x": 103,
    "y": 88,
    "color": "#6080a0",
    "col": [
@@ -461,8 +461,8 @@
    "kind": "prop",
    "name": "Lamp1",
    "tex": "@city/Street_Lamp_5.png",
-   "x": 24,
-   "y": 300,
+   "x": 16,
+   "y": 272,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -477,8 +477,8 @@
    "kind": "prop",
    "name": "Lamp2",
    "tex": "@city/Street_Lamp_5.png",
-   "x": 200,
-   "y": 300,
+   "x": 260,
+   "y": 276,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -494,7 +494,7 @@
    "name": "Lamp3",
    "tex": "@city/Street_Lamp_5.png",
    "x": 376,
-   "y": 300,
+   "y": 276,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -510,7 +510,7 @@
    "name": "Lamp4",
    "tex": "@city/Street_Lamp_5.png",
    "x": 480,
-   "y": 300,
+   "y": 276,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -710,12 +710,12 @@
    "template": "anchors",
    "points": {
     "stall": [
-     176,
-     298
+     184,
+     282
     ],
     "office": [
      600,
-     316
+     292
     ],
     "ferry_pier": [
      336,

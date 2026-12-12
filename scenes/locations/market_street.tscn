@@ -414,7 +414,7 @@ collision_offset = Vector2(0, -3)
 casts_shadow = true
 
 [node name="ParkedCar" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(520, 346)
+position = Vector2(520, 366)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Left_1.png"
 placeholder_size = Vector2i(64, 48)
 placeholder_color = Color(0.251,0.376,0.753, 1)
@@ -503,7 +503,7 @@ target_scene_id = &"greyford_block"
 target_spawn_id = &"from_market"
 
 [node name="BusStopSign" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(600, 298)
+position = Vector2(682, 298)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Stop_Sign_1.png"
 placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.188,0.376,0.627, 1)
@@ -512,16 +512,16 @@ collision_offset = Vector2(0, -2)
 casts_shadow = true
 
 [node name="BusStopUse" parent="Entities" instance=ExtResource("18_screen")]
-position = Vector2(600, 306)
+position = Vector2(682, 294)
 interaction_id = &"use_bus_stop"
 screen = "map:travel"
 prompt_key = "PROMPT_BUS"
 
 [node name="BusStopSpawn" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(600, 314)
+position = Vector2(666, 298)
 script = ExtResource("4_spawn")
 spawn_id = &"bus_stop"
-facing = Vector2(0, 1)
+facing = Vector2(1, 0)
 
 [node name="GymDoor" type="Area2D" parent="Entities"]
 position = Vector2(618, 262)
@@ -550,7 +550,7 @@ area_size = Vector2(40, 16)
 lines = PackedStringArray("FLAVOR_MARKET_GYM")
 
 [node name="FarmNotice" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(627, 300)
+position = Vector2(486, 288)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Sign_2_16x16.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.816,0.816,0.816, 1)
@@ -558,7 +558,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="FarmNoticeRead" type="Area2D" parent="Entities"]
-position = Vector2(627, 306)
+position = Vector2(486, 294)
 script = ExtResource("5_inspect")
 interaction_id = &"read_farm_notice"
 area_size = Vector2(20, 16)
@@ -587,7 +587,7 @@ spawn_id = &"coach_stop"
 facing = Vector2(0, 1)
 
 [node name="MyCar" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(300, 346)
+position = Vector2(300, 366)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Left_3.png"
 placeholder_size = Vector2i(64, 48)
 placeholder_color = Color(0.251,0.627,0.502, 1)
@@ -600,7 +600,7 @@ script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
 
 [node name="MyCarUse" type="Area2D" parent="Entities"]
-position = Vector2(300, 352)
+position = Vector2(300, 372)
 script = ExtResource("5_inspect")
 interaction_id = &"use_my_car"
 area_size = Vector2(60, 16)
