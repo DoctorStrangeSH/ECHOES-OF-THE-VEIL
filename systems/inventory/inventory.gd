@@ -68,12 +68,16 @@ func has(id: StringName, amount: int = 1) -> bool:
 	return count(id) >= amount
 
 
+func stack_limit(id: StringName) -> int:
+	var item := def(id)
+	return maxi(1, int(item.get("stack", 1 if item.get("category") != "consumable" else 9)))
+
+
 func add(id: StringName, amount: int = 1, notify: bool = true) -> void:
 	if not item_defs.has(id):
 		push_error("Inventory: unknown item '%s'" % id)
 		return
-	var cap := int(def(id).get("stack", 1 if def(id).get("category") != "consumable" else 9))
-	items[id] = mini(count(id) + amount, maxi(cap, 1))
+	items[id] = mini(count(id) + amount, stack_limit(id))
 	if not order.has(id):
 		order.append(id)
 	if notify:

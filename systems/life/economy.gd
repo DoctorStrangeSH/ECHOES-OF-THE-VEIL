@@ -48,9 +48,10 @@ static func buy(shop: StringName, index: int) -> bool:
 		Livelihood.add_home_upgrade(up)
 		Sfx.play(&"attune")
 		return true
-	if not Inventory.spend_money(price):
+	var item := StringName(e["item"])
+	if not Inventory.item_defs.has(item) or Inventory.count(item) >= Inventory.stack_limit(item) or not Inventory.spend_money(price):
 		return false
-	Inventory.add(StringName(e["item"]), 1, false)
+	Inventory.add(item, 1, false)
 	Sfx.play(&"coin")
 	return true
 

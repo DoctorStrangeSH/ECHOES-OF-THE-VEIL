@@ -1,0 +1,16 @@
+{
+ "PROMPT_PORT_MANIFEST": {"en": "Freight manifest", "ru": "Грузовая ведомость"},
+ "PORT_SHIFT_TITLE": {"en": "Quay office · freight shift", "ru": "Портовая контора · грузовая смена"},
+ "PORT_SHIFT_SUMMARY": {"en": "Wallet £%d · %d min shift", "ru": "В кошельке £%d · смена %d мин"},
+ "PORT_SHIFT_BACK": {"en": "Esc · back", "ru": "Esc · назад"},
+ "PORT_SHIFT_PAID": {"en": "Wages paid: £%d", "ru": "Смена оплачена: £%d"},
+ "PORT_SHIFT_CORRECT": {"en": "Crate %s was held before loading. No freight sent to the wrong destination.", "ru": "Ящик %s задержали до погрузки. Груз не отправили по неверному адресу."},
+ "PORT_SHIFT_CORRECTED": {"en": "The foreman caught the wrong tag on crate %s. Base wages only.", "ru": "Старший заметил неверную бирку на ящике %s. Выплачена основная ставка."},
+ "PORT_SHIFT_CLOSED": {"en": "Shifts start between %s and %s. One per day.", "ru": "Начало смены с %s до %s. Одна смена в день."},
+ "PORT_SHIFT_TASK": {"en": "Match crate numbers. Mark the one whose tag names the wrong destination.", "ru": "Сверь номера ящиков. Отметь тот, на чьей бирке указан не тот пункт назначения."},
+ "PORT_SHIFT_PAY": {"en": "£%d wages · £%d bonus for the right crate", "ru": "£%d за смену · £%d премия за верную отметку"},
+ "PORT_MANIFEST": {"en": "Manifest", "ru": "По ведомости"},
+ "PORT_CRATE_TAGS": {"en": "Crate tags", "ru": "Бирки на ящиках"},
+ "SHOP_STACK_FULL": {"en": "Inventory limit reached", "ru": "Больше не поместится"},
+ "PORT_SHIFT_HAND_IN": {"en": "Hand in the marked crate", "ru": "Сдать отметку"}
+}
