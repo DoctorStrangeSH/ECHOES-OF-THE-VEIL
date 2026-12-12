@@ -72,6 +72,13 @@ jobs:
           grep -Fx "TICKET ROUTE: 0 failed" ticket.log
           ! grep -E "SCRIPT ERROR|TICKET FAIL" ticket.log
 
+      - name: Resonator and the optional flood deduction
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/resonator_routes_test.tscn 2>&1 | tee resonator.log
+          grep -Fx "RESONATOR ROUTE: 0 failed" resonator.log
+          ! grep -E "SCRIPT ERROR|RESONATOR FAIL" resonator.log
+
       - name: Gym doors, stations, schedule and save compatibility
         run: |
           set -o pipefail
