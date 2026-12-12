@@ -30,6 +30,11 @@ extends StaticBody2D
 	set(value):
 		collision_offset = value
 		_refresh()
+## Move a tabletop sprite above its sort point without moving collision.
+@export var draw_offset := Vector2.ZERO:
+	set(value):
+		draw_offset = value
+		_refresh()
 ## Optional sub-rectangle of the texture (for objects cut from a tile sheet).
 @export var region: Rect2 = Rect2():
 	set(value):
@@ -186,7 +191,7 @@ func _refresh() -> void:
 	if use_region:
 		_sprite.region_rect = region
 	var size := region.size if use_region else tex.get_size()
-	_sprite.offset = Vector2(-floorf(size.x / 2.0), -size.y)
+	_sprite.offset = Vector2(-floorf(size.x / 2.0), -size.y) + draw_offset
 	if collision_size.x > 0.0 and collision_size.y > 0.0:
 		var rect := RectangleShape2D.new()
 		rect.size = collision_size

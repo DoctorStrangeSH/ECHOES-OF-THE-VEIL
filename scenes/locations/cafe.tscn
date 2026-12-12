@@ -301,6 +301,16 @@ position = Vector2(67, 144)
 script = ExtResource("11_anchor")
 anchor_id = &"runner_window"
 
+[node name="A_guest_nell_recording" type="Marker2D" parent="NpcAnchors"]
+position = Vector2(244, 161)
+script = ExtResource("11_anchor")
+anchor_id = &"guest_nell_recording"
+
+[node name="A_guest_martha_song" type="Marker2D" parent="NpcAnchors"]
+position = Vector2(274, 193)
+script = ExtResource("11_anchor")
+anchor_id = &"guest_martha_song"
+
 [node name="Entrance" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(160, 214)
 script = ExtResource("4_spawn")
@@ -315,3 +325,41 @@ area_size = Vector2(30, 10)
 prompt_key = "PROMPT_EXIT"
 target_scene_id = &"market_street"
 target_spawn_id = &"cafe_front"
+
+[node name="ListeningEnvelope" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(270, 188)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_53.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.776,0.635,0.451, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+draw_offset = Vector2(0, -10)
+
+[node name="Condition" type="Node" parent="Entities/ListeningEnvelope"]
+script = ExtResource("10_cond")
+show_if = {"quest_outcome": ["case_last_broadcast", "private"]}
+
+[node name="SongSheet" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(270, 188)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/6_Music_and_Sport_Shadowless/Music_and_Sport_Singles_Shadowless_102.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.894,0.847,0.675, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+draw_offset = Vector2(0, -4)
+
+[node name="Condition" type="Node" parent="Entities/SongSheet"]
+script = ExtResource("10_cond")
+show_if = {"any": [{"quest_outcome": ["case_last_broadcast", "public"]}, {"quest_outcome": ["case_last_broadcast", "reprise"]}]}
+
+[node name="BroadcastMemento" type="Area2D" parent="Entities"]
+position = Vector2(267, 195)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_broadcast_memento"
+area_size = Vector2(22, 16)
+prompt_key = "PROMPT_READ"
+dialogue_id = &"broadcast_memento"
+
+[node name="Condition" type="Node" parent="Entities/BroadcastMemento"]
+script = ExtResource("10_cond")
+show_if = {"quest_done": "case_last_broadcast"}

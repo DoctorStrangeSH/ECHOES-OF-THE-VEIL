@@ -128,6 +128,16 @@
       }
      },
      {
+      "text": "BOAT_AFTER",
+      "next": "air_reprise",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "reprise"
+       ]
+      }
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -253,6 +263,11 @@
    "neighbour_news": {
     "speaker": "NPC_MARTHA",
     "text": "DAY_MARTHA_NEWS",
+    "next": "hub"
+   },
+   "air_reprise": {
+    "text": "BOAT_MARTHA_REPRISE",
+    "speaker": "NPC_MARTHA",
     "next": "hub"
    }
   }
@@ -382,6 +397,23 @@
       }
      },
      {
+      "text": "BOAT_AFTER",
+      "next": "air_reprise",
+      "if": {
+       "all": [
+        {
+         "quest_outcome": [
+          "case_last_broadcast",
+          "reprise"
+         ]
+        },
+        {
+         "scene": "cafe"
+        }
+       ]
+      }
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -505,6 +537,11 @@
       "give_item": "tea_flask"
      }
     ]
+   },
+   "air_reprise": {
+    "text": "BOAT_LOU_REPRISE",
+    "speaker": "NPC_LOU",
+    "next": "hub"
    }
   }
  },

@@ -100,6 +100,13 @@ jobs:
           grep -Eq '^MILLWOOD TRAIL: [0-9]+ checks, 0 failed$' millwood-trail.log
           ! grep -E "SCRIPT ERROR|TRAIL FAIL" millwood-trail.log
 
+      - name: Bread Boat recording, consent path, and lasting outcomes
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/bread_boat_test.tscn 2>&1 | tee bread-boat.log
+          grep -Eq '^BREAD BOAT: [0-9]+ checks, 0 failed$' bread-boat.log
+          ! grep -E "SCRIPT ERROR|BOAT FAIL" bread-boat.log
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail

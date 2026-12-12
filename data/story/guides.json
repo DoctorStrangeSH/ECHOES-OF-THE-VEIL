@@ -721,6 +721,18 @@
      "npc": "martha_pell"
     }
    ]
+  },
+  "decision": {
+   "scene": "cafe",
+   "node": "CafeRadioLook"
+  },
+  "reprise": {
+   "scene": "cafe",
+   "node": "CafeRadioLook",
+   "period": "evening"
+  },
+  "permission": {
+   "npc": "nell_goodwin"
   }
  },
  "case_last_round": {
