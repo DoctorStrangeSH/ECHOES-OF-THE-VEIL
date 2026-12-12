@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Writes data/world/doors.json: for every region, its doors (node name,
 target scene, show_if). The quest guide uses it at runtime to point at the
-next door on the way to a quest's location. Run after editing regions;
+next door on the way to a quest's location. A door can be visible but
+not usable: route_if can narrow the conditions for the guide. Run after editing regions;
 tools/validate_content.py fails if the file is stale."""
 import json, glob, os, sys
 
@@ -16,8 +17,9 @@ def build():
         for n in d['nodes']:
             if n.get('kind') == 'door':
                 e = {"node": n['name'], "to": n['scene']}
-                if 'show_if' in n:
-                    e['show_if'] = n['show_if']
+                rules = [n[key] for key in ('show_if', 'route_if') if key in n]
+                if rules:
+                    e['show_if'] = rules[0] if len(rules) == 1 else {'all': rules}
                 doors.append(e)
         out[rid] = doors
     return out
