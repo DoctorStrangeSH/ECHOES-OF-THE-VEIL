@@ -427,6 +427,7 @@ position = Vector2(208, 246)
 script = ExtResource("6_door")
 interaction_id = &"door_archive_street"
 area_size = Vector2(30, 14)
+prompt_key = "PROMPT_ARCHIVE_FROM_STREET"
 target_scene_id = &"municipal_archive"
 target_spawn_id = &"entrance"
 required_flag = &"archive.key"

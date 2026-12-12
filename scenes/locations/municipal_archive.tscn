@@ -218,7 +218,7 @@ position = Vector2(136, 205)
 script = ExtResource("6_door")
 interaction_id = &"door_archive_exit"
 area_size = Vector2(30, 10)
-prompt_key = "PROMPT_EXIT"
+prompt_key = "PROMPT_ARCHIVE_TO_QUARTER"
 target_scene_id = &"greyford_block"
 target_spawn_id = &"archive_front"
 
@@ -261,7 +261,7 @@ position = Vector2(41, 199)
 script = ExtResource("6_door")
 interaction_id = &"door_archive_keepers"
 area_size = Vector2(20, 14)
-prompt_key = "PROMPT_STAIRS_DOWN"
+prompt_key = "PROMPT_ARCHIVE_TO_KEEPERS"
 target_scene_id = &"keepers_rooms"
 target_spawn_id = &"stairs"
 

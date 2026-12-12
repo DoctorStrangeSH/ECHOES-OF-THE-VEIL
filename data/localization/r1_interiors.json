@@ -1,4 +1,8 @@
 {
+  "PROMPT_ARCHIVE_FROM_STREET": {"en": "Enter the municipal archive", "ru": "Войти в городской архив"},
+  "PROMPT_ARCHIVE_TO_KEEPERS": {"en": "Descend to the Keepers’ hall", "ru": "Спуститься в зал Хранителей"},
+  "PROMPT_KEEPERS_TO_ARCHIVE": {"en": "Return to the municipal archive", "ru": "Вернуться в городской архив"},
+  "PROMPT_ARCHIVE_TO_QUARTER": {"en": "Exit to the Old Quarter", "ru": "Выйти в Старый квартал"},
   "ARCHIVE_PROMPT_CENSUS": {"en": "Census records", "ru": "Переписные ведомости"},
   "ARCHIVE_PROMPT_SHIP_REGISTER": {"en": "Harbour registers", "ru": "Портовые регистры"},
   "FLAVOR_ROOM_WINDOW": {"en": "Across the street someone's kitchen light comes on and goes off again, as if they'd forgotten what they came in for. Greyford does that: it remembers halfway.", "ru": "Через улицу в чьей-то кухне вспыхивает свет и тут же гаснет, будто хозяин забыл, зачем вошёл. Грейфорд вообще такой: вспоминает наполовину."},
