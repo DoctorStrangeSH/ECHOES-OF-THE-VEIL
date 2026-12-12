@@ -33,12 +33,12 @@ func finish_dialogue() -> void:
 
 
 const SITES := [
-	{"scene": &"memory_station", "door": "StationDoor", "boss": &"boss.stationmaster.defeated", "case": "station",
-		"evidence": [&"e_t_station_log", &"e_t_letter", &"e_t_porter"]},
 	{"scene": &"memory_home", "door": "HomeDoor", "boss": &"boss.lodger.defeated", "case": "home",
 		"evidence": [&"e_t_child_diary", &"e_t_eviction", &"e_t_neighbour"]},
 	{"scene": &"memory_hospital", "door": "HospitalDoor", "boss": &"boss.matron.defeated", "case": "hospital",
 		"evidence": [&"e_t_nurse_log", &"e_t_admissions", &"e_t_doctor"]},
+	{"scene": &"memory_station", "door": "StationDoor", "boss": &"boss.stationmaster.defeated", "case": "station",
+		"evidence": [&"e_t_station_log", &"e_t_letter", &"e_t_porter"]},
 ]
 
 
@@ -85,6 +85,12 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 	expect(GameState.has_flag(StringName("site.%s.%s" % [site.case, result])), "reconstruction follows the chosen verdicts: %s" % site.case)
 
 
+func memory_marker() -> String:
+	var guide := QuestGuide.target(&"case_index")
+	var marker := QuestGuide.world_target(SceneFlow.current_location, guide)
+	return String(marker.name) if marker != null else ""
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://memories-fixture-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -104,6 +110,7 @@ func exercise() -> void:
 		get_tree().quit(1)
 		return
 	await finish_dialogue()
+	expect(memory_marker() == "HospitalDoor", "detailed guidance initially marks an available memory")
 	for i in SITES.size():
 		var site: Dictionary = SITES[i]
 		if not await from_ward(site):
@@ -111,6 +118,7 @@ func exercise() -> void:
 			get_tree().quit(1)
 			return
 		await finish_dialogue()
+		expect(memory_marker() == "", "no exit marker interrupts the current investigation: %s" % site.case)
 		GameState.set_flag(site.boss)
 		await get_tree().process_frame
 		if i == 2:
@@ -121,6 +129,8 @@ func exercise() -> void:
 		back.interact(room.player)
 		expect(await entered(&"echo_ward"), "normal return door: %s" % site.case)
 		await finish_dialogue()
+		var expected_door := "HospitalDoor" if i == 0 else "StationDoor"
+		expect(memory_marker() == expected_door, "guidance skips completed rooms without forcing an order")
 		expect(Journal.case_stage(&"case_index") == &"sites" and not GameState.has_flag(&"obj.case_index.true"),
 			"no early bonus after %d memory rooms" % (i + 1))
 
@@ -129,11 +139,11 @@ func exercise() -> void:
 	var resonance := Inventory.resonance
 	var standing := Society.get_standing(&"unwritten")
 	await reconstruct_memory(SITES[2], true)
-	expect(Journal.case_stage(&"case_index") == &"index", "any order works, including the hospital last")
+	expect(Journal.case_stage(&"case_index") == &"index", "any order works, including the station last")
 	expect(GameState.has_flag(&"obj.case_index.true") and Inventory.resonance == resonance + 7 and Society.get_standing(&"unwritten") == standing + 1,
 		"the final true memory earns its 2 resonance plus the 5-resonance and reputation bonus")
 	SaveService.save_dir = checkpoint + "-completed"
-	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"memory_hospital"), "saved all three accurate memories")
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"memory_station"), "saved all three accurate memories")
 	await finish_dialogue()
 	var room := SceneFlow.current_location as Location
 	(room.find_child("Reconstruct", true, false) as InspectInteractable).interact(room.player)
@@ -141,7 +151,7 @@ func exercise() -> void:
 	expect(Inventory.resonance == resonance + 7 and Society.get_standing(&"unwritten") == standing + 1, "reloading and re-examining grants nothing extra")
 
 	SaveService.save_dir = checkpoint
-	expect(SaveService.load_game() and await entered(&"memory_hospital"), "reloaded the earlier checkpoint")
+	expect(SaveService.load_game() and await entered(&"memory_station"), "reloaded the earlier checkpoint")
 	await finish_dialogue()
 	await reconstruct_memory(SITES[2], false)
 	expect(Journal.case_stage(&"case_index") == &"index", "a distorted memory does not block the case")

@@ -511,10 +511,11 @@
   "sites": {
    "scene": "echo_ward",
    "node": [
-    "HospitalDoor",
-    "HomeDoor",
-    "StationDoor"
+    {"name": "HospitalDoor", "if": {"not_flag": "site.hospital.done"}},
+    {"name": "HomeDoor", "if": {"not_flag": "site.home.done"}},
+    {"name": "StationDoor", "if": {"not_flag": "site.station.done"}}
    ],
+   "hide_marker_in": ["memory_hospital", "memory_home", "memory_station"],
    "note": "GUIDE_NOTE_SITES"
   },
   "index": {

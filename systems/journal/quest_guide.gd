@@ -180,6 +180,9 @@ static func world_target(location: Node, g: Dictionary) -> Node2D:
 	if location == null or g.is_empty():
 		return null
 	var here := GameState.current_scene_id
+	# Some investigations have no single next object to point at inside.
+	if String(here) in g.get("hide_marker_in", []):
+		return null
 	var scene := scene_of(g)
 	if scene == &"":
 		return null
@@ -204,7 +207,16 @@ static func world_target(location: Node, g: Dictionary) -> Node2D:
 
 static func _visible_node(location: Node, names: Array) -> Node2D:
 	for nm: Variant in names:
-		var n := location.find_child(String(nm), true, false)
+		var name := ""
+		if nm is Dictionary:
+			if not StoryRules.evaluate(nm.get("if", {})):
+				continue
+			name = String(nm.get("name", ""))
+		else:
+			name = String(nm)
+		if name.is_empty():
+			continue
+		var n := location.find_child(name, true, false)
 		if n is Node2D and (n as Node2D).is_visible_in_tree():
 			if n is Interactable and not (n as Interactable).enabled:
 				continue
