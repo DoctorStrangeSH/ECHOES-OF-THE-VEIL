@@ -129,6 +129,20 @@ jobs:
           grep -Fx "CAFE: 0 failed" cafe.log
           ! grep -E "SCRIPT ERROR|CAFE FAIL" cafe.log
 
+      - name: Greyford title and save choice
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/greyford_menu_test.tscn 2>&1 | tee greyford-menu.log
+          grep -Fx "MENU failures: 0" greyford-menu.log
+          ! grep -E "SCRIPT ERROR|MENU FAIL" greyford-menu.log
+
+      - name: Field HUD and dialogue in both languages and sizes
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/field_ui_test.tscn 2>&1 | tee field-ui.log
+          grep -q '^FIELD OK:' field-ui.log
+          ! grep -E "SCRIPT ERROR|FIELD FAIL" field-ui.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log
