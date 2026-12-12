@@ -1,5 +1,5 @@
 extends Node
-## Coverage contract for the story and transit roster, not a graphics test.
+## Coverage contract for the complete location roster, not a graphics test.
 ## Each named hook comes from the actual packed scene, never from a generated prop count.
 const STORY := {
 	"greyford_block": "veil_door_plaza",
@@ -31,6 +31,11 @@ const TRANSIT := {
 	"st_carrow": "use_carrow_ferry",
 	"ward_depot": "door_depot_platform",
 }
+const LAKESIDE := {
+	"millwood_caravan": ["millwood_cook_stove", "cook"],
+	"millwood_lookout": ["millwood_read_log", "millwood_lookout_log"],
+	"millwood_tackle": ["millwood_buy_tackle", "shop:millwood_tackle"],
+}
 var failed := 0
 
 
@@ -55,15 +60,15 @@ func exercise() -> void:
 	var doc := FileAccess.get_file_as_string("res://docs/production/location-qa-1.0.ru.md")
 	var story := roster(doc, "## Сюжетные (20)", "## Побочные")
 	var transit := roster(doc, "## Транзитные хабы (6)", "")
-	var optional := roster(doc, "## Побочные и повседневные (29)", "## Транзитные")
+	var optional := roster(doc, "## Побочные и повседневные", "## Транзитные")
 	expect(story.size() == STORY.size() and story.all(func(id): return STORY.has(id)), "all twenty story locations match the 1.0 roster")
 	expect(transit.size() == TRANSIT.size() and transit.all(func(id): return TRANSIT.has(id)), "all six transit locations match the 1.0 roster")
 	var recorded := {}
 	for scene_id in story + optional + transit:
 		recorded[scene_id] = true
 	expect(story.size() + optional.size() + transit.size() == recorded.size()
-		and recorded.size() == 55 and recorded.size() == SceneFlow.LOCATIONS.size()
-		and recorded.keys().all(func(id): return SceneFlow.has_location(StringName(id))), "story, optional and transit enumerate 55 registered scenes exactly once")
+		and recorded.size() == SceneFlow.LOCATIONS.size()
+		and recorded.keys().all(func(id): return SceneFlow.has_location(StringName(id))), "story, optional and transit enumerate all %d registered scenes exactly once" % SceneFlow.LOCATIONS.size())
 	DialogueService.load_definitions()
 	var registry := DialogueService.dialogues
 	for scene_id: String in STORY.keys() + TRANSIT.keys():
@@ -85,6 +90,24 @@ func exercise() -> void:
 					ok = meaningful(node, registry, TRANSIT.has(scene_id))
 					break
 		expect(ok, "%s: %s is connected to its real destination, scene action, or dialogue" % [scene_id, key])
+		room.free()
+	for scene_id: String in LAKESIDE:
+		var action: Array = LAKESIDE[scene_id]
+		var packed := load(SceneFlow.LOCATIONS.get(StringName(scene_id), "")) as PackedScene
+		if packed == null:
+			expect(false, "%s cannot load" % scene_id)
+			continue
+		var room := packed.instantiate() as Location
+		var connected := false
+		var usable := false
+		for node in room.find_children("*", "Area2D", true, false):
+			if node is DoorInteractable and node.target_scene_id == &"millwood":
+				connected = meaningful(node, registry, false)
+			elif node is ScreenInteractable and node.interaction_id == action[0]:
+				usable = node.screen == action[1]
+			elif node is InspectInteractable and node.interaction_id == action[0]:
+				usable = node.dialogue_id == action[1] and registry.has(node.dialogue_id)
+		expect(scene_id in optional and connected and usable, "%s is optional, usable and returns to Millwood" % scene_id)
 		room.free()
 	print("WORLD PURPOSE: %d failed" % failed)
 	get_tree().quit(int(failed > 0))

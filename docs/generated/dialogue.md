@@ -1958,6 +1958,45 @@ flowchart TD
   ford_chapel_reg2["reg2<br/>You pick it up, and the bell overhead rings onc…"]
 ```
 
+## millwood_trail.json
+
+### millwood_camp
+
+```mermaid
+flowchart TD
+  millwood_camp_START(("start"))
+  millwood_camp_START --> millwood_camp_camp
+  millwood_camp_camp["camp<br/>Dry wood under the canvas. The cart track is th…"]
+  millwood_camp_camp -->|"Warm up for 20 min · restore … ⟨{period: [morning, afternoon], any: [{n…⟩"| millwood_camp_warmed
+  millwood_camp_camp -->|"Wait until evening (save) ⟨{period: [morning, afternoon]}⟩"| millwood_camp_camp
+  millwood_camp_camp -->|"Sleep here until morning ⟨{period: [evening, night]}⟩"| millwood_camp_morning
+  millwood_camp_camp_end_3(["end"])
+  millwood_camp_camp -->|"Rest a moment (save)"| millwood_camp_camp_end_3
+  millwood_camp_camp_end_4(["end"])
+  millwood_camp_camp -->|"Not now"| millwood_camp_camp_end_4
+  millwood_camp_warmed["warmed<br/>Your hands are warm again. Better leave the res…"]
+  millwood_camp_morning["morning<br/>The lake is pale with early light. You pack you…"]
+```
+
+### millwood_lookout_log
+
+```mermaid
+flowchart TD
+  millwood_lookout_log_START(("start"))
+  millwood_lookout_log_START --> millwood_lookout_log_log
+  millwood_lookout_log_log["log<br/>The ranger’s field notes lie open on the desk."]
+  millwood_lookout_log_log -->|"Check the trail"| millwood_lookout_log_route
+  millwood_lookout_log_log -->|"Check what’s biting"| millwood_lookout_log_fish
+  millwood_lookout_log_log -->|"Wait here until 18:00 ⟨{period: [morning, afternoon]}⟩"| millwood_lookout_log_evening
+  millwood_lookout_log_log_end_3(["end"])
+  millwood_lookout_log_log -->|"Not now"| millwood_lookout_log_log_end_3
+  millwood_lookout_log_route["route<br/>Take the north trail for the view, not for spee…"]
+  millwood_lookout_log_route --> millwood_lookout_log_log
+  millwood_lookout_log_fish["fish<br/>Perch bite at any hour. Carp come up to the pie…"]
+  millwood_lookout_log_fish --> millwood_lookout_log_log
+  millwood_lookout_log_evening["evening<br/>Six o’clock. There’s still light on the path do…"]
+```
+
 ## park.json
 
 ### kid_hoops

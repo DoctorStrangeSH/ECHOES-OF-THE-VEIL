@@ -425,8 +425,9 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
                 f'interaction_id = &"{n["id"]}"', f'area_size = {v(*n["area"])}']
             if 'prompt' in n: L.append(f'prompt_key = "{n["prompt"]}"')
             if 'priority' in n: L.append(f'interaction_priority = {n["priority"]}')
+            if k in ('inspect', 'rest') and n.get('dialogue'):
+                L.append(f'dialogue_id = &"{n["dialogue"]}"')
             if k=='inspect':
-                if n.get('dialogue'): L.append(f'dialogue_id = &"{n["dialogue"]}"')
                 if n.get('speaker'): L.append(f'speaker_key = "{n["speaker"]}"')
                 if n.get('lines'): L.append(f'lines = {psa(n["lines"])}')
                 if n.get('flag'): L.append(f'sets_flag = &"{n["flag"]}"')
@@ -564,7 +565,7 @@ def preview(out, palette, layout, nodes, clean=False):
                 c=BLOB['tiles'].get(str(m),BLOB['tiles']['255'])
                 over.append((BLOB['sheet'],(c[0],b['blob']*4+c[1]),x,y))
                 if m!=255 or not b.get('opaque'):
-                    u=under_char(rows,x,y,joins,b.get('under',''))
+                    u=b.get('under_all') or under_char(rows,x,y,joins,b.get('under',''))
                     if u in P and 'blob' not in P[u]: plain(P[u],x,y)
                 d=b.get('decor')
                 if d and m==255 and (abs((x*92837111)^(y*689287499)^0x5bd1e995)%1000)<int(d['density']*1000):

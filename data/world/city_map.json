@@ -190,7 +190,10 @@
     "brook_farm",
     "brook_farmhouse",
     "millwood",
-    "drowned_ford"
+    "drowned_ford",
+    "millwood_caravan",
+    "millwood_lookout",
+    "millwood_tackle"
    ],
    "stop": [
     "brook_farm",

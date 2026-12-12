@@ -32,6 +32,7 @@ const COUNTER_TIME := 1.5
 
 ## Behind the wheel of your own car in the open world (see Driving).
 const DRIVE_SPEED := 210.0
+const SWIM_SPEED := 42.0
 const CAR_ART := "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_%s_3.png"
 
 @export var walk_speed: float = 72.0
@@ -52,6 +53,9 @@ var hitbox: Hitbox
 var _focused: Interactable = null
 var _focus_mark: FocusMark = null
 var driving := false
+var swimming := false
+var _swim_ripple: Node2D
+var _swim_phase := 0.0
 ## While in a room shown in place, only that room's things can be used.
 var focus_root: Node = null
 var _car: Sprite2D
@@ -87,6 +91,10 @@ var _look_offset := Vector2.ZERO
 
 func _ready() -> void:
 	add_child(ContactShadow.new(), false, Node.INTERNAL_MODE_FRONT)
+	_swim_ripple = Node2D.new()
+	_swim_ripple.name = "SwimSurface"
+	_swim_ripple.draw.connect(_draw_swim_surface)
+	add_child(_swim_ripple)
 	_swing = WeaponSwing.new()
 	_swing.visible = false
 	add_child(_swing)
@@ -154,6 +162,7 @@ func _emit_health() -> void:
 # --- Frame ---------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	_update_swim_state()
 	var input := Vector2.ZERO
 	if not _is_blocked():
 		input = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
@@ -161,6 +170,8 @@ func _physics_process(delta: float) -> void:
 	var speed := (sprint_speed if Input.is_action_pressed(&"sprint") else walk_speed) * Inventory.stat("speed_mult")
 	if driving:
 		speed = DRIVE_SPEED
+	elif swimming:
+		speed = SWIM_SPEED
 	if _action_anim_time > 0.0:
 		_action_anim_time -= delta
 		speed *= 0.35  # committed to the swing
@@ -185,8 +196,13 @@ func _physics_process(delta: float) -> void:
 		velocity += _knockback
 		_knockback = _knockback.move_toward(Vector2.ZERO, 900.0 * delta)
 	move_and_slide()
+	_update_swim_state()
+	if swimming:
+		_swim_phase = fmod(_swim_phase + delta * (5.0 if input != Vector2.ZERO else 2.5), TAU)
+		sprite.position.y = 5.0 + roundf(sin(_swim_phase))
+		_swim_ripple.queue_redraw()
 	if _action_anim_time <= 0.0:
-		sprite.play(&"walk" if velocity.length() > 8.0 else &"idle", _dir)
+		sprite.play(&"walk" if not swimming and velocity.length() > 8.0 else &"idle", _dir)
 	_update_blink()
 	_update_focus()
 	_update_shake(delta)
@@ -195,8 +211,37 @@ func _physics_process(delta: float) -> void:
 		_update_charge()
 
 
+func _update_swim_state() -> void:
+	var loc := SceneFlow.current_location as Location
+	var ground := loc.ground as TilePainter if is_instance_valid(loc) else null
+	# Collision is at the feet, not the sprite origin. Using its centre avoids
+	# flicker at the shore edge and also restores the same mode after loading.
+	var wet := not driving and is_instance_valid(ground) and ground.is_swimmable_at(global_position + Vector2(0, -3))
+	if swimming == wet:
+		return
+	swimming = wet
+	if not swimming:
+		sprite.position.y = 0.0
+		_swim_ripple.queue_redraw()
+
+
+func _draw_swim_surface() -> void:
+	if not swimming:
+		return
+	var edge := Vector2(0, -1)
+	# A dark surface band hides the submerged legs; offset, broken ripples
+	# grow behind the swimmer instead of replacing their gear with an icon.
+	_swim_ripple.draw_colored_polygon(PackedVector2Array([
+		edge + Vector2(-9, 0), edge + Vector2(-6, -2), edge + Vector2(6, -2),
+		edge + Vector2(9, 0), edge + Vector2(6, 3), edge + Vector2(-6, 3)]), Color("397e9ee8"))
+	var wake := -facing * (3.0 + (sin(_swim_phase) + 1.0) * 2.0)
+	var ripple := Color("acd9e5bd")
+	_swim_ripple.draw_line(edge + wake + Vector2(-8, 2), edge + wake + Vector2(-3, 3), ripple)
+	_swim_ripple.draw_line(edge + wake + Vector2(3, 3), edge + wake + Vector2(9, 1), ripple)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_blocked():
+	if _is_blocked() or swimming:
 		return
 	if driving:
 		if event.is_action_pressed(&"interact"):
@@ -232,9 +277,10 @@ func _unhandled_input(event: InputEvent) -> void:
 ## faster than walking, and the interact key gets you out where you are,
 ## leaving the car parked there for next time.
 func start_driving(direction := "") -> void:
-	if driving:
+	if driving or swimming:
 		return
 	driving = true
+	collision_mask |= TilePainter.LAYER_FOOT_ONLY_WATER
 	_car = Sprite2D.new()
 	_car.centered = false
 	add_child(_car)
@@ -276,6 +322,7 @@ func stop_driving(for_transition := false) -> void:
 		return
 	var car_at := global_position
 	driving = false
+	collision_mask &= ~TilePainter.LAYER_FOOT_ONLY_WATER
 	velocity = Vector2.ZERO
 	sprite.visible = true
 	if _car != null:
@@ -506,7 +553,7 @@ func _is_blocked() -> bool:
 
 func _update_focus() -> void:
 	var best: Interactable = null
-	if not _is_blocked() and not driving:
+	if not _is_blocked() and not driving and not swimming:
 		var best_score := -INF
 		for area in sensor.get_overlapping_areas():
 			if focus_root != null and is_instance_valid(focus_root) and not focus_root.is_ancestor_of(area):

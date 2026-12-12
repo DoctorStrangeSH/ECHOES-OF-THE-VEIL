@@ -93,6 +93,13 @@ jobs:
           grep -Eq '^HOME BASE: [0-9]+ checks, 0 failed$' home-base.log
           ! grep -E "SCRIPT ERROR|HOME FAIL" home-base.log
 
+      - name: Millwood hiking loop, campsite, and safe swimming
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/millwood_trail_test.tscn 2>&1 | tee millwood-trail.log
+          grep -Eq '^MILLWOOD TRAIL: [0-9]+ checks, 0 failed$' millwood-trail.log
+          ! grep -E "SCRIPT ERROR|TRAIL FAIL" millwood-trail.log
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail

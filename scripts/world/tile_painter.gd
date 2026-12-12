@@ -11,6 +11,7 @@ extends TileMapLayer
 const PALETTES_PATH := "res://data/tiles/palettes.json"
 const BLOB_PATH := "res://data/tiles/blob47.json"
 const EMPTY_CHARS := " ."
+const LAYER_FOOT_ONLY_WATER := 1 << 6
 ## Neighbour bits for blob terrains (see tools/regions/blob_map.py).
 const N := 1
 const NE := 2
@@ -35,6 +36,7 @@ const NW := 128
 
 var _paint_queued := false
 var _inlay: FloorInlay
+var _swim_cells: Dictionary = {}
 
 
 class FloorInlay extends Node2D:
@@ -60,6 +62,7 @@ func paint() -> void:
 	if is_instance_valid(_inlay):
 		_inlay.free()
 	clear()
+	_swim_cells.clear()
 	var palette := load_palette(palette_id)
 	if palette.is_empty():
 		push_warning("TilePainter: palette '%s' not found" % palette_id)
@@ -84,9 +87,18 @@ func paint() -> void:
 			if brush.has("blob"):
 				_paint_blob(rows, x, y, ch, brush, brushes, blob_layer, decor_layer)
 				continue
-			_paint_plain(Vector2i(x, y), brush)
+			var cell := Vector2i(x, y)
+			_paint_plain(cell, brush)
+			if brush.get("swimmable", false):
+				_swim_cells[cell] = true
 
 	_finish_floor(rows, palette)
+
+
+## The playable water uses an explicit brush on one authored map. All other
+## water retains normal collision even after restoring a save in the lane.
+func is_swimmable_at(point: Vector2) -> bool:
+	return not _swim_cells.is_empty() and _swim_cells.has(local_to_map(to_local(point)))
 
 
 ## Join inset mats and service floors by material, not by layout character.
@@ -147,7 +159,8 @@ func _paint_blob(rows: PackedStringArray, x: int, y: int, ch: String, brush: Dic
 	var cell := Vector2i(x, y)
 	blob_layer.set_cell(cell, brush["source"], tiles.get(mask, tiles[255]))
 	if mask != 255 or not brush["opaque"]:
-		var under := _under_char(rows, x, y, joins, brush)
+		var base := String(brush["under_all"])
+		var under := base if not base.is_empty() else _under_char(rows, x, y, joins, brush)
 		if under != "" and brushes.has(under) and not brushes[under].has("blob"):
 			_paint_plain(cell, brushes[under])
 	var decor: Dictionary = brush["decor"]
@@ -238,6 +251,15 @@ static func build_tileset(palette: Dictionary) -> Dictionary:
 	ts.add_physics_layer()
 	ts.set_physics_layer_collision_layer(0, 1)
 	ts.set_physics_layer_collision_mask(0, 0)
+	# Only add the extra layer for a palette that actually has swimming cells.
+	var water_layer := -1
+	for brush: Dictionary in palette.values():
+		if brush.get("swimmable", false):
+			water_layer = ts.get_physics_layers_count()
+			ts.add_physics_layer()
+			ts.set_physics_layer_collision_layer(water_layer, LAYER_FOOT_ONLY_WATER)
+			ts.set_physics_layer_collision_mask(water_layer, 0)
+			break
 	var sources := {}  # texture path -> source id
 	var brushes := {}
 	var half := AssetLibrary.TILE_SIZE / 2.0
@@ -252,11 +274,13 @@ static func build_tileset(palette: Dictionary) -> Dictionary:
 				continue
 			b = {"texture": "", "placeholder": b.get("placeholder", "#ff00ff")}
 		var solid: bool = b.get("solid", false)
+		var swimmable: bool = b.get("swimmable", false)
 		var tex := AssetLibrary.load_texture(b.get("texture", ""))
 		var source_id: int
 		var coords: Array[Vector2i] = []
 		if tex != null:
-			var key: String = b["texture"]
+			# Passable lake water must not share the collision polygons of deep water.
+			var key: String = b["texture"] + ("|swim" if swimmable else "")
 			if not sources.has(key):
 				var atlas := TileSetAtlasSource.new()
 				atlas.texture = tex
@@ -280,20 +304,21 @@ static func build_tileset(palette: Dictionary) -> Dictionary:
 			atlas.create_tile(Vector2i.ZERO)
 			source_id = ts.add_source(atlas)
 			coords.append(Vector2i.ZERO)
-		if solid:
+		if solid or swimmable:
+			var layer := water_layer if swimmable else 0
 			var src := ts.get_source(source_id) as TileSetAtlasSource
 			for cell in coords:
 				var data := src.get_tile_data(cell, 0)
-				if data.get_collision_polygons_count(0) == 0:
-					data.add_collision_polygon(0)
-					data.set_collision_polygon_points(0, 0, square)
+				if data.get_collision_polygons_count(layer) == 0:
+					data.add_collision_polygon(layer)
+					data.set_collision_polygon_points(layer, 0, square)
 		if coords.is_empty():
 			continue
 		var grid := Vector2i.ZERO
 		var g: Variant = b.get("grid")
 		if g is Array and g.size() == 2 and tex != null:
 			grid = Vector2i(int(g[0]), int(g[1]))
-		brushes[ch] = {"source": source_id, "coords": coords, "grid": grid}
+		brushes[ch] = {"source": source_id, "coords": coords, "grid": grid, "swimmable": swimmable}
 	return {"tileset": ts, "brushes": brushes}
 
 
@@ -334,7 +359,8 @@ static func _blob_brush(ts: TileSet, sources: Dictionary, ch: String, b: Diction
 				coords.append(cell)
 			decor = {"source": da["id"], "coords": coords, "density": float(d.get("density", 0.1))}
 	return {"source": atlas["id"], "blob": tiles, "joins": ch + String(b.get("joins", "")),
-		"under": String(b.get("under", "")), "opaque": bool(b.get("opaque", false)), "decor": decor}
+		"under": String(b.get("under", "")), "under_all": String(b.get("under_all", "")),
+		"opaque": bool(b.get("opaque", false)), "decor": decor}
 
 
 static func _atlas(ts: TileSet, sources: Dictionary, key: String, tex: Texture2D) -> Dictionary:

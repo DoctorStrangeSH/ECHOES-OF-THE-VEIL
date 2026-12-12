@@ -1,0 +1,153 @@
+{
+ "millwood_camp": {
+  "start": "camp",
+  "nodes": {
+   "camp": {
+    "text": "MILLWOOD_CAMP_PROMPT",
+    "choices": [
+     {
+      "text": "MILLWOOD_CAMP_SIT",
+      "if": {
+       "period": [
+        "morning",
+        "afternoon"
+       ],
+       "any": [
+        {
+         "not_flag": "millwood.warmed_day"
+        },
+        {
+         "days_since_flag": [
+          "millwood.warmed_day",
+          1
+         ]
+        }
+       ]
+      },
+      "effects": [
+       {
+        "set_day_flag": "millwood.warmed_day"
+       },
+       {
+        "advance_minutes": 20
+       },
+       {
+        "heal_player_amount": 1
+       }
+      ],
+      "next": "warmed"
+     },
+     {
+      "text": "REST_WAIT_EVENING",
+      "if": {
+       "period": [
+        "morning",
+        "afternoon"
+       ]
+      },
+      "effects": [
+       {
+        "wait_until_hour": 18
+       },
+       {
+        "save_game": true
+       }
+      ],
+      "next": "camp"
+     },
+     {
+      "text": "MILLWOOD_CAMP_SLEEP",
+      "if": {
+       "period": [
+        "evening",
+        "night"
+       ]
+      },
+      "effects": [
+       {
+        "sleep_until_hour": 7
+       },
+       {
+        "heal_player": true
+       },
+       {
+        "save_game": true
+       }
+      ],
+      "next": "morning"
+     },
+     {
+      "text": "REST_SAVE",
+      "effects": [
+       {
+        "save_game": true
+       }
+      ],
+      "next": null
+     },
+     {
+      "text": "REST_CANCEL",
+      "next": null
+     }
+    ]
+   },
+   "warmed": {
+    "text": "MILLWOOD_CAMP_SIT_DONE",
+    "next": null
+   },
+   "morning": {
+    "text": "MILLWOOD_CAMP_MORNING",
+    "next": null
+   }
+  }
+ },
+ "millwood_lookout_log": {
+  "start": "log",
+  "nodes": {
+   "log": {
+    "text": "MILLWOOD_LOG_INTRO",
+    "choices": [
+     {
+      "text": "MILLWOOD_LOG_ROUTE",
+      "next": "route"
+     },
+     {
+      "text": "MILLWOOD_LOG_FISH",
+      "next": "fish"
+     },
+     {
+      "text": "MILLWOOD_LOG_WAIT",
+      "if": {
+       "period": [
+        "morning",
+        "afternoon"
+       ]
+      },
+      "effects": [
+       {
+        "wait_until_hour": 18
+       }
+      ],
+      "next": "evening"
+     },
+     {
+      "text": "REST_CANCEL",
+      "next": null
+     }
+    ]
+   },
+   "route": {
+    "text": "MILLWOOD_LOG_ROUTE_TEXT",
+    "next": "log"
+   },
+   "fish": {
+    "text": "MILLWOOD_LOG_FISH_TEXT",
+    "next": "log"
+   },
+   "evening": {
+    "text": "MILLWOOD_LOG_WAIT_DONE",
+    "next": null
+   }
+  }
+ }
+}
