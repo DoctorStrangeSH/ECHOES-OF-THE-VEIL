@@ -22,6 +22,13 @@ errors, notes = [], []
 # Original work generated in this repo may be tracked: the soundtrack.
 ORIGINAL = re.compile(r'^assets/music/[a-z0-9_]+\.ogg$')
 ORIGINAL_PROPS = {
+    'assets/original/mooring-back-bar.png': '0cebe5b3afebef32f7e705e509559314d9cce61119c3c0be725a21a91932b901',
+    'assets/original/mooring-booth.png': '2a58bd070b8fd6e3f1614b7cc3d70119614f862a6e06c8b1162dd38b1b6bf7b0',
+    'assets/original/mooring-chair-east.png': '94c8b8aecf1a0951edca070ba0a753bff2438938bcc9e2a4186d87ed1466cdcf',
+    'assets/original/mooring-chair-west.png': '26fe1ce81a5532fd949d19ea4c0b4a345f2a336a7b2681401dade70a9840ac72',
+    'assets/original/mooring-counter.png': '4b15d8c6f6fe51d070c12b9b47999e6b1e9eb61d019675c830a391e412222826',
+    'assets/original/mooring-window-sea.png': '0d6a465f47fee38f88ff5a1bf60504604219e206fd2d6bb57c7cd4a36ff9c305',
+    'assets/original/mooring-window-town.png': '00c8f74b7b9c38cdc017c970ca4f87b3299f714916a088a689dc0d595ce614ca',
     'assets/original/anchor-engine.png': '331da6e2b4caa6f7e78965d1fb1548f644db80fb4ac2645d1eac204c6f238f09',
     'assets/original/seal-engine.png': '497da8c631f30c0adce5d2fd1487af56619313c653681994d36ffdfdd3d555b2',
 }

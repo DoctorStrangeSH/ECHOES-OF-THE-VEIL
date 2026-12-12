@@ -95,28 +95,34 @@ func exercise() -> void:
 	var room := SceneFlow.current_location as Location
 	var pl := room.player
 	expect(SceneFlow.open_world == null and room.ground.get_used_rect().size == Vector2i(21, 15), "the cafe has a dedicated interior")
-	for prefix in ["WestBay", "EastBay"]:
-		var left := room.get_node_or_null("FloorDecor/" + prefix + "Start") as WorldProp
-		var glass_a := room.get_node_or_null("FloorDecor/" + prefix + "GlassA") as WorldProp
-		var glass_b := room.get_node_or_null("FloorDecor/" + prefix + "GlassB") as WorldProp
-		var right := room.get_node_or_null("FloorDecor/" + prefix + "End") as WorldProp
-		var has_parts := left != null and glass_a != null and glass_b != null and right != null
-		expect(has_parts and left.region.size.x == 32 and left.position.x + 24 == glass_a.position.x and glass_a.position + Vector2(16, 0) == glass_b.position and glass_b.position + Vector2(16, 0) == right.position and right.position.y == left.position.y and right.region.size.x == 16, prefix + " is one 80px window with both jambs and matched pane seams")
-	var display_parts: Array[WorldProp] = []
-	for prop_name in ["DisplayStart", "DisplayVanilla", "DisplaySorbet", "DisplayEnd"]:
-		var part := room.get_node_or_null("Entities/" + prop_name) as WorldProp
-		if part != null:
-			display_parts.append(part)
-	var one_display := display_parts.size() == 4
-	for i in display_parts.size():
-		var part := display_parts[i]
-		one_display = one_display and part.region == Rect2() and part.placeholder_size == Vector2i(16, 32)
-		if i > 0:
-			one_display = one_display and part.position - display_parts[i - 1].position == Vector2(16, 0)
-	expect(one_display, "four complete 16px pieces form a single straight display without skipped tiles")
-	var cabinet := room.get_node_or_null("FloorDecor/CoffeeBase") as WorldProp
-	var brewer := room.get_node_or_null("Entities/CoffeeMaker") as WorldProp
-	expect(cabinet != null and brewer != null and cabinet.position.x == brewer.position.x and brewer.position.y < cabinet.position.y and brewer.collision_size == Vector2.ZERO, "the machine sits on a cabinet rather than on the floor")
+	var west := room.get_node_or_null("FloorDecor/WestBay") as WorldProp
+	var east := room.get_node_or_null("FloorDecor/EastBay") as WorldProp
+	expect(west != null and east != null and west.region == Rect2() and east.region == Rect2()
+		and west.placeholder_size == Vector2i(80, 44) and east.placeholder_size == Vector2i(80, 44)
+		and west.position.y == east.position.y and west.texture_path != east.texture_path,
+		"two whole level 80px windows use distinct complete art, not repeated atlas regions")
+	if west != null and east != null:
+		var town := west.prop_texture()
+		var sea := east.prop_texture()
+		expect(town != null and sea != null and town.get_image().get_data() != sea.get_image().get_data(),
+			"town and sea views contain different rendered pixels")
+	var counter := room.get_node_or_null("Entities/ServingCounter") as WorldProp
+	var back_bar := room.get_node_or_null("FloorDecor/CoffeeBackBar") as WorldProp
+	expect(counter != null and counter.region == Rect2() and counter.placeholder_size == Vector2i(100, 40)
+		and counter.collision_size.x <= 100 and not room.has_node("Entities/Till"),
+		"one uncropped counter includes the till and footprint")
+	expect(back_bar != null and back_bar.position.y < counter.position.y
+		and back_bar.region == Rect2() and not room.has_node("Entities/CoffeeMaker"),
+		"back bar includes its coffee equipment in the same complete sprite")
+	var radio_west := room.get_node_or_null("Entities/RadioSeatWest") as WorldProp
+	var radio_east := room.get_node_or_null("Entities/RadioSeatEast") as WorldProp
+	var radio_table := room.get_node_or_null("Entities/RadioLowTable") as WorldProp
+	expect(radio_west != null and radio_east != null and radio_table != null
+		and radio_west.position.y == radio_table.position.y and radio_east.position.y == radio_table.position.y
+		and radio_west.position.x + radio_west.placeholder_size.x / 2.0 < radio_table.position.x - radio_table.placeholder_size.x / 2.0
+		and radio_table.position.x + radio_table.placeholder_size.x / 2.0 < radio_east.position.x - radio_east.placeholder_size.x / 2.0
+		and radio_west.texture_path.ends_with("chair-east.png") and radio_east.texture_path.ends_with("chair-west.png"),
+		"radio chairs face inward on one baseline with a gap at both ends of the table")
 	var palette := TilePainter.load_palette("mooring_cafe")
 	expect(palette["o"] != palette["c"] and palette["o"]["grid"] == [2.0, 2.0], "seating and service have separate continuous surfaces")
 	expect(room._npcs.has(&"lou_ferrante"), "Lou is working the afternoon shift")
@@ -155,9 +161,9 @@ func exercise() -> void:
 	await use_key()
 	expect(DialogueService.current_id == &"_lines", "the menu opens its original text")
 	await finish_dialogue()
-	GameState.set_flag(&"layout_version.cafe", 2)
+	GameState.set_flag(&"layout_version.cafe", 3)
 	pl.place(Vector2(96, 164), Vector2.RIGHT)
-	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "the version-two layout save reloads")
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "the version-three layout save reloads")
 	room = SceneFlow.current_location as Location
 	pl = room.player
 	expect(pl.position.is_equal_approx(Vector2(160, 214)) and GameState.has_flag(&"met.lou"), "migration preserves dialogue state and returns to the doorway")
