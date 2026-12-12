@@ -168,13 +168,13 @@ func return_to_market(door: String, dest: StringName) -> bool:
 	return await entered(dest)
 
 
-func ask(id: StringName, key: String) -> bool:
+func ask(id: StringName, key: String, reply: String = "") -> bool:
 	var place := SceneFlow.current_location as Location
 	var npc := place._npcs.get(id) as Npc
 	if not is_instance_valid(npc):
 		return false
 	npc._talk.interact(SceneFlow.open_world.player if SceneFlow.open_world != null else place.player)
-	var found := choose_line(key)
+	var found: bool = choose_line(key) and (reply.is_empty() or DialogueService._node.get("text") == reply)
 	DialogueService.end()
 	return found
 
@@ -232,7 +232,10 @@ func broadcast_route() -> void:
 		expect(SaveService.save_game(3) == OK and SaveService.load_game(3) and await entered(&"cafe"), "restore completed broadcast")
 		expect(tune() == ("BOAT_MUSIC" if share else "BOAT_QUIET") and DialogueService._visible_choices.is_empty(), "the radio remembers the outcome")
 		DialogueService.end()
-		expect(await ask(&"lou_ferrante", "BOAT_AFTER"), "Lou reacts on a repeat visit")
+		expect(Journal.cases[BROADCAST].get("outcome") == ("public" if share else "private"),
+			"the journal remembers where the recording went")
+		expect(await ask(&"lou_ferrante", "BOAT_AFTER", "BOAT_LOU_PUBLIC" if share else "BOAT_LOU_PRIVATE"),
+			"Lou’s reaction on a repeat visit recalls that specific choice")
 		expect(GameState.get_relationship(&"nell_goodwin") == before + (0 if share else 2) and GameState.get_relationship(&"lou_ferrante") == lou + int(share) and GameState.get_relationship(&"martha_pell") == martha + int(share), "relationships change once, including after reload")
 		await office_route()
 
