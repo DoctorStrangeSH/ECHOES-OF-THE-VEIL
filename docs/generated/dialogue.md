@@ -1944,16 +1944,36 @@ flowchart TD
 flowchart TD
   kid_hoops_START(("start"))
   kid_hoops_START --> kid_hoops_hub
-  kid_hoops_START -->|"{not_flag: met.kid_hoops}"| kid_hoops_intro1
+  kid_hoops_START -->|"{scene: cafe, weather: rain}"| kid_hoops_rain
+  kid_hoops_START -->|"{scene: cafe}"| kid_hoops_cafe
+  kid_hoops_START -->|"{not_flag: met.kid_hoops, scene: greyfo…"| kid_hoops_intro1
   kid_hoops_intro1["intro1<br/>Kit: 'You any good? Five shots. Most people get two,…"]
   kid_hoops_intro1 --> kid_hoops_intro2
   kid_hoops_intro2["intro2<br/>Kit: 'Watch the arc, not the hoop. My gran said that…"]
   kid_hoops_intro2 --> kid_hoops_hub
   kid_hoops_hub["hub<br/>Kit: 'Wind's picking up. Convenient.'"]
   kid_hoops_hub_end_0(["end"])
-  kid_hoops_hub -->|"'Let's play.'"| kid_hoops_hub_end_0
-  kid_hoops_hub_end_1(["end"])
-  kid_hoops_hub -->|"'Later.'"| kid_hoops_hub_end_1
+  kid_hoops_hub -->|"“Five shots each?” ⟨{scene: greyford_park, not: {weather: r…⟩"| kid_hoops_hub_end_0
+  kid_hoops_hub -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, win]}⟩"| kid_hoops_win
+  kid_hoops_hub -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, draw]}⟩"| kid_hoops_draw
+  kid_hoops_hub -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, loss]}⟩"| kid_hoops_loss
+  kid_hoops_hub_end_4(["end"])
+  kid_hoops_hub -->|"'Later.'"| kid_hoops_hub_end_4
+  kid_hoops_rain["rain<br/>Kit: “I tried one shot before noon. The ball didn’t …"]
+  kid_hoops_rain -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, win]}⟩"| kid_hoops_win
+  kid_hoops_rain -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, draw]}⟩"| kid_hoops_draw
+  kid_hoops_rain -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, loss]}⟩"| kid_hoops_loss
+  kid_hoops_rain_end_3(["end"])
+  kid_hoops_rain -->|"'Later.'"| kid_hoops_rain_end_3
+  kid_hoops_cafe["cafe<br/>Kit: Kit has drawn a hoop on the corner of a napkin.…"]
+  kid_hoops_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, win]}⟩"| kid_hoops_win
+  kid_hoops_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, draw]}⟩"| kid_hoops_draw
+  kid_hoops_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, loss]}⟩"| kid_hoops_loss
+  kid_hoops_cafe_end_3(["end"])
+  kid_hoops_cafe -->|"'Later.'"| kid_hoops_cafe_end_3
+  kid_hoops_win["win<br/>Kit: “Fine. That last one was good. Next time I’m ta…"]
+  kid_hoops_draw["draw<br/>Kit: “A draw means I can say I never lost. Please do…"]
+  kid_hoops_loss["loss<br/>Kit: “You got closer each time. Five more on the nex…"]
 ```
 
 ### park_keeper
@@ -1962,18 +1982,49 @@ flowchart TD
 flowchart TD
   park_keeper_START(("start"))
   park_keeper_START --> park_keeper_hub
-  park_keeper_START -->|"{not_flag: met.park_keeper}"| park_keeper_intro1
+  park_keeper_START -->|"{scene: cafe, weather: rain}"| park_keeper_rain
+  park_keeper_START -->|"{scene: cafe}"| park_keeper_cafe
+  park_keeper_START -->|"{not_flag: met.park_keeper, scene: grey…"| park_keeper_intro1
   park_keeper_intro1["intro1<br/>Dev: 'Penalties? I'll go in goal. I always guess. So…"]
   park_keeper_intro1 --> park_keeper_intro2
   park_keeper_intro2["intro2<br/>Dev: 'Don't blast it. The last one who blasted it is…"]
   park_keeper_intro2 --> park_keeper_hub
   park_keeper_hub["hub<br/>Dev: 'Left, right, or the middle. I've narrowed it d…"]
   park_keeper_hub_end_0(["end"])
-  park_keeper_hub -->|"'Fancy a proper match?' ⟨{period: [morning, afternoon, evening]}⟩"| park_keeper_hub_end_0
+  park_keeper_hub -->|"'Fancy a proper match?' ⟨{scene: greyford_park, not: {weather: r…⟩"| park_keeper_hub_end_0
   park_keeper_hub_end_1(["end"])
-  park_keeper_hub -->|"'Just penalties.'"| park_keeper_hub_end_1
-  park_keeper_hub_end_2(["end"])
-  park_keeper_hub -->|"'Later.'"| park_keeper_hub_end_2
+  park_keeper_hub -->|"'Just penalties.' ⟨{scene: greyford_park, not: {weather: r…⟩"| park_keeper_hub_end_1
+  park_keeper_hub -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, win]}⟩"| park_keeper_win
+  park_keeper_hub -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, draw]}⟩"| park_keeper_draw
+  park_keeper_hub -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, loss]}⟩"| park_keeper_loss
+  park_keeper_hub_end_5(["end"])
+  park_keeper_hub -->|"'Later.'"| park_keeper_hub_end_5
+  park_keeper_rain["rain<br/>Dev: Dev hangs his wet keeper’s gloves over the back…"]
+  park_keeper_rain -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, win]}⟩"| park_keeper_win
+  park_keeper_rain -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, draw]}⟩"| park_keeper_draw
+  park_keeper_rain -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, loss]}⟩"| park_keeper_loss
+  park_keeper_rain_end_3(["end"])
+  park_keeper_rain -->|"'Later.'"| park_keeper_rain_end_3
+  park_keeper_cafe["cafe<br/>Dev: “I’m keeping goal for a mug of cocoa now. If I …"]
+  park_keeper_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, win]}⟩"| park_keeper_win
+  park_keeper_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, draw]}⟩"| park_keeper_draw
+  park_keeper_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, loss]}⟩"| park_keeper_loss
+  park_keeper_cafe_end_3(["end"])
+  park_keeper_cafe -->|"'Later.'"| park_keeper_cafe_end_3
+  park_keeper_win["win<br/>Dev: “You got through us fair and square. You’re not…"]
+  park_keeper_draw["draw<br/>Dev: “That was some save at the end. Doesn’t matter …"]
+  park_keeper_loss["loss<br/>Dev: “We won the scoreline. You won the last five mi…"]
+```
+
+### park_notice
+
+```mermaid
+flowchart TD
+  park_notice_START(("start"))
+  park_notice_START --> park_notice_clear
+  park_notice_START -->|"{weather: rain}"| park_notice_rain
+  park_notice_clear["clear<br/>QUAY GARDENS. Five shots with Kit before six; f…"]
+  park_notice_rain["rain<br/>COURTS CLOSED. Meet Kit and Dev at the Mooring …"]
 ```
 
 ## people.json

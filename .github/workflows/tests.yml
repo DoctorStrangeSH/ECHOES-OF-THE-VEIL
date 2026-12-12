@@ -128,6 +128,13 @@ jobs:
           grep -Fx "GYM: 0 failed" gym.log
           ! grep -E "SCRIPT ERROR|GYM FAIL" gym.log
 
+      - name: Park rivals, streamed football and rainy café
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/park_rivals_test.tscn 2>&1 | tee park-rivals.log
+          grep -Fx "PARK: 0 failed" park-rivals.log
+          ! grep -E "SCRIPT ERROR|PARK FAIL" park-rivals.log
+
       - name: Archive clues, Act III doors and save migration
         run: |
           set -o pipefail

@@ -109,14 +109,23 @@ func _on_screen_requested(screen: String) -> void:
 		fishing.start(screen.trim_prefix("fish:"))
 	elif screen == "match:football":
 		var loc := SceneFlow.current_location
-		if loc != null and loc.location_id == &"greyford_park" and loc.find_children("*", "FootballMatch", true, false).is_empty():
+		if not ParkSports.rival_here(&"park_keeper"):
+			EventHub.toast_requested.emit(tr("PARK_GAME_LATER"))
+		elif loc != null and is_instance_valid(loc.player) and not loc.player.driving and loc.find_children("*", "FootballMatch", true, false).is_empty():
 			var m := FootballMatch.new()
 			loc.add_child(m)
 			m.start(loc)
 	elif screen.begins_with("cards:"):
 		cards.start(screen.trim_prefix("cards:"))
 	elif screen.begins_with("sport:"):
-		sport.start(screen.trim_prefix("sport:"))
+		var loc := SceneFlow.current_location
+		var named := screen == "sport:hoops_challenge"
+		if loc != null and not loc.find_children("*", "FootballMatch", true, false).is_empty():
+			return
+		if not ParkSports.outdoor_open() or (named and not ParkSports.rival_here(&"kid_hoops")) or (screen == "sport:football" and not ParkSports.rival_here(&"park_keeper")):
+			EventHub.toast_requested.emit(tr("PARK_GAME_LATER"))
+		else:
+			sport.start("basketball" if named else screen.trim_prefix("sport:"), named)
 	elif screen.begins_with("repair:"):
 		repair.start(StringName(screen.trim_prefix("repair:")))
 	elif screen == "epilogue":

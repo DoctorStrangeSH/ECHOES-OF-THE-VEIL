@@ -521,6 +521,9 @@ func _ready() -> void:
 
 	_step = "park: a three-a-side match on the pitch"
 	WorldClock.wait_until_hour(15)
+	# Scheduled rivals move indoors in the rain. Select a dry match afternoon.
+	if WorldClock.weather == "rain":
+		WorldClock.sleep_until_hour(15)
 	SceneFlow.travel(&"greyford_park", &"from_town")
 	await _wait_location(&"greyford_park")
 	await _frames(10)

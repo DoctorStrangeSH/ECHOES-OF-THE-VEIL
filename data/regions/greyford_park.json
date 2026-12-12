@@ -19,17 +19,17 @@
   "ggggggggggggggggsssggggggggggggggggggggggggg",
   "ggggggggggggggggsssggggggggggggggggggggggggg",
   "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "sssssssssssssssssssssssssssssssggggggggggggg",
-  "sssssssssssssssssssssssssssssssggggggggggggg",
-  "sssssssssssssssssssssssssssssssggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggg",
+  "sssssssssssssssssssssssssssssssssssssssssssg",
+  "sssssssssssssssssssssssssssssssssssssssssssg",
+  "sssssssssssssssssssssssssssssssssssssssssggg",
+  "ggggggggssgggbbbbbbbbbgggggggggggggggggggggg",
+  "ggggggggssgggbbbbbbbbbgggggggggggggggggggggg",
+  "ggggggggssgggbbbbbbbbbgggggggggggggggggggggg",
+  "ggggggggssgggbbbbbbbbbgggggggggggggggggggggg",
+  "ggggggggssgggbbbbbbbbbgggggggggggggggggggggg",
+  "ggggggggssgggbbbbbbbbbgggggggggggggggggggggg",
+  "ggggggggssgggbbbbbbbbbgggggggggggggggggggggg",
+  "ggggggggssgggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggg",
@@ -571,24 +571,8 @@
     -5.0
    ]
   },
-  {
-   "kind": "screen",
-   "name": "BasketballUse",
-   "id": "use_basketball",
-   "x": 136,
-   "y": 436,
-   "screen": "sport:basketball",
-   "prompt": "PROMPT_PLAY"
-  },
-  {
-   "kind": "screen",
-   "name": "SoccerUse",
-   "id": "use_football",
-   "x": 600,
-   "y": 476,
-   "screen": "sport:football",
-   "prompt": "PROMPT_PLAY"
-  },
+  {"kind": "screen", "name": "BasketballUse", "id": "use_basketball", "x": 136, "y": 436, "screen": "sport:basketball", "prompt": "PROMPT_PLAY", "show_if": {"not": {"weather": "rain"}, "period": ["morning", "afternoon", "evening"]}},
+  {"kind": "screen", "name": "SoccerUse", "id": "use_football", "x": 600, "y": 476, "screen": "sport:football", "prompt": "PROMPT_PLAY", "show_if": {"not": {"weather": "rain"}, "period": "afternoon"}},
   {
    "kind": "inspect",
    "name": "CoffeeLook",
@@ -704,6 +688,10 @@
     0,
     1
    ]
-  }
+  },
+  {"kind": "prop", "name": "MatchBoard", "tex": "res://assets/original/park-match-board.png", "x": 318, "y": 69, "col": [23, 8], "off": [0, -6], "color": "#967854"},
+  {"kind": "inspect", "name": "MatchBoardLook", "id": "inspect_park_notice", "x": 318, "y": 76, "area": [30, 12], "dialogue": "park_notice", "prompt": "PARK_BOARD_PROMPT"},
+  {"kind": "prop", "name": "TouchlineWest", "tex": "@city/Bench_2.png", "x": 549, "y": 232, "color": "#6a8a5a", "col": [44, 10], "off": [0, -5]},
+  {"kind": "prop", "name": "TouchlineEast", "tex": "@city/Bench_2.png", "x": 654, "y": 232, "color": "#6a8a5a", "col": [44, 10], "off": [0, -5]}
  ]
 }

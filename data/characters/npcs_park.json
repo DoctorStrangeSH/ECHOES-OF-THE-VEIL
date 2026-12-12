@@ -6,15 +6,39 @@
   "dialogue": "kid_hoops",
   "schedule": [
    {
+    "scene": "cafe",
+    "anchor": "guest_kit_rain",
     "period": [
-     "morning",
      "afternoon",
      "evening"
     ],
+    "facing": "right",
+    "activity": "look",
+    "if": {
+     "weather": "rain"
+    }
+   },
+   {
+    "scene": "cafe",
+    "anchor": "guest_kit_rain",
+    "period": "evening",
+    "facing": "right",
+    "activity": "look"
+   },
+   {
     "scene": "greyford_park",
     "anchor": "hoops",
+    "period": [
+     "morning",
+     "afternoon"
+    ],
     "facing": "right",
-    "activity": "work"
+    "activity": "work",
+    "if": {
+     "not": {
+      "weather": "rain"
+     }
+    }
    }
   ]
  },
@@ -25,14 +49,36 @@
   "dialogue": "park_keeper",
   "schedule": [
    {
+    "scene": "cafe",
+    "anchor": "guest_dev_rain",
     "period": [
      "afternoon",
      "evening"
     ],
-    "scene": "greyford_park",
-    "anchor": "goal",
+    "facing": "down",
+    "activity": "look",
+    "if": {
+     "weather": "rain"
+    }
+   },
+   {
+    "scene": "cafe",
+    "anchor": "guest_dev_rain",
+    "period": "evening",
     "facing": "down",
     "activity": "look"
+   },
+   {
+    "scene": "greyford_park",
+    "anchor": "goal",
+    "period": "afternoon",
+    "facing": "down",
+    "activity": "look",
+    "if": {
+     "not": {
+      "weather": "rain"
+     }
+    }
    }
   ]
  }

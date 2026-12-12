@@ -34,6 +34,9 @@ var _last := ""
 var _rng := RandomNumberGenerator.new()
 var _root: Control
 var _active := false
+var _challenge := false
+var _kit_shots: Array[bool] = []
+var rival_score := 0
 
 
 func _ready() -> void:
@@ -48,10 +51,22 @@ func _ready() -> void:
 	visible = false
 
 
-func start(which: String) -> void:
-	if not which in GAMES:
+func start(which: String, challenge: bool = false) -> void:
+	if _active or not which in GAMES:
 		return
 	game = which
+	_challenge = challenge and game == "basketball"
+	_kit_shots.clear()
+	rival_score = 0
+	if _challenge:
+		var rival := RandomNumberGenerator.new()
+		rival.seed = hash(["kit_hoops", WorldClock.day])
+		var target := rival.randi_range(2, 4)
+		# A stable day-specific sequence, with the first miss never forced.
+		for index in ATTEMPTS:
+			var hit := rival.randi_range(1, ATTEMPTS - index) <= target
+			_kit_shots.append(hit)
+			target -= int(hit)
 	score = 0
 	attempt = 0
 	_band_w = 0.24
@@ -105,7 +120,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed(&"pause"):
 		get_viewport().set_input_as_handled()
-		_finish()
+		_cancel()
 		return
 	if not (event.is_action_pressed(&"interact") or event.is_action_pressed(&"attack") or event.is_action_pressed(&"dodge")):
 		return
@@ -125,6 +140,8 @@ func _shoot() -> void:
 	var good := false
 	if game == "basketball":
 		good = in_band
+		if _challenge:
+			rival_score += int(_kit_shots[attempt])
 		_last = tr("SPORT_BASKET") if good else (tr("SPORT_SHORT") if _needle < _band_c else tr("SPORT_LONG"))
 		if good:
 			_band_w = maxf(0.1, _band_w - 0.025)
@@ -147,16 +164,33 @@ func _shoot() -> void:
 	_result_t = 1.0
 
 
-func _finish() -> void:
+func _close() -> void:
 	_active = false
 	visible = false
 	get_tree().paused = false
+
+
+func _cancel() -> void:
+	if not _active:
+		return
+	_close()
+	EventHub.toast_requested.emit(tr("PARK_MATCH_LEFT"))
+
+
+func _finish() -> void:
+	if not _active:
+		return
+	_close()
 	var best_flag := StringName("sport.%s.best" % game)
 	var best := int(GameState.get_flag(best_flag, 0))
 	if score > best:
 		GameState.set_flag(best_flag, score)
 	var paid_flag := StringName("sport.%s.paid_day" % game)
 	var line := tr("SPORT_DONE") % [score, ATTEMPTS]
+	if _challenge:
+		var result := "win" if score > rival_score else ("draw" if score == rival_score else "loss")
+		ParkSports.record(&"kid_hoops", result)
+		line = tr(("PARK_HOOPS_" + result.to_upper())) % [score, rival_score]
 	if score >= 4 and int(GameState.get_flag(paid_flag, -1)) != WorldClock.day:
 		GameState.set_flag(paid_flag, WorldClock.day)
 		Inventory.money += REWARD
@@ -176,6 +210,8 @@ func _draw_game() -> void:
 	var font := _root.get_theme_default_font()
 	var title := tr("SPORT_TITLE_" + game.to_upper()) + "   " + tr("SPORT_SCORE") % [score, attempt + (0 if phase == "result" else 1), ATTEMPTS]
 	_root.draw_string(font, panel.position + Vector2(10, 16), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, UiTheme.HUD_ACCENT)
+	if _challenge:
+		_root.draw_string(font, panel.position + Vector2(184, 41), tr("PARK_KIT_SCORE") % rival_score, HORIZONTAL_ALIGNMENT_LEFT, 108, 8, UiTheme.HUD_INK)
 	var hint := tr("SPORT_HINT_AIM") if phase == "aim" else tr("SPORT_HINT_POWER")
 	if phase == "result":
 		hint = _last
