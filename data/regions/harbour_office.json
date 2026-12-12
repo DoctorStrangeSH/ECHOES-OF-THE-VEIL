@@ -1,0 +1,34 @@
+{
+ "id": "harbour_office",
+ "name_key": "LOC_HARBOUR_OFFICE",
+ "palette": "rented_room",
+ "options": {"outdoors": false, "music": "harbour"},
+ "layout": [
+  "############",
+  "#WWWWWWWWWW#",
+  "#wwwwwwwwww#",
+  "#ffffffffff#",
+  "#ffffffffff#",
+  "#ffffffffff#",
+  "#ffffffffff#",
+  "#ffffffffff#",
+  "#ffffffffff#",
+  "#####ff#####"
+ ],
+ "nodes": [
+  {"kind": "furn", "furn": "filing_cabinet", "x": 27, "y": 69},
+  {"kind": "furn", "furn": "filing_cabinet", "x": 44, "y": 69},
+  {"kind": "furn", "furn": "window_wide", "x": 78, "y": 58},
+  {"kind": "furn", "furn": "world_map", "x": 125, "y": 49},
+  {"kind": "furn", "furn": "radiogram", "x": 160, "y": 70},
+  {"kind": "furn", "furn": "reading_desk", "x": 85, "y": 84},
+  {"kind": "furn", "furn": "chair_wood", "x": 60, "y": 90},
+  {"kind": "furn", "furn": "bookcase", "x": 35, "y": 144},
+  {"kind": "furn", "furn": "coat_stand", "x": 158, "y": 134},
+  {"kind": "inspect", "name": "PilotLog", "id": "inspect_pilot_log", "x": 85, "y": 93, "area": [22, 14], "prompt": "PROMPT_READ", "dialogue": "pilot_log"},
+  {"kind": "inspect", "name": "Barometer", "id": "inspect_harbour_office", "x": 158, "y": 81, "area": [22, 14], "prompt": "PROMPT_READ", "lines": ["FLAVOR_HARBOUR_OFFICE", "OFFICE_WEATHER"]},
+  {"kind": "inspect", "name": "ShipRegister", "id": "inspect_ship_register", "x": 37, "y": 80, "area": [22, 14], "prompt": "PROMPT_READ", "lines": ["OFFICE_REGISTER"]},
+  {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 96, "y": 138, "facing": [0, -1]},
+  {"kind": "door", "name": "ExitDoor", "id": "door_office_exit", "x": 96, "y": 150, "area": [28, 12], "scene": "greyford_harbour", "spawn": "office_front", "prompt": "PROMPT_EXIT"}
+ ]
+}

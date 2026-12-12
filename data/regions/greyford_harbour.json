@@ -371,14 +371,32 @@
    "y": 300,
    "name": "HarbourOffice",
    "depth": 40,
-   "inset": 8,
-   "inspect": {
-    "id": "inspect_harbour_office",
-    "lines": [
-     "FLAVOR_HARBOUR_OFFICE"
-    ],
-    "width": 40
-   }
+   "inset": 8
+  },
+  {
+   "kind": "door",
+   "name": "OfficeDoor",
+   "id": "door_harbour_office",
+   "x": 552,
+   "y": 306,
+   "area": [
+    24,
+    14
+   ],
+   "scene": "harbour_office",
+   "spawn": "entrance",
+   "prompt": "LOC_HARBOUR_OFFICE"
+  },
+  {
+   "kind": "spawn",
+   "name": "OfficeFront",
+   "id": "office_front",
+   "x": 552,
+   "y": 316,
+   "facing": [
+    0,
+    1
+   ]
   },
   {
    "kind": "prop",

@@ -209,7 +209,7 @@ script = ExtResource("5_inspect")
 interaction_id = &"inspect_cafe_radio"
 area_size = Vector2(24, 16)
 prompt_key = "CAFE_PROMPT_RADIO"
-lines = PackedStringArray("FLAVOR_CAFE_RADIO")
+dialogue_id = &"last_broadcast"
 
 [node name="A_counter" type="Marker2D" parent="NpcAnchors"]
 position = Vector2(178, 107)

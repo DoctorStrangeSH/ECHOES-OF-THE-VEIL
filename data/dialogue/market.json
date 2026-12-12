@@ -69,6 +69,46 @@
       "next": "farm1"
      },
      {
+      "text": "BOAT_ASK_MARTHA",
+      "next": "air_lead",
+      "if": {
+       "quest_stage": [
+        "case_last_broadcast",
+        "listen"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_RECALL_MARTHA",
+      "next": "air_recall",
+      "if": {
+       "quest_stage": [
+        "case_last_broadcast",
+        "dial"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_public",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "public"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_private",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "private"
+       ]
+      }
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -121,6 +161,48 @@
       "set_flag": "farm.route_known"
      }
     ]
+   },
+   "air_lead": {
+    "text": "BOAT_LEAD_MARTHA",
+    "next": "hub",
+    "speaker": "NPC_MARTHA",
+    "effects": [
+     {
+      "set_flag": "air.martha"
+     },
+     {
+      "first_match": [
+       {
+        "if": {
+         "flag": "air.nell"
+        },
+        "do": [
+         {
+          "quest_stage": [
+           "case_last_broadcast",
+           "dial"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "air_recall": {
+    "text": "BOAT_LEAD_MARTHA",
+    "next": "hub",
+    "speaker": "NPC_MARTHA"
+   },
+   "air_public": {
+    "text": "BOAT_MARTHA_PUBLIC",
+    "next": "hub",
+    "speaker": "NPC_MARTHA"
+   },
+   "air_private": {
+    "text": "BOAT_MARTHA_PRIVATE",
+    "next": "hub",
+    "speaker": "NPC_MARTHA"
    }
   }
  },
@@ -187,6 +269,33 @@
       "next": "talk3"
      },
      {
+      "text": "BOAT_ASK_LOU",
+      "next": "air_offer",
+      "if": {
+       "not_quest_started": "case_last_broadcast"
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_public",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "public"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_private",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "private"
+       ]
+      }
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -221,6 +330,21 @@
       "set_flag": "lou.talk3"
      }
     ]
+   },
+   "air_offer": {
+    "text": "BOAT_OFFER",
+    "next": "hub",
+    "speaker": "NPC_LOU"
+   },
+   "air_public": {
+    "text": "BOAT_LOU_PUBLIC",
+    "next": "hub",
+    "speaker": "NPC_LOU"
+   },
+   "air_private": {
+    "text": "BOAT_LOU_PRIVATE",
+    "next": "hub",
+    "speaker": "NPC_LOU"
    }
   }
  },

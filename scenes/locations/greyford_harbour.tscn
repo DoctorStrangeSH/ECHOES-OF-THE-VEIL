@@ -245,12 +245,20 @@ collision_size = Vector2(88, 40)
 collision_offset = Vector2(0, -20)
 casts_shadow = true
 
-[node name="HarbourOfficeLook" type="Area2D" parent="Entities"]
-position = Vector2(560, 306)
-script = ExtResource("5_inspect")
-interaction_id = &"inspect_harbour_office"
-area_size = Vector2(40, 16)
-lines = PackedStringArray("FLAVOR_HARBOUR_OFFICE")
+[node name="OfficeDoor" type="Area2D" parent="Entities"]
+position = Vector2(552, 306)
+script = ExtResource("6_door")
+interaction_id = &"door_harbour_office"
+area_size = Vector2(24, 14)
+prompt_key = "LOC_HARBOUR_OFFICE"
+target_scene_id = &"harbour_office"
+target_spawn_id = &"entrance"
+
+[node name="OfficeFront" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(552, 316)
+script = ExtResource("4_spawn")
+spawn_id = &"office_front"
+facing = Vector2(0, 1)
 
 [node name="FerrySign" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(408, 236)
