@@ -81,15 +81,23 @@ func hospital_use(pl: Player, target: InspectInteractable) -> void:
 		await get_tree().process_frame
 
 
-func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
-	var room := SceneFlow.current_location as Location
-	var inspect := room.find_child("Reconstruct", true, false) as InspectInteractable
+func check_reconstruction_pending(room: Location, site: Dictionary, inspect: InspectInteractable, line: String) -> void:
 	if site.case == "hospital":
 		await hospital_use(room.player, inspect)
 	else:
 		inspect.interact(room.player)
+	expect(DialogueService._node.get("text") == line, "reconstruction explains progress: %s %s" % [site.case, line])
 	await finish_dialogue()
-	expect(not GameState.has_flag(StringName("site.%s.done" % site.case)), "reconstruction won't proceed without verdicts: %s" % site.case)
+	expect(not GameState.has_flag(StringName("site.%s.done" % site.case))
+		and not Journal.has_evidence(StringName("e_true_%s" % site.case))
+		and not Journal.has_evidence(StringName("e_distorted_%s" % site.case)),
+		"an incomplete reading does not complete the memory or write a result")
+
+
+func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
+	var room := SceneFlow.current_location as Location
+	var inspect := room.find_child("Reconstruct", true, false) as InspectInteractable
+	await check_reconstruction_pending(room, site, inspect, "RECON_WAIT")
 	for i in 3:
 		var paper := room.find_child("Testimony%d" % (i + 1), true, false) as InspectInteractable
 		if paper == null:
@@ -107,6 +115,23 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 				break
 			DialogueService.advance()
 			await get_tree().process_frame
+		if site.case == "hospital" and i == 0:
+			var later := false
+			for j in DialogueService._visible_choices.size():
+				if DialogueService._visible_choices[j].get("text") == "VERDICT_SAY_LATER":
+					DialogueService.choose(j)
+					later = true
+					break
+			await finish_dialogue()
+			expect(later and Journal.has_evidence(evidence_id) and Journal.verdict_of(evidence_id) == "",
+				"reading and deciding later does not count as a verdict")
+			await check_reconstruction_pending(room, site, inspect, "RECON_WAIT")
+			await hospital_use(room.player, paper)
+			for j in 8:
+				if not DialogueService.is_active or not DialogueService._visible_choices.is_empty():
+					break
+				DialogueService.advance()
+				await get_tree().process_frame
 		var picked := false
 		for j in DialogueService._visible_choices.size():
 			if DialogueService._visible_choices[j].get("text") == "VERDICT_SAY_" + verdict.to_upper():
@@ -115,6 +140,8 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 				break
 		await finish_dialogue()
 		expect(picked and Journal.verdict_of(evidence_id) == verdict, "verdict comes from inspecting the evidence: %s" % evidence_id)
+		if i < 2:
+			await check_reconstruction_pending(room, site, inspect, "RECON_WAIT_ONE" if i == 0 else "RECON_WAIT_TWO")
 	if site.case == "hospital":
 		await hospital_use(room.player, inspect)
 	else:

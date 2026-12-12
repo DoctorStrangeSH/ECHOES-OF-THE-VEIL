@@ -283,6 +283,32 @@
      ]
     },
     "node": "r1"
+   },
+   {
+    "if": {
+     "count_at_least": [
+      [
+       {"judged": ["e_t_nurse_log"]},
+       {"judged": ["e_t_admissions"]},
+       {"judged": ["e_t_doctor"]}
+      ],
+      2
+     ]
+    },
+    "node": "wait_two"
+   },
+   {
+    "if": {
+     "count_at_least": [
+      [
+       {"judged": ["e_t_nurse_log"]},
+       {"judged": ["e_t_admissions"]},
+       {"judged": ["e_t_doctor"]}
+      ],
+      1
+     ]
+    },
+    "node": "wait_one"
    }
   ],
   "start": "wait",
@@ -365,6 +391,14 @@
       ]
      }
     ],
+    "next": null
+   },
+   "wait_one": {
+    "text": "RECON_WAIT_ONE",
+    "next": null
+   },
+   "wait_two": {
+    "text": "RECON_WAIT_TWO",
     "next": null
    }
   }
@@ -599,6 +633,32 @@
      ]
     },
     "node": "r1"
+   },
+   {
+    "if": {
+     "count_at_least": [
+      [
+       {"judged": ["e_t_child_diary"]},
+       {"judged": ["e_t_eviction"]},
+       {"judged": ["e_t_neighbour"]}
+      ],
+      2
+     ]
+    },
+    "node": "wait_two"
+   },
+   {
+    "if": {
+     "count_at_least": [
+      [
+       {"judged": ["e_t_child_diary"]},
+       {"judged": ["e_t_eviction"]},
+       {"judged": ["e_t_neighbour"]}
+      ],
+      1
+     ]
+    },
+    "node": "wait_one"
    }
   ],
   "start": "wait",
@@ -681,6 +741,14 @@
       ]
      }
     ],
+    "next": null
+   },
+   "wait_one": {
+    "text": "RECON_WAIT_ONE",
+    "next": null
+   },
+   "wait_two": {
+    "text": "RECON_WAIT_TWO",
     "next": null
    }
   }
@@ -915,6 +983,32 @@
      ]
     },
     "node": "r1"
+   },
+   {
+    "if": {
+     "count_at_least": [
+      [
+       {"judged": ["e_t_station_log"]},
+       {"judged": ["e_t_letter"]},
+       {"judged": ["e_t_porter"]}
+      ],
+      2
+     ]
+    },
+    "node": "wait_two"
+   },
+   {
+    "if": {
+     "count_at_least": [
+      [
+       {"judged": ["e_t_station_log"]},
+       {"judged": ["e_t_letter"]},
+       {"judged": ["e_t_porter"]}
+      ],
+      1
+     ]
+    },
+    "node": "wait_one"
    }
   ],
   "start": "wait",
@@ -997,6 +1091,14 @@
       ]
      }
     ],
+    "next": null
+   },
+   "wait_one": {
+    "text": "RECON_WAIT_ONE",
+    "next": null
+   },
+   "wait_two": {
+    "text": "RECON_WAIT_TWO",
     "next": null
    }
   }
