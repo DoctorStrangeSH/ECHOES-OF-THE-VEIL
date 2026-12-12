@@ -71,6 +71,27 @@ func pick(key: String) -> bool:
 		DialogueService.advance()
 	return false
 
+func press_key(key: Key) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = key
+	event.keycode = key
+	event.pressed = true
+	Input.parse_input_event(event)
+	await frames(2)
+	event = InputEventKey.new()
+	event.physical_keycode = key
+	event.keycode = key
+	Input.parse_input_event(event)
+	await frames(3)
+
+
+func wait_screen() -> WaitMenu:
+	for child in get_tree().root.find_children("*", "WaitMenu", true, false):
+		if child is WaitMenu:
+			return child as WaitMenu
+	return null
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://greyford-day-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -86,6 +107,9 @@ func exercise() -> void:
 		return
 	expect(SceneFlow.open_world != null and not (room().get_node("Entities/CafeDoor") as DoorInteractable).enabled,
 		"one connected shopping street, café closed before noon")
+	var hours := room().get_node("Entities/CafeHours") as InspectInteractable
+	expect(hours.enabled and hours.lines == PackedStringArray(["DAY_CAFE_HOURS"]),
+		"the locked door has readable opening hours rather than an absent prompt")
 	expect(talk(&"lou_ferrante") and DialogueService._node.get("text") == "DAY_LOU_OPENING",
 		"Lou prepares to open in the street")
 	expect(not pick("MARKET_BUY") and not pick("DAY_DELIVER_PARCEL"), "no café checkout or handoff outdoors")
@@ -107,14 +131,30 @@ func exercise() -> void:
 		return
 	expect(NpcRegistry.resolve(&"sol_okafor").get("anchor") == "coach" and room()._npcs.has(&"gym_runner"),
 		"morning training has a coach and runner")
-	WorldClock.wait_until_hour(14)
+	var morning_day := WorldClock.day
+	await press_key(KEY_T)
+	var wait_menu := wait_screen()
+	expect(wait_menu != null and wait_menu.is_open(), "T opens the real wait menu")
+	if wait_menu == null or not wait_menu.is_open():
+		get_tree().quit(1)
+		return
+	expect((wait_menu._box.get_child(1) as Button).text == tr("WAIT_NOON"), "noon is the closest listed destination")
+	await press_key(KEY_ENTER)
 	await frames(12)
+	expect(WorldClock.get_hour() == 12 and WorldClock.day == morning_day and not wait_menu.is_open(),
+		"choosing noon through the UI stays on the same day")
+	await press_key(KEY_T)
+	expect(wait_menu.is_open() and (wait_menu._box.get_child(1) as Button).text == tr("WAIT_EVENING"),
+		"at noon, evening returns as the closest destination")
+	await press_key(KEY_ESCAPE)
 	expect(room()._npcs.has(&"gym_boxer") and NpcRegistry.resolve(&"sol_okafor").get("anchor") == "coach_strength",
 		"the gym changes as the afternoon starts")
 	if not await door("ExitDoor", &"market_street"):
 		get_tree().quit(1)
 		return
 	expect(not room()._npcs.has(&"lou_ferrante"), "Lou has left his street post")
+	expect(not (room().get_node("Entities/CafeHours") as InspectInteractable).enabled
+		and (room().get_node("Entities/CafeDoor") as DoorInteractable).enabled, "at noon the sign yields to the real door")
 	SceneFlow.travel(&"greyford_park", &"from_town")
 	if not await entered(&"greyford_park"):
 		get_tree().quit(1)

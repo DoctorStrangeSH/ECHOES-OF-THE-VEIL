@@ -678,6 +678,7 @@
     ]
    }
   },
+  {"kind": "inspect", "name": "CafeHours", "id": "inspect_cafe_hours", "x": 200, "y": 262, "area": [24, 10], "lines": ["DAY_CAFE_HOURS"], "prompt": "DAY_CAFE_HOURS_PROMPT", "show_if": {"period": ["morning", "night"]}},
   {
    "kind": "inspect",
    "name": "MusicLook",

@@ -1,6 +1,6 @@
 class_name WaitMenu
 extends CanvasLayer
-## "Wait" (T by default): skip ahead to evening, night or morning anywhere it
+## "Wait" (T by default): skip ahead to noon, evening, night or morning anywhere it
 ## is calm. Many things in Greyford only happen at certain hours; standing
 ## still for real minutes is not a puzzle (playtest: a friend didn't know he
 ## had to wait for dark).
@@ -65,12 +65,17 @@ static func is_calm() -> bool:
 
 func open() -> void:
 	for c in _box.get_children():
+		_box.remove_child(c)
 		c.queue_free()
 	var title := Label.new()
 	title.text = tr("WAIT_TITLE") % WorldClock.time_text()
 	title.add_theme_color_override("font_color", UiTheme.ACCENT)
 	_box.add_child(title)
-	for o: Array in OPTIONS:
+	var options := OPTIONS.duplicate()
+	# Offer a same-day opening, never silently send the player to tomorrow noon.
+	if WorldClock.get_hour() < 12:
+		options.push_front(["WAIT_NOON", 12])
+	for o: Array in options:
 		var b := Button.new()
 		b.text = tr(o[0])
 		b.pressed.connect(_wait.bind(int(o[1])))

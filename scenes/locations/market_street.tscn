@@ -453,6 +453,18 @@ target_spawn_id = &"entrance"
 script = ExtResource("10_cond")
 show_if = {"period": ["afternoon", "evening"]}
 
+[node name="CafeHours" type="Area2D" parent="Entities"]
+position = Vector2(200, 262)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_cafe_hours"
+area_size = Vector2(24, 16)
+prompt_key = "DAY_CAFE_HOURS_PROMPT"
+lines = PackedStringArray("DAY_CAFE_HOURS")
+
+[node name="Condition" type="Node" parent="Entities/CafeHours"]
+script = ExtResource("10_cond")
+show_if = {"period": ["morning", "night"]}
+
 [node name="MusicLook" type="Area2D" parent="Entities"]
 position = Vector2(328, 262)
 script = ExtResource("5_inspect")
