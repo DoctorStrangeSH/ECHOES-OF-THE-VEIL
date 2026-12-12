@@ -377,6 +377,18 @@ flowchart LR
   case_last_broadcast_START(("start")) --> case_last_broadcast_listen
 ```
 
+## case_last_round — The Last Round
+
+```mermaid
+flowchart LR
+  case_last_round_practice["practice<br/>Try cardio (treadmill or bike) and the …"]
+  case_last_round_return["return<br/>Talk to Sol about both halves of the ol…"]
+  case_last_round_practice --> case_last_round_return
+  case_last_round_out_runner(["outcome: runner<br/>Barlow’s running drill is bac…"])
+  case_last_round_out_boxer(["outcome: boxer<br/>Inez’s footwork drill is back…"])
+  case_last_round_START(("start")) --> case_last_round_practice
+```
+
 ## case_lighthouse — The Light That Counts
 
 ```mermaid

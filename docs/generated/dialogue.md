@@ -1618,8 +1618,12 @@ flowchart TD
   sol_hub -->|"(Strength 4) Lift the old ket… ⟨{stat_at_least: [strength, 4], not_flag…⟩"| sol_lift
   sol_hub -->|"(Perception 3) Ask about the … ⟨{stat_at_least: [perception, 3], not_fl…⟩"| sol_photo1
   sol_hub -->|"Why are the names crossed out? ⟨{flag: gym.saw_notice, not_flag: gym.as…⟩"| sol_notice
-  sol_hub_end_4(["end"])
-  sol_hub -->|"'I'll be off.'"| sol_hub_end_4
+  sol_hub -->|"Ask Sol about the two crossed… ⟨{not_quest_started: case_last_round}⟩"| sol_round_intro
+  sol_hub -->|"Tell Sol how both drills went. ⟨{quest_stage: [case_last_round, return]}⟩"| sol_round_choice
+  sol_hub -->|"Ask whether anyone tried the … ⟨{quest_outcome: [case_last_round, runne…⟩"| sol_round_after_run
+  sol_hub -->|"Ask whether anyone tried the … ⟨{quest_outcome: [case_last_round, boxer…⟩"| sol_round_after_box
+  sol_hub_end_8(["end"])
+  sol_hub -->|"'I'll be off.'"| sol_hub_end_8
   sol_lift["lift<br/>Sol Okafor: The kettlebell leaves the floor with a sound li…"]
   sol_lift --> sol_hub
   sol_photo1["photo1<br/>Sol Okafor: Behind the counter, half hidden by a calendar, …"]
@@ -1628,6 +1632,22 @@ flowchart TD
   sol_photo2 --> sol_hub
   sol_notice["notice<br/>Sol Okafor: “Their families asked me to. The city put them …"]
   sol_notice --> sol_hub
+  sol_round_intro["round_intro<br/>Sol Okafor: “Barlow used to run here before work. Inez woul…"]
+  sol_round_intro --> sol_round_invite
+  sol_round_invite["round_invite<br/>Sol Okafor: “I crossed both out when the roof went. Try the…"]
+  sol_round_invite -->|"“I’ll try both.”"| sol_round_start
+  sol_round_invite -->|"“Not yet.”"| sol_hub
+  sol_round_start["round_start<br/>Sol Okafor: “The bike counts if the belt’s occupied. The ol…"]
+  sol_round_choice["round_choice<br/>Sol Okafor: Sol takes the chalk. “Only one line left today.…"]
+  sol_round_choice -->|"Barlow’s running drill. Take …"| sol_round_runner
+  sol_round_choice -->|"Inez’s footwork drill. Take t…"| sol_round_boxer
+  sol_round_choice -->|"“Not yet.”"| sol_hub
+  sol_round_runner["round_runner<br/>Sol Okafor: Sol writes BARLOW at the top. “He kept these in…"]
+  sol_round_boxer["round_boxer<br/>Sol Okafor: Sol writes INEZ at the top. “She taught me to s…"]
+  sol_round_after_run["round_after_run<br/>Sol Okafor: “Two dockers asked if I’d open half an hour ear…"]
+  sol_round_after_run --> sol_hub
+  sol_round_after_box["round_after_box<br/>Sol Okafor: “The kids have stopped asking how hard Inez cou…"]
+  sol_round_after_box --> sol_hub
 ```
 
 ### gym_cardio
@@ -1662,7 +1682,11 @@ flowchart TD
 flowchart TD
   gym_notice_START(("start"))
   gym_notice_START --> gym_notice_board
+  gym_notice_START -->|"{quest_outcome: [case_last_round, runne…"| gym_notice_runner
+  gym_notice_START -->|"{quest_outcome: [case_last_round, boxer…"| gym_notice_boxer
   gym_notice_board["board<br/>06:00–22:00. Beneath the hours, someone pencill…"]
+  gym_notice_runner["runner<br/>BARLOW — MORNING RUN is written in fresh chalk …"]
+  gym_notice_boxer["boxer<br/>INEZ — FOOTWORK. Someone has drawn three sets o…"]
 ```
 
 ### gym_bike

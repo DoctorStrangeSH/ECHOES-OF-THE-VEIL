@@ -76,9 +76,9 @@ func _on_screen_requested(screen: String) -> void:
 	if screen == "train:gym":
 		_train(60, 25, "GYM_TRAINED")
 	elif screen == "train:gym_cardio":
-		_train(30, 10, "GYM_CARDIO_DONE")
+		_train(30, 10, "GYM_CARDIO_DONE", &"gym.ran")
 	elif screen == "train:gym_bag":
-		_train(45, 18, "GYM_BAG_DONE")
+		_train(45, 18, "GYM_BAG_DONE", &"gym.boxed")
 	elif screen == "cook":
 		CookMenu.instance.open()
 	elif screen == "map:travel":
@@ -173,7 +173,7 @@ func hide_menu() -> void:
 
 
 ## All three stations share one training slot per day.
-func _train(minutes: int, xp: int, result_key: String) -> void:
+func _train(minutes: int, xp: int, result_key: String, discipline: StringName = &"") -> void:
 	if GameState.current_scene_id != &"gym" or SceneFlow.is_transitioning:
 		return
 	if WorldClock.minute_of_day < 6 * 60 or WorldClock.minute_of_day + minutes > 22 * 60:
@@ -187,3 +187,9 @@ func _train(minutes: int, xp: int, result_key: String) -> void:
 	WorldClock.advance_minutes(minutes)
 	Progression.add_xp(xp)
 	EventHub.toast_requested.emit(tr(result_key))
+	if discipline == &"gym.ran":
+		GameState.set_flag(&"gym.ran")
+	elif discipline == &"gym.boxed":
+		GameState.set_flag(&"gym.boxed")
+	if GameState.has_flag(&"gym.ran") and GameState.has_flag(&"gym.boxed") and Journal.case_stage(&"case_last_round") == &"practice":
+		Journal.set_case_stage(&"case_last_round", &"return")
