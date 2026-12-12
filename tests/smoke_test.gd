@@ -98,15 +98,8 @@ func _ready() -> void:
 			boss.health.take_damage(1, _player().global_position)
 		_assert(GameState.has_flag(&"boss.census_taker.defeated"), "boss defeated")
 		await _frames(60)
-		# The boss drops a Census ledger page (Rosalind's side story). Whether
-		# its mote drifts to the player depends on where the boss fell, and
-		# holding it changes what Jonah says later, so the main-story run sets
-		# it aside to stay deterministic (it made CI flaky).
-		for m in SceneFlow.current_location.find_children("*", "ResonanceMote", true, false):
-			if (m as ResonanceMote).item_id == &"ledger_page":
-				m.queue_free()
-		if Inventory.has(&"ledger_page"):
-			Inventory.remove(&"ledger_page")
+		# This route leaves the optional census page on the platform.
+		_assert(not Inventory.has(&"ledger_page"), "the census page is not collected automatically")
 
 	_step = "archive (Mara's story)"
 	GameState.set_flag(&"met.mara_venn")

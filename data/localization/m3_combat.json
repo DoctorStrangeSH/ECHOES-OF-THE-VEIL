@@ -71,6 +71,7 @@
   "CASE_ROSALIND_SPARED": {"en": "You told Jonah you found nothing. The page is still in your pocket.", "ru": "Вы сказали Джоне, что ничего не нашли. Страница всё ещё у вас в кармане."},
   "EV_TRAM_STOP_TITLE": {"en": "The ghost tram stop", "ru": "Призрачная остановка"},
   "EV_TRAM_STOP_BODY": {"en": "A stop sign at the harbour reading LANTERN ROW. It appears in the evening, at night, or in the rain. When it does, a bell rings.", "ru": "Знак остановки у гавани с надписью ФОНАРНЫЙ РЯД. Знак появляется вечером, ночью или в дождь. И тогда звенит колокольчик."},
+  "PROMPT_PLATFORM_CENSUS_PAGE": {"en": "Pick up the census page", "ru": "Подобрать страницу переписи"},
   "EV_CENSUS_PAGE_TITLE": {"en": "Census ledger page, 1989", "ru": "Страница переписи, 1989"},
   "EV_CENSUS_PAGE_BODY": {"en": "\"ROOK, Rosalind — reclassified: NOT RESIDENT.\" A neat signature. A stamp that looks like three lines meeting at a point.", "ru": "«РУК, Розалинда — переквалифицирована: НЕ ПРОЖИВАЕТ». Аккуратная подпись. Штамп, похожий на три линии, сходящиеся в точке."},
   "SRC_LEDGER": {"en": "Census Office ledger", "ru": "книга Бюро переписи"},

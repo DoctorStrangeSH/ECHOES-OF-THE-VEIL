@@ -451,6 +451,7 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
         elif k=='pickup':
             L+=[f'[node name="{n["name"]}" parent="Entities" instance=ExtResource("16_pickup")]',f'position = {v(n["x"],n["y"])}',
                 f'interaction_id = &"{n["flag"].replace(".","_")}"',f'item_id = &"{n["item"]}"',f'pickup_flag = &"{n["flag"]}"']
+            if n.get('prompt'): L.append(f'prompt_key = "{n["prompt"]}"')
             if n.get('show_if') is not None:
                 L+=['',f'[node name="Condition" type="Node" parent="Entities/{n["name"]}"]','script = ExtResource("10_cond")',f'show_if = {_j.dumps(n["show_if"])}']
         elif k in ('spot','screen','junk'):

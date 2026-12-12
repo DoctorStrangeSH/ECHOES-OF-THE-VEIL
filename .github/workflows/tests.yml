@@ -65,6 +65,13 @@ jobs:
           grep -Fx "TRAM WALK: 0 failed" tram-walk.log
           ! grep -E "SCRIPT ERROR|TRAM WALK FAIL" tram-walk.log
 
+      - name: Census page survives leaving the phantom platform
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/platform_page_test.tscn 2>&1 | tee platform-page.log
+          grep -Fx "PLATFORM PAGE: 0 failed" platform-page.log
+          ! grep -E "SCRIPT ERROR|PLATFORM PAGE FAIL" platform-page.log
+
       - name: Ward entry after refusal and its independent route
         run: |
           set -o pipefail
