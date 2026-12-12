@@ -21,6 +21,7 @@ ART = 'assets/limezu'
 errors, notes = [], []
 # Original work generated in this repo may be tracked: the soundtrack.
 ORIGINAL = re.compile(r'^assets/music/[a-z0-9_]+\.ogg$')
+ORIGINAL_PROPS = {'assets/original/anchor-engine.png': '331da6e2b4caa6f7e78965d1fb1548f644db80fb4ac2645d1eac204c6f238f09'}
 BINARY = re.compile(r'\.(png|jpe?g|gif|bmp|webp|aseprite|ase|psd|zip|rar|7z|exe|ogg|mp3|ttf|otf)$', re.I)
 
 # --- license guard ---------------------------------------------------------
@@ -37,6 +38,10 @@ for f in tracked:
         with open(f, 'rb') as art_file:
             if hashlib.sha256(art_file.read()).hexdigest() != 'b493936ee9d1dc8bdc85d9168a14be0014c37388eb457b2bed47a0aeabb82481':
                 errors.append(f'{f}: unexpected title artwork; verify rights before updating the hash')
+    elif f in ORIGINAL_PROPS:
+        with open(f, 'rb') as art_file:
+            if hashlib.sha256(art_file.read()).hexdigest() != ORIGINAL_PROPS[f]:
+                errors.append(f'{f}: unexpected original prop; verify rights before updating the hash')
     elif ORIGINAL.match(f):
         pass  # our own generated music (tools/music/compose.py)
     elif BINARY.search(f):
@@ -55,7 +60,7 @@ if have_art:
     sizes = {}
 
     def size_of(rel):
-        p = os.path.join(ART, rel)
+        p = rel.removeprefix('res://') if rel.startswith('res://assets/original/') else os.path.join(ART, rel)
         if not os.path.exists(p):
             return None
         if rel not in sizes:

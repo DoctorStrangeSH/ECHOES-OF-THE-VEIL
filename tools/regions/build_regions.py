@@ -33,6 +33,8 @@ _sizes = {}
 
 
 def local(p):
+    if p.startswith('res://assets/original/'):
+        return os.path.join(ROOT, p.removeprefix('res://'))
     pack, rest = p.split('/', 1)
     return SRC.get(pack, ART + '/' + pack) + '/' + rest
 
@@ -69,7 +71,7 @@ LIGHTS = [('Street_Lamp', (1.0, 0.82, 0.5), 0.85, 60), ('Light_Tower', (0.95, 0.
 def light_of(n):
     if 'light' in n:
         light = n['light']
-        return light['color'], -light.get('height', 0), light['radius']
+        return tuple(light['color']), -light.get('height', 0), light['radius']
     tex = resolve_tex(n['tex'])
     for frag, col, frac, rad in LIGHTS:
         if frag in tex:

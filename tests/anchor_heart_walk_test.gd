@@ -100,6 +100,8 @@ func exercise() -> void:
 	var heart := loc.get_node("Entities/Heart") as InspectInteractable
 	var gate := loc.get_node("Entities/Gate") as WorldProp
 	var light := threshold_light(frame)
+	var engine_art := frame.prop_texture()
+	expect(engine_art != null and engine_art.get_size() == Vector2(56, 42), "the authored Anchor sprite loads at its native size")
 	# Suppress attacks to isolate navigation; the real Health.died signal still fires.
 	boss.set_physics_process(false)
 	await toward_heart(player)
