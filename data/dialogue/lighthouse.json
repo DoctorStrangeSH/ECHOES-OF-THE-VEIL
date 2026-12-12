@@ -55,10 +55,19 @@
      {
       "text": "HESTER_ASK_REGISTER",
       "if": {
+       "quest_stage": ["case_lighthouse", "registry"],
+       "not_flag": "archive.key"
+      },
+      "next": "register_locker"
+     },
+     {
+      "text": "HESTER_ASK_REGISTER",
+      "if": {
        "quest_stage": [
         "case_lighthouse",
         "registry"
-       ]
+       ],
+       "flag": "archive.key"
       },
       "next": "register"
      },
@@ -133,6 +142,11 @@
    "register": {
     "speaker": "NPC_HESTER",
     "text": "HESTER_REGISTER",
+    "next": "hub"
+   },
+   "register_locker": {
+    "speaker": "NPC_HESTER",
+    "text": "HESTER_REGISTER_LOCKER",
     "next": "hub"
    },
    "answer1": {
@@ -366,7 +380,7 @@
         ]
        },
        {
-        "add_evidence": "e_ship_register"
+        "add_evidence": "e_ship_register_lifeboat"
        }
       ],
       "next": "found"

@@ -1393,13 +1393,14 @@ flowchart TD
   hester_hub["hub<br/>Hester Ashby: Hester doesn't take her eyes off the water. 'Mi…"]
   hester_hub -->|"What does the light count? ⟨{quest_stage: [case_lighthouse, ask]}⟩"| hester_light1
   hester_hub -->|"Where should I watch from? ⟨{quest_stage: [case_lighthouse, watch]}⟩"| hester_watch
+  hester_hub -->|"Seven of what? ⟨{quest_stage: [case_lighthouse, registr…⟩"| hester_register_locker
   hester_hub -->|"Seven of what? ⟨{quest_stage: [case_lighthouse, registr…⟩"| hester_register
   hester_hub -->|"I found what the light is cou… ⟨{quest_stage: [case_lighthouse, answer]}⟩"| hester_answer1
   hester_hub -->|"What was this place?"| hester_point1
   hester_hub -->|"About the light... ⟨{quest_done: case_lighthouse}⟩"| hester_after
   hester_hub -->|"Would you walk with me for a … ⟨{can_join: hester_ashby, not: {companio…⟩"| hester_join
-  hester_hub_end_7(["end"])
-  hester_hub -->|"Goodbye."| hester_hub_end_7
+  hester_hub_end_8(["end"])
+  hester_hub -->|"Goodbye."| hester_hub_end_8
   hester_light1["light1<br/>Hester Ashby: 'Seven sweeps, and it stops dead. Stares at not…"]
   hester_light1 --> hester_light2
   hester_light2["light2<br/>Hester Ashby: 'The council engineer says it's the relay. I sa…"]
@@ -1408,8 +1409,10 @@ flowchart TD
   hester_watch --> hester_hub
   hester_register["register<br/>Hester Ashby: 'The light counts ships coming home. Every one …"]
   hester_register --> hester_hub
+  hester_register_locker["register_locker<br/>Hester Ashby: “The port registers went to the town archive. I…"]
+  hester_register_locker --> hester_hub
   hester_answer1["answer1<br/>Hester Ashby: She doesn't ask. She waits, the way the beam wa…"]
-  hester_answer1 -->|"The Margaret Ellery. Seven cr…"| hester_real
+  hester_answer1 -->|"The Margaret Ellery. Seven ab…"| hester_real
   hester_answer1 -->|"It's a fault. The automation.…"| hester_fault
   hester_real["real<br/>Hester Ashby: 'Seven.' She closes her eyes. 'Then it isn't br…"]
   hester_fault["fault<br/>Hester Ashby: 'A fault.' She nods slowly — the way you set do…"]

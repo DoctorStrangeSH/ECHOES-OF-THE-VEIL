@@ -60,7 +60,10 @@
       "id": "register",
       "text": "OBJ_LH_REGISTER",
       "done_if": {
-       "evidence": "e_ship_register"
+       "any": [
+       {"evidence": "e_ship_register"},
+       {"evidence": "e_ship_register_lifeboat"}
+      ]
       }
      }
     ]
@@ -108,6 +111,15 @@
     "case_lighthouse",
     "answer"
    ]
+  },
+  "e_ship_register_lifeboat": {
+   "case": "case_lighthouse",
+   "kind": "recorded",
+   "source": "lifeboat_log",
+   "source_name": "SRC_LIFEBOAT_LOG",
+   "title": "EV_LIFEBOAT_REGISTER_TITLE",
+   "body": "EV_LIFEBOAT_REGISTER_BODY",
+   "advance": ["case_lighthouse", "answer"]
   }
  },
  "hypotheses": {}
