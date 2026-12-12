@@ -58,6 +58,13 @@ jobs:
           grep -Fx "SAVE WORLD: 0 failed" save-world.log
           ! grep -E "SCRIPT ERROR|SAVE WORLD FAIL" save-world.log
 
+      - name: Drive, park, restore, and return from Greyford harbour
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/car_round_trip_test.tscn 2>&1 | tee car-round-trip.log
+          grep -Eq '^CAR ROUND TRIP: [0-9]+ checks, 0 failed$' car-round-trip.log
+          ! grep -E "SCRIPT ERROR|CAR FAIL" car-round-trip.log
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail

@@ -12,6 +12,7 @@ var current_spawn_id: StringName = NEW_GAME_SPAWN
 ## Exact position to restore after loading a save; null when a spawn point is used.
 var pending_position: Variant = null
 var pending_facing: Vector2 = Vector2.DOWN
+var pending_driving_direction := ""
 var play_time_seconds: float = 0.0
 var player_appearance: CharacterAppearance = CharacterAppearance.default_player()
 var player_name: String = "Alex"
@@ -87,6 +88,7 @@ func reset_for_new_game() -> void:
 	current_spawn_id = NEW_GAME_SPAWN
 	pending_position = null
 	pending_facing = Vector2.DOWN
+	pending_driving_direction = ""
 	play_time_seconds = 0.0
 	player_appearance = CharacterAppearance.default_player()
 	player_name = "Alex"
@@ -166,9 +168,9 @@ func has_flag(flag_id: StringName) -> bool:
 func to_dict(player_node: Node2D = null) -> Dictionary:
 	var pos: Variant = null
 	var facing := pending_facing
-	if player_node != null and player_node.get("driving") == true:
-		# Saved behind the wheel: the car waits right here after loading.
-		set_flag(&"car.spot", [player_node.global_position.x, player_node.global_position.y + 2.0, String(player_node.get("_car_dir"))])
+	var driving_direction := ""
+	if player_node is Player and (player_node as Player).driving:
+		driving_direction = (player_node as Player)._car_dir
 	if player_node != null:
 		# Saves keep the position inside the current place, also in the open
 		# world, where that place is only part of the map.
@@ -182,12 +184,16 @@ func to_dict(player_node: Node2D = null) -> Dictionary:
 	var flag_data := {}
 	for k: StringName in flags:
 		flag_data[String(k)] = flags[k]
+	if driving_direction != "":
+		# A car in motion has no parked body to reconstruct. Don't mutate the live state on save.
+		flag_data.erase("car.spot")
 	return {
 		"flags": flag_data,
 		"scene_id": String(current_scene_id),
 		"spawn_id": String(current_spawn_id),
 		"position": pos,
 		"facing": [facing.x, facing.y],
+		"driving_direction": driving_direction,
 		"play_time_seconds": play_time_seconds,
 		"appearance": player_appearance.to_dict(),
 		"profile": {"name": player_name, "pronouns": pronouns, "background": String(background), "difficulty": difficulty},
@@ -224,6 +230,8 @@ func from_dict(data: Dictionary) -> void:
 	pending_position = Vector2(pos[0], pos[1]) if pos is Array and pos.size() == 2 else null
 	var f: Variant = data.get("facing", [0, 1])
 	pending_facing = Vector2(f[0], f[1]) if f is Array and f.size() == 2 else Vector2.DOWN
+	var direction: Variant = data.get("driving_direction", "")
+	pending_driving_direction = direction if direction in ["Left", "Right", "Up", "Down"] and pending_position != null and has_flag(&"car.owned") else ""
 	play_time_seconds = float(data.get("play_time_seconds", 0.0))
 	player_appearance = CharacterAppearance.from_dict(data.get("appearance", {}))
 	var profile: Dictionary = data.get("profile", {})

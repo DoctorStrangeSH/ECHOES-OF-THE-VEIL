@@ -73,7 +73,7 @@ func _ready() -> void:
 	EventHub.car_parked.connect(_on_car_parked)
 	SceneFlow.transition_started.connect(func() -> void:
 		if player != null and is_instance_valid(player) and player.driving:
-			player.stop_driving())
+			player.stop_driving(true))
 	var spot: Variant = GameState.get_flag(&"car.spot")
 	if GameState.has_flag(&"car.away") and spot is Array and (spot as Array).size() >= 3:
 		_place_car(Vector2(float(spot[0]), float(spot[1])), String(spot[2]))
@@ -249,8 +249,8 @@ func _place_car(at: Vector2, dir: String) -> void:
 		_parked.queue_free()
 	var car: WorldProp = load("res://scenes/props/world_prop.tscn").instantiate()
 	car.texture_path = Player.CAR_ART % dir
-	car.placeholder_size = Vector2i(48, 32)
-	car.collision_size = Vector2(40, 12) if dir in ["Left", "Right"] else Vector2(24, 20)
+	car.placeholder_size = Vector2i(48, 32) if dir in ["Left", "Right"] else Vector2i(32, 48)
+	car.collision_size = Player.parked_car_size(dir)
 	car.collision_offset = Vector2(0, -6)
 	car.casts_shadow = true
 	car.position = at
@@ -260,15 +260,35 @@ func _place_car(at: Vector2, dir: String) -> void:
 	use.interaction_id = &"use_parked_car"
 	use.prompt_key = "PROMPT_PARKED_CAR"
 	use.interaction_priority = 10
-	use.area_size = Vector2(48, 16)
-	use.position = Vector2(0, 6)
+	use.area_size = car.collision_size + Vector2(16, 16)
+	use.position = car.collision_offset
 	car.add_child(use)
-	use.interacted.connect(func(_a: Node) -> void:
-		car.queue_free()
-		_parked = null
-		player.global_position = at
-		player.start_driving())
+	use.interacted.connect(func(_a: Node) -> void: _take_parked_car(dir))
 	_parked = car
+
+
+func _take_parked_car(direction: String, keep_position := false) -> void:
+	if not is_instance_valid(_parked) or _parked.is_queued_for_deletion():
+		return
+	if not keep_position:
+		player.global_position = _parked.global_position
+	_parked.hide()
+	(_parked as WorldProp).collision_layer = 0
+	_parked.queue_free()
+	_parked = null
+	GameState.clear_flag(&"car.spot")
+	player.start_driving(direction)
+
+
+## Old saves sometimes put the player inside the parked collider, two pixels
+## away from its anchor. Resume the car so the player can park with clearance.
+func restore_driving(direction: String) -> void:
+	if not direction.is_empty():
+		player.start_driving(direction)
+	elif GameState.has_flag(&"car.owned") and is_instance_valid(_parked) \
+			and player.global_position.is_equal_approx(_parked.global_position - Vector2(0, 2)):
+		var spot: Array = GameState.get_flag(&"car.spot")
+		_take_parked_car(String(spot[2]), true)
 
 
 # --- Rooms in place ------------------------------------------------------------
