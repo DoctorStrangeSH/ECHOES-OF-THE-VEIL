@@ -296,6 +296,11 @@ position = Vector2(272, 109)
 script = ExtResource("11_anchor")
 anchor_id = &"guest_dev_rain"
 
+[node name="A_runner_window" type="Marker2D" parent="NpcAnchors"]
+position = Vector2(67, 144)
+script = ExtResource("11_anchor")
+anchor_id = &"runner_window"
+
 [node name="Entrance" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(160, 214)
 script = ExtResource("4_spawn")

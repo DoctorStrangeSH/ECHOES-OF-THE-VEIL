@@ -46,7 +46,7 @@
   {"kind": "furn", "name": "FrontChairEast", "furn": "cafe_chair_right", "x": 82, "y": 190},
   {"kind": "inspect", "name": "BoardLook", "id": "inspect_cafe_board", "x": 99, "y": 137, "area": [24, 10], "lines": ["FLAVOR_CAFE_BOARD"], "prompt": "CAFE_PROMPT_BOARD"},
   {"kind": "inspect", "name": "CafeRadioLook", "id": "inspect_cafe_radio", "x": 294, "y": 163, "area": [25, 12], "dialogue": "last_broadcast", "prompt": "CAFE_PROMPT_RADIO"},
-  {"template": "anchors", "points": {"counter": [218, 111], "regular": [67, 140], "guest_kit_rain": [263, 163], "guest_dev_rain": [272, 109]}},
+  {"template": "anchors", "points": {"counter": [218, 111], "regular": [67, 140], "guest_kit_rain": [263, 163], "guest_dev_rain": [272, 109], "runner_window": [67, 144]}},
   {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 160, "y": 214, "facing": [0, -1]},
   {"kind": "door", "name": "ExitDoor", "id": "door_cafe_exit", "x": 160, "y": 222, "area": [30, 10], "scene": "market_street", "spawn": "cafe_front", "prompt": "PROMPT_EXIT"}
  ]

@@ -25,6 +25,13 @@
   "dialogue": "lou",
   "schedule": [
    {
+    "period": "morning",
+    "scene": "market_street",
+    "anchor": "lou_opening",
+    "facing": "down",
+    "activity": "work"
+   },
+   {
     "period": [
      "afternoon",
      "evening"
@@ -86,6 +93,13 @@
     "anchor": "gym_run_belt",
     "facing": "up",
     "activity": "gym_run"
+   },
+   {
+    "period": "evening",
+    "scene": "cafe",
+    "anchor": "runner_window",
+    "facing": "up",
+    "activity": "look"
    }
   ]
  },

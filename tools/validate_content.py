@@ -138,9 +138,9 @@ def walk(v, where):
                 refs.append(('faction', a[0], where))
             elif k == 'open_screen':
                 refs.append(('screen', a, where))
-            elif k in ('flag', 'not_flag', 'flag_equals'):
+            elif k in ('flag', 'not_flag', 'flag_equals', 'days_since_flag'):
                 flags_read[a[0] if isinstance(a, list) else a].add(where)
-            elif k in ('set_flag', 'clear_flag'):
+            elif k in ('set_flag', 'clear_flag', 'set_day_flag'):
                 flags_set.add(a[0] if isinstance(a, list) else a)
             elif k == 'toast':
                 key(a[0] if isinstance(a, list) else a, where)

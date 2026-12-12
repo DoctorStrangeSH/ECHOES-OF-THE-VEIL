@@ -1535,6 +1535,8 @@ flowchart TD
   martha_hub["hub<br/>Martha Pell: Martha wipes her hands on an apron that has giv…"]
   martha_hub_end_0(["end"])
   martha_hub -->|"'What have you got today?'"| martha_hub_end_0
+  martha_hub -->|"Anything I can do nearby? ⟨{period: morning, not_flag: neighbour.p…⟩"| martha_neighbour_parcel
+  martha_hub -->|"Did the rolls go over well? ⟨{flag: neighbour.parcel_shared, days_si…⟩"| martha_neighbour_news
   martha_hub -->|"'What's new?' ⟨{not_flag: martha.talk1}⟩"| martha_talk1
   martha_hub -->|"'What's new?' ⟨{not_flag: martha.talk2, flag: martha.t…⟩"| martha_talk2
   martha_hub -->|"'What's new?' ⟨{not_flag: martha.talk3, flag: martha.t…⟩"| martha_talk3
@@ -1543,8 +1545,8 @@ flowchart TD
   martha_hub -->|"The bakery signal again? ⟨{quest_stage: [case_last_broadcast, dia…⟩"| martha_air_recall
   martha_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| martha_air_public
   martha_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| martha_air_private
-  martha_hub_end_9(["end"])
-  martha_hub -->|"'I'll be off.'"| martha_hub_end_9
+  martha_hub_end_11(["end"])
+  martha_hub -->|"'I'll be off.'"| martha_hub_end_11
   martha_talk1["talk1<br/>Martha Pell: 'Every eleventh of November I leave a loaf on t…"]
   martha_talk1 --> martha_hub
   martha_talk2["talk2<br/>Martha Pell: 'My mother kept the shop in sixty-two. Men with…"]
@@ -1563,6 +1565,12 @@ flowchart TD
   martha_air_public --> martha_hub
   martha_air_private["air_private<br/>Martha Pell: “Tell Nell I’ll keep the end piece warm.”"]
   martha_air_private --> martha_hub
+  martha_neighbour_parcel["neighbour_parcel<br/>Martha Pell: I promised Lou a basket of rolls for the Moorin…"]
+  martha_neighbour_parcel -->|"I’ll take it to Lou."| martha_neighbour_accepted
+  martha_neighbour_parcel -->|"Not this morning."| martha_hub
+  martha_neighbour_accepted["neighbour_accepted<br/>Martha Pell: Here. If you have other plans today, leave it w…"]
+  martha_neighbour_news["neighbour_news<br/>Martha Pell: Lou brought back an empty basket. Someone tucke…"]
+  martha_neighbour_news --> martha_hub
 ```
 
 ### lou
@@ -1571,22 +1579,25 @@ flowchart TD
 flowchart TD
   lou_START(("start"))
   lou_START --> lou_hub
+  lou_START -->|"{scene: market_street}"| lou_neighbour_opening
   lou_START -->|"{not_flag: met.lou}"| lou_intro1
   lou_intro1["intro1<br/>Lou Ferrante: Lou Ferrante polishes a glass that is already c…"]
   lou_intro1 --> lou_intro2
   lou_intro2["intro2<br/>Lou Ferrante: 'Welcome to the Mooring. The ice cream is Itali…"]
   lou_intro2 --> lou_hub
-  lou_hub["hub<br/>Lou Ferrante: The radio behind the counter hums something tha…"]
+  lou_hub["hub<br/>Lou Ferrante: What’s on your mind?"]
   lou_hub_end_0(["end"])
-  lou_hub -->|"'What have you got today?'"| lou_hub_end_0
+  lou_hub -->|"'What have you got today?' ⟨{scene: cafe}⟩"| lou_hub_end_0
+  lou_hub -->|"I brought the rolls from Mart… ⟨{flag: neighbour.parcel_taken, not_flag…⟩"| lou_neighbour_delivery
+  lou_hub -->|"Did anyone stop for tea? ⟨{flag: neighbour.parcel_shared, not_fla…⟩"| lou_neighbour_thanks
   lou_hub -->|"'What's new?' ⟨{not_flag: lou.talk1}⟩"| lou_talk1
   lou_hub -->|"'What's new?' ⟨{not_flag: lou.talk2, flag: lou.talk1}⟩"| lou_talk2
   lou_hub -->|"'What's new?' ⟨{not_flag: lou.talk3, flag: lou.talk2}⟩"| lou_talk3
-  lou_hub -->|"Why is the dial tied down? ⟨{not_quest_started: case_last_broadcast}⟩"| lou_air_offer
+  lou_hub -->|"Why is the dial tied down? ⟨{not_quest_started: case_last_broadcast…⟩"| lou_air_offer
   lou_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| lou_air_public
   lou_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| lou_air_private
-  lou_hub_end_7(["end"])
-  lou_hub -->|"'I'll be off.'"| lou_hub_end_7
+  lou_hub_end_9(["end"])
+  lou_hub -->|"'I'll be off.'"| lou_hub_end_9
   lou_talk1["talk1<br/>Lou Ferrante: 'At closing time that radio plays songs from 19…"]
   lou_talk1 --> lou_hub
   lou_talk2["talk2<br/>Lou Ferrante: 'A regular of mine orders two cocoas every Thur…"]
@@ -1599,6 +1610,15 @@ flowchart TD
   lou_air_public --> lou_hub
   lou_air_private["air_private<br/>Lou Ferrante: “I put headphones by the counter. She can liste…"]
   lou_air_private --> lou_hub
+  lou_neighbour_opening["neighbour_opening<br/>Lou Ferrante: The kettle’s on. Give me until noon and you can…"]
+  lou_neighbour_opening --> lou_hub
+  lou_neighbour_delivery["neighbour_delivery<br/>Lou Ferrante: There they are. Three pounds for carrying them,…"]
+  lou_neighbour_delivery -->|"I could use the £3."| lou_neighbour_wage
+  lou_neighbour_delivery -->|"Put the kettle on for them."| lou_neighbour_shared
+  lou_neighbour_delivery -->|"I haven’t decided yet."| lou_hub
+  lou_neighbour_wage["neighbour_wage<br/>Lou Ferrante: Here you go. Give Martha my thanks when you see…"]
+  lou_neighbour_shared["neighbour_shared<br/>Lou Ferrante: I’ll leave a pot and the rolls by the door afte…"]
+  lou_neighbour_thanks["neighbour_thanks<br/>Lou Ferrante: The last crew came off the quay soaked through.…"]
 ```
 
 ### sol
@@ -1708,7 +1728,9 @@ flowchart TD
 flowchart TD
   gym_runner_START(("start"))
   gym_runner_START --> gym_runner_say
+  gym_runner_START -->|"{scene: cafe}"| gym_runner_neighbour_after_run
   gym_runner_say["say<br/>Nell Ward: I run before my shift. The treadmill on the lef…"]
+  gym_runner_neighbour_after_run["neighbour_after_run<br/>Nell Ward: At the gym I count minutes. Here I watch the bo…"]
 ```
 
 ### gym_boxer

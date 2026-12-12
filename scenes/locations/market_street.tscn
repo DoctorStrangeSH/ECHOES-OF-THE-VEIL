@@ -68,6 +68,11 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
+[node name="A_lou_opening" type="Marker2D" parent="NpcAnchors"]
+position = Vector2(249, 278)
+script = ExtResource("11_anchor")
+anchor_id = &"lou_opening"
+
 [node name="BakeryGround" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(72, 256)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Ground_Floor_Bakery_1.png"

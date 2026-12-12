@@ -44,6 +44,13 @@ jobs:
       - name: Unit tests
         run: ./godot --headless --path . res://tests/test_runner.tscn
 
+      - name: Greyford day, wages or future thanks
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/greyford_day_test.tscn 2>&1 | tee greyford-day.log
+          grep -Eq '^GREYFORD DAY: [0-9]+ checks, 0 failed$' greyford-day.log
+          ! grep -E 'SCRIPT ERROR|DAY FAIL' greyford-day.log
+
       - name: Save and open-world restore regression
         run: |
           set -o pipefail
