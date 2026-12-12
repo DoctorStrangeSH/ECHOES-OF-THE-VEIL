@@ -166,6 +166,9 @@ func _swap_to_location(scene_id: StringName) -> void:
 			if open_world.room != null:
 				open_world._close_room(false)
 			open_world.place_player(scene_id, GameState.current_spawn_id, GameState.pending_position, GameState.pending_facing)
+			if GameState.pending_position != null:
+				open_world.restore_driving(GameState.pending_driving_direction)
+		GameState.pending_driving_direction = ""
 		GameState.pending_position = null
 		GameState.is_playing = true
 		return

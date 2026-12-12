@@ -231,30 +231,62 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Gets into your own car: you see the car instead of yourself, it is much
 ## faster than walking, and the interact key gets you out where you are,
 ## leaving the car parked there for next time.
-func start_driving() -> void:
+func start_driving(direction := "") -> void:
 	if driving:
 		return
 	driving = true
 	_car = Sprite2D.new()
 	_car.centered = false
 	add_child(_car)
-	_steer_car(Vector2(facing.x if absf(facing.x) > 0.1 else -1.0, 0.0))
+	var heading: Vector2 = {"Left": Vector2.LEFT, "Right": Vector2.RIGHT,
+		"Up": Vector2.UP, "Down": Vector2.DOWN}.get(direction, Vector2.LEFT if facing.x <= 0.0 else Vector2.RIGHT)
+	_steer_car(heading)
 	sprite.visible = false
 	_focused = null
-	EventHub.interaction_focus_changed.emit("")
-	EventHub.toast_requested.emit(tr("TOAST_DRIVING"))
+	if is_instance_valid(_focus_mark):
+		_focus_mark.hide()
+	EventHub.interaction_focus_changed.emit(tr("PROMPT_CAR_PARK"))
 
 
-func stop_driving() -> void:
+static func parked_car_size(direction: String) -> Vector2:
+	return Vector2(40, 12) if direction in ["Left", "Right"] else Vector2(24, 20)
+
+
+func _car_exit_offset() -> Vector2:
+	# Leave from a free side instead of spawning inside the parked collider.
+	# Prefer the visible near side for horizontal sprites, and the doors for vertical ones.
+	var side := parked_car_size(_car_dir) * 0.5
+	var south := Vector2(0, side.y + 4)
+	var north := Vector2(0, -side.y - 6)
+	var east := Vector2(side.x + 7, 0)
+	var west := Vector2(-side.x - 7, 0)
+	var candidates := [south, north, east, west] if _car_dir in ["Left", "Right"] else [east, west, south, north]
+	for offset: Vector2 in candidates:
+		if not test_move(global_transform, offset):
+			return offset
+	return Vector2.ZERO
+
+
+func stop_driving(for_transition := false) -> void:
 	if not driving:
 		return
+	var offset := _car_exit_offset()
+	if offset == Vector2.ZERO and not for_transition:
+		EventHub.toast_requested.emit(tr("TOAST_CAR_NO_EXIT"))
+		return
+	var car_at := global_position
 	driving = false
 	velocity = Vector2.ZERO
 	sprite.visible = true
 	if _car != null:
+		_car.hide()
 		_car.queue_free()
 		_car = null
-	EventHub.car_parked.emit(global_position + Vector2(0, 2), _car_dir)
+	if offset != Vector2.ZERO:
+		global_position += offset
+		_face(-offset)
+	EventHub.interaction_focus_changed.emit("")
+	EventHub.car_parked.emit(car_at, _car_dir)
 
 
 func _steer_car(input: Vector2) -> void:
@@ -271,7 +303,7 @@ func _steer_car(input: Vector2) -> void:
 		tex = AssetLibrary.placeholder(Vector2i(48, 32) if d in ["Left", "Right"] else Vector2i(32, 48), Color(0.3, 0.6, 0.5))
 	_car.texture = tex
 	var sz := tex.get_size()
-	_car.offset = Vector2(-sz.x / 2.0, -sz.y + 4.0)
+	_car.offset = Vector2(-sz.x / 2.0, -sz.y)
 
 
 # --- Mouse -----------------------------------------------------------------------
