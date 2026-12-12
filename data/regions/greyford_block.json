@@ -687,6 +687,7 @@
    ],
    "scene": "municipal_archive",
    "spawn": "entrance",
+   "prompt": "PROMPT_ARCHIVE_FROM_STREET",
    "required_flag": "archive.key",
    "locked": [
     "CONDO_TEAL_1",

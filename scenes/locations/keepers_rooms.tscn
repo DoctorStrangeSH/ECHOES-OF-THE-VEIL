@@ -154,7 +154,7 @@ position = Vector2(192, 184)
 script = ExtResource("6_door")
 interaction_id = &"door_keepers_up"
 area_size = Vector2(30, 10)
-prompt_key = "PROMPT_STAIRS_UP"
+prompt_key = "PROMPT_KEEPERS_TO_ARCHIVE"
 target_scene_id = &"municipal_archive"
 target_spawn_id = &"keepers_return"
 

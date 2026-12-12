@@ -121,6 +121,13 @@ jobs:
           grep -Fx "ARCHIVE: 0 failed" archive.log
           ! grep -E "SCRIPT ERROR|ARCHIVE FAIL" archive.log
 
+      - name: Old Quarter to the Anchor and back to the same street door
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/archive_chain_test.tscn 2>&1 | tee archive-chain.log
+          grep -Fx "ARCHIVE CHAIN: 0 failed" archive-chain.log
+          ! grep -E "SCRIPT ERROR|ARCHIVE CHAIN FAIL" archive-chain.log
+
       - name: Keepers' stairs, Seal decisions and old room saves
         run: |
           set -o pipefail

@@ -151,7 +151,7 @@
    ],
    "scene": "municipal_archive",
    "spawn": "keepers_return",
-   "prompt": "PROMPT_STAIRS_UP"
+   "prompt": "PROMPT_KEEPERS_TO_ARCHIVE"
   },
   {
    "template": "anchors",
