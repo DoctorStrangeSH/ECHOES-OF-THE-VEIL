@@ -27,6 +27,7 @@
   "steps": [
    {
     "id": "steady_hands",
+    "special": "repair_second_chance",
     "mods": {
      "repair_bonus": 0.06
     }
