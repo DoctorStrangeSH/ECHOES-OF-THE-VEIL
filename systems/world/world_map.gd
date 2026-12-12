@@ -42,9 +42,21 @@ static func routes_from(city: String) -> Array[Dictionary]:
 			other = String(r["to"])
 		elif String(r["to"]) == city:
 			other = String(r["from"])
-		if other != "" and known(other) and StoryRules.evaluate(r.get("if", {})):
+		var outbound := String(r["from"]) == city
+		if other != "" and known(other) and StoryRules.evaluate(r.get("if", {})) \
+				and (not outbound or StoryRules.evaluate(r.get("outbound_if", {}))):
 			var rr := r.duplicate()
 			rr["dest"] = other
+			if not outbound and rr.has("return_fare"):
+				rr["fare"] = rr["return_fare"]
+			var departures: Array = r.get("departures", {}).get(city, [])
+			if not departures.is_empty():
+				var wait := WorldClock.MINUTES_PER_DAY
+				for minute: int in departures:
+					wait = mini(wait, posmod(minute - WorldClock.minute_of_day, WorldClock.MINUTES_PER_DAY))
+				rr["wait"] = wait
+				rr["departs_at"] = WorldClock.absolute_minute() + wait
+				rr["arrives_at"] = rr["departs_at"] + int(rr.get("minutes", 60))
 			out.append(rr)
 	return out
 
@@ -57,21 +69,27 @@ static func route_to(to: String, mode: String) -> Dictionary:
 	return {}
 
 
-## Go. Returns false when it can't be done (no route, no money).
+## Go. Quote and execute from the same route; a second activation during
+## boarding or the scene fade cannot charge or advance the clock again.
+static var _boarding := false
+
+
 static func travel(to: String, mode := "coach") -> bool:
-	var here := city_of(GameState.current_scene_id)
-	for r in routes_from(here):
-		if String(r["dest"]) != to or String(r.get("mode", "coach")) != mode:
-			continue
-		var fare := int(r.get("fare", 0))
-		if Inventory.money < fare:
-			EventHub.toast_requested.emit(TranslationServer.translate("TRAVEL_NO_MONEY"))
-			return false
-		Inventory.money -= fare
-		WorldClock.advance_minutes(int(r.get("minutes", 60)))
-		var arrive: Array = cities()[to].get("arrive_" + mode, cities()[to]["arrive"])
-		GameState.set_flag(StringName("travel.visited.%s" % to))
-		EventHub.toast_requested.emit(String(TranslationServer.translate("TRAVEL_ARRIVED")) % TranslationServer.translate(String(cities()[to]["name"])))
-		SceneFlow.travel(StringName(arrive[0]), StringName(arrive[1]))
-		return true
-	return false
+	if _boarding or SceneFlow.is_transitioning:
+		return false
+	var route := route_to(to, mode)
+	if route.is_empty():
+		return false
+	var fare := int(route.get("fare", 0))
+	if Inventory.money < fare:
+		EventHub.toast_requested.emit(TranslationServer.translate("TRAVEL_NO_MONEY"))
+		return false
+	var arrive: Array = cities()[to].get("arrive_" + mode, cities()[to]["arrive"])
+	_boarding = true
+	Inventory.money -= fare
+	WorldClock.advance_minutes(int(route.get("wait", 0)) + int(route.get("minutes", 60)))
+	GameState.set_flag(StringName("travel.visited.%s" % to))
+	EventHub.toast_requested.emit(String(TranslationServer.translate("TRAVEL_ARRIVED")) % TranslationServer.translate(String(cities()[to]["name"])))
+	SceneFlow.travel(StringName(arrive[0]), StringName(arrive[1]))
+	_boarding = false
+	return true

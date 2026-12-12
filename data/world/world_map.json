@@ -1,5 +1,5 @@
 {
- "_doc": "Towns and the roads between them (R12a, systems/world/world_map.gd). pos: on the coast map (300x220). scenes: which scenes belong to the town (Greyford gets the rest). arrive: [scene, spawn]. Routes: mode (coach now; car and plane later), fare, minutes, optional 'if'.",
+ "_doc": "Towns and the roads between them (R12a, systems/world/world_map.gd). pos: on the coast map (300x220). scenes: which scenes belong to the town (Greyford gets the rest). arrive: [scene, spawn]. Routes: mode, fare, minutes, optional shared 'if'; 'outbound_if' gates only the first direction, 'return_fare' can override the reverse fare. Times in 'departures' are minutes since midnight, keyed by port of departure.",
  "cities": {
   "greyford": {
    "name": "CITY_GREYFORD",
@@ -97,8 +97,13 @@
    "to": "st_carrow",
    "mode": "ferry",
    "fare": 8,
+   "return_fare": 0,
    "minutes": 120,
-   "if": {
+   "departures": {
+    "greyford": [480, 840],
+    "st_carrow": [660, 1020]
+   },
+   "outbound_if": {
     "flag": "ferry.running"
    }
   },
