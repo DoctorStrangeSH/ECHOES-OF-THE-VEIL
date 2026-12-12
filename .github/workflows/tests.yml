@@ -79,6 +79,13 @@ jobs:
           grep -Fx "RESONATOR ROUTE: 0 failed" resonator.log
           ! grep -E "SCRIPT ERROR|RESONATOR FAIL" resonator.log
 
+      - name: Act IV memories, verdicts and one-time bonus
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/memory_nights_test.tscn 2>&1 | tee memory-nights.log
+          grep -Fx "MEMORY NIGHTS: 0 failed" memory-nights.log
+          ! grep -E "SCRIPT ERROR|MEMORIES FAIL" memory-nights.log
+
       - name: Gym doors, stations, schedule and save compatibility
         run: |
           set -o pipefail
