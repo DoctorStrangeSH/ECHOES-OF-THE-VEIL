@@ -58,6 +58,13 @@ jobs:
           grep -Fx "ACT I ROUTES: 0 failed" act-one.log
           ! grep -E "SCRIPT ERROR|ACT I FAIL" act-one.log
 
+      - name: Physical tram stop in rain and dry evening
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/tram_walk_test.tscn 2>&1 | tee tram-walk.log
+          grep -Fx "TRAM WALK: 0 failed" tram-walk.log
+          ! grep -E "SCRIPT ERROR|TRAM WALK FAIL" tram-walk.log
+
       - name: Ward entry after refusal and its independent route
         run: |
           set -o pipefail
