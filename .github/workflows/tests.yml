@@ -190,6 +190,15 @@ jobs:
           ./godot --headless --fixed-fps 60 --path . res://tests/harbour_routes_test.tscn 2>&1 | tee harbour-routes.log
           ! grep -E "SCRIPT ERROR|HARBOUR FAIL" harbour-routes.log
 
+      - name: Old Quarter and North Quay pedestrian approaches
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/old_quarter_routes_test.tscn 2>&1 | tee quarter.log
+          ./godot --headless --fixed-fps 60 --path . res://tests/north_quay_routes_test.tscn 2>&1 | tee quay.log
+          grep -q '^QUARTER OK:' quarter.log
+          grep -q '^QUAY OK:' quay.log
+          ! grep -E "SCRIPT ERROR|QUARTER FAIL|QUAY FAIL" quarter.log quay.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log

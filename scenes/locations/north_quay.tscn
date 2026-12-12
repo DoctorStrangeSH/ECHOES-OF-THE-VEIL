@@ -58,7 +58,7 @@ y_sort_enabled = true
 [node name="NpcAnchors" type="Node2D" parent="."]
 
 [node name="MeridianAnnex" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(176, 192)
+position = Vector2(176, 160)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Hardware_Store.png"
 placeholder_size = Vector2i(128, 144)
 placeholder_color = Color(0.502,0.533,0.565, 1)
@@ -67,14 +67,14 @@ collision_offset = Vector2(0, -30)
 casts_shadow = true
 
 [node name="MeridianAnnexLook" type="Area2D" parent="Entities"]
-position = Vector2(176, 198)
+position = Vector2(176, 166)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_meridian_annex"
 area_size = Vector2(30, 16)
 lines = PackedStringArray("QUAY_ANNEX_LOOK")
 
 [node name="LightTower" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(288, 176)
+position = Vector2(288, 160)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Light_Tower_1.png"
 placeholder_size = Vector2i(64, 64)
 placeholder_color = Color(0.627,0.627,0.627, 1)
@@ -86,7 +86,7 @@ light_radius = 80
 casts_shadow = true
 
 [node name="Excavator" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(400, 190)
+position = Vector2(400, 156)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Excavator_1.png"
 placeholder_size = Vector2i(48, 96)
 placeholder_color = Color(0.816,0.627,0.125, 1)
@@ -95,7 +95,7 @@ collision_offset = Vector2(0, -10)
 casts_shadow = true
 
 [node name="Lifter" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(80, 180)
+position = Vector2(80, 154)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Scissor_Lifter_1.png"
 placeholder_size = Vector2i(48, 64)
 placeholder_color = Color(0.878,0.502,0.125, 1)
@@ -131,7 +131,7 @@ collision_offset = Vector2(0, 0)
 casts_shadow = true
 
 [node name="UnderpassSteps" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(540, 200)
+position = Vector2(540, 172)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Entrance_1.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.251,0.251,0.314, 1)
@@ -139,7 +139,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="UnderpassDoor" type="Area2D" parent="Entities"]
-position = Vector2(540, 196)
+position = Vector2(540, 168)
 script = ExtResource("6_door")
 interaction_id = &"door_quay_underpass"
 area_size = Vector2(40, 14)
@@ -152,7 +152,7 @@ script = ExtResource("10_cond")
 show_if = {"any": [{"quest_stage": ["case_kindness", "underpass"]}, {"quest_stage": ["case_kindness", "truth"]}, {"quest_stage": ["case_kindness", "decide"]}, {"quest_done": "case_kindness"}]}
 
 [node name="UnderpassLook" type="Area2D" parent="Entities"]
-position = Vector2(540, 196)
+position = Vector2(540, 168)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_underpass_closed"
 area_size = Vector2(40, 16)
@@ -163,13 +163,13 @@ script = ExtResource("10_cond")
 show_if = {"not": {"any": [{"quest_stage": ["case_kindness", "underpass"]}, {"quest_stage": ["case_kindness", "truth"]}, {"quest_stage": ["case_kindness", "decide"]}, {"quest_done": "case_kindness"}]}}
 
 [node name="UnderpassFront" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(540, 220)
+position = Vector2(540, 184)
 script = ExtResource("4_spawn")
 spawn_id = &"underpass_front"
 facing = Vector2(0, 1)
 
 [node name="QuayLamp1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(120, 88)
+position = Vector2(96, 88)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_1.png"
 placeholder_size = Vector2i(32, 64)
 placeholder_color = Color(0.267,0.267,0.333, 1)
@@ -212,13 +212,13 @@ area_size = Vector2(200, 16)
 lines = PackedStringArray("QUAY_HARBOUR_LOOK")
 
 [node name="FromGreyford" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(32, 152)
+position = Vector2(32, 180)
 script = ExtResource("4_spawn")
 spawn_id = &"from_greyford"
 facing = Vector2(1, 0)
 
 [node name="WayBack" type="Area2D" parent="Entities"]
-position = Vector2(6, 152)
+position = Vector2(6, 180)
 script = ExtResource("6_door")
 interaction_id = &"door_quay_greyford"
 area_size = Vector2(12, 40)
@@ -232,7 +232,7 @@ script = ExtResource("11_anchor")
 anchor_id = &"nadiya_quay"
 
 [node name="A_annex" type="Marker2D" parent="NpcAnchors"]
-position = Vector2(200, 210)
+position = Vector2(260, 150)
 script = ExtResource("11_anchor")
 anchor_id = &"annex"
 

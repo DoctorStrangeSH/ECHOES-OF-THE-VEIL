@@ -36,7 +36,7 @@
    "template": "building",
    "tex": "@building/Hardware_Store.png",
    "x": 176,
-   "y": 192,
+   "y": 160,
    "name": "MeridianAnnex",
    "color": "#808890",
    "depth": 60,
@@ -53,7 +53,7 @@
    "name": "LightTower",
    "tex": "@worksite/Light_Tower_1.png",
    "x": 288,
-   "y": 176,
+   "y": 160,
    "col": [
     20,
     8
@@ -69,7 +69,7 @@
    "name": "Excavator",
    "tex": "@worksite/Excavator_1.png",
    "x": 400,
-   "y": 190,
+   "y": 156,
    "col": [
     40,
     20
@@ -85,7 +85,7 @@
    "name": "Lifter",
    "tex": "@worksite/Scissor_Lifter_1.png",
    "x": 80,
-   "y": 180,
+   "y": 154,
    "col": [
     40,
     12
@@ -125,7 +125,7 @@
    "name": "UnderpassSteps",
    "tex": "@worksite/Entrance_1.png",
    "x": 540,
-   "y": 200,
+   "y": 172,
    "col": [
     0,
     0
@@ -141,7 +141,7 @@
    "name": "UnderpassDoor",
    "id": "door_quay_underpass",
    "x": 540,
-   "y": 196,
+   "y": 168,
    "area": [
     40,
     14
@@ -180,7 +180,7 @@
    "name": "UnderpassLook",
    "id": "inspect_underpass_closed",
    "x": 540,
-   "y": 196,
+   "y": 168,
    "area": [
     40,
     14
@@ -221,7 +221,7 @@
    "name": "UnderpassFront",
    "id": "underpass_front",
    "x": 540,
-   "y": 220,
+   "y": 184,
    "facing": [
     0,
     1
@@ -243,7 +243,7 @@
    },
    "at": {
     "xs": [
-     120,
+     96,
      360,
      600
     ],
@@ -270,7 +270,7 @@
    "name": "FromGreyford",
    "id": "from_greyford",
    "x": 32,
-   "y": 152,
+   "y": 180,
    "facing": [
     1,
     0
@@ -281,7 +281,7 @@
    "name": "WayBack",
    "id": "door_quay_greyford",
    "x": 6,
-   "y": 152,
+   "y": 180,
    "area": [
     12,
     40
@@ -298,8 +298,8 @@
      128
     ],
     "annex": [
-     200,
-     210
+     260,
+     150
     ]
    }
   },

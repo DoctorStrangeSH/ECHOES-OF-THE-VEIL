@@ -514,8 +514,8 @@
    "kind": "prop",
    "name": "RepairCart",
    "tex": "@vehicle/Street_Food_Cart_1.png",
-   "x": 300,
-   "y": 286,
+   "x": 124,
+   "y": 268,
    "col": [
     40,
     10
@@ -533,8 +533,8 @@
    "kind": "screen",
    "name": "StallUse",
    "id": "use_stall",
-   "x": 300,
-   "y": 290,
+   "x": 124,
+   "y": 272,
    "screen": "business",
    "show_if": {
     "flag": "biz.unlocked"
@@ -1520,7 +1520,7 @@
    "name": "MyCar",
    "tex": "@vehicle/Car_Left_3.png",
    "x": 150,
-   "y": 344,
+   "y": 352,
    "col": [
     56,
     20
@@ -1540,7 +1540,7 @@
    "name": "MyCarUse",
    "id": "use_my_car",
    "x": 150,
-   "y": 350,
+   "y": 360,
    "area": [
     60,
     12
