@@ -4,6 +4,7 @@ extends CanvasLayer
 ## source, and hypotheses the player can form once the evidence supports them.
 ## Pauses the game while open.
 
+const Field := preload("res://scripts/ui/field_ui.gd")
 const KIND_COLORS := {
 	"observed": UiTheme.ACCENT,
 	"reported": UiTheme.GOLD,
@@ -58,7 +59,9 @@ func _can_open() -> bool:
 func open() -> void:
 	get_tree().paused = true
 	_dim.visible = true
-	if _selected == &"" or not Journal.cases.has(_selected):
+	if Journal.pinned != &"" and Journal.cases.has(Journal.pinned):
+		_selected = Journal.pinned
+	elif _selected == &"" or not Journal.cases.has(_selected):
 		_selected = Journal.case_order[0] if not Journal.case_order.is_empty() else &""
 	_refresh()
 
@@ -75,6 +78,8 @@ func _set_tab(tab: String) -> void:
 
 
 func _refresh() -> void:
+	(_detail.get_parent() as ScrollContainer).scroll_vertical = 0
+	_focus_tab_if_empty.call_deferred()
 	_title.text = tr("JOURNAL_TITLE")
 	var act_key := Campaign.current_title_key()
 	if act_key != "":
@@ -87,8 +92,10 @@ func _refresh() -> void:
 	(_tabs.get_child(1) as Button).button_pressed = _tab == "people"
 	(_tabs.get_child(2) as Button).button_pressed = _tab == "chronicle"
 	for c in _cases_list.get_children():
+		c.get_parent().remove_child(c)
 		c.queue_free()
 	for c in _detail.get_children():
+		c.get_parent().remove_child(c)
 		c.queue_free()
 	_cases_list.get_parent().visible = _tab == "cases" or _tab == "chronicle"
 	if _tab == "people":
@@ -121,13 +128,22 @@ func _refresh() -> void:
 	_show_case(_selected)
 
 
+func _focus_tab_if_empty() -> void:
+	if is_open() and (_tab == "people" or _cases_list.get_child_count() == 0):
+		for b: Button in _tabs.get_children():
+			if b.button_pressed:
+				b.grab_focus()
+				return
+
+
 func _case_button(id: StringName) -> Button:
 	var b := Button.new()
+	Field.button(b)
 	var st := Journal.case_status(id)
 	var mark := "✓ " if st == Journal.STATUS_DONE else ("✗ " if st == Journal.STATUS_FAILED else ("★ " if id == Journal.pinned else "• "))
 	b.text = mark + tr(Journal.case_defs[id].get("title", ""))
 	if st != Journal.STATUS_ACTIVE:
-		b.add_theme_color_override("font_color", UiTheme.INK_DIM)
+		b.add_theme_color_override("font_color", Color("b5bfc2"))
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.toggle_mode = true
 	b.button_pressed = id == _selected
@@ -166,6 +182,7 @@ func _show_case(id: StringName) -> void:
 		for h in Journal.hypotheses_for_case(id):
 			if Journal.hypothesis_status(h) == Journal.HYP_AVAILABLE:
 				var rb := Button.new()
+				rb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				rb.text = tr("JOURNAL_FORM_READY") % tr(String(Journal.hypothesis_defs[h].get("title", "")))
 				rb.add_theme_color_override("font_color", UiTheme.ACCENT)
 				rb.pressed.connect(_on_form.bind(h))
@@ -276,7 +293,7 @@ func _show_chronicle() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.toggle_mode = true
 		b.button_pressed = String(c["id"]) == _chapter
-		b.clip_text = true
+		Field.button(b)
 		b.pressed.connect(func() -> void:
 			_chapter = String(c["id"])
 			_refresh())
@@ -343,14 +360,17 @@ func _build() -> void:
 	var head := HBoxContainer.new()
 	root.add_child(head)
 	_title = Label.new()
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title.add_theme_color_override("font_color", UiTheme.ACCENT)
 	head.add_child(_title)
 	_tabs = HBoxContainer.new()
-	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_tabs.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_tabs.alignment = BoxContainer.ALIGNMENT_END
 	head.add_child(_tabs)
 	for tab in ["cases", "people", "chronicle"]:
 		var tb := Button.new()
+		Field.button(tb, true)
 		tb.toggle_mode = true
 		tb.pressed.connect(_set_tab.bind(tab))
 		_tabs.add_child(tb)
@@ -359,13 +379,19 @@ func _build() -> void:
 	cols.add_theme_constant_override("separation", 8)
 	root.add_child(cols)
 	var left_scroll := ScrollContainer.new()
+	left_scroll.follow_focus = true
 	left_scroll.custom_minimum_size = Vector2(130, 0)
 	left_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	cols.add_child(left_scroll)
 	_cases_list = VBoxContainer.new()
 	_cases_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left_scroll.add_child(_cases_list)
+	var seam := ColorRect.new()
+	seam.color = Color("987543")
+	seam.custom_minimum_size.x = 1
+	cols.add_child(seam)
 	var right_scroll := ScrollContainer.new()
+	right_scroll.follow_focus = true
 	right_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	cols.add_child(right_scroll)
