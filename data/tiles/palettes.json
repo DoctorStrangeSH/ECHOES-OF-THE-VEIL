@@ -126,6 +126,146 @@
   "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"},
   "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"}
  },
+ "memory_kitchen": {
+  "f": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     46,
+     18
+    ]
+   ],
+   "placeholder": "#776a60"
+  },
+  "W": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     11
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#9a6a3c"
+  },
+  "w": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     12
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#7c522c"
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  },
+  "c": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     43,
+     11
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     44,
+     12
+    ]
+   ],
+   "placeholder": "#92796d",
+   "grid": [
+    2,
+    2
+   ]
+  }
+ },
+ "millstone_pub": {
+  "f": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     46,
+     35
+    ],
+    [
+     47,
+     35
+    ],
+    [
+     48,
+     35
+    ],
+    [
+     46,
+     36
+    ],
+    [
+     47,
+     36
+    ],
+    [
+     48,
+     36
+    ]
+   ],
+   "placeholder": "#69513a",
+   "grid": [
+    3,
+    2
+   ]
+  },
+  "W": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     11
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#9a6a3c"
+  },
+  "w": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     12
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#7c522c"
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  }
+ },
  "ashbridge_museum": {
   "f": {
    "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",

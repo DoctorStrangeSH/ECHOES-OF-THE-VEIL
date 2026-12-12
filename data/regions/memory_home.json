@@ -1,7 +1,7 @@
 {
  "id": "memory_home",
  "name_key": "LOC_MEMORY_HOME",
- "palette": "rented_room",
+ "palette": "memory_kitchen",
  "options": {
   "outdoors": false,
   "combat_enabled": true,
@@ -18,20 +18,115 @@
    "not_flag": "memory_home.entered"
   }
  },
- "layout": {
-  "generator": "room",
-  "width": 22,
-  "height": 14,
-  "door_x": 10
- },
+ "layout": [
+  "######################",
+  "#WWWWWWWWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwwwwwwwww#",
+  "#cccccccccccccccccccc#",
+  "#cccccccccccccccccccc#",
+  "#cccccccccccccccccccc#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "##########ff##########"
+ ],
  "nodes": [
   {
-   "kind": "prop",
-   "name": "Dresser",
-   "tex": "@living/55.png",
-   "x": 40,
-   "y": 64,
-   "color": "#8a6040"
+   "kind": "furn",
+   "furn": "stove",
+   "name": "Cooker",
+   "x": 38,
+   "y": 61,
+   "depth": 0,
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "furn",
+   "furn": "kitchen_cabinet",
+   "name": "Cupboard",
+   "x": 70,
+   "y": 61,
+   "depth": 0,
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "furn",
+   "furn": "sink",
+   "name": "Sink",
+   "x": 112,
+   "y": 61,
+   "depth": 0,
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "furn",
+   "furn": "kitchen_cabinet_b",
+   "name": "SinkBoard",
+   "x": 144,
+   "y": 61,
+   "depth": 0,
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "furn",
+   "furn": "window",
+   "name": "KitchenWindow",
+   "x": 222,
+   "y": 61,
+   "depth": 0,
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "furn",
+   "furn": "reading_desk",
+   "name": "DiaryDesk",
+   "x": 96,
+   "y": 94,
+   "depth": 0,
+   "layer": "FloorDecor",
+   "show_if": {
+    "flag": "boss.lodger.defeated"
+   }
+  },
+  {
+   "kind": "furn",
+   "furn": "console_books",
+   "name": "NoticeTable",
+   "x": 176,
+   "y": 94,
+   "depth": 0,
+   "layer": "FloorDecor",
+   "show_if": {
+    "flag": "boss.lodger.defeated"
+   }
+  },
+  {
+   "kind": "furn",
+   "furn": "chair_wood",
+   "name": "NeighbourChair",
+   "x": 256,
+   "y": 94,
+   "depth": 0,
+   "layer": "FloorDecor",
+   "show_if": {
+    "flag": "boss.lodger.defeated"
+   }
+  },
+  {
+   "kind": "furn",
+   "furn": "crate_open",
+   "name": "PackingCrate",
+   "x": 283,
+   "y": 99,
+   "depth": 0,
+   "layer": "FloorDecor",
+   "show_if": {
+    "flag": "boss.lodger.defeated"
+   }
   },
   {
    "kind": "prop",
@@ -50,43 +145,11 @@
    "color": "#e0d0b0"
   },
   {
-   "kind": "prop",
-   "name": "Bed",
-   "tex": "@bedroom/141.png",
-   "x": 32,
-   "y": 180,
-   "col": [
-    14,
-    40
-   ],
-   "off": [
-    0,
-    -20
-   ],
-   "color": "#d0a0b0"
-  },
-  {
-   "kind": "prop",
-   "name": "Toys",
-   "tex": "@bedroom/301.png",
-   "x": 320,
-   "y": 180,
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "color": "#a07050"
-  },
-  {
    "kind": "inspect",
    "name": "Testimony1",
    "id": "inspect_t_child_diary",
    "x": 96,
-   "y": 76,
+   "y": 99,
    "area": [
     30,
     14
@@ -94,14 +157,15 @@
    "dialogue": "t_child_diary",
    "show_if": {
     "flag": "boss.lodger.defeated"
-   }
+   },
+   "prompt": "PROMPT_HOME_DIARY"
   },
   {
    "kind": "inspect",
    "name": "Testimony2",
    "id": "inspect_t_eviction",
    "x": 176,
-   "y": 76,
+   "y": 99,
    "area": [
     30,
     14
@@ -109,14 +173,15 @@
    "dialogue": "t_eviction",
    "show_if": {
     "flag": "boss.lodger.defeated"
-   }
+   },
+   "prompt": "PROMPT_HOME_NOTICE"
   },
   {
    "kind": "inspect",
    "name": "Testimony3",
    "id": "inspect_t_neighbour",
    "x": 256,
-   "y": 76,
+   "y": 99,
    "area": [
     30,
     14
@@ -124,7 +189,8 @@
    "dialogue": "t_neighbour",
    "show_if": {
     "flag": "boss.lodger.defeated"
-   }
+   },
+   "prompt": "PROMPT_HOME_NEIGHBOUR"
   },
   {
    "kind": "boss",
@@ -165,7 +231,8 @@
    "priority": 30,
    "show_if": {
     "flag": "boss.lodger.defeated"
-   }
+   },
+   "prompt": "PROMPT_HOME_RECONSTRUCT"
   },
   {
    "kind": "spawn",
@@ -192,8 +259,5 @@
    "spawn": "from_memory_home",
    "prompt": "PROMPT_LEAVE_MEMORY"
   }
- ],
- "dress": {
-  "theme": "home"
- }
+ ]
 }

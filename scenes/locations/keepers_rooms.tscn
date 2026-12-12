@@ -111,8 +111,8 @@ script = ExtResource("9_shimmer")
 position = Vector2(192, 82)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_seal_engine"
-prompt_key = "PROMPT_KEEPERS_SEAL"
 area_size = Vector2(34, 16)
+prompt_key = "PROMPT_KEEPERS_SEAL"
 interaction_priority = 25
 dialogue_id = &"seal_engine"
 
@@ -314,18 +314,10 @@ interaction_id = &"inspect_keepers_map"
 area_size = Vector2(32, 16)
 lines = PackedStringArray("FLAVOR_KEEPERS_MAP")
 
-[node name="Dress176_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(176, 45)
+[node name="Dress228_45" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(228, 45)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_44.png"
 placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress216_36" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(216, 36)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_12.png"
-placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.478,0.416,0.353, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)

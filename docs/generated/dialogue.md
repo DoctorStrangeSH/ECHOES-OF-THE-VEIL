@@ -735,7 +735,7 @@ flowchart TD
   t_neighbour_START(("start"))
   t_neighbour_START --> t_neighbour_1
   t_neighbour_START -->|"{flag: site.home.done}"| t_neighbour_done
-  t_neighbour_1["1<br/>The neighbour is happy to talk. 'Emigrated, the…"]
+  t_neighbour_1["1<br/>A voice from the empty chair: 'Emigrated, the w…"]
   t_neighbour_1 --> t_neighbour_judge
   t_neighbour_judge["judge<br/>How do you judge this account?"]
   t_neighbour_judge_end_0(["end"])
@@ -746,7 +746,7 @@ flowchart TD
   t_neighbour_judge -->|"Unreliable — the witness can'…"| t_neighbour_judge_end_2
   t_neighbour_judge_end_3(["end"])
   t_neighbour_judge -->|"Decide later."| t_neighbour_judge_end_3
-  t_neighbour_done["done<br/>The neighbour is happy to talk. 'Emigrated, the…"]
+  t_neighbour_done["done<br/>A voice from the empty chair: 'Emigrated, the w…"]
 ```
 
 ### recon_memory_home

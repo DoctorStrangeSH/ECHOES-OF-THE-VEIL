@@ -102,8 +102,7 @@ func _ready() -> void:
 	EventHub.flag_changed.connect(_on_flag_changed)
 	Journal.case_changed.connect(_on_story_changed)
 	DialogueService.dialogue_ended.connect(_on_dialogue_ended)
-	if not name_key.is_empty():
-		EventHub.toast_requested.emit(tr(name_key))
+	EventHub.location_name_requested.emit(tr(name_key) if not name_key.is_empty() else "")
 	if enter_dialogue_id != &"" and StoryRules.evaluate(enter_condition):
 		_start_enter_dialogue.call_deferred()
 
@@ -156,8 +155,7 @@ func became_active(world_player: Player) -> void:
 	player = world_player
 	Party.companion_changed.connect(_on_companion_changed)
 	_refresh_follower()
-	if not name_key.is_empty():
-		EventHub.toast_requested.emit(tr(name_key))
+	EventHub.location_name_requested.emit(tr(name_key) if not name_key.is_empty() else "")
 	if enter_dialogue_id != &"" and StoryRules.evaluate(enter_condition):
 		_start_enter_dialogue.call_deferred()
 

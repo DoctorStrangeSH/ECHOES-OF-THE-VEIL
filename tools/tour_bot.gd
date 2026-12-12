@@ -20,6 +20,11 @@ const NEAR_PX := 24.0
 var out_dir := "/tmp/tour"
 var states: PackedStringArray = ["start"]
 var only: PackedStringArray = []
+var visual_only := false
+var require_art := false
+var night_pass := false
+var reveal_memories := false
+var capture_failed := false
 var report := {"states": {}, "errors": []}
 var _errors: Array = []
 var _screens: Array = []
@@ -46,6 +51,23 @@ func _ready() -> void:
 			states = a.trim_prefix("--states=").split(",")
 		elif a.begins_with("--only="):
 			only = a.trim_prefix("--only=").split(",")
+		elif a == "--visual-only":
+			visual_only = true
+		elif a == "--require-art":
+			require_art = true
+		elif a == "--night":
+			night_pass = true
+		elif a == "--reveal-memories":
+			reveal_memories = true
+	if DisplayServer.get_name() == "headless":
+		push_error("TOUR requires a graphical display, not --headless")
+		get_tree().quit(2)
+		return
+	if require_art and not AssetLibrary.has_limezu():
+		push_error("TOUR requires the imported licensed art; placeholders are not visual QA")
+		get_tree().quit(2)
+		return
+	SaveService.save_dir = "user://visual-tour-%s" % Time.get_ticks_usec()
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	var catcher := ErrorCatcher.new()
 	catcher.sink = func(kind: String, text: String) -> void:
@@ -64,10 +86,14 @@ func _ready() -> void:
 		await _run_state(state)
 	report["errors"] = _errors
 	var f := FileAccess.open(out_dir.path_join("report.json"), FileAccess.WRITE)
+	if f == null:
+		push_error("TOUR could not write the report")
+		get_tree().quit(2)
+		return
 	f.store_string(JSON.stringify(report, " "))
 	f.close()
 	print("TOUR DONE: %d states, %d errors" % [states.size(), _errors.filter(func(e: Dictionary) -> bool: return e["kind"] == "error").size()])
-	get_tree().quit()
+	get_tree().quit(int(capture_failed))
 
 
 func _run_state(state: String) -> void:
@@ -94,19 +120,52 @@ func _tour_region(state: String, id: StringName) -> Dictionary:
 	var info := {"errors_before": _errors.size()}
 	if WorldClock.get_period() != "morning":
 		WorldClock.wait_until_hour(11)
-	SceneFlow.travel(id, _first_spawn(id))
+	if visual_only and id == &"expedition_room":
+		GameState.set_flag(&"game.completed")
+		Expedition.start(Expedition.offers(1)[0])
+	else:
+		SceneFlow.travel(id, _first_spawn(id))
 	await _frames(70)
-	await _finish_dialogue()
+	if reveal_memories and id in [&"memory_home", &"memory_hospital", &"memory_station"]:
+		var reviser := SceneFlow.current_location.get_node_or_null("Entities/Reviser") as Reviser
+		if reviser != null:
+			reviser.health.take_damage(reviser.health.max_health, reviser.global_position)
+			await _frames(95)
+	if visual_only:
+		DialogueService.end()
+	else:
+		await _finish_dialogue()
 	var loc := SceneFlow.current_location
 	if loc == null or String(GameState.current_scene_id) != String(id):
 		info["visited"] = false
+		capture_failed = true
 		return info
 	info["visited"] = true
 	var tag := "%s_%s" % [state, id]
 	info["metrics"] = _measure(loc)
+	if require_art:
+		var missing_textures: Array[String] = []
+		for node in _all(loc):
+			if node is WorldProp and node.visible and node.texture_path != "" and node.prop_texture() == null:
+				missing_textures.append(node.texture_path)
+			if node is Traffic:
+				for v in node._vehicles:
+					var sprite := v.get("node") as Sprite2D
+					if is_instance_valid(sprite) and sprite.texture.resource_path.is_empty():
+						missing_textures.append("traffic sprite fell back to a placeholder")
+		if not missing_textures.is_empty():
+			capture_failed = true
+			push_error("TOUR missing prop textures in %s: %s" % [id, missing_textures])
+		info["missing_prop_textures"] = missing_textures
 	await _snap_whole(loc, tag + "_map")
 	await _snap(tag + "_view")
-	info["used"] = await _use_everything(loc, id)
+	if visual_only and night_pass and loc.outdoors:
+		WorldClock.wait_until_hour(23)
+		await _frames(6)
+		DialogueService.end()
+		await _snap_whole(loc, tag + "_night_map")
+		await _snap(tag + "_night_view")
+	info["used"] = [] if visual_only else await _use_everything(loc, id)
 	info["screens"] = _screens.duplicate()
 	_screens.clear()
 	info["errors"] = _errors.slice(info["errors_before"]).map(func(e: Dictionary) -> String: return e["kind"] + ": " + e["text"])
@@ -279,6 +338,7 @@ func _snap_whole(loc: Node, tag: String) -> void:
 	cam.limit_right = saved[3]
 	cam.limit_bottom = saved[4]
 	cam.position_smoothing_enabled = saved[5]
+	cam.global_position = saved[6]
 	for l in layers:
 		l.visible = true
 		l.process_mode = Node.PROCESS_MODE_INHERIT
@@ -298,7 +358,10 @@ func _ui_layers(hide: bool) -> Array:
 
 func _snap(tag: String) -> void:
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(out_dir.path_join(tag + ".png"))
+	var frame := get_viewport().get_texture().get_image()
+	if frame == null or frame.is_empty() or frame.save_png(out_dir.path_join(tag + ".png")) != OK:
+		capture_failed = true
+		push_error("TOUR could not capture " + tag)
 
 
 func _is_actor(n: Node) -> bool:

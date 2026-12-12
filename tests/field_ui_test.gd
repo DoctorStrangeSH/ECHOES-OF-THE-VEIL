@@ -31,6 +31,18 @@ func exercise() -> void:
 			break
 	DialogueService.end()
 	var hud: Hud = game.hud
+	EventHub.location_name_requested.emit("First location")
+	EventHub.location_name_requested.emit("Second location")
+	expect(hud._toast_label.text == "Second location" and not hud._toast_queue.has("First location"),
+		"a fast move replaces the stale place name instead of queueing it")
+	EventHub.toast_requested.emit("Clue added")
+	SceneFlow.transition_started.emit()
+	expect(hud._toast_label.text == "Clue added", "leaving clears the place name but keeps the clue toast")
+	EventHub.location_name_requested.emit("Third location")
+	expect(hud._toast_label.text == "Third location" and hud._toast_queue.count("Clue added") == 1,
+		"arriving shows the new place without losing the interrupted clue")
+	EventHub.location_name_requested.emit("")
+	expect(hud._toast_label.text == "Clue added" and not hud._toast_is_location, "unnamed areas also clear the old place name")
 	var book: JournalScreen = game.journal
 	var screen := get_viewport().get_visible_rect()
 	for locale in ["ru", "en"]:
