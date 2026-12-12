@@ -4,6 +4,7 @@
  "palette": "echo_corridor",
  "options": {
   "outdoors": false,
+  "layout_version": 1,
   "fixed_tint": {
    "color": [
     1.0,
@@ -83,6 +84,7 @@
     34,
     12
    ],
+   "prompt": "PROMPT_KEEPERS_SEAL",
    "dialogue": "seal_engine",
    "priority": 25
   },
@@ -90,7 +92,7 @@
    "kind": "prop",
    "name": "CouncilTable",
    "tex": "@library/25.png",
-   "x": 192,
+   "x": 256,
    "y": 128,
    "col": [
     40,
@@ -154,7 +156,7 @@
    "template": "anchors",
    "points": {
     "council": [
-     192,
+     256,
      144
     ]
    }
@@ -230,19 +232,19 @@
   {
    "kind": "furn",
    "furn": "rug_blue",
-   "x": 192,
+   "x": 256,
    "y": 136
   },
   {
    "kind": "furn",
    "furn": "chair_wood",
-   "x": 160,
+   "x": 224,
    "y": 130
   },
   {
    "kind": "furn",
    "furn": "chair_wood_b",
-   "x": 224,
+   "x": 288,
    "y": 130
   },
   {
