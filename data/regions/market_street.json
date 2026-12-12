@@ -44,6 +44,7 @@
   "gggggggggggggggggggggggggggggggggggggggggggggggggg"
  ],
  "nodes": [
+  {"template": "anchors", "points": {"lou_opening": [249, 278]}},
   {
    "kind": "prop",
    "name": "BakeryGround",

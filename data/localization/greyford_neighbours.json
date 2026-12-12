@@ -1,0 +1,86 @@
+{
+ "DAY_ASK_PARCEL": {
+  "en": "Anything I can do nearby?",
+  "ru": "Нужна помощь по соседству?"
+ },
+ "DAY_PARCEL_OFFER": {
+  "en": "I promised Lou a basket of rolls for the Mooring. I can’t leave the oven this morning. Will you take it over? He opens at noon.",
+  "ru": "Я обещала Лу корзину булочек для «Причала», а от печи с утра не отойти. Отнесёшь? Он открывается в полдень."
+ },
+ "DAY_ACCEPT_PARCEL": {
+  "en": "I’ll take it to Lou.",
+  "ru": "Отнесу Лу."
+ },
+ "DAY_DECLINE_PARCEL": {
+  "en": "Not this morning.",
+  "ru": "Сегодня с утра не получится."
+ },
+ "DAY_PARCEL_ACCEPTED": {
+  "en": "Here. If you have other plans today, leave it with Lou when you’re next at the café.",
+  "ru": "Вот корзина. Если сегодня другие планы, отдашь Лу, когда будешь в кафе."
+ },
+ "DAY_MARTHA_FOLLOWUP": {
+  "en": "Did the rolls go over well?",
+  "ru": "Ну как, булочки понравились?"
+ },
+ "DAY_MARTHA_NEWS": {
+  "en": "Lou brought back an empty basket. Someone tucked a thank-you note under the cloth. I’m keeping that one.",
+  "ru": "Лу вернул пустую корзину. Кто-то подложил под салфетку записку с благодарностью. Оставлю её себе."
+ },
+ "DAY_LOU_OPENING": {
+  "en": "The kettle’s on. Give me until noon and you can come in.",
+  "ru": "Чайник уже на плите. Заходи после полудня, я пока готовлю зал."
+ },
+ "DAY_DELIVER_PARCEL": {
+  "en": "I brought the rolls from Martha.",
+  "ru": "Я принёс булочки от Марты."
+ },
+ "DAY_LOU_OFFER": {
+  "en": "There they are. Three pounds for carrying them, or I can put that towards tea for the night crew. Your call.",
+  "ru": "Вот и булочки. Три фунта за доставку. Или на эти деньги поставлю чай для ночной смены. Решай сам."
+ },
+ "DAY_TAKE_WAGE": {
+  "en": "I could use the £3.",
+  "ru": "Возьму три фунта."
+ },
+ "DAY_SHARE_WAGE": {
+  "en": "Put the kettle on for them.",
+  "ru": "Лучше угости их чаем."
+ },
+ "DAY_NOT_NOW": {
+  "en": "I haven’t decided yet.",
+  "ru": "Я ещё не решил."
+ },
+ "DAY_LOU_WAGE": {
+  "en": "Here you go. Give Martha my thanks when you see her.",
+  "ru": "Держи. Увидишь Марту, передай спасибо."
+ },
+ "DAY_LOU_SHARED": {
+  "en": "I’ll leave a pot and the rolls by the door after closing. The crew can help themselves.",
+  "ru": "После закрытия оставлю чайник и булочки у двери. Ребята сами возьмут."
+ },
+ "DAY_ASK_NIGHT_SHIFT": {
+  "en": "Did anyone stop for tea?",
+  "ru": "Кто-нибудь зашёл на чай?"
+ },
+ "DAY_LOU_THANKS": {
+  "en": "The last crew came off the quay soaked through. They finished every roll. Here, I made you a flask for the walk home.",
+  "ru": "Последняя смена пришла с причала промокшая насквозь. Булочки разобрали до крошки. Держи термос, заварил тебе чай на дорогу."
+ },
+ "DAY_RUNNER_CAFE": {
+  "en": "At the gym I count minutes. Here I watch the boats and lose track of them. Much better.",
+  "ru": "В зале я считаю минуты. А здесь смотрю на лодки и сбиваюсь со счёта. Так гораздо лучше."
+ },
+ "DAY_LOU_HUB": {
+  "ru": "Что у тебя на уме?",
+  "en": "What’s on your mind?"
+ },
+ "ITEM_MOORING_BASKET": {
+  "en": "Martha’s basket",
+  "ru": "Корзина Марты"
+ },
+ "ITEM_MOORING_BASKET_DESC": {
+  "en": "Take the rolls to Lou at the Mooring café after noon.",
+  "ru": "Отнесите булочки Лу в кафе «Причал» после полудня."
+ }
+}

@@ -39,6 +39,25 @@
       "next": null
      },
      {
+      "text": "DAY_ASK_PARCEL",
+      "next": "neighbour_parcel",
+      "if": {
+       "period": "morning",
+       "not_flag": "neighbour.parcel_taken"
+      }
+     },
+     {
+      "text": "DAY_MARTHA_FOLLOWUP",
+      "next": "neighbour_news",
+      "if": {
+       "flag": "neighbour.parcel_shared",
+       "days_since_flag": [
+        "neighbour.parcel_delivered",
+        1
+       ]
+      }
+     },
+     {
       "text": "MARKET_TALK",
       "if": {
        "not_flag": "martha.talk1"
@@ -203,11 +222,49 @@
     "text": "BOAT_MARTHA_PRIVATE",
     "next": "hub",
     "speaker": "NPC_MARTHA"
+   },
+   "neighbour_parcel": {
+    "speaker": "NPC_MARTHA",
+    "text": "DAY_PARCEL_OFFER",
+    "choices": [
+     {
+      "text": "DAY_ACCEPT_PARCEL",
+      "next": "neighbour_accepted",
+      "effects": [
+       {
+        "set_flag": "neighbour.parcel_taken"
+       },
+       {
+        "give_item": "mooring_bread_basket"
+       }
+      ]
+     },
+     {
+      "text": "DAY_DECLINE_PARCEL",
+      "next": "hub"
+     }
+    ]
+   },
+   "neighbour_accepted": {
+    "speaker": "NPC_MARTHA",
+    "text": "DAY_PARCEL_ACCEPTED",
+    "next": null
+   },
+   "neighbour_news": {
+    "speaker": "NPC_MARTHA",
+    "text": "DAY_MARTHA_NEWS",
+    "next": "hub"
    }
   }
  },
  "lou": {
   "entries": [
+   {
+    "node": "neighbour_opening",
+    "if": {
+     "scene": "market_street"
+    }
+   },
    {
     "if": {
      "not_flag": "met.lou"
@@ -234,7 +291,7 @@
    },
    "hub": {
     "speaker": "NPC_LOU",
-    "text": "LOU_HUB",
+    "text": "DAY_LOU_HUB",
     "choices": [
      {
       "text": "MARKET_BUY",
@@ -243,7 +300,33 @@
         "open_screen": "shop:cafe"
        }
       ],
-      "next": null
+      "next": null,
+      "if": {
+       "scene": "cafe"
+      }
+     },
+     {
+      "text": "DAY_DELIVER_PARCEL",
+      "next": "neighbour_delivery",
+      "if": {
+       "flag": "neighbour.parcel_taken",
+       "not_flag": "neighbour.parcel_delivered",
+       "scene": "cafe",
+       "has_item": "mooring_bread_basket"
+      }
+     },
+     {
+      "text": "DAY_ASK_NIGHT_SHIFT",
+      "next": "neighbour_thanks",
+      "if": {
+       "flag": "neighbour.parcel_shared",
+       "not_flag": "neighbour.tea_given",
+       "days_since_flag": [
+        "neighbour.parcel_delivered",
+        1
+       ],
+       "scene": "cafe"
+      }
      },
      {
       "text": "MARKET_TALK",
@@ -272,7 +355,8 @@
       "text": "BOAT_ASK_LOU",
       "next": "air_offer",
       "if": {
-       "not_quest_started": "case_last_broadcast"
+       "not_quest_started": "case_last_broadcast",
+       "scene": "cafe"
       }
      },
      {
@@ -282,7 +366,8 @@
        "quest_outcome": [
         "case_last_broadcast",
         "public"
-       ]
+       ],
+       "scene": "cafe"
       }
      },
      {
@@ -292,7 +377,8 @@
        "quest_outcome": [
         "case_last_broadcast",
         "private"
-       ]
+       ],
+       "scene": "cafe"
       }
      },
      {
@@ -345,6 +431,80 @@
     "text": "BOAT_LOU_PRIVATE",
     "next": "hub",
     "speaker": "NPC_LOU"
+   },
+   "neighbour_opening": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_OPENING",
+    "next": "hub"
+   },
+   "neighbour_delivery": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_OFFER",
+    "choices": [
+     {
+      "text": "DAY_TAKE_WAGE",
+      "next": "neighbour_wage",
+      "effects": [
+       {
+        "take_item": "mooring_bread_basket"
+       },
+       {
+        "set_day_flag": "neighbour.parcel_delivered"
+       },
+       {
+        "give_money": 3
+       }
+      ]
+     },
+     {
+      "text": "DAY_SHARE_WAGE",
+      "next": "neighbour_shared",
+      "effects": [
+       {
+        "take_item": "mooring_bread_basket"
+       },
+       {
+        "set_day_flag": "neighbour.parcel_delivered"
+       },
+       {
+        "set_flag": "neighbour.parcel_shared"
+       },
+       {
+        "relationship": [
+         "lou_ferrante",
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "text": "DAY_NOT_NOW",
+      "next": "hub"
+     }
+    ]
+   },
+   "neighbour_wage": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_WAGE",
+    "next": null
+   },
+   "neighbour_shared": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_SHARED",
+    "next": null
+   },
+   "neighbour_thanks": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_THANKS",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "neighbour.tea_given"
+     },
+     {
+      "give_item": "tea_flask"
+     }
+    ]
    }
   }
  },
@@ -780,8 +940,21 @@
     "speaker": "NPC_GYM_RUNNER",
     "text": "GYM_NPC_RUNNER",
     "next": null
+   },
+   "neighbour_after_run": {
+    "speaker": "NPC_GYM_RUNNER",
+    "text": "DAY_RUNNER_CAFE",
+    "next": null
    }
-  }
+  },
+  "entries": [
+   {
+    "node": "neighbour_after_run",
+    "if": {
+     "scene": "cafe"
+    }
+   }
+  ]
  },
  "gym_boxer": {
   "start": "say",

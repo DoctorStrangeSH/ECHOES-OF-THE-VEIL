@@ -5,6 +5,7 @@ extends RefCounted
 ##
 ## Conditions (all keys in one dictionary must hold; empty/null = true):
 ##   {"flag": "id"}  {"not_flag": "id"}  {"flag_equals": ["id", value]}
+##   {"days_since_flag": ["id", minimum_days]}  # false until a day was recorded
 ##   {"background": "courier"}  {"evidence": "id"}  {"not_evidence": "id"}
 ##   {"hypothesis": "id"}  {"not_hypothesis": "id"}
 ##   {"companion": "id" | ""}  {"can_join": "id"}  {"bond_at_least": ["id", tier]}
@@ -23,6 +24,7 @@ extends RefCounted
 ##
 ## Effects (applied in order):
 ##   {"set_flag": "id", "value": v}  {"clear_flag": "id"}  {"add_evidence": "id"}
+##   {"set_day_flag": "id"}  # stamps the current world day
 ##   {"quest_start": "id"}  {"quest_stage": ["id", "stage"]}  {"quest_complete": ["id", "outcome"]}
 ##   {"relationship": ["npc", delta]}  {"remember": ["npc", "event"]}
 ##   {"toast": "KEY"}  {"advance_minutes": n}  {"sleep_until_hour": h}  {"wait_until_hour": h}
@@ -62,6 +64,9 @@ static func _check(key: String, arg: Variant) -> bool:
 			return not GameState.has_flag(StringName(arg))
 		"flag_equals":
 			return GameState.get_flag(StringName(arg[0])) == arg[1]
+		"days_since_flag":
+			var recorded: Variant = GameState.get_flag(StringName(arg[0]), null)
+			return (recorded is int or recorded is float) and WorldClock.day - int(recorded) >= int(arg[1])
 		"background":
 			return String(GameState.background) == String(arg)
 		"evidence":
@@ -195,6 +200,8 @@ static func _apply_one(key: String, arg: Variant, whole: Dictionary) -> void:
 					break
 		"set_flag":
 			GameState.set_flag(StringName(arg), whole.get("value", true))
+		"set_day_flag":
+			GameState.set_flag(StringName(arg), WorldClock.day)
 		"clear_flag":
 			GameState.clear_flag(StringName(arg))
 		"add_evidence":
