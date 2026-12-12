@@ -57,6 +57,13 @@ func focused(player: Player, id: StringName) -> bool:
 	return is_instance_valid(player._focused) and player._focused.interaction_id == id
 
 
+func seal_light(machine: WorldProp) -> PointLight2D:
+	for child in machine.get_children(true):
+		if child is PointLight2D:
+			return child as PointLight2D
+	return null
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://seal-fixture-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -99,6 +106,11 @@ func exercise() -> void:
 	loc = SceneFlow.current_location
 	player = loc.player
 	expect(player.position.is_equal_approx(Vector2(192, 168)) and Inventory.count(&"resonator") == 1, "migration places the player by the stairs without losing the item")
+	var machine := loc.get_node("Entities/SealEngine") as WorldProp
+	var art := machine.prop_texture()
+	var gauge := seal_light(machine)
+	expect(art != null and art.get_size() == Vector2(36, 32), "the authored Seal machine loads at native size")
+	expect(machine.is_visible_in_tree() and gauge != null and not gauge.is_visible_in_tree(), "the dormant gauge does not hide the machine or signal a premature choice")
 	var seal := loc.get_node("Entities/SealEngineUse") as InspectInteractable
 	expect(seal.prompt_key == "PROMPT_KEEPERS_SEAL", "the prompt identifies the Seal")
 	await walk(player, &"move_up", 1, 96, -1)
@@ -107,6 +119,7 @@ func exercise() -> void:
 	expect(DialogueService.current_id == &"seal_engine" and DialogueService._visible_choices.is_empty(), "before hearing the truth the Seal offers no choice")
 	await finish_dialogue()
 	Journal.set_case_stage(&"case_kindness", &"decide")
+	expect(gauge != null and gauge.is_visible_in_tree(), "the gauge lights only when a choice is available")
 	await interact()
 	var choices := DialogueService._visible_choices.map(func(choice: Dictionary) -> Variant: return choice.get("text"))
 	expect(choices == ["SEAL_KEEP", "SEAL_OPEN", "SEAL_SELL", "SEAL_BREAK"], "the four original decisions are offered only now")
@@ -115,6 +128,7 @@ func exercise() -> void:
 		DialogueService.choose(pick)
 	await finish_dialogue()
 	expect(Journal.cases[&"case_kindness"]["outcome"] == &"broken" and Inventory.count(&"resonator") == 0, "the actual choice resolves the quest and consumes one resonator")
+	expect(gauge != null and not gauge.is_visible_in_tree(), "the gauge settles after the decision")
 	await walk(player, &"move_down", 1, 169, 1)
 	expect(focused(player, &"door_keepers_up"), "the same aisle leads back to the stairs")
 	await interact()

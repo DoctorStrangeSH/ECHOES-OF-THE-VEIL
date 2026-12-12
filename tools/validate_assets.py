@@ -21,7 +21,10 @@ ART = 'assets/limezu'
 errors, notes = [], []
 # Original work generated in this repo may be tracked: the soundtrack.
 ORIGINAL = re.compile(r'^assets/music/[a-z0-9_]+\.ogg$')
-ORIGINAL_PROPS = {'assets/original/anchor-engine.png': '331da6e2b4caa6f7e78965d1fb1548f644db80fb4ac2645d1eac204c6f238f09'}
+ORIGINAL_PROPS = {
+    'assets/original/anchor-engine.png': '331da6e2b4caa6f7e78965d1fb1548f644db80fb4ac2645d1eac204c6f238f09',
+    'assets/original/seal-engine.png': '497da8c631f30c0adce5d2fd1487af56619313c653681994d36ffdfdd3d555b2',
+}
 BINARY = re.compile(r'\.(png|jpe?g|gif|bmp|webp|aseprite|ase|psd|zip|rar|7z|exe|ogg|mp3|ttf|otf)$', re.I)
 
 # --- license guard ---------------------------------------------------------

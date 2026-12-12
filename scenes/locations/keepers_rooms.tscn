@@ -93,11 +93,15 @@ casts_shadow = true
 
 [node name="SealEngine" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(192, 72)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_1.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/seal-engine.png"
+placeholder_size = Vector2i(36, 32)
 placeholder_color = Color(0.502,0.502,0.376, 1)
 collision_size = Vector2(18, 12)
 collision_offset = Vector2(0, -7)
+light_color = Color(0.94, 0.71, 0.41, 1)
+light_offset = Vector2(0, -6)
+light_radius = 28
+light_show_if = {"quest_stage": ["case_kindness", "decide"]}
 casts_shadow = true
 
 [node name="Shimmer" type="Node" parent="Entities/SealEngine"]
