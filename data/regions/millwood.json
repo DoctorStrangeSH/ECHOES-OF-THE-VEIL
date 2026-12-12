@@ -8,35 +8,35 @@
  },
  "layout": [
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwgggggggg",
-  "ggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwggggggg",
-  "ggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwgggggg",
-  "gggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwggggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddgggggggggggggggwwwwwwwwwppwwwwwwwwwwwggggg",
-  "ggggggggggggddggggggggggggggggwwwwwwwwppwwwwwwwwwwgggggg",
-  "ggggggggggggddggggggggggggggggggggggggppgggggggggggggggg",
-  "ggggggggggggddgggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggddddddddddddddddddddddddggggg",
+  "gggggggggggggggggggggggggggdgggwwwwwwwwwwwwwwwwwggdggggg",
+  "gggggggggggggggggggggggggggdggwwwwwwwwwwwwwwwwwwwgdggggg",
+  "ggggggggggggggggggggggggggddggwwwwwwwwwwwwwwwwwwwwdddggg",
+  "ggggggggggggggggggggggggggdggwwwwwwwwwwwwwwwwwwwwwwgdggg",
+  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwuuuuuuppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdggwwwuuuuuuppwwwwwwwwwwwgdggg",
+  "ggggggggggggddggggggggggggdgggwwuuuuuuppwwwwwwwwwwggdggg",
+  "ggggggggggggddggggggggggggdgggggggggggppggggggggggggdggg",
+  "ggggggggggggddggggggggggggdgggggggggggggggggggggggggdggg",
   "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+  "dddddddddddddddddddddddddddddddgdddddddddddddddddddddddd",
+  "ggggggggggggggggggggggggggggggggggdggggddddddddddddddggg",
+  "ggggggggggggggggggggggggggggggggggdgddddgggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggdgdggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggdgdggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggdgdggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggdddggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
@@ -395,13 +395,14 @@
    "kind": "rest",
    "name": "CampRest",
    "id": "rest_millwood_camp",
-   "x": 600,
-   "y": 452,
+   "x": 596,
+   "y": 454,
    "area": [
     30,
     14
    ],
-   "prompt": "PROMPT_REST_FIRE"
+   "prompt": "PROMPT_REST_FIRE",
+   "dialogue": "millwood_camp"
   },
   {
    "template": "sign",
@@ -530,7 +531,7 @@
    "template": "fixture",
    "tex": "@camp/Rock_5.png",
    "x": 776,
-   "y": 392,
+   "y": 411,
    "name": "Memorial",
    "col": [
     12,
@@ -1311,6 +1312,135 @@
    "y": 206,
    "screen": "cook",
    "prompt": "PROMPT_COOK_FIRE"
+  },
+  {
+   "template": "sign",
+   "tex": "@camp/Sign_2.png",
+   "x": 407,
+   "y": 338,
+   "id": "read_millwood_trail",
+   "name": "LakeTrailSign",
+   "lines": [
+    "MILLWOOD_BRANCH_SIGN"
+   ]
+  },
+  {
+   "template": "sign",
+   "tex": "@camp/Sign_2.png",
+   "x": 652,
+   "y": 27,
+   "id": "read_millwood_overlook",
+   "name": "LakeOverlookSign",
+   "lines": [
+    "MILLWOOD_OVERLOOK_SIGN"
+   ]
+  },
+  {
+   "template": "sign",
+   "tex": "@camp/Sign_2.png",
+   "x": 860,
+   "y": 374,
+   "id": "read_millwood_east",
+   "name": "LakeEastSign",
+   "lines": [
+    "MILLWOOD_EAST_SIGN"
+   ]
+  },
+  {
+   "template": "sign",
+   "tex": "@camp/Sign_2.png",
+   "x": 517,
+   "y": 333,
+   "id": "read_millwood_bathing",
+   "name": "BathingSign",
+   "lines": [
+    "MILLWOOD_BATHING_SIGN"
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoy1",
+   "tex": "@camp/Buoy_1.png",
+   "x": 516,
+   "y": 272,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoy2",
+   "tex": "@camp/Buoy_1.png",
+   "x": 546,
+   "y": 272,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoy3",
+   "tex": "@camp/Buoy_1.png",
+   "x": 576,
+   "y": 272,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoy4",
+   "tex": "@camp/Buoy_1.png",
+   "x": 602,
+   "y": 272,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoyWest",
+   "tex": "@camp/Buoy_1.png",
+   "x": 510,
+   "y": 306,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
   }
  ]
 }

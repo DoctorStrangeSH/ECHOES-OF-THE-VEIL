@@ -1958,6 +1958,26 @@ flowchart TD
   ford_chapel_reg2["reg2<br/>You pick it up, and the bell overhead rings onc…"]
 ```
 
+## millwood_trail.json
+
+### millwood_camp
+
+```mermaid
+flowchart TD
+  millwood_camp_START(("start"))
+  millwood_camp_START --> millwood_camp_camp
+  millwood_camp_camp["camp<br/>Dry wood under the canvas. The cart track is th…"]
+  millwood_camp_camp -->|"Warm up for 20 min · restore … ⟨{period: [morning, afternoon], any: [{n…⟩"| millwood_camp_warmed
+  millwood_camp_camp -->|"Wait until evening (save) ⟨{period: [morning, afternoon]}⟩"| millwood_camp_camp
+  millwood_camp_camp -->|"Sleep here until morning ⟨{period: [evening, night]}⟩"| millwood_camp_morning
+  millwood_camp_camp_end_3(["end"])
+  millwood_camp_camp -->|"Rest a moment (save)"| millwood_camp_camp_end_3
+  millwood_camp_camp_end_4(["end"])
+  millwood_camp_camp -->|"Not now"| millwood_camp_camp_end_4
+  millwood_camp_warmed["warmed<br/>Your hands are warm again. Better leave the res…"]
+  millwood_camp_morning["morning<br/>The lake is pale with early light. You pack you…"]
+```
+
 ## park.json
 
 ### kid_hoops

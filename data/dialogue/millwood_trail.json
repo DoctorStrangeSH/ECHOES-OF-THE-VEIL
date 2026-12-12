@@ -1,0 +1,104 @@
+{
+ "millwood_camp": {
+  "start": "camp",
+  "nodes": {
+   "camp": {
+    "text": "MILLWOOD_CAMP_PROMPT",
+    "choices": [
+     {
+      "text": "MILLWOOD_CAMP_SIT",
+      "if": {
+       "period": [
+        "morning",
+        "afternoon"
+       ],
+       "any": [
+        {
+         "not_flag": "millwood.warmed_day"
+        },
+        {
+         "days_since_flag": [
+          "millwood.warmed_day",
+          1
+         ]
+        }
+       ]
+      },
+      "effects": [
+       {
+        "set_day_flag": "millwood.warmed_day"
+       },
+       {
+        "advance_minutes": 20
+       },
+       {
+        "heal_player_amount": 1
+       }
+      ],
+      "next": "warmed"
+     },
+     {
+      "text": "REST_WAIT_EVENING",
+      "if": {
+       "period": [
+        "morning",
+        "afternoon"
+       ]
+      },
+      "effects": [
+       {
+        "wait_until_hour": 18
+       },
+       {
+        "save_game": true
+       }
+      ],
+      "next": "camp"
+     },
+     {
+      "text": "MILLWOOD_CAMP_SLEEP",
+      "if": {
+       "period": [
+        "evening",
+        "night"
+       ]
+      },
+      "effects": [
+       {
+        "sleep_until_hour": 7
+       },
+       {
+        "heal_player": true
+       },
+       {
+        "save_game": true
+       }
+      ],
+      "next": "morning"
+     },
+     {
+      "text": "REST_SAVE",
+      "effects": [
+       {
+        "save_game": true
+       }
+      ],
+      "next": null
+     },
+     {
+      "text": "REST_CANCEL",
+      "next": null
+     }
+    ]
+   },
+   "warmed": {
+    "text": "MILLWOOD_CAMP_SIT_DONE",
+    "next": null
+   },
+   "morning": {
+    "text": "MILLWOOD_CAMP_MORNING",
+    "next": null
+   }
+  }
+ }
+}

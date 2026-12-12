@@ -28,7 +28,7 @@ extends RefCounted
 ##   {"quest_start": "id"}  {"quest_stage": ["id", "stage"]}  {"quest_complete": ["id", "outcome"]}
 ##   {"relationship": ["npc", delta]}  {"remember": ["npc", "event"]}
 ##   {"toast": "KEY"}  {"advance_minutes": n}  {"sleep_until_hour": h}  {"wait_until_hour": h}
-##   {"save_game": true}  {"travel": ["scene_id", "spawn_id"]}  {"heal_player": true}
+##   {"save_game": true}  {"travel": ["scene_id", "spawn_id"]}  {"heal_player": true}  {"heal_player_amount": n}
 ##   {"give_item": "id" | ["id", n]}  {"take_item": "id" | ["id", n]}  {"give_money": n}  {"spend_money": n}
 ##   {"open_screen": "shop:jonah" | "jobs" | "workbench" | "business"}
 ##   {"verdict": ["e", "authentic" | "edited" | "unreliable"]}  (judge a testimony)
@@ -244,6 +244,8 @@ static func _apply_one(key: String, arg: Variant, whole: Dictionary) -> void:
 			SceneFlow.travel(StringName(arg[0]), StringName(arg[1]))
 		"heal_player":
 			EventHub.player_heal_requested.emit()
+		"heal_player_amount":
+			EventHub.player_heal_requested_amount.emit(int(arg))
 		"give_item":  # "id" or ["id", n]
 			var g: Array = arg if arg is Array else [arg]
 			Inventory.add(StringName(g[0]), int(g[1]) if g.size() > 1 else 1)
