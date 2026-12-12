@@ -1444,6 +1444,20 @@ func test_blob_terrain_masks() -> void:
 	check(blob is Dictionary and blob["tiles"].size() == 47 and blob["tiles"].has("255") and blob["tiles"].has("0"), "47-tile blob table")
 
 
+func test_window_fallback_keeps_the_pixel_grid() -> void:
+	var large := Vector2i(1440, 810)
+	check(GameSettings.fitted_window_size(large, Vector2i(1024, 768)) == Vector2i(960, 540),
+		"small monitor gets the complete 2x viewport")
+	check(GameSettings.fitted_window_size(large, Vector2i(1024, 576)) == Vector2i(960, 540),
+		"small widescreen does not crop the default 3x layout")
+	check(GameSettings.fitted_window_size(large, Vector2i(1366, 768)) == Vector2i(960, 540),
+		"1366x768 falls back to the supported 2x window")
+	check(GameSettings.fitted_window_size(large, Vector2i(800, 600)) == Vector2i(480, 270),
+		"a monitor narrower than the 2x preset still gets a complete viewport")
+	check(GameSettings.fitted_window_size(large, Vector2i(1920, 1080)) == large,
+		"desktop keeps a saved setting that fits")
+
+
 func test_settings_window_and_text_speed() -> void:
 	var saved := [GameSettings.resolution, GameSettings.window_mode, GameSettings.text_speed]
 	for r in GameSettings.RESOLUTIONS:

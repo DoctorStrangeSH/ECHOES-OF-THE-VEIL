@@ -82,5 +82,17 @@
  "ITEM_MOORING_BASKET_DESC": {
   "en": "Take the rolls to Lou at the Mooring café after noon.",
   "ru": "Отнесите булочки Лу в кафе «Причал» после полудня."
+ },
+ "WAIT_NOON": {
+  "en": "noon (12:00)",
+  "ru": "полудня (12:00)"
+ },
+ "DAY_CAFE_HOURS_PROMPT": {
+  "en": "Read opening hours",
+  "ru": "Прочитать часы работы"
+ },
+ "DAY_CAFE_HOURS": {
+  "en": "The Mooring • Open noon to 10 p.m.",
+  "ru": "«Причал» • Открыто с 12:00 до 22:00"
  }
 }
