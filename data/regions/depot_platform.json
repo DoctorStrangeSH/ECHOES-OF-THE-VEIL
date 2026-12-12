@@ -136,6 +136,19 @@
    ]
   },
   {
+   "kind": "pickup",
+   "name": "LastTicket",
+   "x": 264,
+   "y": 160,
+   "item": "last_ticket",
+   "flag": "pickup.depot_last_ticket",
+   "show_if": {
+    "flag": "boss.conductor.defeated",
+    "not_evidence": "e_last_ticket",
+    "not": {"has_item": "last_ticket"}
+   }
+  },
+  {
    "kind": "spawn",
    "name": "FromHall",
    "id": "from_hall",

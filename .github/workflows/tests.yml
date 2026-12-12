@@ -65,6 +65,13 @@ jobs:
           grep -Fx "WARD ROUTE: 0 failed" ward-route.log
           ! grep -E "SCRIPT ERROR|WARD FAIL" ward-route.log
 
+      - name: Conductor evidence survives leaving and loading
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/conductor_ticket_test.tscn 2>&1 | tee ticket.log
+          grep -Fx "TICKET ROUTE: 0 failed" ticket.log
+          ! grep -E "SCRIPT ERROR|TICKET FAIL" ticket.log
+
       - name: Gym doors, stations, schedule and save compatibility
         run: |
           set -o pipefail
