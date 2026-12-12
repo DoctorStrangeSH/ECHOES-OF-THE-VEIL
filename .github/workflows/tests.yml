@@ -93,6 +93,13 @@ jobs:
           grep -Fx "ANCHOR WALK: 0 failed" anchor-threshold.log
           ! grep -E "SCRIPT ERROR|ANCHOR WALK FAIL" anchor-threshold.log
 
+      - name: Walk to the Anchor Heart after the real defeat event
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/anchor_heart_walk_test.tscn 2>&1 | tee heart-walk.log
+          grep -Fx "HEART WALK: 0 failed" heart-walk.log
+          ! grep -E "SCRIPT ERROR|HEART WALK FAIL" heart-walk.log
+
       - name: Three ending choices and epilogue save recovery
         run: |
           set -o pipefail

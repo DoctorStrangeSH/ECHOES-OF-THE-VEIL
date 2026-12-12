@@ -405,6 +405,8 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
             lt = light_of(n)
             if lt:
                 L += ['light_color = Color(%.2f, %.2f, %.2f, 1)' % lt[0], f'light_offset = {v(0, lt[1])}', f'light_radius = {lt[2]:g}']
+                if n.get('light', {}).get('show_if'):
+                    L.append(f'light_show_if = {_j.dumps(n["light"]["show_if"])}')
             if casts_shadow(n):
                 L.append('casts_shadow = true')
             for ch in n['children']:
