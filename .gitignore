@@ -2,7 +2,6 @@
 .godot/
 *.translation
 export/
-export_presets.cfg
 *.tmp
 
 # Purchased third-party assets live in a PRIVATE submodule at assets/limezu
