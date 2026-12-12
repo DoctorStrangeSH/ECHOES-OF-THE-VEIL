@@ -95,6 +95,23 @@ func exercise() -> void:
 	var room := SceneFlow.current_location as Location
 	var pl := room.player
 	expect(SceneFlow.open_world == null and room.ground.get_used_rect().size == Vector2i(17, 14), "the cafe has a dedicated interior")
+	var display_parts: Array[WorldProp] = []
+	for prop_name in ["DisplayStart", "DisplayVanilla", "DisplaySorbet", "DisplayEnd"]:
+		var part := room.get_node_or_null("Entities/" + prop_name) as WorldProp
+		if part != null:
+			display_parts.append(part)
+	var one_display := display_parts.size() == 4
+	for i in display_parts.size():
+		var part := display_parts[i]
+		one_display = one_display and part.region == Rect2() and part.placeholder_size == Vector2i(16, 32)
+		if i > 0:
+			one_display = one_display and part.position - display_parts[i - 1].position == Vector2(16, 0)
+	expect(one_display, "four complete 16px pieces form a single straight display without skipped tiles")
+	var cabinet := room.get_node_or_null("FloorDecor/CoffeeBase") as WorldProp
+	var brewer := room.get_node_or_null("Entities/CoffeeMaker") as WorldProp
+	expect(cabinet != null and brewer != null and cabinet.position.x == brewer.position.x and brewer.position.y < cabinet.position.y and brewer.collision_size == Vector2.ZERO, "the machine sits on a cabinet rather than on the floor")
+	var palette := TilePainter.load_palette("mooring_cafe")
+	expect(palette["o"] != palette["c"] and palette["o"]["grid"] == [2.0, 2.0], "seating and service have separate continuous surfaces")
 	expect(room._npcs.has(&"lou_ferrante"), "Lou is working the afternoon shift")
 	await walk_axis(pl, 0, 194)
 	await walk_axis(pl, 1, 111)
@@ -130,9 +147,9 @@ func exercise() -> void:
 	await use_key()
 	expect(DialogueService.current_id == &"_lines", "the menu opens its original text")
 	await finish_dialogue()
-	GameState.set_flag(&"layout_version.cafe", 0)
+	GameState.set_flag(&"layout_version.cafe", 1)
 	pl.place(Vector2(96, 164), Vector2.RIGHT)
-	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "the old layout save reloads")
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "the version-one layout save reloads")
 	room = SceneFlow.current_location as Location
 	pl = room.player
 	expect(pl.position.is_equal_approx(Vector2(136, 198)) and GameState.has_flag(&"met.lou"), "migration preserves dialogue state and returns to the doorway")

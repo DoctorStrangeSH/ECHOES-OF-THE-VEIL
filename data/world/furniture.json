@@ -558,5 +558,37 @@
  "gym_small_weights": {
   "tex": "@gym/172.png",
   "depth": 7
+ },
+ "cafe_display_start": {
+  "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_21.png",
+  "depth": 12
+ },
+ "cafe_display_vanilla": {
+  "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_30.png",
+  "depth": 12
+ },
+ "cafe_display_sorbet": {
+  "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_27.png",
+  "depth": 12
+ },
+ "cafe_display_end": {
+  "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_23.png",
+  "depth": 12
+ },
+ "cafe_cups_and_glasses": {
+  "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_101.png",
+  "depth": 10
+ },
+ "cafe_table": {
+  "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_75.png",
+  "depth": 12
+ },
+ "cafe_chair_right": {
+  "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_76.png",
+  "depth": 6
+ },
+ "cafe_chair_left": {
+  "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_77.png",
+  "depth": 6
  }
 }

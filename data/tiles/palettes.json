@@ -1259,12 +1259,14 @@
  },
  "mooring_cafe": {
   "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"},
-  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"},
-  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"},
-  "s": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 39], [35, 39], [34, 40], [35, 40]], "placeholder": "#ab8c73", "grid": [2, 2]},
-  "o": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 39], [35, 39], [34, 40], [35, 40]], "placeholder": "#ab8c73", "grid": [2, 2]},
-  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 27]], "placeholder": "#655b53", "edging": "#c4a581"},
-  "t": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 39], [35, 39], [34, 40], [35, 40]], "placeholder": "#ab8c73", "grid": [2, 2]},
+  "J": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[22, 23]], "solid": true, "placeholder": "#478a8d"},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 23]], "solid": true, "placeholder": "#478a8d"},
+  "H": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[24, 23]], "solid": true, "placeholder": "#478a8d"},
+  "j": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[22, 24]], "solid": true, "placeholder": "#43777c"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 24]], "solid": true, "placeholder": "#43777c"},
+  "h": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[24, 24]], "solid": true, "placeholder": "#43777c"},
+  "o": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 31], [35, 31], [34, 32], [35, 32]], "placeholder": "#a99886", "grid": [2, 2]},
+  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 38]], "placeholder": "#606e74", "edging": "#c5b28a"},
   "e": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 13]], "placeholder": "#986d61", "edging": "#e2c999"}
  }
 }
