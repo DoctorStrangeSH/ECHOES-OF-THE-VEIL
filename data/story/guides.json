@@ -100,7 +100,8 @@
    "node": "CabinetUse"
   },
   "choice": {
-   "npc": "mara_venn"
+   "scene": "municipal_archive",
+   "period": "night"
   }
  },
  "case_bell": {
