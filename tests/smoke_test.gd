@@ -8,10 +8,14 @@ extends Node
 const GAME_ROOT := preload("res://scenes/bootstrap/game_root.tscn")
 
 var _step := ""
+var _failures := 0
+var _started_acts: Array[StringName] = []
+var _resumed_acts: Array[StringName] = []
 
 
 func _ready() -> void:
-	SaveService.save_dir = "user://smoke_saves"
+	SaveService.save_dir = "user://smoke_saves-%s" % Time.get_ticks_usec()
+	Campaign.act_started.connect(func(id: StringName) -> void: _started_acts.append(id))
 	var root := GAME_ROOT.instantiate()
 	add_child(root)
 	await _frames(30)
@@ -169,6 +173,7 @@ func _ready() -> void:
 	_assert(Journal.case_status(&"case_two_maps") == Journal.STATUS_ACTIVE, "act I main case open")
 	_assert(Journal.pinned == &"case_two_maps" and (get_child(0).get_node("Hud") as Hud)._objective_line() != "", "the HUD shows the act's objective")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act1", &"case_two_maps")
 	await _talk(&"jonah", {"npc": &"jonah_rook"}, ["JONAH_ASK_STRANGE"])
 	_assert(Journal.case_stage(&"case_storeroom") == &"wall", "Jonah's storeroom case")
 	WorldClock.wait_until_hour(21)
@@ -216,6 +221,7 @@ func _ready() -> void:
 	_assert(Campaign.current_act() == &"act2" and Journal.case_status(&"case_misplaced") == Journal.STATUS_ACTIVE, "act II begins")
 	_assert((get_child(0).get_node("ActCard") as ActCard).is_showing(), "act card shown")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act2", &"case_misplaced")
 	await _talk(&"ivo", {"npc": &"ivo_calder"}, ["IVO_ASK_WARD"])
 
 	_step = "act II: the people we misplaced"
@@ -275,6 +281,7 @@ func _ready() -> void:
 	await _frames(10)
 	_assert(Campaign.current_act() == &"act3" and Journal.case_stage(&"case_kindness") == &"pact", "act III begins")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act3", &"case_kindness")
 	SceneFlow.travel(&"keepers_rooms", &"stairs")
 	await _wait_location(&"keepers_rooms")
 	await _frames(10)
@@ -324,6 +331,7 @@ func _ready() -> void:
 	await _frames(10)
 	_assert(Campaign.current_act() == &"act4" and Journal.case_stage(&"case_index") == &"nodes", "act IV begins")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act4", &"case_index")
 
 	_step = "act IV: the index"
 	SceneFlow.travel(&"echo_ward", &"gate")
@@ -388,6 +396,7 @@ func _ready() -> void:
 	_step = "act V: what we choose to remember"
 	_assert(Campaign.current_act() == &"act5" and Journal.case_stage(&"case_anchor") == &"gather", "act V begins")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act5", &"case_anchor")
 	await _talk(&"jonah", {"npc": &"jonah_rook"}, ["ANCHOR_ASK"])
 	await _talk(&"vale", {"npc": &"sera_vale"}, ["ANCHOR_ASK"])
 	_assert(GameState.has_flag(&"anchor.ally.jonah_rook") and GameState.has_flag(&"anchor.ally.sera_vale"), "allies stand with you")
@@ -423,6 +432,18 @@ func _ready() -> void:
 		await _frames(2)
 	await _wait_location(&"rented_room")
 	_assert(GameState.has_flag(&"game.completed") and GameState.has_flag(&"ending.open_record"), "the world goes on after the ending")
+	var expected: Array[StringName] = [&"act1", &"act2", &"act3", &"act4", &"act5"]
+	_assert(_started_acts == expected and _resumed_acts == expected, "the five acts started once and resumed in order")
+	_assert(SaveService.load_game(), "the morning autosave can be reopened")
+	await _wait_location(&"rented_room")
+	_assert(GameState.has_flag(&"game.completed") and GameState.has_flag(&"ending.open_record")
+		and not epi.is_open() and not GameState.has_flag(&"ending.epilogue_pending"), "the morning autosave preserves the ending without replaying it")
+	print("CAMPAIGN CHECKPOINTS: ", _resumed_acts.size(), " / ", expected.size(), "; act starts: ", _started_acts.size())
+	if "--campaign-only" in OS.get_cmdline_user_args():
+		print("CAMPAIGN SMOKE FINISHED")
+		get_tree().quit(int(_failures > 0))
+		return
+
 
 	print("SMOKE level at the ending: ", Progression.level)
 	var chapters := Chronicle.open_chapters()
@@ -1326,6 +1347,26 @@ func _visible_in_location(node_name: String) -> bool:
 	return false
 
 
+## Checkpoint each chapter with the ordinary disk save and scene-load path,
+## then continue in the same fixture rather than seeding a new act.
+func _resume_campaign_checkpoint(id: StringName, case_id: StringName) -> void:
+	var scene_id := GameState.current_scene_id
+	var stage := Journal.case_stage(case_id)
+	var pinned := Journal.pinned
+	var announced := _started_acts.duplicate()
+	_assert(Campaign.current_act() == id and Journal.case_status(case_id) == Journal.STATUS_ACTIVE, "checkpoint starts in %s" % id)
+	_assert(SaveService.save_game() == OK, "disk save written for %s" % id)
+	_assert(SaveService.load_game(), "disk save loaded for %s" % id)
+	await _wait_location(scene_id)
+	await _frames(8)
+	var card := get_child(0).get_node("ActCard") as ActCard
+	var ok := Campaign.current_act() == id and Journal.case_status(case_id) == Journal.STATUS_ACTIVE and Journal.case_stage(case_id) == stage \
+		and Journal.pinned == pinned and announced == _started_acts and not card.is_showing()
+	_assert(ok, "resume preserves stage and pinned case without announcing %s twice" % id)
+	if ok:
+		_resumed_acts.append(id)
+
+
 func _wait_card() -> void:
 	var card := get_child(0).get_node("ActCard") as ActCard
 	for i in 600:
@@ -1359,4 +1400,5 @@ func _frames(n: int) -> void:
 
 func _assert(cond: bool, message: String) -> void:
 	if not cond:
+		_failures += 1
 		printerr("SMOKE FAIL [%s]: %s" % [_step, message])
