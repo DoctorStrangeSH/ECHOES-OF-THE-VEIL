@@ -130,7 +130,7 @@ position = Vector2(5, 136)
 script = ExtResource("6_door")
 interaction_id = &"door_archive_hall"
 area_size = Vector2(10, 30)
-prompt_key = "PROMPT_LEAVE_ECHO"
+prompt_key = "PROMPT_ARCHIVE_TO_UNDERPASS"
 target_scene_id = &"flooded_underpass"
 target_spawn_id = &"from_archive"
 

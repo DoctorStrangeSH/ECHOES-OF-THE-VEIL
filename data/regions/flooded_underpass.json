@@ -77,6 +77,27 @@
     6,
     1,
     2
+   ],
+   [
+    "p",
+    3,
+    7,
+    26,
+    1
+   ],
+   [
+    "p",
+    3,
+    8,
+    2,
+    5
+   ],
+   [
+    "p",
+    29,
+    6,
+    1,
+    2
    ]
   ]
  },
@@ -187,7 +208,7 @@
    ],
    "scene": "north_quay",
    "spawn": "underpass_front",
-   "prompt": "PROMPT_LEAVE_ECHO"
+   "prompt": "PROMPT_UNDERPASS_TO_QUAY"
   },
   {
    "kind": "door",
@@ -201,10 +222,14 @@
    ],
    "scene": "underpass_archive",
    "spawn": "from_hall",
-   "prompt": "PROMPT_FLOODED_ARCHIVE",
-   "show_if": {
+   "prompt": "PROMPT_UNDERPASS_ARCHIVE_ENTRANCE",
+   "required_flag": "underpass.cleared",
+   "route_if": {
     "flag": "underpass.cleared"
-   }
+   },
+   "locked": [
+    "UNDERPASS_ARCHIVE_CLOSED"
+   ]
   }
  ],
  "scatter": {

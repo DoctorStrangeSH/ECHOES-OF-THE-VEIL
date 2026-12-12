@@ -39,13 +39,13 @@ ggggggggwwgggggggggwwggggggggg
 ggggggggwwgggggggggwwggggggggg
 ggggggggwwgggggggggwwggggggggg
 ggggggggwwgggggggggwwggggggggg
-gggggggggggggggggggwwggggggggg
-gggggggggggggggggggggggggggggg
-ggggggggwwgggggggggggggggggggg
-ggggggggwwgggggggggwwggggggggg
-ggggggggwwgggggggggwwggggggggg
-ggggggggwwgggggggggwwggggggggg
-ggggggggwwgggggggggwwggggggggg
+gggggggggggggggggggwwggggggggp
+gggppppppppppppppppppppppppppp
+gggppgggwwgggggggggggggggggggg
+gggppgggwwgggggggggwwggggggggg
+gggppgggwwgggggggggwwggggggggg
+gggppgggwwgggggggggwwggggggggg
+gggppgggwwgggggggggwwggggggggg
 ###pp#########################"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -128,7 +128,7 @@ position = Vector2(64, 216)
 script = ExtResource("6_door")
 interaction_id = &"door_underpass_exit"
 area_size = Vector2(30, 10)
-prompt_key = "PROMPT_LEAVE_ECHO"
+prompt_key = "PROMPT_UNDERPASS_TO_QUAY"
 target_scene_id = &"north_quay"
 target_spawn_id = &"underpass_front"
 
@@ -137,13 +137,11 @@ position = Vector2(472, 112)
 script = ExtResource("6_door")
 interaction_id = &"door_underpass_archive"
 area_size = Vector2(14, 30)
-prompt_key = "PROMPT_FLOODED_ARCHIVE"
+prompt_key = "PROMPT_UNDERPASS_ARCHIVE_ENTRANCE"
 target_scene_id = &"underpass_archive"
 target_spawn_id = &"from_hall"
-
-[node name="Condition" type="Node" parent="Entities/ToArchive"]
-script = ExtResource("10_cond")
-show_if = {"flag": "underpass.cleared"}
+required_flag = &"underpass.cleared"
+locked_lines = PackedStringArray("UNDERPASS_ARCHIVE_CLOSED")
 
 [node name="Scatter24_207" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(24, 207)

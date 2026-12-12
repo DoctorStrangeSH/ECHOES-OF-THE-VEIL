@@ -173,7 +173,7 @@
    ],
    "scene": "flooded_underpass",
    "spawn": "from_archive",
-   "prompt": "PROMPT_LEAVE_ECHO"
+   "prompt": "PROMPT_ARCHIVE_TO_UNDERPASS"
   }
  ],
  "scatter": {

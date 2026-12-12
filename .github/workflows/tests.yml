@@ -199,6 +199,13 @@ jobs:
           grep -q '^QUAY OK:' quay.log
           ! grep -E "SCRIPT ERROR|QUARTER FAIL|QUAY FAIL" quarter.log quay.log
 
+      - name: Flooded passage wayfinding and return through both doors
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/flooded_passage_route_test.tscn 2>&1 | tee flooded-passage.log
+          grep -Fx "PASSAGE failures: 0" flooded-passage.log
+          ! grep -E "SCRIPT ERROR|PASSAGE FAIL" flooded-passage.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log
