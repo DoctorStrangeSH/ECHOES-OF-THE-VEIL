@@ -58,18 +58,19 @@
   {
    "kind": "prop",
    "name": "SealEngine",
-   "tex": "@basement/1.png",
+   "tex": "res://assets/original/seal-engine.png",
    "x": 192,
    "y": 72,
-   "col": [
-    28,
-    12
-   ],
-   "off": [
-    0,
-    -6
-   ],
+   "col": [18, 12],
+   "off": [0, -7],
+   "keep_col": true,
    "color": "#808060",
+   "light": {
+    "color": [0.94, 0.71, 0.41],
+    "height": 6,
+    "radius": 28,
+    "show_if": {"quest_stage": ["case_kindness", "decide"]}
+   },
    "children": [
     "Shimmer"
    ]
