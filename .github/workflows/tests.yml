@@ -266,4 +266,5 @@ jobs:
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log
           grep -q "SMOKE TEST FINISHED" smoke.log
+          grep -Fx "CAMPAIGN CHECKPOINTS: 5 / 5; act starts: 5" smoke.log
           ! grep -E "SCRIPT ERROR|SMOKE FAIL" smoke.log
