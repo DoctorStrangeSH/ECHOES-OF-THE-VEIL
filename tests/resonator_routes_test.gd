@@ -32,6 +32,26 @@ func finish_dialogue() -> void:
 	DialogueService.end()
 
 
+func walk(player: Player, action: StringName, axis: int, target: float, sign_dir: int) -> void:
+	Input.action_press(action)
+	for i in 300:
+		if (player.position[axis] - target) * sign_dir >= 0:
+			break
+		await get_tree().physics_frame
+	Input.action_release(action)
+	for i in 6:
+		await get_tree().physics_frame
+
+
+func interact() -> void:
+	for down: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = &"interact"
+		event.pressed = down
+		get_viewport().push_input(event, true)
+		await get_tree().process_frame
+
+
 func inspect_resonator() -> InspectInteractable:
 	return SceneFlow.current_location.find_child("ResonatorLook", true, false) as InspectInteractable
 
@@ -64,12 +84,23 @@ func exercise() -> void:
 	if inspect == null:
 		get_tree().quit(1)
 		return
-	inspect.interact(loc.player)
+	var rows := (loc.get_node("Ground") as TilePainter).layout.split("\n")
+	expect(rows[8].substr(2, 12) == "p".repeat(12), "a distinct aisle leads to the front of the files")
+	expect(inspect.prompt_key == "PROMPT_ARCHIVE_RESONATOR", "the search prompt names the dry files")
+	var player := loc.player as Player
+	var boss := loc.get_node_or_null("Entities/Archivist")
+	if is_instance_valid(boss):
+		boss.process_mode = Node.PROCESS_MODE_DISABLED
+	await walk(player, &"move_right", 0, 221, 1)
+	await walk(player, &"move_up", 1, 133, -1)
+	expect(player._focused == inspect, "ordinary movement reaches the files from the entrance")
+	await interact()
+	expect(DialogueService.current_id == &"resonator_found", "the interact action searches the files")
 	await finish_dialogue()
 	expect(Journal.has_evidence(&"e_resonator") and Journal.case_stage(&"case_kindness") == &"truth",
 		"the physical inspection records evidence and progresses the case")
 	expect(Inventory.count(&"resonator") == 1, "the resonator is awarded once")
-	inspect.interact(loc.player)
+	await interact()
 	await finish_dialogue()
 	expect(not inspect.enabled and Inventory.count(&"resonator") == 1, "the second interaction cannot duplicate the item")
 	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"underpass_archive"),

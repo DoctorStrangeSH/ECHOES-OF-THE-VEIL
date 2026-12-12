@@ -42,7 +42,7 @@ gggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggg
+ggppppppppppppgggggggggggggg
 gggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggg
@@ -108,9 +108,10 @@ engaged_flag = &"boss.archivist.engaged"
 area_size = Vector2(370, 180)
 
 [node name="ResonatorLook" type="Area2D" parent="Entities"]
-position = Vector2(224, 140)
+position = Vector2(224, 126)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_resonator"
+prompt_key = "PROMPT_ARCHIVE_RESONATOR"
 area_size = Vector2(30, 16)
 interaction_priority = 30
 dialogue_id = &"resonator_found"

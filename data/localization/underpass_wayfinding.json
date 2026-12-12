@@ -2,5 +2,6 @@
   "PROMPT_UNDERPASS_TO_QUAY": {"en": "Return to North Quay", "ru": "Вернуться на Северный причал"},
   "PROMPT_ARCHIVE_TO_UNDERPASS": {"en": "Back to the flooded passage", "ru": "Назад в Затопленный переход"},
   "PROMPT_UNDERPASS_ARCHIVE_ENTRANCE": {"en": "Archive entrance", "ru": "Вход в архив"},
+  "PROMPT_ARCHIVE_RESONATOR": {"en": "Search the dry files", "ru": "Осмотреть сухие папки"},
   "UNDERPASS_ARCHIVE_CLOSED": {"en": "Dry air seeps through the entrance. The passage must be clear of echoes before it will open.", "ru": "От входа тянет сухим воздухом. Пока в переходе бродят эхо, дверь не поддаётся."}
 }
