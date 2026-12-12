@@ -5,7 +5,7 @@
  "options": {"outdoors": false, "combat_enabled": true, "fixed_tint": {"color": [0.82, 0.78, 1.0, 1.0]}, "enter_dialogue_id": "anchor_enter", "enter_condition": {"not_flag": "anchor.entered"}},
  "layout": {"generator": "room", "width": 26, "height": 16, "door_x": 12},
  "nodes": [
-  {"kind": "prop", "name": "Anchor", "tex": "@basement/1.png", "x": 208, "y": 64, "col": [28, 12], "off": [0, -6], "color": "#a090c0", "light": {"color": [0.98, 0.79, 0.55], "height": 2, "radius": 42, "show_if": {"flag": "boss.director.defeated"}}, "children": ["Shimmer"]},
+  {"kind": "prop", "name": "Anchor", "tex": "res://assets/original/anchor-engine.png", "x": 208, "y": 64, "col": [18, 12], "off": [0, -7], "keep_col": true, "color": "#a090c0", "light": {"color": [0.98, 0.79, 0.55], "height": 2, "radius": 42, "show_if": {"flag": "boss.director.defeated"}}, "children": ["Shimmer"]},
   {"template": "row", "prop": {"tex": "@subway/Big_Pillar.png", "color": "#706890", "col": [14, 10], "off": [0, -5]}, "at": [[32, 96], [384, 96], [32, 200], [384, 200]], "name": "Pillar"},
   {"kind": "boss", "name": "Director", "x": 208, "y": 136, "scene": "res://scenes/combat/director.tscn"},
   {"kind": "arena", "boss": "Director", "flag": "boss.director.engaged", "x": 208, "y": 136, "size": [320, 160]},
