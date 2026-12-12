@@ -204,6 +204,8 @@ func _place_satchel() -> void:
 
 
 func _refresh_follower() -> void:
+	if not is_inside_tree():
+		return
 	var id := Party.companion
 	if _follower != null and is_instance_valid(_follower) and _follower.npc_id != id:
 		_follower.fade_out_and_free()
@@ -220,6 +222,10 @@ func _refresh_follower() -> void:
 
 
 func _refresh_npcs(animate: bool = true) -> void:
+	# Save restoration can emit schedule signals after the old scene has been
+	# detached but before its queued deletion. Only populate the incoming scene.
+	if not is_inside_tree():
+		return
 	for id: StringName in NpcRegistry.defs():
 		var entry := NpcRegistry.resolve(id)
 		var anchor_id := StringName(entry.get("anchor", ""))

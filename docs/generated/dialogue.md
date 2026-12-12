@@ -2012,9 +2012,11 @@ flowchart TD
   mara_arch_wait --> mara_hub
   mara_file_ask["file_ask<br/>Mara Venn: 'Well?' Her voice is very even. 'Did you find h…"]
   mara_file_ask -->|"Give Mara the Census page ⟨{has_item: ledger_page, flag: rosalind.…⟩"| mara_page1
-  mara_file_ask -->|"Give her the file"| mara_show1
-  mara_file_ask -->|"'Let's read it together — the…"| mara_seal1
+  mara_file_ask -->|"Give Mara the file to publish"| mara_show1
+  mara_file_ask -->|"'Read it together and lock it…"| mara_seal1
   mara_file_ask -->|"'The drawer was empty.'"| mara_lie1
+  mara_file_ask_end_4(["end"])
+  mara_file_ask -->|"Come back later"| mara_file_ask_end_4
   mara_show1["show1<br/>Mara Venn: She reads. Then reads again. 'Grandma signed th…"]
   mara_show1 --> mara_show2
   mara_show2["show2<br/>Mara Venn: 'I've hidden one page of hers for twelve years.…"]
