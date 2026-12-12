@@ -1978,6 +1978,25 @@ flowchart TD
   millwood_camp_morning["morning<br/>The lake is pale with early light. You pack you…"]
 ```
 
+### millwood_lookout_log
+
+```mermaid
+flowchart TD
+  millwood_lookout_log_START(("start"))
+  millwood_lookout_log_START --> millwood_lookout_log_log
+  millwood_lookout_log_log["log<br/>The ranger’s field notes lie open on the desk."]
+  millwood_lookout_log_log -->|"Check the trail"| millwood_lookout_log_route
+  millwood_lookout_log_log -->|"Check what’s biting"| millwood_lookout_log_fish
+  millwood_lookout_log_log -->|"Wait here until 18:00 ⟨{period: [morning, afternoon]}⟩"| millwood_lookout_log_evening
+  millwood_lookout_log_log_end_3(["end"])
+  millwood_lookout_log_log -->|"Not now"| millwood_lookout_log_log_end_3
+  millwood_lookout_log_route["route<br/>Take the north trail for the view, not for spee…"]
+  millwood_lookout_log_route --> millwood_lookout_log_log
+  millwood_lookout_log_fish["fish<br/>Perch bite at any hour. Carp come up to the pie…"]
+  millwood_lookout_log_fish --> millwood_lookout_log_log
+  millwood_lookout_log_evening["evening<br/>Six o’clock. There’s still light on the path do…"]
+```
+
 ## park.json
 
 ### kid_hoops

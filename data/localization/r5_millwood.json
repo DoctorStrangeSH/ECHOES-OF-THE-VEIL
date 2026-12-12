@@ -79,5 +79,19 @@
   "CASE_FORD_REST": {"en": "The register went back to the chapel, and the bell is silent. Ada sleeps at night now.", "ru": "Книга вернулась в часовню, и колокол замолчал. Ада теперь спит по ночам."},
   "OBJ_FORD_CLEAR": {"en": "Drive the echoes from the chapel", "ru": "Прогнать эхо от часовни"},
   "OBJ_FORD_REGISTER": {"en": "Find the parish register", "ru": "Найти книгу прихода"},
-  "GUIDE_NOTE_FORD_BELOW": {"en": "The way down is at the end of the Millwood pier, in the evening or at night.", "ru": "Спуск — с конца причала в Мельничном лесу, вечером или ночью."}
+  "GUIDE_NOTE_FORD_BELOW": {"en": "The way down is at the end of the Millwood pier, in the evening or at night.", "ru": "Спуск — с конца причала в Мельничном лесу, вечером или ночью."},
+  "LOC_MILLWOOD_CARAVAN": {"ru": "Фургон Ады", "en": "Ada’s caravan"},
+  "LOC_MILLWOOD_LOOKOUT": {"ru": "Пост лесника", "en": "Ranger station"},
+  "LOC_MILLWOOD_TACKLE": {"ru": "Лавка снастей", "en": "Tackle shed"},
+  "MILLWOOD_ENTER_CARAVAN": {"ru": "Войти в фургон", "en": "Enter the caravan"},
+  "MILLWOOD_ENTER_LOOKOUT": {"ru": "Войти на пост лесника", "en": "Enter the ranger station"},
+  "MILLWOOD_ENTER_TACKLE": {"ru": "Войти в лавку снастей", "en": "Enter the tackle shed"},
+  "MILLWOOD_BUY_TACKLE": {"ru": "Посмотреть снасти", "en": "Browse tackle"},
+  "MILLWOOD_LOG_INTRO": {"ru": "На столе лежат путевые записи лесника.", "en": "The ranger’s field notes lie open on the desk."},
+  "MILLWOOD_LOG_ROUTE": {"ru": "Сверить маршрут", "en": "Check the trail"},
+  "MILLWOOD_LOG_FISH": {"ru": "Посмотреть заметки о клёве", "en": "Check what’s biting"},
+  "MILLWOOD_LOG_ROUTE_TEXT": {"ru": "На северную тропу уходят ради вида, не ради скорости. От стоянки к ферме быстрее по южной дороге. Купаться можно между берегом и буями.", "en": "Take the north trail for the view, not for speed. The south road is the quickest way back to the farm from camp. Stay between the shore and the buoys if you swim."},
+  "MILLWOOD_LOG_FISH_TEXT": {"ru": "Окунь берёт в любое время. Карп подходит к пристани только под вечер, между шести и десятью.", "en": "Perch bite at any hour. Carp come up to the pier only between six and ten in the evening."},
+  "MILLWOOD_LOG_WAIT": {"en": "Wait here until 18:00", "ru": "Подождать здесь до 18:00"},
+  "MILLWOOD_LOG_WAIT_DONE": {"en": "Six o’clock. There’s still light on the path down to the pier.", "ru": "Шесть вечера. На тропе к пристани ещё светло."}
 }

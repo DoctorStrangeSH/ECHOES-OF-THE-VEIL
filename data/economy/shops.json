@@ -207,5 +207,15 @@
    }
   ],
   "sells_to": true
+ },
+ "millwood_tackle": {
+  "name": "LOC_MILLWOOD_TACKLE",
+  "buy": [
+   {
+    "item": "fishing_rod",
+    "price": 20
+   }
+  ],
+  "sells_to": false
  }
 }

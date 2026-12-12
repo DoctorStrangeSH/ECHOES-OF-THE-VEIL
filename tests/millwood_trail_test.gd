@@ -4,7 +4,6 @@ const ROOT := preload("res://scenes/bootstrap/game_root.tscn")
 
 var checks := 0
 var failed := 0
-var origin := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -41,7 +40,7 @@ func player() -> Player:
 
 
 func local() -> Vector2:
-	return player().global_position - origin
+	return player().global_position - SceneFlow.current_location.global_position
 
 
 func key(code: Key) -> void:
@@ -89,6 +88,9 @@ func choose(id: String, run := true) -> bool:
 
 func exercise() -> void:
 	SaveService.save_dir = "user://millwood-trail-%s" % Time.get_ticks_usec()
+	var locale := OS.get_environment("ECHOES_TRAIL_LOCALE")
+	if not locale.is_empty():
+		TranslationServer.set_locale(locale)
 	add_child(ROOT.instantiate())
 	await settle(60)
 	SceneFlow.begin_new_game({"name": "Millwood trail fixture"})
@@ -103,7 +105,6 @@ func exercise() -> void:
 		finish()
 		return
 	DialogueService.end()
-	origin = SceneFlow.current_location.global_position
 	if OS.get_environment("ECHOES_REQUIRE_TRAIL_ART") == "1":
 		var palette := TilePainter.load_palette("millwood")
 		expect(AssetLibrary.load_texture(palette["w"]["texture"]) != null and AssetLibrary.load_texture(palette["G"]["texture"]) != null, "runtime loads the actual water and terrain atlases")
@@ -146,6 +147,10 @@ func exercise() -> void:
 	expect(SceneFlow.current_location.location_id == &"millwood" and not GameState.has_flag(&"night.first"), "hike leaves campaign sleep events untouched")
 	if returned:
 		await exercise_swim()
+		if not player().swimming and local().distance_to(Vector2(617, 349)) < 6.0:
+			await exercise_interiors()
+		else:
+			expect(false, "arrived at the shore buildings from the swimming pier")
 	finish()
 
 
@@ -180,3 +185,81 @@ func exercise_swim() -> void:
 	expect(await entered(&"millwood") and player() != old and player().swimming and local().distance_to(before) < 2.0, "save and resume in the water without a teleport")
 	expect(await route([Vector2(552, 298), Vector2(617, 298)]) and not player().swimming, "swim across to the pier and step out without a prompt or teleport")
 	expect(await route([Vector2(617, 349)]) and not player().swimming, "walk off the pier onto dry land")
+
+
+func walk_door(points: Array[Vector2], id: StringName, label: String) -> bool:
+	if not await route(points):
+		expect(false, label + ": approach")
+		return false
+	await key(KEY_E)
+	var arrived := await entered(id)
+	expect(arrived, label)
+	return arrived
+
+
+func find_button(tree: Node, title: String) -> Button:
+	for node in tree.find_children("*", "Button", true, false):
+		if node is Button and not node.is_queued_for_deletion() and node.text.contains(title):
+			return node
+	return null
+
+
+func exercise_interiors() -> void:
+	var world := SceneFlow.open_world
+	if OS.get_environment("ECHOES_REQUIRE_TRAIL_ART") == "1":
+		var rack := "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/9_Fishing_Singles_Shadowless/Fishing_Singles_Shadowless_66.png"
+		expect(AssetLibrary.load_texture(rack) != null, "runtime loads the full rod rack sprite from the private pack")
+	if not await walk_door([Vector2(617, 368), Vector2(759, 368), Vector2(759, 354)], &"millwood_tackle", "walk from the pier into the lakeside tackle shop"):
+		return
+	expect(SceneFlow.open_world == world and world.room_id == &"millwood_tackle", "shop is part of the same streamed world")
+	Inventory.money = 25
+	var game := get_node("GameRoot")
+	var shop := game.work as WorkScreen
+	if not await route([Vector2(88, 98)]):
+		expect(false, "can reach the counter")
+		return
+	await key(KEY_E)
+	var rod := find_button(shop, tr("ITEM_FISHING_ROD"))
+	expect(shop.is_open() and shop.mode == "shop:millwood_tackle" and rod != null and not rod.disabled, "counter offers a real rod instead of a placeholder shop")
+	if rod == null:
+		return
+	rod.pressed.emit()
+	expect(Inventory.has(&"fishing_rod") and Inventory.money == 5, "the counter charges £20 and grants the real fishing rod")
+	await key(KEY_ESCAPE)
+	if not await walk_door([Vector2(88, 131)], &"millwood", "leave the shop onto the same shore road"):
+		return
+	expect(local().distance_to(Vector2(759, 364)) < 16, "shop exit returns to its own door")
+	if not await walk_door([Vector2(759, 368), Vector2(352, 368), Vector2(352, 316)], &"millwood_lookout", "walk the shoreline road and enter the ranger station"):
+		return
+	if not await route([Vector2(80, 95)]):
+		expect(false, "can reach the ranger's desk")
+		return
+	await key(KEY_E)
+	expect(DialogueService.current_id == &"millwood_lookout_log" and choose("MILLWOOD_LOG_ROUTE", false) and choose("MILLWOOD_LOG_FISH", false), "ranger log answers both trail and fishing questions")
+	expect(choose("MILLWOOD_LOG_WAIT") and WorldClock.minute_of_day == 18 * 60, "explicit wait moves to the start of the actual carp window")
+	DialogueService.end()
+	await settle()
+	var saved := local()
+	await key(KEY_F5)
+	await key(KEY_F9)
+	expect(await entered(&"millwood_lookout") and local().distance_to(saved) < 2 and Inventory.has(&"fishing_rod"), "reload preserves precise ranger station position and the purchased rod")
+	if not await walk_door([Vector2(80, 131)], &"millwood", "leave the ranger station by the same door after reloading"):
+		return
+	expect(local().distance_to(Vector2(352, 332)) < 16, "ranger exit did not send the player to the farm or the lake")
+	if not await walk_door([Vector2(352, 368), Vector2(207, 368), Vector2(207, 182), Vector2(183, 182), Vector2(183, 170)], &"millwood_caravan", "walk through Ada's yard into her caravan"):
+		return
+	Inventory.add(&"perch", 1, false)
+	if not await route([Vector2(72, 93), Vector2(113, 93), Vector2(113, 80)]):
+		expect(false, "caravan kitchen is accessible around the table")
+		return
+	await key(KEY_E)
+	var cook := CookMenu.instance
+	var dish := find_button(cook, tr("ITEM_GRILLED_FISH"))
+	expect(cook.is_open() and dish != null and not dish.disabled, "the caravan stove prepares caught fish using the real cooking menu")
+	if dish != null:
+		var before := WorldClock.absolute_minute()
+		dish.pressed.emit()
+		expect(Inventory.has(&"grilled_fish") and not Inventory.has(&"perch") and WorldClock.absolute_minute() == before + 20, "cooking consumes the fish and takes 20 minutes")
+	await settle()
+	if await walk_door([Vector2(113, 93), Vector2(72, 93), Vector2(72, 131)], &"millwood", "leave the caravan to continue the walk"):
+		expect(local().distance_to(Vector2(183, 181)) < 16 and not GameState.has_flag(&"night.first"), "caravan is optional and its door returns to Ada's yard")

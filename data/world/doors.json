@@ -393,6 +393,36 @@
   {
    "node": "ToMillHill",
    "to": "mill_hill"
+  },
+  {
+   "node": "CaravanEntrance",
+   "to": "millwood_caravan"
+  },
+  {
+   "node": "LookoutEntrance",
+   "to": "millwood_lookout"
+  },
+  {
+   "node": "TackleEntrance",
+   "to": "millwood_tackle"
+  }
+ ],
+ "millwood_caravan": [
+  {
+   "node": "ExitDoor",
+   "to": "millwood"
+  }
+ ],
+ "millwood_lookout": [
+  {
+   "node": "ExitDoor",
+   "to": "millwood"
+  }
+ ],
+ "millwood_tackle": [
+  {
+   "node": "ExitDoor",
+   "to": "millwood"
   }
  ],
  "municipal_archive": [

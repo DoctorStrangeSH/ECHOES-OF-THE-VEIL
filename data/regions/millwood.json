@@ -18,7 +18,7 @@
   "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
   "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
   "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
-  "ggggggggggggddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggggdddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
   "ggggggggggggddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
   "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
   "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
@@ -27,8 +27,8 @@
   "ggggggggggggddggggggggggggdgwwwwuuuuuuppwwwwwwwwwwwwdggg",
   "ggggggggggggddggggggggggggdggwwwuuuuuuppwwwwwwwwwwwgdggg",
   "ggggggggggggddggggggggggggdgggwwuuuuuuppwwwwwwwwwwggdggg",
-  "ggggggggggggddggggggggggggdgggggggggggppggggggggggggdggg",
-  "ggggggggggggddggggggggggggdgggggggggggggggggggggggggdggg",
+  "ggggggggggggddggggggggdgggdgggggggggggppggggggggggggdggg",
+  "ggggggggggggddggggggggdgggdggggggggggggggggggggdggggdggg",
   "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
   "dddddddddddddddddddddddddddddddgdddddddddddddddddddddddd",
   "ggggggggggggggggggggggggggggggggggdggggddddddddddddddggg",
@@ -52,14 +52,7 @@
    "y": 160,
    "name": "Caravan",
    "depth": 40,
-   "inset": 10,
-   "inspect": {
-    "id": "inspect_caravan",
-    "lines": [
-     "FLAVOR_CARAVAN"
-    ],
-    "width": 40
-   }
+   "inset": 10
   },
   {
    "kind": "prop",
@@ -1441,6 +1434,99 @@
     0
    ],
    "layer": "FloorDecor"
+  },
+  {
+   "template": "building",
+   "name": "LookoutShelter",
+   "tex": "@camp/Mobile_House_Small_3.png",
+   "x": 354,
+   "y": 306,
+   "depth": 38,
+   "inset": 7
+  },
+  {
+   "template": "building",
+   "name": "TackleShed",
+   "tex": "@city/Junk_Shack_1.png",
+   "x": 735,
+   "y": 346,
+   "depth": 50,
+   "inset": 8
+  },
+  {
+   "kind": "door",
+   "name": "CaravanEntrance",
+   "id": "enter_millwood_caravan",
+   "x": 183,
+   "y": 163,
+   "area": [
+    26,
+    14
+   ],
+   "scene": "millwood_caravan",
+   "spawn": "from_trail",
+   "prompt": "MILLWOOD_ENTER_CARAVAN"
+  },
+  {
+   "kind": "spawn",
+   "name": "CaravanOutside",
+   "id": "outside_millwood_caravan",
+   "x": 183,
+   "y": 181,
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "LookoutEntrance",
+   "id": "enter_millwood_lookout",
+   "x": 352,
+   "y": 312,
+   "area": [
+    26,
+    14
+   ],
+   "scene": "millwood_lookout",
+   "spawn": "from_trail",
+   "prompt": "MILLWOOD_ENTER_LOOKOUT"
+  },
+  {
+   "kind": "spawn",
+   "name": "LookoutOutside",
+   "id": "outside_millwood_lookout",
+   "x": 352,
+   "y": 332,
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "TackleEntrance",
+   "id": "enter_millwood_tackle",
+   "x": 759,
+   "y": 350,
+   "area": [
+    26,
+    14
+   ],
+   "scene": "millwood_tackle",
+   "spawn": "from_trail",
+   "prompt": "MILLWOOD_ENTER_TACKLE"
+  },
+  {
+   "kind": "spawn",
+   "name": "TackleOutside",
+   "id": "outside_millwood_tackle",
+   "x": 759,
+   "y": 364,
+   "facing": [
+    0,
+    1
+   ]
   }
  ]
 }

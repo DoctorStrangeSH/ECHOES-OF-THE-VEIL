@@ -42,7 +42,7 @@ ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
 ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
 ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
 ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
-ggggggggggggddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
+gggggggggggdddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
 ggggggggggggddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
 ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg
 ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg
@@ -51,8 +51,8 @@ ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg
 ggggggggggggddggggggggggggdgwwwwuuuuuuppwwwwwwwwwwwwdggg
 ggggggggggggddggggggggggggdggwwwuuuuuuppwwwwwwwwwwwgdggg
 ggggggggggggddggggggggggggdgggwwuuuuuuppwwwwwwwwwwggdggg
-ggggggggggggddggggggggggggdgggggggggggppggggggggggggdggg
-ggggggggggggddggggggggggggdgggggggggggggggggggggggggdggg
+ggggggggggggddggggggggdgggdgggggggggggppggggggggggggdggg
+ggggggggggggddggggggggdgggdggggggggggggggggggggdggggdggg
 dddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 dddddddddddddddddddddddddddddddgdddddddddddddddddddddddd
 ggggggggggggggggggggggggggggggggggdggggddddddddddddddggg
@@ -85,13 +85,6 @@ placeholder_color = Color(0.541,0.498,0.600, 1)
 collision_size = Vector2(118, 40)
 collision_offset = Vector2(0, -20)
 casts_shadow = true
-
-[node name="CaravanLook" type="Area2D" parent="Entities"]
-position = Vector2(208, 166)
-script = ExtResource("5_inspect")
-interaction_id = &"inspect_caravan"
-area_size = Vector2(40, 16)
-lines = PackedStringArray("FLAVOR_CARAVAN")
 
 [node name="AdaFire" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(176, 196)
@@ -929,3 +922,66 @@ placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.761,0.412,0.286, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
+
+[node name="LookoutShelter" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(354, 306)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mobile_House_Small_3.png"
+placeholder_size = Vector2i(96, 96)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(89, 38)
+collision_offset = Vector2(0, -19)
+casts_shadow = true
+
+[node name="TackleShed" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(735, 346)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Junk_Shack_1.png"
+placeholder_size = Vector2i(96, 96)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(88, 50)
+collision_offset = Vector2(0, -25)
+casts_shadow = true
+
+[node name="CaravanEntrance" type="Area2D" parent="Entities"]
+position = Vector2(183, 163)
+script = ExtResource("6_door")
+interaction_id = &"enter_millwood_caravan"
+area_size = Vector2(26, 14)
+prompt_key = "MILLWOOD_ENTER_CARAVAN"
+target_scene_id = &"millwood_caravan"
+target_spawn_id = &"from_trail"
+
+[node name="CaravanOutside" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(183, 181)
+script = ExtResource("4_spawn")
+spawn_id = &"outside_millwood_caravan"
+facing = Vector2(0, 1)
+
+[node name="LookoutEntrance" type="Area2D" parent="Entities"]
+position = Vector2(352, 312)
+script = ExtResource("6_door")
+interaction_id = &"enter_millwood_lookout"
+area_size = Vector2(26, 14)
+prompt_key = "MILLWOOD_ENTER_LOOKOUT"
+target_scene_id = &"millwood_lookout"
+target_spawn_id = &"from_trail"
+
+[node name="LookoutOutside" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(352, 332)
+script = ExtResource("4_spawn")
+spawn_id = &"outside_millwood_lookout"
+facing = Vector2(0, 1)
+
+[node name="TackleEntrance" type="Area2D" parent="Entities"]
+position = Vector2(759, 350)
+script = ExtResource("6_door")
+interaction_id = &"enter_millwood_tackle"
+area_size = Vector2(26, 14)
+prompt_key = "MILLWOOD_ENTER_TACKLE"
+target_scene_id = &"millwood_tackle"
+target_spawn_id = &"from_trail"
+
+[node name="TackleOutside" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(759, 364)
+script = ExtResource("4_spawn")
+spawn_id = &"outside_millwood_tackle"
+facing = Vector2(0, 1)
