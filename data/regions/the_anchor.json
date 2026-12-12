@@ -12,7 +12,7 @@
   {"kind": "inspect", "name": "Heart", "id": "inspect_anchor_heart", "x": 208, "y": 76, "area": [40, 14], "dialogue": "anchor_heart", "priority": 30, "show_if": {"flag": "boss.director.defeated"}},
   {"kind": "prop", "name": "Gate", "tex": "@subway/Turnstile_Closed.png", "x": 208, "y": 236, "col": [40, 12], "off": [0, -6], "color": "#606070", "show_if": {"flag": "boss.director.engaged", "not_flag": "boss.director.defeated"}},
   {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 208, "y": 224, "facing": [0, -1]},
-  {"kind": "door", "name": "WayBack", "id": "door_anchor_exit", "x": 208, "y": 248, "area": [30, 10], "scene": "keepers_rooms", "spawn": "anchor_return", "prompt": "PROMPT_STAIRS_UP"},
+  {"kind": "door", "name": "WayBack", "id": "door_anchor_exit", "x": 208, "y": 248, "area": [30, 10], "scene": "keepers_rooms", "spawn": "anchor_return", "prompt": "PROMPT_ANCHOR_TO_KEEPERS"},
   {"template": "anchors", "points": {"ally_jonah_rook": [64, 226], "ally_mara_venn": [120, 214], "ally_ivo_calder": [176, 226], "ally_nadiya_sol": [232, 214], "ally_sera_vale": [288, 226], "ally_alderman_penhallow": [344, 214], "heart": [232, 90]}}
  ]
 }

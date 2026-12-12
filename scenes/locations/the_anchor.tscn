@@ -154,7 +154,7 @@ position = Vector2(208, 248)
 script = ExtResource("6_door")
 interaction_id = &"door_anchor_exit"
 area_size = Vector2(30, 10)
-prompt_key = "PROMPT_STAIRS_UP"
+prompt_key = "PROMPT_ANCHOR_TO_KEEPERS"
 target_scene_id = &"keepers_rooms"
 target_spawn_id = &"anchor_return"
 

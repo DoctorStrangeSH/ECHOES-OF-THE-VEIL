@@ -58,8 +58,10 @@ func refresh() -> void:
 	var on := StoryRules.evaluate(show_if)
 	_parent.visible = on
 	if _parent is Interactable:
+		# The player sensor keeps overlaps for stationary actors. Interaction
+		# remains gated by can_interact(), without removing this passive area.
 		(_parent as Interactable).enabled = on
-	if _parent is CollisionObject2D:
+	elif _parent is CollisionObject2D:
 		var body := _parent as CollisionObject2D
 		if _saved_layer < 0:
 			_saved_layer = body.collision_layer

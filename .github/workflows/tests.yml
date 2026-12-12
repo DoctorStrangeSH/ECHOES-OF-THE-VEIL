@@ -86,6 +86,13 @@ jobs:
           grep -Fx "MEMORY NIGHTS: 0 failed" memory-nights.log
           ! grep -E "SCRIPT ERROR|MEMORIES FAIL" memory-nights.log
 
+      - name: Anchor threshold visibility, both doors and saved return
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/anchor_threshold_test.tscn 2>&1 | tee anchor-threshold.log
+          grep -Fx "ANCHOR WALK: 0 failed" anchor-threshold.log
+          ! grep -E "SCRIPT ERROR|ANCHOR WALK FAIL" anchor-threshold.log
+
       - name: Three ending choices and epilogue save recovery
         run: |
           set -o pipefail
