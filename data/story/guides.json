@@ -197,6 +197,17 @@
      },
      "npc": "mara_venn",
      "note": "GUIDE_NOTE_COMPARE"
+    },
+    {
+     "if": {
+      "all": [
+       {"not_evidence": "e_rent_book"},
+       {"not_evidence": "e_landlord_note"}
+      ]
+     },
+     "scene": "rented_room",
+     "node": "DeskNote",
+     "note": "GUIDE_NOTE_COMPARE_DESK"
     }
    ]
   },
@@ -371,11 +382,61 @@
  },
  "case_misplaced": {
   "ward": {
-   "npc": "ivo_calder"
+   "leads": [
+    {
+     "if": {
+      "any": [
+       {"flag": "ward.ivo_invite"},
+       {"flag": "ward.nadiya_invite"},
+       {"flag": "ward.timetable"},
+       {"flag": "ward.open"}
+      ]
+     },
+     "scene": "greyford_block",
+     "node": "WardGate",
+     "period": ["evening", "night"],
+     "note": "GUIDE_WARD_GATE"
+    },
+    {
+     "if": {
+      "not_flag": "ward.ivo_refused",
+      "not": {"any": [{"flag": "ward.ivo_invite"}, {"flag": "ward.nadiya_invite"}, {"flag": "ward.timetable"}, {"flag": "ward.open"}]}
+     },
+     "npc": "ivo_calder",
+     "note": "GUIDE_WARD_IVO"
+    },
+    {
+     "if": {"not": {"any": [{"flag": "ward.ivo_invite"}, {"flag": "ward.nadiya_invite"}, {"flag": "ward.timetable"}, {"flag": "ward.open"}]}},
+     "npc": "nadiya_sol",
+     "note": "GUIDE_WARD_NADIYA"
+    },
+    {
+     "scene": "greyford_block",
+     "node": "HarbourTimetable",
+     "if": {"not": {"any": [{"flag": "ward.ivo_invite"}, {"flag": "ward.nadiya_invite"}, {"flag": "ward.timetable"}, {"flag": "ward.open"}]}},
+     "period": ["evening", "night"],
+     "note": "GUIDE_WARD_TIMETABLE"
+    }
+   ]
   },
   "residents": {
-   "scene": "echo_ward",
-   "note": "GUIDE_NOTE_RESIDENTS"
+   "leads": [
+    {
+     "if": {
+      "all": [
+       {"flag": "ward.heard_bea"},
+       {"flag": "ward.heard_abel"},
+       {"flag": "ward.heard_ellie"}
+      ]
+     },
+     "npc": "alderman_penhallow",
+     "note": "GUIDE_WARD_REPORT"
+    },
+    {
+     "scene": "echo_ward",
+     "note": "GUIDE_NOTE_RESIDENTS"
+    }
+   ]
   },
   "depot": {
    "scene": "echo_ward",
@@ -391,11 +452,20 @@
    "npc": "rosalind_rook"
   },
   "bring": {
-   "npc": "rosalind_rook",
-   "note": "GUIDE_NOTE_BRING_JONAH"
+   "npc": "rosalind_rook"
   },
   "bring/jonah": {
-   "npc": "jonah_rook"
+   "leads": [
+    {
+     "npc": "jonah_rook",
+     "if": {"period": ["morning", "afternoon", "evening"]}
+    },
+    {
+     "npc": "jonah_rook",
+     "period": "morning",
+     "note": "GUIDE_NOTE_FIND_JONAH"
+    }
+   ]
   }
  },
  "case_kindness": {
@@ -441,10 +511,11 @@
   "sites": {
    "scene": "echo_ward",
    "node": [
-    "HospitalDoor",
-    "HomeDoor",
-    "StationDoor"
+    {"name": "HospitalDoor", "if": {"not_flag": "site.hospital.done"}},
+    {"name": "HomeDoor", "if": {"not_flag": "site.home.done"}},
+    {"name": "StationDoor", "if": {"not_flag": "site.station.done"}}
    ],
+   "hide_marker_in": ["memory_hospital", "memory_home", "memory_station"],
    "note": "GUIDE_NOTE_SITES"
   },
   "index": {

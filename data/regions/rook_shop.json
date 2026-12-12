@@ -1,176 +1,42 @@
 {
  "id": "rook_shop",
  "name_key": "LOC_ROOK_SHOP",
- "palette": "echo_corridor",
- "options": {
-  "outdoors": false,
-  "in_place": true
- },
- "layout": {
-  "generator": "room",
-  "width": 8,
-  "height": 12,
-  "door_x": 3
- },
- "nodes": [
-  {
-   "kind": "furn",
-   "furn": "shelf_goods",
-   "x": 24,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "radiogram",
-   "x": 40,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "bookcase_jars",
-   "x": 64,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "workbench",
-   "x": 96,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "counter_left",
-   "x": 48,
-   "y": 118
-  },
-  {
-   "kind": "furn",
-   "furn": "counter_right",
-   "x": 80,
-   "y": 118
-  },
-  {
-   "kind": "furn",
-   "furn": "shelf_boxes",
-   "x": 32,
-   "y": 156
-  },
-  {
-   "kind": "furn",
-   "furn": "display_counter",
-   "x": 96,
-   "y": 150
-  },
-  {
-   "kind": "furn",
-   "furn": "crate",
-   "x": 32,
-   "y": 174
-  },
-  {
-   "kind": "furn",
-   "furn": "grandfather_clock",
-   "x": 24,
-   "y": 112
-  },
-  {
-   "kind": "furn",
-   "furn": "rug_check",
-   "x": 64,
-   "y": 170
-  },
-  {
-   "kind": "inspect",
-   "name": "WorkbenchLook",
-   "id": "inspect_shop_workbench",
-   "x": 96,
-   "y": 72,
-   "area": [
-    30,
-    10
-   ],
-   "lines": [
-    "FLAVOR_SHOP_WORKBENCH"
-   ]
-  },
-  {
-   "kind": "inspect",
-   "name": "SignLook",
-   "id": "inspect_shop_sign",
-   "x": 40,
-   "y": 74,
-   "area": [
-    20,
-    10
-   ],
-   "lines": [
-    "FLAVOR_SHOP_RADIO"
-   ]
-  },
-  {
-   "kind": "inspect",
-   "name": "ClockLook",
-   "id": "inspect_shop_clock",
-   "x": 24,
-   "y": 118,
-   "area": [
-    20,
-    10
-   ],
-   "lines": [
-    "FLAVOR_SHOP_CLOCK"
-   ]
-  },
-  {
-   "kind": "inspect",
-   "name": "DisplayLook",
-   "id": "inspect_shop_display",
-   "x": 96,
-   "y": 156,
-   "area": [
-    30,
-    10
-   ],
-   "lines": [
-    "FLAVOR_SHOP_DISPLAY"
-   ]
-  },
-  {
-   "template": "anchors",
-   "points": {
-    "counter": [
-     64,
-     74
-    ]
-   }
-  },
-  {
-   "kind": "spawn",
-   "name": "Entrance",
-   "id": "entrance",
-   "x": 64,
-   "y": 164,
-   "facing": [
-    0,
-    -1
-   ]
-  },
-  {
-   "kind": "door",
-   "name": "ExitDoor",
-   "id": "door_shop_exit",
-   "x": 64,
-   "y": 186,
-   "area": [
-    30,
-    10
-   ],
-   "scene": "greyford_block",
-   "spawn": "shop_front",
-   "prompt": "PROMPT_EXIT"
-  }
+ "palette": "rook_shop",
+ "options": {"outdoors": false, "layout_version": 1},
+ "layout": [
+  "###############",
+  "#WWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwww#",
+  "#ooooooooccccc#",
+  "#ooooooooccccc#",
+  "#ooooooooccccc#",
+  "#ooooooooccccc#",
+  "#ooooooooccccc#",
+  "#ooooooooooooo#",
+  "#ooooooooooooo#",
+  "#ttttttttttttt#",
+  "#ttttteetttttt#",
+  "###############"
  ],
- "dress": {
-  "theme": "shop"
- }
+ "nodes": [
+  {"kind": "furn", "furn": "bookcase_jars", "x": 30, "y": 73},
+  {"kind": "furn", "furn": "crate", "x": 202, "y": 72},
+  {"kind": "prop", "name": "DisplayHardware", "tex": "@work/Tool_Box_1.png", "x": 47, "y": 124, "col": [21, 9], "off": [0, -4], "color": "#926d49"},
+  {"kind": "prop", "name": "RepairToolkit", "tex": "@work/Tool_Box_1.png", "x": 210, "y": 154, "col": [12, 7], "off": [0, -3], "color": "#926d49"},
+  {"kind": "furn", "furn": "bookcase_jars", "x": 66, "y": 73},
+  {"kind": "furn", "furn": "window_wide", "x": 108, "y": 62},
+  {"kind": "furn", "furn": "radiogram", "x": 155, "y": 73},
+  {"kind": "furn", "furn": "checkout_low", "x": 101, "y": 111},
+  {"kind": "furn", "furn": "workbench", "x": 187, "y": 112},
+  {"kind": "furn", "furn": "stool", "x": 209, "y": 131},
+  {"kind": "furn", "furn": "grandfather_clock", "x": 33, "y": 171},
+  {"kind": "furn", "furn": "crate", "x": 207, "y": 174},
+  {"kind": "inspect", "name": "WorkbenchLook", "id": "inspect_shop_workbench", "x": 188, "y": 124, "area": [30, 10], "lines": ["FLAVOR_SHOP_WORKBENCH"], "prompt": "SHOP_PROMPT_WORKBENCH"},
+  {"kind": "inspect", "name": "SignLook", "id": "inspect_shop_sign", "x": 154, "y": 82, "area": [20, 10], "lines": ["FLAVOR_SHOP_RADIO"], "prompt": "SHOP_PROMPT_RADIO"},
+  {"kind": "inspect", "name": "ClockLook", "id": "inspect_shop_clock", "x": 42, "y": 170, "area": [20, 10], "lines": ["FLAVOR_SHOP_CLOCK"], "prompt": "SHOP_PROMPT_CLOCK"},
+  {"kind": "inspect", "name": "DisplayLook", "id": "inspect_shop_display", "x": 47, "y": 136, "area": [30, 10], "lines": ["FLAVOR_SHOP_DISPLAY"], "prompt": "SHOP_PROMPT_DISPLAY"},
+  {"template": "anchors", "points": {"counter": [121, 104]}},
+  {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 119, "y": 177, "facing": [0, -1]},
+  {"kind": "door", "name": "ExitDoor", "id": "door_shop_exit", "x": 119, "y": 184, "area": [30, 10], "scene": "greyford_block", "spawn": "shop_front", "prompt": "PROMPT_EXIT"}
+ ]
 }

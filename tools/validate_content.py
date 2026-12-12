@@ -545,9 +545,20 @@ for cid, g in GUIDES.items():
             if 'scene' in lead:
                 if lead['scene'] not in LOCS:
                     err(f'{where}: unknown scene {lead["scene"]}')
-                for nm in (lead['node'] if isinstance(lead.get('node'), list) else ([lead['node']] if 'node' in lead else [])):
-                    if nm not in _region_nodes(lead['scene']):
+                for candidate in (lead['node'] if isinstance(lead.get('node'), list) else ([lead['node']] if 'node' in lead else [])):
+                    if isinstance(candidate, dict):
+                        walk(candidate.get('if', {}), where)
+                    nm = candidate.get('name') if isinstance(candidate, dict) else candidate
+                    if not isinstance(nm, str) or nm not in _region_nodes(lead['scene']):
                         err(f'{where}: no node {nm} in {lead["scene"]}')
+            if 'hide_marker_in' in lead:
+                scenes = lead['hide_marker_in']
+                if not isinstance(scenes, list):
+                    err(f'{where}: hide_marker_in must be an array of scenes')
+                else:
+                    for scene in scenes:
+                        if not isinstance(scene, str) or scene not in LOCS:
+                            err(f'{where}: unknown hidden-marker scene {scene}')
             for pr in (lead['period'] if isinstance(lead.get('period'), list) else ([lead['period']] if 'period' in lead else [])):
                 if pr not in ('morning', 'afternoon', 'evening', 'night'):
                     err(f'{where}: bad period {pr}')

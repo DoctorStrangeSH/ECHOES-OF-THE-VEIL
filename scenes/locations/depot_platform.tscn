@@ -101,6 +101,16 @@ boss_path = NodePath("../Entities/Conductor")
 engaged_flag = &"boss.conductor.engaged"
 area_size = Vector2(380, 150)
 
+[node name="LastTicket" parent="Entities" instance=ExtResource("16_pickup")]
+position = Vector2(264, 160)
+interaction_id = &"pickup_depot_last_ticket"
+item_id = &"last_ticket"
+pickup_flag = &"pickup.depot_last_ticket"
+
+[node name="Condition" type="Node" parent="Entities/LastTicket"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.conductor.defeated", "not_evidence": "e_last_ticket", "not": {"has_item": "last_ticket"}}
+
 [node name="FromHall" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(28, 160)
 script = ExtResource("4_spawn")

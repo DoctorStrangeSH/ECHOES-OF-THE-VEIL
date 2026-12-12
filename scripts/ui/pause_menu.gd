@@ -38,7 +38,8 @@ func is_open() -> bool:
 
 func _can_open() -> bool:
 	return GameState.is_playing and not SceneFlow.is_transitioning \
-		and not (_hud != null and _hud.dialogue_open)
+		and not (_hud != null and _hud.dialogue_open) \
+		and not GameState.has_flag(&"ending.epilogue_pending")
 
 
 func open() -> void:

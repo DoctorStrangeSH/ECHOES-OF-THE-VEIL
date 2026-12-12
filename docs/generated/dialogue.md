@@ -354,7 +354,7 @@ flowchart TD
   rosalind_choice -->|"He's right here. Jonah? ⟨{companion: jonah_rook}⟩"| rosalind_reunite1
   rosalind_choice -->|"I'll bring him to you. ⟨{quest_stage: [case_misplaced, rosalind…⟩"| rosalind_bring
   rosalind_choice -->|"Maybe you're both right. You …"| rosalind_apart
-  rosalind_bring["bring<br/>Rosalind Rook: 'I'll be here.' She tucks the ticket into her m…"]
+  rosalind_bring["bring<br/>Rosalind Rook: She rubs her hands through her mittens. 'He use…"]
   rosalind_wait["wait<br/>Rosalind Rook: 'Is he coming?'"]
   rosalind_wait_end_0(["end"])
   rosalind_wait -->|"Soon."| rosalind_wait_end_0

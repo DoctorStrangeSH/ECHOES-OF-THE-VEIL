@@ -58,6 +58,41 @@ jobs:
           grep -Fx "ACT I ROUTES: 0 failed" act-one.log
           ! grep -E "SCRIPT ERROR|ACT I FAIL" act-one.log
 
+      - name: Ward entry after refusal and its independent route
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ward_entry_routes_test.tscn 2>&1 | tee ward-route.log
+          grep -Fx "WARD ROUTE: 0 failed" ward-route.log
+          ! grep -E "SCRIPT ERROR|WARD FAIL" ward-route.log
+
+      - name: Conductor evidence survives leaving and loading
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/conductor_ticket_test.tscn 2>&1 | tee ticket.log
+          grep -Fx "TICKET ROUTE: 0 failed" ticket.log
+          ! grep -E "SCRIPT ERROR|TICKET FAIL" ticket.log
+
+      - name: Resonator and the optional flood deduction
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/resonator_routes_test.tscn 2>&1 | tee resonator.log
+          grep -Fx "RESONATOR ROUTE: 0 failed" resonator.log
+          ! grep -E "SCRIPT ERROR|RESONATOR FAIL" resonator.log
+
+      - name: Act IV memories, verdicts and one-time bonus
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/memory_nights_test.tscn 2>&1 | tee memory-nights.log
+          grep -Fx "MEMORY NIGHTS: 0 failed" memory-nights.log
+          ! grep -E "SCRIPT ERROR|MEMORIES FAIL" memory-nights.log
+
+      - name: Three ending choices and epilogue save recovery
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ending_resume_test.tscn 2>&1 | tee ending-resume.log
+          grep -Fx "ENDING RESUME: 0 failed" ending-resume.log
+          ! grep -E "SCRIPT ERROR|ENDINGS FAIL" ending-resume.log
+
       - name: Gym doors, stations, schedule and save compatibility
         run: |
           set -o pipefail
@@ -71,6 +106,28 @@ jobs:
           ./godot --headless --fixed-fps 60 --path . res://tests/archive_routes_test.tscn 2>&1 | tee archive.log
           grep -Fx "ARCHIVE: 0 failed" archive.log
           ! grep -E "SCRIPT ERROR|ARCHIVE FAIL" archive.log
+
+      - name: Rook Repairs story gate, walkable interactions and save migration
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/rook_shop_routes_test.tscn 2>&1 | tee rook-shop.log
+          grep -Fx "ROOK SHOP: 0 failed" rook-shop.log
+          ! grep -E "SCRIPT ERROR|ROOK SHOP FAIL" rook-shop.log
+
+      - name: Pell's Bakery trade, seating and save migration
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/bakery_routes_test.tscn 2>&1 | tee bakery.log
+          grep -Fx "BAKERY: 0 failed" bakery.log
+          ! grep -E "SCRIPT ERROR|BAKERY FAIL" bakery.log
+
+      - name: The Mooring cafe routes
+        shell: bash
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/cafe_routes_test.tscn 2>&1 | tee cafe.log
+          grep -Fx "CAFE: 0 failed" cafe.log
+          ! grep -E "SCRIPT ERROR|CAFE FAIL" cafe.log
 
       - name: Smoke test (plays through the slice)
         run: |

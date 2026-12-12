@@ -57,8 +57,8 @@ Evidence that advances this case: `e_house_longer`, `e_house_mark`
 
 ```mermaid
 flowchart LR
-  case_misplaced_ward["ward<br/>Find out what the Ward is. Ivo Calder k…"]
-  case_misplaced_residents["residents<br/>Meet the Ward. The Alderman asks you to…"]
+  case_misplaced_ward["ward<br/>Ivo Calder and Nadiya Sol speak of the …"]
+  case_misplaced_residents["residents<br/>Hear Bea at the bakery, Abel at the qua…"]
   case_misplaced_depot["depot<br/>People go missing from the Ward into th…"]
   case_misplaced_rosalind["rosalind<br/>Rosalind Rook is on Platform Eleven. Sh…"]
   case_misplaced_bring["bring<br/>Bring Jonah to Platform Eleven (ask him…"]

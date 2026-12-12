@@ -1,158 +1,43 @@
 {
  "id": "bakery",
  "name_key": "LOC_BAKERY",
- "palette": "rented_room",
- "options": {
-  "outdoors": false,
-  "in_place": true
- },
- "layout": {
-  "generator": "room",
-  "width": 8,
-  "height": 12,
-  "door_x": 5
- },
- "nodes": [
-  {
-   "kind": "furn",
-   "furn": "bread_shelf",
-   "x": 32,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "bread_shelf_b",
-   "x": 56,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "oven",
-   "x": 72,
-   "y": 62
-  },
-  {
-   "kind": "furn",
-   "furn": "oven",
-   "x": 88,
-   "y": 62
-  },
-  {
-   "kind": "furn",
-   "furn": "fridge",
-   "x": 104,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "counter_left",
-   "x": 64,
-   "y": 110
-  },
-  {
-   "kind": "furn",
-   "furn": "counter_right",
-   "x": 96,
-   "y": 110
-  },
-  {
-   "kind": "furn",
-   "furn": "table_cloth_red",
-   "x": 80,
-   "y": 150
-  },
-  {
-   "kind": "furn",
-   "furn": "stool_wood",
-   "x": 58,
-   "y": 150
-  },
-  {
-   "kind": "furn",
-   "furn": "stool_wood_b",
-   "x": 102,
-   "y": 152
-  },
-  {
-   "kind": "furn",
-   "furn": "rug_yellow",
-   "x": 96,
-   "y": 170
-  },
-  {
-   "kind": "furn",
-   "furn": "plant_small",
-   "x": 24,
-   "y": 172
-  },
-  {
-   "kind": "inspect",
-   "name": "BreadLook",
-   "id": "inspect_bakery_bread",
-   "x": 44,
-   "y": 72,
-   "area": [
-    56,
-    10
-   ],
-   "lines": [
-    "FLAVOR_BAKERY_BREAD"
-   ]
-  },
-  {
-   "kind": "inspect",
-   "name": "OvenLook",
-   "id": "inspect_bakery_oven",
-   "x": 80,
-   "y": 70,
-   "area": [
-    34,
-    10
-   ],
-   "lines": [
-    "FLAVOR_BAKERY_OVEN"
-   ]
-  },
-  {
-   "template": "anchors",
-   "points": {
-    "counter": [
-     88,
-     76
-    ],
-    "hugh_table": [
-     58,
-     160
-    ]
-   }
-  },
-  {
-   "kind": "spawn",
-   "name": "Entrance",
-   "id": "entrance",
-   "x": 96,
-   "y": 164,
-   "facing": [
-    0,
-    -1
-   ]
-  },
-  {
-   "kind": "door",
-   "name": "ExitDoor",
-   "id": "door_bakery_exit",
-   "x": 96,
-   "y": 186,
-   "area": [
-    30,
-    10
-   ],
-   "scene": "market_street",
-   "spawn": "bakery_front",
-   "prompt": "PROMPT_EXIT"
-  }
+ "palette": "bakery",
+ "options": {"outdoors": false, "layout_version": 1},
+ "layout": [
+  "################",
+  "#WWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwww#",
+  "#oooooooocccccc#",
+  "#oooooooocccccc#",
+  "#oooooooocccccc#",
+  "#oooooooocccccc#",
+  "#oooooooocccccc#",
+  "#rrrrrroooooooo#",
+  "#rrrrrroooooooo#",
+  "#rrrrrroooooooo#",
+  "#tttttttttttttt#",
+  "#ttttttteettttt#",
+  "################"
  ],
- "dress": {
-  "theme": "cafe"
- }
+ "nodes": [
+  {"kind": "furn", "furn": "table_wood", "x": 45, "y": 77, "layer": "FloorDecor"},
+  {"kind": "prop", "name": "FreshLoaves", "tex": "@grocery/210.png", "x": 37, "y": 58, "col": [0, 0], "off": [0, 0], "color": "#c79445"},
+  {"kind": "prop", "name": "SweetBuns", "tex": "@grocery/211.png", "x": 54, "y": 58, "col": [0, 0], "off": [0, 0], "color": "#c79445"},
+  {"kind": "furn", "furn": "window_wide", "x": 108, "y": 62},
+  {"kind": "furn", "furn": "oven", "x": 160, "y": 70},
+  {"kind": "furn", "furn": "oven", "x": 187, "y": 70},
+  {"kind": "furn", "furn": "fridge", "x": 222, "y": 73},
+  {"kind": "furn", "furn": "table_wood", "x": 221, "y": 103},
+  {"kind": "furn", "furn": "crate_open", "x": 226, "y": 123},
+  {"kind": "furn", "furn": "counter_left", "x": 72, "y": 117},
+  {"kind": "furn", "furn": "counter_right", "x": 104, "y": 117},
+  {"kind": "furn", "furn": "table_cloth_red", "x": 58, "y": 153},
+  {"kind": "furn", "furn": "stool_wood_b", "x": 85, "y": 163},
+  {"kind": "furn", "furn": "plant_tall", "x": 27, "y": 175},
+  {"kind": "inspect", "name": "BreadLook", "id": "inspect_bakery_bread", "x": 45, "y": 86, "area": [32, 10], "lines": ["FLAVOR_BAKERY_BREAD"], "prompt": "BAKERY_PROMPT_BREAD"},
+  {"kind": "inspect", "name": "OvenLook", "id": "inspect_bakery_oven", "x": 174, "y": 79, "area": [34, 10], "lines": ["FLAVOR_BAKERY_OVEN"], "prompt": "BAKERY_PROMPT_OVEN"},
+  {"template": "anchors", "points": {"counter": [118, 110], "hugh_table": [41, 148]}},
+  {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 136, "y": 198, "facing": [0, -1]},
+  {"kind": "door", "name": "ExitDoor", "id": "door_bakery_exit", "x": 136, "y": 204, "area": [30, 10], "scene": "market_street", "spawn": "bakery_front", "prompt": "PROMPT_EXIT"}
+ ]
 }

@@ -94,7 +94,35 @@
       ]
      }
     ],
+    "truth": [
+     {
+      "id": "cover",
+      "text": "OBJ_K_COVER",
+      "optional": true,
+      "done_if": {
+       "hypothesis": "flood_was_a_cover"
+      },
+      "reward": [
+       {
+        "give_money": 25
+       }
+      ]
+     }
+    ],
     "decide": [
+     {
+      "id": "cover",
+      "text": "OBJ_K_COVER",
+      "optional": true,
+      "done_if": {
+       "hypothesis": "flood_was_a_cover"
+      },
+      "reward": [
+       {
+        "give_money": 25
+       }
+      ]
+     },
      {
       "id": "seal",
       "text": "OBJ_K_SEAL",

@@ -111,6 +111,9 @@
         "set_flag": "game.completed"
        },
        {
+        "set_flag": "ending.epilogue_pending"
+       },
+       {
         "faction": [
          "open_hand",
          2
@@ -151,6 +154,9 @@
        },
        {
         "set_flag": "game.completed"
+       },
+       {
+        "set_flag": "ending.epilogue_pending"
        },
        {
         "faction": [
@@ -273,6 +279,9 @@
        },
        {
         "set_flag": "game.completed"
+       },
+       {
+        "set_flag": "ending.epilogue_pending"
        },
        {
         "faction": [
