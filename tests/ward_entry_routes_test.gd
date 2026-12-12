@@ -1,5 +1,5 @@
 extends Node
-## An Act II fixture: refuse Ivo, discover another route, and use the real gate.
+## An Act II fixture: enter independently, meet the Ward, and report back.
 const ROOT := preload("res://scenes/bootstrap/game_root.tscn")
 var failed := 0
 
@@ -27,13 +27,20 @@ func choose_current(key: String) -> bool:
 	return false
 
 
-
 func entered(id: StringName) -> bool:
 	for i in 300:
 		if SceneFlow.current_location is Location and SceneFlow.current_location.location_id == id and not SceneFlow.is_transitioning:
 			return true
 		await get_tree().process_frame
 	return false
+
+
+func talk_to(ward: Location, id: StringName) -> bool:
+	var npc := ward._npcs.get(id) as Npc
+	if not is_instance_valid(npc):
+		return false
+	npc._talk.interact(ward.player)
+	return DialogueService.is_active
 
 
 func exercise() -> void:
@@ -92,5 +99,32 @@ func exercise() -> void:
 			break
 		DialogueService.advance()
 	expect(GameState.has_flag(&"ward.open") and Journal.case_stage(&"case_misplaced") == &"residents", "arrival continues the quest without either faction invitation")
+	DialogueService.end()
+
+	var ward := SceneFlow.current_location as Location
+	var depot := ward.find_child("DepotGate", true, false) as DoorInteractable
+	var alderman := ward._npcs.get(&"alderman_penhallow") as Npc
+	expect(depot != null and not depot.enabled, "the depot is closed while the town is still being heard")
+	expect(talk_to(ward, &"alderman_penhallow") and not choose_current("ALD_HEARD"), "reporting has no shortcut before the three accounts")
+	DialogueService.end()
+	for resident: StringName in [&"ellie_marsh", &"bea_halloway"]:
+		expect(talk_to(ward, resident) and choose_current("BYE"), "a real conversation can end without an optional answer: %s" % resident)
+		DialogueService.end()
+	expect(QuestGuide.target(&"case_misplaced").get("note") == "GUIDE_NOTE_RESIDENTS", "two accounts still leave the search open")
+	expect(talk_to(ward, &"abel_crane") and choose_current("BYE"), "the last account can be heard in a different order")
+	DialogueService.end()
+	await get_tree().process_frame
+	guide = QuestGuide.target(&"case_misplaced")
+	expect(guide.get("npc") == "alderman_penhallow" and alderman != null and QuestGuide.world_target(ward, guide) == alderman,
+		"after all accounts, guidance points back to the real Alderman")
+	expect(not GameState.has_flag(&"obj.case_misplaced.answered"), "optional choices haven't been made for the player")
+	expect(talk_to(ward, &"alderman_penhallow") and choose_current("ALD_HEARD"), "the true report choice is now available")
+	for i in 8:
+		if not DialogueService.is_active or not DialogueService._visible_choices.is_empty():
+			break
+		DialogueService.advance()
+	DialogueService.end()
+	await get_tree().process_frame
+	expect(Journal.case_stage(&"case_misplaced") == &"depot" and depot != null and depot.enabled, "reporting opens the depot without any optional choices")
 	print("WARD ROUTE: %d failed" % failed)
 	get_tree().quit(int(failed > 0))

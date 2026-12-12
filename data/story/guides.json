@@ -420,8 +420,23 @@
    ]
   },
   "residents": {
-   "scene": "echo_ward",
-   "note": "GUIDE_NOTE_RESIDENTS"
+   "leads": [
+    {
+     "if": {
+      "all": [
+       {"flag": "ward.heard_bea"},
+       {"flag": "ward.heard_abel"},
+       {"flag": "ward.heard_ellie"}
+      ]
+     },
+     "npc": "alderman_penhallow",
+     "note": "GUIDE_WARD_REPORT"
+    },
+    {
+     "scene": "echo_ward",
+     "note": "GUIDE_NOTE_RESIDENTS"
+    }
+   ]
   },
   "depot": {
    "scene": "echo_ward",

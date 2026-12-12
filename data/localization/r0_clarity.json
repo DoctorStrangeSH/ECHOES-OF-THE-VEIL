@@ -31,6 +31,7 @@
   "GUIDE_WARD_NADIYA": {"en": "Ask Nadiya about the Ward, or check the harbour timetable after dusk.", "ru": "Расспросите Надию о Палате или взгляните на расписание у гавани после наступления вечера."},
   "GUIDE_WARD_TIMETABLE": {"en": "Take another look at the timetable by the harbour stop.", "ru": "Ещё раз взгляните на расписание у остановки возле гавани."},
   "GUIDE_WARD_GATE": {"en": "Look beside the timetable by the harbour stop.", "ru": "Ищите проход рядом с расписанием у остановки возле гавани."},
+  "GUIDE_WARD_REPORT": {"en": "Return to the Alderman by the Ward Hall and tell him what you heard.", "ru": "Вернитесь к олдермену у Зала Палаты и расскажите, что услышали."},
   "GUIDE_NOTE_RESIDENTS": {"en": "Bea at the bakery, Abel on the pier, Ellie by number eleven.", "ru": "Би в пекарне, Эйбел на причале, Элли у одиннадцатого дома."},
   "GUIDE_NOTE_BRING_JONAH": {"en": "Ask Jonah to come with you first.", "ru": "Сначала позовите Джону с собой."},
   "GUIDE_NOTE_SITES": {"en": "Three doors at the bottom of the Ward street: hospital, kitchen, station. Weigh each testimony.", "ru": "Три двери внизу улицы Палаты: больница, кухня, станция. Оцените каждое свидетельство."},
