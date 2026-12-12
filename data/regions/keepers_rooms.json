@@ -4,7 +4,7 @@
  "palette": "echo_corridor",
  "options": {
   "outdoors": false,
-  "layout_version": 1,
+  "layout_version": 2,
   "fixed_tint": {
    "color": [
     1.0,
@@ -252,7 +252,7 @@
   {
    "kind": "furn",
    "furn": "grandfather_clock",
-   "x": 248,
+   "x": 274,
    "y": 66
   },
   {
@@ -295,12 +295,13 @@
    "kind": "inspect",
    "name": "KeepersClockLook",
    "id": "inspect_keepers_clock",
-   "x": 248,
+   "x": 274,
    "y": 74,
    "area": [
     16,
     10
    ],
+   "prompt": "PROMPT_KEEPERS_CLOCK",
    "lines": [
     "FLAVOR_KEEPERS_CLOCK"
    ]

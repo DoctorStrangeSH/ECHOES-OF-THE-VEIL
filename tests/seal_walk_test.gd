@@ -106,6 +106,14 @@ func exercise() -> void:
 	loc = SceneFlow.current_location
 	player = loc.player
 	expect(player.position.is_equal_approx(Vector2(192, 168)) and Inventory.count(&"resonator") == 1, "migration places the player by the stairs without losing the item")
+	# A version-one save could stand on the new clock's contact point.
+	GameState.set_flag(&"layout_version.keepers_rooms", 1)
+	player.place(Vector2(274, 55), Vector2.DOWN)
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"keepers_rooms"), "a version-one save opens")
+	await finish_dialogue()
+	loc = SceneFlow.current_location
+	player = loc.player
+	expect(player.position.is_equal_approx(Vector2(192, 168)) and Inventory.count(&"resonator") == 1, "the newer legacy save also lands safely")
 	var machine := loc.get_node("Entities/SealEngine") as WorldProp
 	var art := machine.prop_texture()
 	var gauge := seal_light(machine)
@@ -129,6 +137,25 @@ func exercise() -> void:
 	await finish_dialogue()
 	expect(Journal.cases[&"case_kindness"]["outcome"] == &"broken" and Inventory.count(&"resonator") == 0, "the actual choice resolves the quest and consumes one resonator")
 	expect(gauge != null and not gauge.is_visible_in_tree(), "the gauge settles after the decision")
+	# Reach the real clock from the main aisle rather than invoking its dialogue.
+	await walk(player, &"move_right", 0, 271, 1)
+	await walk(player, &"move_up", 1, 87, -1)
+	var clock_look := loc.get_node("Entities/KeepersClockLook") as InspectInteractable
+	var clock_prop := loc.get_node_or_null("Entities/GrandfatherClock_274_66") as WorldProp
+	var lamp := loc.get_node("Entities/Lamp2") as WorldProp
+	expect(clock_prop != null and clock_prop.position.x - lamp.position.x >= 16 and clock_look.position.x == clock_prop.position.x, "clock clears the lamp and its hotspot follows the sprite")
+	expect(focused(player, &"inspect_keepers_clock") and clock_look.prompt_key == "PROMPT_KEEPERS_CLOCK", "normal approach focuses the named clock action")
+	await interact()
+	expect(DialogueService.is_active, "inspecting the clock opens its flavor text")
+	await finish_dialogue()
+	var saved_pose := player.position
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"keepers_rooms"), "a current layout save can be reopened from the new clock")
+	await finish_dialogue()
+	loc = SceneFlow.current_location
+	player = loc.player
+	expect(player.position.is_equal_approx(saved_pose) and focused(player, &"inspect_keepers_clock"), "a current save restores the same clock-side pose")
+	await walk(player, &"move_down", 1, 97, 1)
+	await walk(player, &"move_left", 0, 195, -1)
 	await walk(player, &"move_down", 1, 169, 1)
 	expect(focused(player, &"door_keepers_up"), "the same aisle leads back to the stairs")
 	await interact()
