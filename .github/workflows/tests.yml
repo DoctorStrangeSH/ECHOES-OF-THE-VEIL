@@ -86,6 +86,13 @@ jobs:
           grep -Eq '^PORT PAYDAY: [0-9]+ checks, 0 failed$' port-payday.log
           ! grep -E "SCRIPT ERROR|PORT FAIL" port-payday.log
 
+      - name: Home purchases, crafting and distinct talent outcomes
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/home_base_test.tscn 2>&1 | tee home-base.log
+          grep -Eq '^HOME BASE: [0-9]+ checks, 0 failed$' home-base.log
+          ! grep -E "SCRIPT ERROR|HOME FAIL" home-base.log
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail

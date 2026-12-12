@@ -43,7 +43,7 @@ static func buy(shop: StringName, index: int) -> bool:
 	var price := int(e.get("price", 0))
 	if e.has("upgrade"):
 		var up := StringName(e["upgrade"])
-		if Livelihood.has_home_upgrade(up) or not Inventory.spend_money(price):
+		if not Livelihood.upgrade_defs.has(up) or Livelihood.has_home_upgrade(up) or not Inventory.spend_money(price):
 			return false
 		Livelihood.add_home_upgrade(up)
 		Sfx.play(&"attune")
@@ -73,11 +73,33 @@ static func can_craft(recipe: StringName) -> bool:
 	var r: Dictionary = recipes().get(recipe, {})
 	if r.is_empty() or Livelihood.repair_level() < int(r.get("min_level", 1)):
 		return false
+	if r.has("home_upgrade") and not Livelihood.has_home_upgrade(StringName(r["home_upgrade"])):
+		return false
+	if not has_craft_space(recipe):
+		return false
 	if r.has("needs_flag") and not GameState.has_flag(StringName(r["needs_flag"])):
 		return false
 	var inputs: Dictionary = r.get("inputs", {})
 	for item: String in inputs:
 		if not Inventory.has(StringName(item), int(inputs[item])):
+			return false
+	return true
+
+
+## Validate the final counts before removing any ingredients. A recipe that uses
+## a copy of its own output frees that space before the result is added.
+static func has_craft_space(recipe: StringName) -> bool:
+	var r: Dictionary = recipes().get(recipe, {})
+	var inputs: Dictionary = r.get("inputs", {})
+	var outputs: Dictionary = r.get("output", {})
+	if outputs.is_empty():
+		return false
+	for item: String in outputs:
+		var id := StringName(item)
+		if not Inventory.item_defs.has(id):
+			return false
+		var used := mini(Inventory.count(id), int(inputs.get(item, 0)))
+		if Inventory.count(id) - used + int(outputs[item]) > Inventory.stack_limit(id):
 			return false
 	return true
 

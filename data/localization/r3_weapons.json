@@ -48,7 +48,7 @@
   "TALENT_LONG_SHADOW": {"en": "Long shadow", "ru": "Длинная тень"},
   "TALENT_LONG_SHADOW_DESC": {"en": "stuns last longer, Flash comes back sooner", "ru": "оглушение дольше, вспышка чаще"},
   "TALENT_STEADY_HANDS": {"en": "Steady hands", "ru": "Твёрдая рука"},
-  "TALENT_STEADY_HANDS_DESC": {"en": "a wider window in repairs", "ru": "шире зона при ремонте"},
+  "TALENT_STEADY_HANDS_DESC": {"en": "wider repair window; the first miss is free", "ru": "шире зона ремонта; первый промах не засчитывается"},
   "TALENT_SPARK": {"en": "Spark", "ru": "Искра"},
   "TALENT_SPARK_DESC": {"en": "every fifth blow deals 2 more", "ru": "каждый пятый удар на 2 сильнее"},
   "TALENT_SALVAGE": {"en": "Salvage", "ru": "Утиль"},

@@ -351,7 +351,9 @@ for sid, shop in SHOPS.items():
         if 'item' in e and e.get('price', 0) < I.get(e['item'], {}).get('value', 0) * 0.5:
             err(f'shop {sid}: {e["item"]} sells below buy-back value')
 for r, v in RECIPES.items():
-    for it in list(v.get('inputs', {})) + [r]:
+    if 'home_upgrade' in v and v['home_upgrade'] not in UPG:
+        err(f'recipe {r}: unknown home upgrade {v["home_upgrade"]}')
+    for it in list(v.get('inputs', {})) + list(v.get('output', {})):
         if it not in I:
             err(f'recipe {r}: unknown item {it}')
 for u, v in UPG.items():

@@ -270,6 +270,8 @@ func _fill_workbench() -> void:
 		var b := _button("%s  ←  %s" % [tr(def.get("name", "")), ", ".join(parts)], func() -> void: Economy.craft(r))
 		b.disabled = not Economy.can_craft(r)
 		_list.add_child(b)
+		if not Economy.has_craft_space(r):
+			_list.add_child(_label(tr("WORKBENCH_BAG_FULL"), UiTheme.INK_DIM, 8))
 
 
 # --- Expeditions (M8a) -------------------------------------------------------------

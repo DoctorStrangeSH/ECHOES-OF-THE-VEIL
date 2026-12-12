@@ -610,9 +610,14 @@ func test_home_upgrades_and_crafting() -> void:
 	check(Livelihood.has_home_upgrade(&"good_bed") and int(Inventory.stat("max_health")) == 1, "bed gives +1 health")
 	check(not Economy.buy(&"halloway", 1), "cannot buy twice")
 	Inventory.add(&"scrap", 4, false)
+	check(not Economy.craft(&"repair_kit") and Inventory.count(&"scrap") == 4, "without the workbench, no resources are spent")
+	check(Economy.buy(&"halloway", 0), "buy the workbench")
 	check(Economy.craft(&"repair_kit") and Inventory.count(&"repair_kit") == 1, "craft a kit")
 	check(not Inventory.use(&"repair_kit"), "kits are not used by hand")
 	check(Economy.sell(&"repair_kit") and Inventory.count(&"repair_kit") == 0, "sell a kit")
+	Inventory.add(&"repair_kit", Inventory.stack_limit(&"repair_kit"), false)
+	check(not Economy.craft(&"repair_kit") and Inventory.count(&"scrap") == 2, "full output bag preserves scrap")
+	check(Inventory.money == 31, "each upgrade charged exactly once; sale paid £1")
 	GameState.reset_for_new_game()
 
 

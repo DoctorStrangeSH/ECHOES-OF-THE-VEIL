@@ -3079,12 +3079,14 @@ flowchart TD
   rest_START --> rest_ask
   rest_ask["ask<br/>The bed creaks the way it creaked for every ten…"]
   rest_ask -->|"Rest a moment (save)"| rest_saved
+  rest_ask_end_1(["end"])
+  rest_ask -->|"Nap for 30 minutes · restore … ⟨{scene: rented_room, flag: home.good_be…⟩"| rest_ask_end_1
   rest_ask -->|"Wait until evening (save) ⟨{period: [morning, afternoon]}⟩"| rest_waited
   rest_ask -->|"Sleep until morning (save) ⟨{period: [evening, night], not_flag: ni…⟩"| rest_n1
   rest_ask -->|"Sleep until morning (save) ⟨{period: [evening, night], not_flag: ni…⟩"| rest_n1_shut
   rest_ask -->|"Sleep until morning (save) ⟨{period: [evening, night], flag: night.…⟩"| rest_slept
-  rest_ask_end_5(["end"])
-  rest_ask -->|"Not now"| rest_ask_end_5
+  rest_ask_end_6(["end"])
+  rest_ask -->|"Not now"| rest_ask_end_6
   rest_saved["saved<br/>You sit on the edge of the bed for a while. The…"]
   rest_waited["waited<br/>You doze off to the radiator's knocking. When y…"]
   rest_slept["slept<br/>You sleep badly. All night a tram bell rings so…"]
