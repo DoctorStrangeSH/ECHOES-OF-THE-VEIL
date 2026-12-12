@@ -1,9 +1,10 @@
 {
  "id": "ashbridge_museum",
  "name_key": "LOC_ASH_MUSEUM",
- "palette": "rented_room",
+ "palette": "ashbridge_museum",
  "options": {
-  "outdoors": false
+  "outdoors": false,
+  "layout_version": 1
  },
  "layout": {
   "generator": "room",
@@ -25,28 +26,80 @@
    "y": 62
   },
   {
-   "kind": "furn",
-   "furn": "display_counter",
+   "kind": "prop",
+   "name": "CoastalChart",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/22_Museum_Singles_Shadowless/Museum_Singles_Shadowless_113.png",
+   "x": 92,
+   "y": 51,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#9a876a"
+  },
+  {
+   "kind": "prop",
+   "name": "CoastalExhibit",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/22_Museum_Singles_Shadowless/Museum_Singles_Shadowless_343.png",
    "x": 56,
-   "y": 110
+   "y": 110,
+   "col": [
+    40,
+    8
+   ],
+   "off": [
+    0,
+    -4
+   ],
+   "color": "#a98258"
   },
   {
-   "kind": "furn",
-   "furn": "display_counter",
+   "kind": "prop",
+   "name": "CensusDisplay",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/22_Museum_Singles_Shadowless/Museum_Singles_Shadowless_129.png",
    "x": 104,
-   "y": 110
+   "y": 106,
+   "col": [
+    25,
+    8
+   ],
+   "off": [
+    0,
+    -4
+   ],
+   "color": "#a98667",
+   "region": [
+    0,
+    0,
+    32,
+    30
+   ]
   },
   {
-   "kind": "furn",
-   "furn": "display_counter",
+   "kind": "prop",
+   "name": "TownModel",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/22_Museum_Singles_Shadowless/Museum_Singles_Shadowless_450.png",
    "x": 200,
-   "y": 110
+   "y": 110,
+   "col": [
+    27,
+    8
+   ],
+   "off": [
+    0,
+    -8
+   ],
+   "color": "#787f68"
   },
   {
    "kind": "furn",
    "furn": "globe",
    "x": 152,
-   "y": 72
+   "y": 66
   },
   {
    "kind": "furn",
@@ -78,7 +131,8 @@
    ],
    "lines": [
     "FLAVOR_MUS_A"
-   ]
+   ],
+   "prompt": "PROMPT_MUSEUM_COAST"
   },
   {
    "kind": "inspect",
@@ -90,7 +144,8 @@
     30,
     10
    ],
-   "dialogue": "mus_census"
+   "dialogue": "mus_census",
+   "prompt": "PROMPT_MUSEUM_CENSUS"
   },
   {
    "kind": "inspect",
@@ -104,7 +159,8 @@
    ],
    "lines": [
     "FLAVOR_MUS_C"
-   ]
+   ],
+   "prompt": "PROMPT_MUSEUM_MODEL"
   },
   {
    "template": "anchors",
@@ -140,8 +196,5 @@
    "spawn": "museum_front",
    "prompt": "PROMPT_EXIT"
   }
- ],
- "dress": {
-  "theme": "office"
- }
+ ]
 }

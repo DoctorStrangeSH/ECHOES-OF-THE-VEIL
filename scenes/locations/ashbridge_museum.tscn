@@ -25,10 +25,11 @@ script = ExtResource("1_loc")
 location_id = &"ashbridge_museum"
 name_key = "LOC_ASH_MUSEUM"
 outdoors = false
+layout_version = 1
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "rented_room"
+palette_id = "ashbridge_museum"
 layout = "##################
 #WWWWWWWWWWWWWWWW#
 #wwwwwwwwwwwwwwww#
@@ -66,35 +67,44 @@ placeholder_color = Color(0.541,0.478,0.416, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
-[node name="DisplayCounter_56_110" parent="Entities" instance=ExtResource("3_prop")]
+[node name="CoastalChart" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(92, 51)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/22_Museum_Singles_Shadowless/Museum_Singles_Shadowless_113.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.604,0.529,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="CoastalExhibit" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(56, 110)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/16_Grocery_Store_Singles_Shadowless/Grocery_Store_Singles_Shadowless_147.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(28, 12)
-collision_offset = Vector2(0, -14)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/22_Museum_Singles_Shadowless/Museum_Singles_Shadowless_343.png"
+placeholder_size = Vector2i(48, 48)
+placeholder_color = Color(0.663,0.510,0.345, 1)
+collision_size = Vector2(40, 8)
+collision_offset = Vector2(0, -4)
 casts_shadow = true
 
-[node name="DisplayCounter_104_110" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(104, 110)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/16_Grocery_Store_Singles_Shadowless/Grocery_Store_Singles_Shadowless_147.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(28, 12)
-collision_offset = Vector2(0, -14)
+[node name="CensusDisplay" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(104, 106)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/22_Museum_Singles_Shadowless/Museum_Singles_Shadowless_129.png"
+placeholder_size = Vector2i(32, 30)
+placeholder_color = Color(0.663,0.525,0.404, 1)
+collision_size = Vector2(28, 8)
+collision_offset = Vector2(0, -4)
+region = Rect2(0, 0, 32, 30)
 casts_shadow = true
 
-[node name="DisplayCounter_200_110" parent="Entities" instance=ExtResource("3_prop")]
+[node name="TownModel" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(200, 110)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/16_Grocery_Store_Singles_Shadowless/Grocery_Store_Singles_Shadowless_147.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
-collision_size = Vector2(28, 12)
-collision_offset = Vector2(0, -14)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/22_Museum_Singles_Shadowless/Museum_Singles_Shadowless_450.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.471,0.498,0.408, 1)
+collision_size = Vector2(27, 8)
+collision_offset = Vector2(0, -8)
 casts_shadow = true
 
-[node name="Globe_152_72" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(152, 72)
+[node name="Globe_152_66" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(152, 66)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_34.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -133,6 +143,7 @@ position = Vector2(56, 118)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_mus_a"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_MUSEUM_COAST"
 lines = PackedStringArray("FLAVOR_MUS_A")
 
 [node name="CaseB" type="Area2D" parent="Entities"]
@@ -140,6 +151,7 @@ position = Vector2(104, 118)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_mus_b"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_MUSEUM_CENSUS"
 dialogue_id = &"mus_census"
 
 [node name="CaseC" type="Area2D" parent="Entities"]
@@ -147,6 +159,7 @@ position = Vector2(200, 118)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_mus_c"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_MUSEUM_MODEL"
 lines = PackedStringArray("FLAVOR_MUS_C")
 
 [node name="A_desk" type="Marker2D" parent="NpcAnchors"]
@@ -168,45 +181,3 @@ area_size = Vector2(30, 10)
 prompt_key = "PROMPT_EXIT"
 target_scene_id = &"ashbridge"
 target_spawn_id = &"museum_front"
-
-[node name="Dress92_44" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(92, 44)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_31.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress124_37" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(124, 37)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_61.png"
-placeholder_size = Vector2i(32, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress172_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(172, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_46.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="DressPlant0" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(26, 158)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_13.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
-
-[node name="DressPlant1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(262, 158)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_14.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
