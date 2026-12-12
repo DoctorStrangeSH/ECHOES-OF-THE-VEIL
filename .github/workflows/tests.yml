@@ -86,6 +86,13 @@ jobs:
           grep -Fx "MEMORY NIGHTS: 0 failed" memory-nights.log
           ! grep -E "SCRIPT ERROR|MEMORIES FAIL" memory-nights.log
 
+      - name: Three ending choices and epilogue save recovery
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ending_resume_test.tscn 2>&1 | tee ending-resume.log
+          grep -Fx "ENDING RESUME: 0 failed" ending-resume.log
+          ! grep -E "SCRIPT ERROR|ENDINGS FAIL" ending-resume.log
+
       - name: Gym doors, stations, schedule and save compatibility
         run: |
           set -o pipefail

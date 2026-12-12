@@ -45,6 +45,7 @@ func _ready() -> void:
 	pause_menu.setup(hud)
 	journal.setup(hud)
 	SceneFlow.register_root(self)
+	SceneFlow.location_entered.connect(_resume_pending_epilogue)
 	EventHub.screen_requested.connect(_on_screen_requested)
 	Journal.case_changed.connect(func(_c: StringName) -> void: _queue_chronicle())
 	EventHub.flag_changed.connect(func(f: StringName, _v: Variant) -> void:
@@ -54,7 +55,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not GameState.is_playing or SceneFlow.is_transitioning or get_tree().paused:
+	if not GameState.is_playing or SceneFlow.is_transitioning or get_tree().paused or epilogue.is_open():
 		return
 	if event.is_action_pressed(&"quick_save") and not hud.dialogue_open:
 		get_viewport().set_input_as_handled()
@@ -119,13 +120,28 @@ func _on_screen_requested(screen: String) -> void:
 	elif screen.begins_with("repair:"):
 		repair.start(StringName(screen.trim_prefix("repair:")))
 	elif screen == "epilogue":
-		epilogue.open()
-		await epilogue.finished
-		# The world goes on in its new state: morning, in your room.
-		WorldClock.sleep_until_hour(8)
-		SceneFlow.travel(&"rented_room", &"bed")
+		_play_epilogue()
 	else:
 		work.open(screen)
+
+
+func _resume_pending_epilogue(scene_id: StringName) -> void:
+	if scene_id == &"the_anchor" and GameState.has_flag(&"ending.epilogue_pending"):
+		_play_epilogue()
+
+
+func _play_epilogue() -> void:
+	if epilogue.is_open() or SceneFlow.is_transitioning:
+		return
+	epilogue.open()
+	await epilogue.finished
+	# Persist the actual morning checkpoint, not an exhausted ending in the Anchor.
+	# Until the return finishes, a restart can still replay the committed epilogue.
+	WorldClock.sleep_until_hour(8)
+	SceneFlow.travel(&"rented_room", &"bed")
+	await SceneFlow.transition_finished
+	GameState.clear_flag(&"ending.epilogue_pending")
+	SaveService.save_game()
 
 
 var _chronicle_queued := false
