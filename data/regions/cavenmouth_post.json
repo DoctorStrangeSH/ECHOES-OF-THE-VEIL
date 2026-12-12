@@ -55,16 +55,36 @@
    "y": 104
   },
   {
-   "kind": "furn",
-   "furn": "crate",
-   "x": 200,
-   "y": 110
+   "kind": "prop",
+   "name": "OutgoingParcels",
+   "tex": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/22_Post_Office_Singles_16x16/22_Post_Office_16x16_Multiple_Packages_1.png",
+   "x": 223,
+   "y": 99,
+   "col": [
+    24,
+    7
+   ],
+   "off": [
+    0,
+    -4
+   ],
+   "color": "#967956"
   },
   {
-   "kind": "furn",
-   "furn": "crate_open",
-   "x": 216,
-   "y": 124
+   "kind": "prop",
+   "name": "ReturnedMailSacks",
+   "tex": "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Sack_Jute_Load_1_16x16.png",
+   "x": 210,
+   "y": 125,
+   "col": [
+    25,
+    8
+   ],
+   "off": [
+    0,
+    -5
+   ],
+   "color": "#827166"
   },
   {
    "kind": "furn",
@@ -82,13 +102,14 @@
    "kind": "inspect",
    "name": "SackLook",
    "id": "inspect_cav_sacks",
-   "x": 208,
-   "y": 118,
+   "x": 210,
+   "y": 135,
    "area": [
     34,
     14
    ],
-   "dialogue": "cav_sacks"
+   "dialogue": "cav_sacks",
+   "prompt": "PROMPT_CAV_SACKS"
   },
   {
    "template": "anchors",
