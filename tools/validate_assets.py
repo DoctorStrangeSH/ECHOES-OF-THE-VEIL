@@ -22,6 +22,10 @@ errors, notes = [], []
 # Original work generated in this repo may be tracked: the soundtrack.
 ORIGINAL = re.compile(r'^assets/music/[a-z0-9_]+\.ogg$')
 ORIGINAL_PROPS = {
+    'assets/original/okafor-bag-rail.png': '929a7736dc18750a2b0fd577a5c021e63ea32f41832323709466add4cef4d620',
+    'assets/original/okafor-bench.png': '4f8b789e3a3be87aa724a0bede6ab98f6e922c25ddfbf62c980a19da996c126f',
+    'assets/original/okafor-lockers.png': '5c9aebc50af7d3a790e71cfa1e5376142a70113b27c6be58666ede8b11dbe421',
+    'assets/original/okafor-reception.png': 'c7d784fb3837f54ccd1ffb17bba7363425395b2c9c37d14596e254f289158adf',
     'assets/original/mooring-back-bar.png': '0cebe5b3afebef32f7e705e509559314d9cce61119c3c0be725a21a91932b901',
     'assets/original/mooring-booth.png': '2a58bd070b8fd6e3f1614b7cc3d70119614f862a6e06c8b1162dd38b1b6bf7b0',
     'assets/original/mooring-chair-east.png': '94c8b8aecf1a0951edca070ba0a753bff2438938bcc9e2a4186d87ed1466cdcf',

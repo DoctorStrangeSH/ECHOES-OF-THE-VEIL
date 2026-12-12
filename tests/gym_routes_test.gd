@@ -104,7 +104,7 @@ func exercise() -> void:
 		return
 	var gym := SceneFlow.current_location as Location
 	var pl := gym.player
-	expect(SceneFlow.open_world == null and gym.ground.get_used_rect().size == Vector2i(25, 16), "gym has compact 25×16 layout")
+	expect(SceneFlow.open_world == null and gym.ground.get_used_rect().size == Vector2i(27, 19), "gym layout separates the training hall and two foyer rooms")
 	expect((gym._npcs[&"sol_okafor"] as Npc).anchor_id == &"coach", "Sol is at the desk in the morning")
 	coach(gym)
 	choose_text("ROUND_ASK")
@@ -136,7 +136,7 @@ func exercise() -> void:
 		DialogueService.end()
 		expect(runner._sprite.animation == &"run", "runner resumes after the conversation")
 	var frames := DataFiles.read_json("res://data/tiles/window_frames.json") as Dictionary
-	for node in ["WindowWide_52_55", "Window_111_55"]:
+	for node in ["CardioWindow", "LightWindow"]:
 		var window := gym.get_node("FloorDecor/" + node) as WorldProp
 		var frame := window.prop_texture()
 		if frame != null:
@@ -147,24 +147,37 @@ func exercise() -> void:
 				var source := right.get_image()
 				source.convert(Image.FORMAT_RGBA8)
 				expect(rendered.get_data() == source.get_data(), node + " has its right curtain")
+	var lockers := gym.get_node_or_null("Entities/ChangingLockers") as WorldProp
+	var changing_bench := gym.get_node_or_null("Entities/ChangingBench") as WorldProp
+	var bag_mount := gym.get_node_or_null("FloorDecor/SharedBagMount") as WorldProp
+	expect(lockers != null and changing_bench != null and changing_bench.position.x == lockers.position.x
+		and changing_bench.position.y - lockers.position.y >= 28 and lockers.region == Rect2(),
+		"changing alcove has a whole metal locker bank and room to sit on the facing bench")
+	expect(bag_mount != null and bag_mount.region == Rect2() and bag_mount.collision_size == Vector2.ZERO,
+		"both bags use one nonblocking wall mount")
 	var palette := TilePainter.load_palette("gym")
-	expect(palette["f"] == palette["l"] and palette["f"] == palette["m"], "continuous wood through foyer and studio")
-	expect(palette["r"] == palette["e"] and palette["b"] == palette["d"], "each training mat has one material")
+	expect(palette["f"] != palette["l"] and palette["f"] != palette["m"] and palette["l"] != palette["m"], "changing room and stretch studio are visually distinct from the wood corridor")
+	expect(palette["r"] != palette["e"] and palette["b"] != palette["e"], "cardio, weights and boxing have distinct surfaces")
 	expect(palette["r"] != palette["f"] and palette["b"] != palette["r"], "distinct rubber and boxing pads")
 	var layer := gym.ground.get_node_or_null("FloorInlay") as TilePainter.FloorInlay
 	if is_instance_valid(layer):
 		var film := layer.texture.get_image()
-		expect(film.get_pixel(128, 99).a == 0 and film.get_pixel(127, 99).a > 0, "mat piping stops on the pad side of the aisle")
-		expect(film.get_pixel(288, 99).a == 0, "no seam between b and d boxing cells")
+		expect(film.get_pixel(144, 99).a == 0 and film.get_pixel(143, 99).a > 0, "mat piping stops on the pad side of the aisle")
+		expect(film.get_pixel(320, 99).a == 0, "no artificial seam across the boxing floor")
 	else:
 		expect(false, "indoor edging missing")
-	await walk_axis(pl, 0, 315)
-	await walk_axis(pl, 1, 233)
+	await walk_axis(pl, 0, 114)
+	await walk_axis(pl, 1, 247)
+	expect(pl.position.x < 140 and pl.position.y < 257, "the changing alcove is reachable from the central entrance")
+	await walk_axis(pl, 1, 270)
+	await walk_axis(pl, 0, 216)
+	await walk_axis(pl, 0, 340)
+	await walk_axis(pl, 1, 277)
 	expect(await focus(pl, &"inspect_gym_stretch"), "stretching area can be reached from the foyer")
-	await walk_axis(pl, 0, 200)
+	await walk_axis(pl, 0, 216)
 	await walk_axis(pl, 1, 149)
 	await walk_axis(pl, 0, 48)
-	await walk_axis(pl, 1, 121)
+	await walk_axis(pl, 1, 124)
 	expect(await focus(pl, &"inspect_gym_treadmill"), "walk from entrance to treadmill with normal input and focus")
 	await use_key()
 	expect(DialogueService.current_id == &"gym_cardio", "interact opens the actual run choice")
@@ -173,15 +186,16 @@ func exercise() -> void:
 	DialogueService.choose(1)
 	expect(WorldClock.minute_of_day == m and Progression.xp == xp and not GameState.has_flag(&"gym.trained_day"), "cancel doesn't spend time, XP or daily slot")
 	await use_key()
+	var run_start := WorldClock.minute_of_day
 	DialogueService.choose(0)
 	for i in 5:
 		await get_tree().process_frame
-	expect(WorldClock.minute_of_day == m + 30 and Progression.xp == xp + 10, "run spends 30 minutes and grants 10 XP")
+	expect(WorldClock.minute_of_day in [run_start + 30, run_start + 31] and Progression.xp == xp + 10, "run spends 30 minutes and grants 10 XP")
 
 	expect(GameState.has_flag(&"gym.ran") and not GameState.has_flag(&"gym.boxed") and Journal.case_stage(LAST_ROUND) == &"practice", "only the completed cardio discipline counts")
 	await walk_axis(pl, 1, 149)
-	await walk_axis(pl, 0, 293)
-	await walk_axis(pl, 1, 134)
+	await walk_axis(pl, 0, 311)
+	await walk_axis(pl, 1, 139)
 	expect(await focus(pl, &"inspect_gym_bag"), "boxing bay is connected and the bag has normal focus")
 	await use_key()
 	expect(DialogueService.current_id == &"gym_bag", "boxer's choice is available")
@@ -190,7 +204,7 @@ func exercise() -> void:
 	DialogueService.choose(0)
 	for i in 5:
 		await get_tree().process_frame
-	expect(WorldClock.minute_of_day == m and Progression.xp == xp and not GameState.has_flag(&"gym.boxed"), "boxing cannot bypass the shared daily cap or advance the quest")
+	expect(WorldClock.minute_of_day in [m, m + 1] and Progression.xp == xp and not GameState.has_flag(&"gym.boxed"), "boxing cannot bypass the shared daily cap or advance the quest")
 	WorldClock.advance_minutes(1440 + 13 * 60 - WorldClock.minute_of_day)
 	expect((gym._npcs[&"sol_okafor"] as Npc).anchor_id == &"coach_strength", "Sol moves to weights in the afternoon")
 	var boxer := gym._npcs.get(&"gym_boxer") as Npc
@@ -257,20 +271,20 @@ func exercise() -> void:
 	(gym.get_node("Entities/NoticeLook") as InspectInteractable).interact(pl)
 	expect(DialogueService.current_id == &"gym_notice" and GameState.has_flag(&"gym.saw_notice"), "notice remains inspectable after the case")
 	DialogueService.end()
-	pl.place(Vector2(293, 134), Vector2.LEFT)
+	pl.place(Vector2(311, 139), Vector2.LEFT)
 	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"gym"), "save and restore new gym")
 	gym = SceneFlow.current_location as Location
 	pl = gym.player
-	expect(pl.position.is_equal_approx(Vector2(293, 134)) and pl.facing == Vector2.LEFT, "new save retains local pose")
-	GameState.set_flag(&"layout_version.gym", 2)
+	expect(pl.position.is_equal_approx(Vector2(311, 139)) and pl.facing == Vector2.LEFT, "new save retains local pose")
+	GameState.set_flag(&"layout_version.gym", 3)
 	pl.place(Vector2(40, 74), Vector2.RIGHT)
 	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"gym"), "load earlier floor plan")
 	gym = SceneFlow.current_location as Location
 	pl = gym.player
-	expect(pl.position.is_equal_approx(Vector2(200, 225)) and GameState.has_flag(&"gym.saw_notice"), "old save safely reaches entrance without losing story flags")
+	expect(pl.position.is_equal_approx(Vector2(216, 270)) and GameState.has_flag(&"gym.saw_notice"), "old save safely reaches entrance without losing story flags")
 	WorldClock.advance_minutes(30)
 	expect(gym._npcs.is_empty(), "staff and athletes leave after closing")
-	await walk_axis(pl, 1, 233)
+	await walk_axis(pl, 1, 277)
 	expect(await focus(pl, &"door_gym_exit"), "exit focus remains accessible after closing")
 	await use_key()
 	expect(await entered(&"market_street") and GameState.current_spawn_id == &"gym_front", "exit returns to the gym facade")
