@@ -13,6 +13,7 @@
     "coach_stop"
    ],
    "scenes": [],
+   "arrive_plane": ["greyford_airfield", "passenger_gate"],
    "arrive_ferry": [
     "greyford_harbour",
     "ferry_pier"
@@ -67,6 +68,7 @@
     "ashbridge",
     "air_stop"
    ],
+   "arrive_plane": ["ashbridge", "passenger_gate"],
    "scenes": [
     "ashbridge",
     "ashbridge_museum"
@@ -113,6 +115,18 @@
    "mode": "air",
    "fare": 40,
    "minutes": 60
+  },
+  {
+   "from": "greyford",
+   "to": "ashbridge",
+   "mode": "plane",
+   "fare": 15,
+   "return_fare": 0,
+   "minutes": 45,
+   "departures": {
+    "greyford": [540, 900],
+    "ashbridge": [630, 990]
+   }
   }
  ]
 }

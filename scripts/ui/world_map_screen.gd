@@ -91,7 +91,7 @@ func _go() -> void:
 
 func _refresh() -> void:
 	var here := WorldMap.city_of(GameState.current_scene_id)
-	var titles := {"car": tr("CAR_TITLE"), "ferry": tr("FERRY_TITLE"), "air": tr("AIR_TITLE")}
+	var titles := {"car": tr("CAR_TITLE"), "ferry": tr("FERRY_TITLE"), "air": tr("AIR_TITLE"), "plane": tr("PLANE_TITLE")}
 	_root.begin(titles.get(mode, tr("TRAVEL_TITLE")), selected, here, true)
 	for id in _order:
 		_root.markers[id] = TOWNS[id]
@@ -111,12 +111,12 @@ func _refresh() -> void:
 		_root.quote_trip(int(r.get("fare", 0)), int(r.get("minutes", 60)))
 		if r.has("departs_at"):
 			var timing := tr("TRAVEL_TIMETABLE") % [_trip_time(int(r["departs_at"])), _trip_time(int(r["arrives_at"]))]
-			var caption := _root.ticket.text if int(r.get("fare", 0)) > 0 else tr("FERRY_FREE_RETURN")
+			var caption := _root.ticket.text if int(r.get("fare", 0)) > 0 else tr("TRAVEL_FREE_RETURN")
 			_root.show_ticket(caption + "\n" + timing, Desk.SEA if not _root.depart.disabled else Board.RUST)
 			if not _root.depart.disabled:
 				_root.depart.text = tr("TRANSIT_BOARD_WAIT") if int(r["wait"]) > 0 else tr("TRANSIT_BOARD")
-			if mode == "ferry" and int(r.get("fare", 0)) > 0 and int(r.get("return_fare", -1)) == 0:
-				_root.line(tr("FERRY_FREE_RETURN"), Desk.SEA, 9)
+			if int(r.get("fare", 0)) > 0 and int(r.get("return_fare", -1)) == 0:
+				_root.line(tr("TRAVEL_FREE_RETURN"), Desk.SEA, 9)
 		_root.line(tr("TRAVEL_MODE_" + mode.to_upper()), Desk.IVORY, 9)
 	_root.line(tr(String(WorldMap.cities()[selected]["desc"])), Desk.MUTED)
 

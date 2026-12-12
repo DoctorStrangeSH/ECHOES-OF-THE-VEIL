@@ -640,7 +640,7 @@ def screen_ok(s):
         return s[5:] in ('sea', 'harbour', 'lake', 'island')
     if s in ('cards:millstone', 'cards:gull'):
         return True
-    return s in ('jobs', 'workbench', 'business', 'epilogue', 'expeditions', 'sport:basketball', 'sport:hoops_challenge', 'sport:football', 'match:football', 'map:travel', 'train:gym', 'train:gym_cardio', 'train:gym_bag', 'world:travel', 'world:drive', 'map:drive', 'world:ferry', 'world:air', 'cook', 'drive')
+    return s in ('jobs', 'workbench', 'business', 'epilogue', 'expeditions', 'sport:basketball', 'sport:hoops_challenge', 'sport:football', 'match:football', 'map:travel', 'train:gym', 'train:gym_cardio', 'train:gym_bag', 'world:travel', 'world:drive', 'map:drive', 'world:ferry', 'world:air', 'world:plane', 'cook', 'drive')
 
 CHECK = {
     'evidence': lambda a: a in J['evidence'], 'case': lambda a: a in J['cases'], 'hyp': lambda a: a in J['hypotheses'],

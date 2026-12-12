@@ -7,7 +7,7 @@
   "TRAVEL_MODE_FERRY": {"en": "The harbour runs two crossings a day.", "ru": "Из каждой гавани два рейса в день."},
   "TRAVEL_TIMETABLE": {"en": "Departs %s\nArrives %s", "ru": "Отправление: %s\nПрибытие: %s"},
   "TRAVEL_TIME_TOMORROW": {"en": "tomorrow, %s", "ru": "завтра, %s"},
-  "FERRY_FREE_RETURN": {"en": "Free return crossing", "ru": "Назад бесплатно"},
+  "TRAVEL_FREE_RETURN": {"en": "Free return crossing", "ru": "Назад бесплатно"},
   "TRANSIT_BOARD": {"en": "Board", "ru": "На борт"},
   "TRANSIT_BOARD_WAIT": {"en": "Wait and board", "ru": "Дождаться рейса"},
   "PROMPT_FERRY": {"en": "Ferry tickets", "ru": "Билеты на паром"},

@@ -498,6 +498,9 @@
    ],
    "color": "#a07040"
   },
+  {"kind": "prop", "name": "PassengerSign", "tex": "res://assets/original/passenger-sign.png", "x": 570, "y": 395, "col": [10, 4], "off": [0, -2], "color": "#94745a"},
+  {"kind": "screen", "name": "PassengerBoard", "id": "use_passenger_board", "x": 570, "y": 400, "screen": "world:plane", "prompt": "PROMPT_PASSENGER"},
+  {"kind": "spawn", "name": "PassengerArrive", "id": "passenger_gate", "x": 570, "y": 416, "facing": [0, -1]},
   {
    "kind": "screen",
    "name": "AirDesk",

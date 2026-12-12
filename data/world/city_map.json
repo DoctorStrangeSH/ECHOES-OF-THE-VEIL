@@ -290,6 +290,10 @@
     {
      "name": "MAP_PLACE_AIR_TAXI",
      "hours": "MAP_HOURS_ALWAYS"
+    },
+    {
+     "name": "MAP_PLACE_PASSENGER",
+     "hours": "MAP_HOURS_PASSENGER"
     }
    ]
   },
