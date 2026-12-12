@@ -94,5 +94,6 @@
   "EPI_WARD_DISTORTED": {"en": "Nobody can agree what happened on the night of 11 November 1962. The accounts you left distorted are still being argued over, in pubs and in court.", "ru": "Никто не может договориться, что случилось в ночь на 11 ноября 1962 года. Свидетельства, которые вы оставили искажёнными, до сих пор обсуждают — в пабах и в суде."},
   "EPI_END_TITLE": {"en": "Echoes of the Veil", "ru": "Echoes of the Veil"},
   "EPI_END": {"en": "Greyford goes on — changed, like a river after a flood: the same bed, carrying something else. Like you.", "ru": "Грейфорд живёт дальше — уже другим, как река после половодья: русло прежнее, а несёт она другое. Как и вы."},
-  "EPI_HINT": {"en": "%d / %d — E to continue", "ru": "%d / %d — E, чтобы продолжить"}
+  "EPI_NEXT": {"en": "Next", "ru": "Далее"},
+  "EPI_RETURN": {"en": "Return to Greyford", "ru": "Вернуться в Грейфорд"}
 }

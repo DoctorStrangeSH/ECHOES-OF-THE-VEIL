@@ -14,39 +14,64 @@ var _index := 0
 var _panel: ColorRect
 var _title: Label
 var _body: Label
-var _hint: Label
+var _count: Label
+var _continue: Button
 
 
 func _ready() -> void:
 	layer = 29
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_panel = ColorRect.new()
-	_panel.color = Color(0.02, 0.02, 0.04, 0.96)
+	_panel.color = Color("#101721")
 	_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_panel)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_panel.add_child(center)
 	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_FULL_RECT)
-	box.offset_left = 60
-	box.offset_right = -60
+	box.custom_minimum_size.x = 322
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 8)
-	_panel.add_child(box)
+	box.add_theme_constant_override("separation", 10)
+	box.theme = UiTheme.get_theme()
+	center.add_child(box)
+
+	_count = Label.new()
+	_count.name = "CardCounter"
+	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_count.add_theme_color_override("font_color", Color("#c2a277"))
+	_count.add_theme_font_size_override("font_size", 9)
+	box.add_child(_count)
+
 	_title = Label.new()
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.add_theme_color_override("font_color", UiTheme.HUD_ACCENT)
-	_title.add_theme_font_size_override("font_size", 12)
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title.add_theme_color_override("font_color", Color("#f0debd"))
+	_title.add_theme_font_size_override("font_size", 17)
 	box.add_child(_title)
+
+	var rule := ColorRect.new()
+	rule.color = Color("#7d6a53")
+	rule.custom_minimum_size = Vector2(32, 1)
+	rule.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(rule)
+
 	_body = Label.new()
 	_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_body.add_theme_color_override("font_color", UiTheme.HUD_INK)
-	_body.add_theme_font_size_override("font_size", 9)
+	_body.add_theme_color_override("font_color", Color("#e0e5e9"))
+	_body.add_theme_font_size_override("font_size", 12)
+	_body.add_theme_constant_override("line_spacing", 4)
 	box.add_child(_body)
-	_hint = Label.new()
-	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.add_theme_color_override("font_color", UiTheme.HUD_DIM)
-	_hint.add_theme_font_size_override("font_size", 8)
-	box.add_child(_hint)
+
+	_continue = Button.new()
+	_continue.name = "EpilogueContinue"
+	_continue.custom_minimum_size = Vector2(116, 22)
+	_continue.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_continue.add_theme_font_size_override("font_size", 10)
+	_continue.pressed.connect(next)
+	box.add_child(_continue)
 	visible = false
 
 
@@ -77,6 +102,7 @@ func open() -> void:
 	Music.override = "epilogue"
 	GameState.lock_player(&"epilogue")
 	_show()
+	_continue.grab_focus()
 
 
 func is_open() -> bool:
@@ -84,6 +110,8 @@ func is_open() -> bool:
 
 
 func next() -> void:
+	if not visible:
+		return
 	_index += 1
 	if _index >= _cards.size():
 		visible = false
@@ -98,10 +126,15 @@ func _show() -> void:
 	var c := _cards[_index]
 	_title.text = tr(String(c["title"]))
 	_body.text = tr(String(c["text"]))
-	_hint.text = tr("EPI_HINT") % [_index + 1, _cards.size()]
+	_count.text = "%d / %d" % [_index + 1, _cards.size()]
+	_continue.text = tr("EPI_RETURN" if _index == _cards.size() - 1 else "EPI_NEXT")
 
 
 func _input(event: InputEvent) -> void:
-	if visible and (event.is_action_pressed(&"interact") or event.is_action_pressed(&"attack")):
+	# Pointer presses are handled only by the actual button, not by the
+	# gameplay attack binding underneath the overlay.
+	if not visible or event is InputEventMouse:
+		return
+	if event.is_action_pressed(&"interact") or event.is_action_pressed(&"attack"):
 		get_viewport().set_input_as_handled()
 		next()
