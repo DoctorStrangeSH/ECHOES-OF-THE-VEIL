@@ -156,6 +156,13 @@ jobs:
           grep -Fx "ROOK SHOP: 0 failed" rook-shop.log
           ! grep -E "SCRIPT ERROR|ROOK SHOP FAIL" rook-shop.log
 
+      - name: Ashbridge museum exhibits, curator and legacy saves
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ashbridge_museum_route_test.tscn 2>&1 | tee ashbridge-museum.log
+          grep -Fx "MUSEUM: 0 failed" ashbridge-museum.log
+          ! grep -E "SCRIPT ERROR|MUSEUM FAIL" ashbridge-museum.log
+
       - name: Cavenmouth post office clue and walkable route
         run: |
           set -o pipefail

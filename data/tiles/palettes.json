@@ -126,6 +126,51 @@
   "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"},
   "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"}
  },
+ "ashbridge_museum": {
+  "f": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     47,
+     14
+    ]
+   ],
+   "placeholder": "#a7aaab"
+  },
+  "W": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     23,
+     37
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#9a6a3c"
+  },
+  "w": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     23,
+     38
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#7c522c"
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  }
+ },
  "gym": {
   "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "placeholder": "#1c1b24", "solid": true},
   "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 37]], "placeholder": "#dcd0b2", "solid": true},

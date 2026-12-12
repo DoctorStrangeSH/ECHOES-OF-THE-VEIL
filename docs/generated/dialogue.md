@@ -930,10 +930,10 @@ flowchart TD
   mus_census_START(("start"))
   mus_census_START --> mus_census_plain
   mus_census_START -->|"{all: [{not: {not_quest_started: case_e…"| mus_census_agnes1
-  mus_census_plain["plain<br/>«The Census of 1962: An Age of Order». Under gl…"]
-  mus_census_agnes1["agnes1<br/>«The Census of 1962: An Age of Order». Under gl…"]
+  mus_census_plain["plain<br/>«The Census of 1962: An Age of Order». A row of…"]
+  mus_census_agnes1["agnes1<br/>«The Census of 1962: An Age of Order». The thir…"]
   mus_census_agnes1 --> mus_census_agnes2
-  mus_census_agnes2["agnes2<br/>Mara's grandmother, under glass, in a museum, a…"]
+  mus_census_agnes2["agnes2<br/>Mara's grandmother, reduced to a specimen card …"]
 ```
 
 ## car.json
