@@ -60,6 +60,40 @@ var _tall := false
 var _swing: Tween
 
 
+# The pack splits each window into a 32px starter and a 16px right jamb.
+# Omit the middle pane rather than stretching into adjacent wall fixtures.
+const WINDOW_ENDS := {
+	"Bedroom_Singles_Shadowless_421.png": "Bedroom_Singles_Shadowless_422.png",
+	"Bedroom_Singles_Shadowless_423.png": "Bedroom_Singles_Shadowless_424.png",
+}
+static var _windows: Dictionary = {}
+
+
+func prop_texture() -> Texture2D:
+	var file := texture_path.get_file()
+	if region.has_area() or not WINDOW_ENDS.has(file):
+		return AssetLibrary.load_texture(texture_path)
+	if _windows.has(texture_path):
+		return _windows[texture_path]
+	var start := AssetLibrary.load_texture(texture_path)
+	if start == null or start.get_size() != Vector2(32, 48):
+		return start
+	var end_piece := AssetLibrary.load_texture(texture_path.get_base_dir().path_join(WINDOW_ENDS[file]))
+	var frame := start.get_image()
+	frame.convert(Image.FORMAT_RGBA8)
+	var left := Rect2i(0, 0, 16, 48)
+	var right := frame.get_region(left)
+	if end_piece != null and end_piece.get_size() == Vector2(16, 48):
+		right = end_piece.get_image()
+		right.convert(Image.FORMAT_RGBA8)
+	else:
+		right.flip_x()
+	frame.blit_rect(right, left, Vector2i(16, 0))
+	var window := ImageTexture.create_from_image(frame)
+	_windows[texture_path] = window
+	return window
+
+
 ## A hung prop reacts around the supplied hook. Collision stays at its base.
 func swing_from(pivot: Vector2, angle: float) -> void:
 	if _sprite == null:
@@ -89,6 +123,7 @@ func _ready() -> void:
 		_shadow = Sprite2D.new()
 		_shadow.texture = _sprite.texture
 		_shadow.region_enabled = _sprite.region_enabled
+		_shadow.region_filter_clip_enabled = _sprite.region_filter_clip_enabled
 		_shadow.region_rect = _sprite.region_rect
 		_shadow.flip_h = flip_h
 		_shadow.centered = false
@@ -129,13 +164,14 @@ func _refresh() -> void:
 	if _shape == null:
 		_shape = CollisionShape2D.new()
 		add_child(_shape, false, Node.INTERNAL_MODE_FRONT)
-	var tex := AssetLibrary.load_texture(texture_path)
+	var tex := prop_texture()
 	var use_region := tex != null and region.has_area()
 	if tex == null:
 		tex = AssetLibrary.placeholder(placeholder_size, placeholder_color)
 	_sprite.texture = tex
 	_sprite.flip_h = flip_h
 	_sprite.region_enabled = use_region
+	_sprite.region_filter_clip_enabled = use_region
 	if use_region:
 		_sprite.region_rect = region
 	var size := region.size if use_region else tex.get_size()

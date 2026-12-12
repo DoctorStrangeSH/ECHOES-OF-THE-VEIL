@@ -34,6 +34,14 @@ const NW := 128
 		_queue_paint()
 
 var _paint_queued := false
+var _inlay: FloorInlay
+
+
+class FloorInlay extends Node2D:
+	var texture: Texture2D
+
+	func _draw() -> void:
+		draw_texture(texture, Vector2.ZERO)
 
 
 func _ready() -> void:
@@ -49,6 +57,8 @@ func _queue_paint() -> void:
 
 func paint() -> void:
 	_paint_queued = false
+	if is_instance_valid(_inlay):
+		_inlay.free()
 	clear()
 	var palette := load_palette(palette_id)
 	if palette.is_empty():
@@ -75,6 +85,51 @@ func paint() -> void:
 				_paint_blob(rows, x, y, ch, brush, brushes, blob_layer, decor_layer)
 				continue
 			_paint_plain(Vector2i(x, y), brush)
+
+	_finish_floor(rows, palette)
+
+
+## Join inset mats and service floors by material, not by layout character.
+## One pixel layer per room, painted once, below props and actors. Shadows
+## stop at the edge of solid walls, leaving each walkable doorway open.
+func _finish_floor(rows: PackedStringArray, palette: Dictionary) -> void:
+	var rim: Dictionary = palette.get("W", {})
+	if not String(rim.get("texture", "")).ends_with("/Room_Builder_16x16.png"):
+		return
+	var bounds := get_used_rect()
+	if not bounds.has_area() or context_margin != 0:
+		return
+	var step := tile_set.tile_size
+	var extent := bounds.size * step
+	var film := Image.create_empty(extent.x, extent.y, false, Image.FORMAT_RGBA8)
+	for cell in get_used_cells():
+		var brush: Dictionary = palette[rows[cell.y][cell.x]]
+		if brush.get("solid", false):
+			continue
+		var origin := (cell - bounds.position) * step
+		for side: Vector2i in [Vector2i.UP, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT]:
+			var near := cell + side
+			if not bounds.has_point(near) or near.x >= rows[near.y].length():
+				continue
+			var other: Dictionary = palette.get(rows[near.y][near.x], {})
+			var wall: bool = other.get("solid", false)
+			if not wall and (not brush.has("edging") or brush == other or other.is_empty()):
+				continue
+			var edge := origin + Vector2i(maxi(0, side.x), maxi(0, side.y)) * (step - Vector2i.ONE)
+			var strip := Vector2i(step.x, 1) if side.y else Vector2i(1, step.y)
+			if wall:
+				film.fill_rect(Rect2i(edge, strip), Color("17132766"))
+				film.fill_rect(Rect2i(edge - side, strip), Color("17132732"))
+				if side == Vector2i.UP:
+					film.fill_rect(Rect2i(edge - side * 2, strip), Color("1713271c"))
+			else:
+				film.fill_rect(Rect2i(edge, strip), Color("312434"))
+				film.fill_rect(Rect2i(edge - side, strip), Color.html(brush["edging"]))
+	_inlay = FloorInlay.new()
+	_inlay.name = "FloorInlay"
+	_inlay.position = bounds.position * step
+	_inlay.texture = ImageTexture.create_from_image(film)
+	add_child(_inlay, false, Node.INTERNAL_MODE_BACK)
 
 
 func _paint_plain(cell: Vector2i, brush: Dictionary) -> void:
@@ -217,7 +272,10 @@ static func build_tileset(palette: Dictionary) -> Dictionary:
 		else:
 			var color := Color.html(b.get("placeholder", "#ff00ff"))
 			var atlas := TileSetAtlasSource.new()
-			atlas.texture = AssetLibrary.placeholder(ts.tile_size, color)
+			# Props need a dark silhouette; continuous fallback floors do not.
+			var fill := Image.create_empty(ts.tile_size.x, ts.tile_size.y, false, Image.FORMAT_RGBA8)
+			fill.fill(color)
+			atlas.texture = ImageTexture.create_from_image(fill)
 			atlas.texture_region_size = ts.tile_size
 			atlas.create_tile(Vector2i.ZERO)
 			source_id = ts.add_source(atlas)

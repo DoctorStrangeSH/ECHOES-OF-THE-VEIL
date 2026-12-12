@@ -101,13 +101,28 @@ func exercise() -> void:
 		expect(DialogueService.current_id == &"gym_runner" and runner._sprite.animation == &"idle", "runner stops to talk")
 		DialogueService.end()
 		expect(runner._sprite.animation == &"run", "runner resumes after the conversation")
-	var surfaces: Array[Vector3i] = []
-	for tile in [Vector2i(2, 6), Vector2i(10, 6), Vector2i(19, 6), Vector2i(12, 9), Vector2i(2, 13), Vector2i(18, 13)]:
-		var atlas := gym.ground.get_cell_atlas_coords(tile)
-		var sample := Vector3i(gym.ground.get_cell_source_id(tile), atlas.x, atlas.y)
-		if not surfaces.has(sample):
-			surfaces.append(sample)
-	expect(surfaces.size() == 6, "cardio, weights, boxing, corridor, lobby and studio use distinct surfaces")
+	for node in ["WindowWide_52_55", "Window_111_55"]:
+		var window := gym.get_node("FloorDecor/" + node) as WorldProp
+		var frame := window.prop_texture()
+		if frame != null:
+			var right := AssetLibrary.load_texture(window.texture_path.get_base_dir().path_join(
+				WorldProp.WINDOW_ENDS[window.texture_path.get_file()]))
+			if right != null:
+				var rendered := frame.get_image().get_region(Rect2i(16, 0, 16, 48))
+				var source := right.get_image()
+				source.convert(Image.FORMAT_RGBA8)
+				expect(rendered.get_data() == source.get_data(), node + " has its right curtain")
+	var palette := TilePainter.load_palette("gym")
+	expect(palette["f"] == palette["l"] and palette["f"] == palette["m"], "continuous wood through foyer and studio")
+	expect(palette["r"] == palette["e"] and palette["b"] == palette["d"], "each training mat has one material")
+	expect(palette["r"] != palette["f"] and palette["b"] != palette["r"], "distinct rubber and boxing pads")
+	var layer := gym.ground.get_node_or_null("FloorInlay") as TilePainter.FloorInlay
+	if is_instance_valid(layer):
+		var film := layer.texture.get_image()
+		expect(film.get_pixel(128, 99).a == 0 and film.get_pixel(127, 99).a > 0, "mat piping stops on the pad side of the aisle")
+		expect(film.get_pixel(288, 99).a == 0, "no seam between b and d boxing cells")
+	else:
+		expect(false, "indoor edging missing")
 	await walk_axis(pl, 0, 315)
 	await walk_axis(pl, 1, 233)
 	expect(await focus(pl, &"inspect_gym_stretch"), "stretching area can be reached from the foyer")

@@ -82,17 +82,31 @@ if have_art:
             if ph and (int(ph.group(1)), int(ph.group(2))) != tuple(want):
                 errors.append(f'{scene} {name}: placeholder {ph.group(1)}x{ph.group(2)} but texture is {want[0]}x{want[1]}')
     pal = json.load(open('data/tiles/palettes.json', encoding='utf-8'))
+    interior_alpha = {}
     for pid, p in pal.items():
         if pid.startswith('_'):
             continue
         for ch, b in p.items():
+            if 'blob' in b:
+                # Terrain uses an autotile index, not a direct texture.
+                b = b.get('decor')
+                if not b:
+                    continue
             sz = size_of(b['texture'])
             if sz is None:
                 errors.append(f'palette {pid}/{ch}: missing texture {b["texture"]}')
                 continue
             if not Image:
                 continue
+            path = b['texture']
+            if 'Room_Builder' in path and path not in interior_alpha:
+                with Image.open(os.path.join(ART, path)) as sheet:
+                    interior_alpha[path] = sheet.convert('RGBA').getchannel('A')
             for c in b['tiles']:
+                if path in interior_alpha:
+                    x, y = c[0] * 16, c[1] * 16
+                    if not interior_alpha[path].crop((x, y, x + 16, y + 16)).getbbox():
+                        errors.append(f'palette {pid}/{ch}: empty room tile {c}')
                 if (c[0] + 1) * 16 > sz[0] or (c[1] + 1) * 16 > sz[1]:
                     errors.append(f'palette {pid}/{ch}: tile {c} outside {b["texture"]}')
     for f in glob.glob('data/**/*.json', recursive=True):
