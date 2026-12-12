@@ -418,6 +418,43 @@
       "next": "notice"
      },
      {
+      "text": "ROUND_ASK",
+      "next": "round_intro",
+      "if": {
+       "not_quest_started": "case_last_round"
+      }
+     },
+     {
+      "text": "ROUND_REPORT",
+      "next": "round_choice",
+      "if": {
+       "quest_stage": [
+        "case_last_round",
+        "return"
+       ]
+      }
+     },
+     {
+      "text": "ROUND_AFTER",
+      "next": "round_after_run",
+      "if": {
+       "quest_outcome": [
+        "case_last_round",
+        "runner"
+       ]
+      }
+     },
+     {
+      "text": "ROUND_AFTER",
+      "next": "round_after_box",
+      "if": {
+       "quest_outcome": [
+        "case_last_round",
+        "boxer"
+       ]
+      }
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -475,6 +512,143 @@
       "set_flag": "gym.asked_notice"
      }
     ]
+   },
+   "round_intro": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_INTRO",
+    "next": "round_invite"
+   },
+   "round_invite": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_INVITE",
+    "next": null,
+    "choices": [
+     {
+      "text": "ROUND_ACCEPT",
+      "next": "round_start"
+     },
+     {
+      "text": "ROUND_NOT_NOW",
+      "next": "hub"
+     }
+    ]
+   },
+   "round_start": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_START",
+    "next": null,
+    "effects": [
+     {
+      "quest_start": "case_last_round"
+     },
+     {
+      "first_match": [
+       {
+        "if": {
+         "flag": "gym.ran",
+         "all": [
+          {
+           "flag": "gym.boxed"
+          }
+         ]
+        },
+        "do": [
+         {
+          "quest_stage": [
+           "case_last_round",
+           "return"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "round_choice": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_CHOICE",
+    "next": null,
+    "choices": [
+     {
+      "text": "ROUND_RUN",
+      "next": "round_runner"
+     },
+     {
+      "text": "ROUND_BOX",
+      "next": "round_boxer"
+     },
+     {
+      "text": "ROUND_NOT_NOW",
+      "next": "hub"
+     }
+    ]
+   },
+   "round_runner": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_RUN_END",
+    "next": null,
+    "effects": [
+     {
+      "quest_complete": [
+       "case_last_round",
+       "runner"
+      ]
+     },
+     {
+      "remember": [
+       "sol_okafor",
+       "last_round_runner"
+      ]
+     },
+     {
+      "relationship": [
+       "sol_okafor",
+       2
+      ]
+     },
+     {
+      "give_item": "last_round_laces"
+     }
+    ]
+   },
+   "round_boxer": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_BOX_END",
+    "next": null,
+    "effects": [
+     {
+      "quest_complete": [
+       "case_last_round",
+       "boxer"
+      ]
+     },
+     {
+      "remember": [
+       "sol_okafor",
+       "last_round_boxer"
+      ]
+     },
+     {
+      "relationship": [
+       "sol_okafor",
+       2
+      ]
+     },
+     {
+      "give_item": "last_round_wraps"
+     }
+    ]
+   },
+   "round_after_run": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_AFTER_RUN",
+    "next": "hub"
+   },
+   "round_after_box": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_AFTER_BOX",
+    "next": "hub"
    }
   }
  },
@@ -535,8 +709,46 @@
      }
     ],
     "next": null
+   },
+   "runner": {
+    "text": "ROUND_BOARD_RUN",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "gym.saw_notice"
+     }
+    ]
+   },
+   "boxer": {
+    "text": "ROUND_BOARD_BOX",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "gym.saw_notice"
+     }
+    ]
    }
-  }
+  },
+  "entries": [
+   {
+    "if": {
+     "quest_outcome": [
+      "case_last_round",
+      "runner"
+     ]
+    },
+    "node": "runner"
+   },
+   {
+    "if": {
+     "quest_outcome": [
+      "case_last_round",
+      "boxer"
+     ]
+    },
+    "node": "boxer"
+   }
+  ]
  },
  "gym_bike": {
   "start": "station",

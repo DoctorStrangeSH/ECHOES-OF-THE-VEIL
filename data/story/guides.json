@@ -722,5 +722,14 @@
     }
    ]
   }
+ },
+ "case_last_round": {
+  "practice": {
+   "leads": [
+    {"if": {"not_flag": "gym.ran"}, "scene": "gym", "node": "TreadmillLook", "note": "ROUND_PRACTICE"},
+    {"if": {"not_flag": "gym.boxed"}, "scene": "gym", "node": "BagLook", "note": "ROUND_PRACTICE"}
+   ]
+  },
+  "return": {"npc": "sol_okafor", "note": "ROUND_RETURN"}
  }
 }

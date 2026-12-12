@@ -57,6 +57,30 @@ func use_key() -> void:
 		await get_tree().process_frame
 
 
+const LAST_ROUND := &"case_last_round"
+
+
+func choice_exists(key: String) -> bool:
+	for c: Dictionary in DialogueService._visible_choices:
+		if c.get("text") == key:
+			return true
+	return false
+
+
+func choose_text(key: String) -> void:
+	for i in DialogueService._visible_choices.size():
+		if DialogueService._visible_choices[i].get("text") == key:
+			DialogueService.choose(i)
+			return
+	expect(false, "choice not present: " + key)
+
+
+func coach(gym: Location) -> void:
+	(gym._npcs[&"sol_okafor"] as Npc)._talk.interact(gym.player)
+	DialogueService.advance()
+	DialogueService.advance()
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://gym-test-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -82,6 +106,16 @@ func exercise() -> void:
 	var pl := gym.player
 	expect(SceneFlow.open_world == null and gym.ground.get_used_rect().size == Vector2i(25, 16), "gym has compact 25×16 layout")
 	expect((gym._npcs[&"sol_okafor"] as Npc).anchor_id == &"coach", "Sol is at the desk in the morning")
+	coach(gym)
+	choose_text("ROUND_ASK")
+	DialogueService.advance()
+	choose_text("ROUND_NOT_NOW")
+	expect(Journal.case_status(LAST_ROUND) == Journal.STATUS_NONE, "declining Sol's invitation leaves the quest optional")
+	choose_text("ROUND_ASK")
+	DialogueService.advance()
+	choose_text("ROUND_ACCEPT")
+	DialogueService.end()
+	expect(Journal.case_stage(LAST_ROUND) == &"practice", "Sol starts the new side case in the gym")
 	var runner := gym._npcs.get(&"gym_runner") as Npc
 	var second_treadmill := gym.get_node("Entities/SecondTreadmillLook") as InspectInteractable
 	var second_bag := gym.get_node("Entities/SecondBagLook") as InspectInteractable
@@ -101,12 +135,13 @@ func exercise() -> void:
 		expect(DialogueService.current_id == &"gym_runner" and runner._sprite.animation == &"idle", "runner stops to talk")
 		DialogueService.end()
 		expect(runner._sprite.animation == &"run", "runner resumes after the conversation")
+	var frames := DataFiles.read_json("res://data/tiles/window_frames.json") as Dictionary
 	for node in ["WindowWide_52_55", "Window_111_55"]:
 		var window := gym.get_node("FloorDecor/" + node) as WorldProp
 		var frame := window.prop_texture()
 		if frame != null:
 			var right := AssetLibrary.load_texture(window.texture_path.get_base_dir().path_join(
-				WorldProp.WINDOW_ENDS[window.texture_path.get_file()]))
+				frames[window.texture_path.get_file()]))
 			if right != null:
 				var rendered := frame.get_image().get_region(Rect2i(16, 0, 16, 48))
 				var source := right.get_image()
@@ -143,6 +178,7 @@ func exercise() -> void:
 		await get_tree().process_frame
 	expect(WorldClock.minute_of_day == m + 30 and Progression.xp == xp + 10, "run spends 30 minutes and grants 10 XP")
 
+	expect(GameState.has_flag(&"gym.ran") and not GameState.has_flag(&"gym.boxed") and Journal.case_stage(LAST_ROUND) == &"practice", "only the completed cardio discipline counts")
 	await walk_axis(pl, 1, 149)
 	await walk_axis(pl, 0, 293)
 	await walk_axis(pl, 1, 134)
@@ -154,7 +190,7 @@ func exercise() -> void:
 	DialogueService.choose(0)
 	for i in 5:
 		await get_tree().process_frame
-	expect(WorldClock.minute_of_day == m and Progression.xp == xp, "boxing cannot bypass the shared daily cap")
+	expect(WorldClock.minute_of_day == m and Progression.xp == xp and not GameState.has_flag(&"gym.boxed"), "boxing cannot bypass the shared daily cap or advance the quest")
 	WorldClock.advance_minutes(1440 + 13 * 60 - WorldClock.minute_of_day)
 	expect((gym._npcs[&"sol_okafor"] as Npc).anchor_id == &"coach_strength", "Sol moves to weights in the afternoon")
 	var boxer := gym._npcs.get(&"gym_boxer") as Npc
@@ -176,6 +212,41 @@ func exercise() -> void:
 	for i in 5:
 		await get_tree().process_frame
 	expect(WorldClock.minute_of_day in [13 * 60 + 45, 13 * 60 + 46] and Progression.xp == xp + 18, "next day boxing consumes 45 minutes and grants 18 XP")
+	expect(GameState.has_flag(&"gym.boxed") and Journal.case_stage(LAST_ROUND) == &"return", "two disciplines on separate days unlock the return")
+	var rel := GameState.get_relationship(&"sol_okafor")
+	var speed := Inventory.stat("speed_mult")
+	var dodge := Inventory.stat("dodge_cooldown_mult")
+	expect(SaveService.save_game(2) == OK, "save before committing to a reward")
+	for branch in ["runner", "boxer"]:
+		if branch == "boxer":
+			expect(SaveService.load_game(2) and await entered(&"gym"), "load the unresolved choice")
+			gym = SceneFlow.current_location as Location
+			pl = gym.player
+			expect(Journal.case_stage(LAST_ROUND) == &"return" and not Inventory.has(&"last_round_laces"), "loading restores the unclaimed reward state")
+		coach(gym)
+		choose_text("ROUND_REPORT")
+		choose_text("ROUND_RUN" if branch == "runner" else "ROUND_BOX")
+		DialogueService.end()
+		var item := &"last_round_laces" if branch == "runner" else &"last_round_wraps"
+		var alternative := &"last_round_wraps" if branch == "runner" else &"last_round_laces"
+		expect(String(Journal.cases[LAST_ROUND]["outcome"]) == branch and Inventory.has(item) and not Inventory.has(alternative), branch + " ends with one exclusive reward")
+		expect(GameState.npc_remembers(&"sol_okafor", "last_round_" + branch) and GameState.get_relationship(&"sol_okafor") == rel + 2, branch + " records a personal memory and trust")
+		Inventory.equip(item)
+		if branch == "runner":
+			expect(is_equal_approx(Inventory.stat("speed_mult"), speed * 1.06), "runner gear changes movement speed")
+		else:
+			expect(is_equal_approx(Inventory.stat("dodge_cooldown_mult"), dodge * 0.88), "boxing gear changes dodge recovery")
+		coach(gym)
+		expect(not choice_exists("ROUND_REPORT") and choice_exists("ROUND_AFTER"), branch + " cannot be claimed twice; Sol has a follow-up")
+		DialogueService.end()
+		(gym.get_node("Entities/NoticeLook") as InspectInteractable).interact(pl)
+		expect(String(DialogueService._node.get("text")) == ("ROUND_BOARD_RUN" if branch == "runner" else "ROUND_BOARD_BOX"), branch + " changes the visible noticeboard text")
+		DialogueService.end()
+		var slot := 3
+		expect(SaveService.save_game(slot) == OK and SaveService.load_game(slot) and await entered(&"gym"), branch + " outcome survives a save and reload")
+		gym = SceneFlow.current_location as Location
+		pl = gym.player
+		expect(Inventory.count(item) == 1 and Inventory.equipped["trinket"] == item and GameState.get_relationship(&"sol_okafor") == rel + 2, branch + " restores gear and trust once")
 	WorldClock.advance_minutes(1440 + 21 * 60 + 40 - WorldClock.minute_of_day)
 	expect((gym._npcs[&"sol_okafor"] as Npc).anchor_id == &"coach_ring", "Sol moves to boxing in the evening")
 	await use_key()
@@ -184,7 +255,7 @@ func exercise() -> void:
 		await get_tree().process_frame
 	expect(WorldClock.minute_of_day == 21 * 60 + 40 and int(GameState.get_flag(&"gym.trained_day")) != WorldClock.day, "no repeat or rollover exploit near closing")
 	(gym.get_node("Entities/NoticeLook") as InspectInteractable).interact(pl)
-	expect(DialogueService.current_id == &"gym_notice" and GameState.has_flag(&"gym.saw_notice"), "notice opens local story lead")
+	expect(DialogueService.current_id == &"gym_notice" and GameState.has_flag(&"gym.saw_notice"), "notice remains inspectable after the case")
 	DialogueService.end()
 	pl.place(Vector2(293, 134), Vector2.LEFT)
 	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"gym"), "save and restore new gym")

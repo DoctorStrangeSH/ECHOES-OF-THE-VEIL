@@ -1,0 +1,24 @@
+{
+ "last_round_laces": {
+  "category": "trinket",
+  "name": "ITEM_ROUND_LACES",
+  "desc": "ITEM_ROUND_LACES_DESC",
+  "color": "#6aa893",
+  "value": 10,
+  "mods": {
+   "speed_mult": 1.06
+  },
+  "icon": "raven_icons/raven_16x16.png#5,21"
+ },
+ "last_round_wraps": {
+  "category": "trinket",
+  "name": "ITEM_ROUND_WRAPS",
+  "desc": "ITEM_ROUND_WRAPS_DESC",
+  "color": "#bd785b",
+  "value": 10,
+  "mods": {
+   "dodge_cooldown_mult": 0.88
+  },
+  "icon": "raven_icons/raven_16x16.png#11,12"
+ }
+}

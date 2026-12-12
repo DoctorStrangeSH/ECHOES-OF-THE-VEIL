@@ -1,0 +1,25 @@
+{
+ "cases": {
+  "case_last_round": {
+   "title": "ROUND_TITLE",
+   "summary": "ROUND_SUMMARY",
+   "first_stage": "practice",
+   "stages": {
+    "practice": "ROUND_PRACTICE",
+    "return": "ROUND_RETURN"
+   },
+   "transitions": {
+    "practice": [
+     "return"
+    ]
+   },
+   "outcomes": {
+    "runner": "ROUND_OUT_RUN",
+    "boxer": "ROUND_OUT_BOX"
+   },
+   "category": "side"
+  }
+ },
+ "evidence": {},
+ "hypotheses": {}
+}
