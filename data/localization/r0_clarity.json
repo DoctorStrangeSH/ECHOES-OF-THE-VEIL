@@ -102,6 +102,6 @@
   "GUIDE_JONAH_NIGHT": {"en": "Listen at the side of Rook Repairs after dark.", "ru": "Прислушайтесь у боковой стены мастерской Рука с наступлением темноты."},
   "GUIDE_THEO_COUNT": {"en": "Ask Theo to show you the corridor in the yellow house.", "ru": "Попросите Тео показать коридор в жёлтом доме."},
   "GUIDE_JONAH_ROSALIND": {"en": "Ask Jonah about Rosalind before looking for the tram.", "ru": "Прежде чем искать трамвай, поговорите с Джоной о Розалинде."},
-  "GUIDE_TRAM_BELL": {"en": "Listen by the old stop at dusk, at night, or in the rain.", "ru": "Прислушайтесь у старой остановки вечером, ночью или в дождь."},
+  "GUIDE_TRAM_BELL": {"en": "Listen by the old harbour stop at dusk, at night, or in the rain.", "ru": "Прислушайтесь у старой остановки возле гавани: вечером, ночью или в дождь."},
   "GUIDE_MAP_OUTSIDE": {"en": "The room is gone. Ask Theo what was left outside it.", "ru": "Комната исчезла. Спросите Тео, что осталось снаружи."}
 }

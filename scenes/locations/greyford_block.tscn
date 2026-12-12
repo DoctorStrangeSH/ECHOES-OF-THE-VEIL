@@ -407,6 +407,7 @@ position = Vector2(600, 70)
 script = ExtResource("5_inspect")
 interaction_id = &"ghost_tram_stop"
 area_size = Vector2(28, 16)
+prompt_key = "PROMPT_GHOST_TRAM_STOP"
 interaction_priority = 20
 dialogue_id = &"ghost_tram"
 

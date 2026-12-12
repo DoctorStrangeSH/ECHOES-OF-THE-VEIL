@@ -634,6 +634,7 @@
     28,
     14
    ],
+   "prompt": "PROMPT_GHOST_TRAM_STOP",
    "priority": 20,
    "dialogue": "ghost_tram",
    "show_if": {

@@ -3102,8 +3102,11 @@ flowchart TD
 ```mermaid
 flowchart TD
   ghost_tram_START(("start"))
-  ghost_tram_START --> ghost_tram_1
+  ghost_tram_START --> ghost_tram_dry
   ghost_tram_START -->|"{evidence: e_tram_stop}"| ghost_tram_again
+  ghost_tram_START -->|"{weather: rain}"| ghost_tram_1
+  ghost_tram_dry["dry<br/>A bell rings over the water. A tram coasts out …"]
+  ghost_tram_dry --> ghost_tram_2
   ghost_tram_1["1<br/>A bell rings out over the water. A tram that is…"]
   ghost_tram_1 --> ghost_tram_2
   ghost_tram_2["2<br/>The sign reads LANTERN ROW. Under it someone ha…"]
