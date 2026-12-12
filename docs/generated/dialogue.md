@@ -815,7 +815,7 @@ flowchart TD
   t_porter_START(("start"))
   t_porter_START --> t_porter_1
   t_porter_START -->|"{flag: site.station.done}"| t_porter_done
-  t_porter_1["1<br/>The porter is certain. 'The 11:52 never ran. Th…"]
+  t_porter_1["1<br/>A voice rises from the abandoned case: 'The 11:…"]
   t_porter_1 --> t_porter_judge
   t_porter_judge["judge<br/>How do you judge this account?"]
   t_porter_judge_end_0(["end"])
@@ -826,7 +826,7 @@ flowchart TD
   t_porter_judge -->|"Unreliable — the witness can'…"| t_porter_judge_end_2
   t_porter_judge_end_3(["end"])
   t_porter_judge -->|"Decide later."| t_porter_judge_end_3
-  t_porter_done["done<br/>The porter is certain. 'The 11:52 never ran. Th…"]
+  t_porter_done["done<br/>A voice rises from the abandoned case: 'The 11:…"]
 ```
 
 ### recon_memory_station

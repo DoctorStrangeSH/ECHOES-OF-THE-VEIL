@@ -65,7 +65,7 @@ func walk_axis(pl: Player, axis: int, target: float) -> void:
 		await get_tree().physics_frame
 
 
-func hospital_use(pl: Player, target: InspectInteractable) -> void:
+func walk_to_evidence(pl: Player, target: InspectInteractable) -> void:
 	# Leave room between the evidence stands and the approach corridor.
 	await walk_axis(pl, 1, 150)
 	await walk_axis(pl, 0, target.position.x)
@@ -82,8 +82,8 @@ func hospital_use(pl: Player, target: InspectInteractable) -> void:
 
 
 func check_reconstruction_pending(room: Location, site: Dictionary, inspect: InspectInteractable, line: String) -> void:
-	if site.case == "hospital":
-		await hospital_use(room.player, inspect)
+	if site.case in ["hospital", "station"]:
+		await walk_to_evidence(room.player, inspect)
 	else:
 		inspect.interact(room.player)
 	expect(DialogueService._node.get("text") == line, "reconstruction explains progress: %s %s" % [site.case, line])
@@ -106,8 +106,8 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 		var evidence_id: StringName = site.evidence[i]
 		var truth := String(Journal.evidence_defs[evidence_id]["truth"])
 		var verdict := truth if accurate else ("edited" if truth != "edited" else "authentic")
-		if site.case == "hospital":
-			await hospital_use(room.player, paper)
+		if site.case in ["hospital", "station"]:
+			await walk_to_evidence(room.player, paper)
 		else:
 			paper.interact(room.player)
 		for j in 8:
@@ -126,7 +126,7 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 			expect(later and Journal.has_evidence(evidence_id) and Journal.verdict_of(evidence_id) == "",
 				"reading and deciding later does not count as a verdict")
 			await check_reconstruction_pending(room, site, inspect, "RECON_WAIT")
-			await hospital_use(room.player, paper)
+			await walk_to_evidence(room.player, paper)
 			for j in 8:
 				if not DialogueService.is_active or not DialogueService._visible_choices.is_empty():
 					break
@@ -142,8 +142,8 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 		expect(picked and Journal.verdict_of(evidence_id) == verdict, "verdict comes from inspecting the evidence: %s" % evidence_id)
 		if i < 2:
 			await check_reconstruction_pending(room, site, inspect, "RECON_WAIT_ONE" if i == 0 else "RECON_WAIT_TWO")
-	if site.case == "hospital":
-		await hospital_use(room.player, inspect)
+	if site.case in ["hospital", "station"]:
+		await walk_to_evidence(room.player, inspect)
 	else:
 		inspect.interact(room.player)
 	await finish_dialogue()
@@ -205,6 +205,36 @@ func exercise() -> void:
 			for j in 100:
 				await get_tree().physics_frame
 			expect(GameState.has_flag(site.boss) and not GameState.has_flag(&"boss.matron.engaged"), "the actual defeat clears the arena")
+		elif site.case == "station":
+			var station := SceneFlow.current_location as Location
+			var props := ["StationLog", "BenchLetter", "PorterCase"]
+			var prompts := ["PROMPT_STATION_LOG", "PROMPT_STATION_LETTER", "PROMPT_STATION_PORTER"]
+			expect((station.ground as TilePainter).palette_id == "memory_station", "station has a distinct track palette")
+			for j in 3:
+				var prop := station.get_node_or_null("FloorDecor/" + props[j]) as WorldProp
+				var evidence := station.get_node("Entities/Testimony%d" % (j + 1)) as InspectInteractable
+				expect(prop != null and not prop.visible and prop.position.x == evidence.position.x
+					and prop.collision_size == Vector2.ZERO and evidence.prompt_key == prompts[j],
+					"each named platform testimony has scenery that stays out of the battle")
+				expect(not evidence.enabled, "platform testimony stays gated during the fight")
+			var stationmaster := station.get_node("Entities/Reviser") as Reviser
+			stationmaster.set_physics_process(false)
+			await walk_axis(station.player, 1, 180)
+			expect(GameState.has_flag(&"boss.stationmaster.engaged"), "ordinary movement engages the Stationmaster")
+			var before_motes := Inventory.resonance
+			stationmaster.health.take_damage(stationmaster.health.max_health, station.player.global_position)
+			for j in 100:
+				await get_tree().physics_frame
+			expect(GameState.has_flag(site.boss) and not GameState.has_flag(&"boss.stationmaster.engaged"),
+				"actual defeat clears the platform arena")
+			# Separate the combat payout from the reconstruction payout under test.
+			await walk_axis(station.player, 1, 128)
+			for j in 140:
+				await get_tree().physics_frame
+			expect(Inventory.resonance == before_motes + 10, "collected the separate Stationmaster combat payout")
+			for name in props:
+				var prop := station.get_node_or_null("FloorDecor/" + name) as WorldProp
+				expect(prop != null and prop.visible, "defeat reveals the proper prop: %s" % name)
 		else:
 			GameState.set_flag(site.boss)
 		await get_tree().process_frame

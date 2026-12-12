@@ -33,11 +33,11 @@ enter_condition = {"not_flag": "memory_station.entered"}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "tram_platform"
+palette_id = "memory_station"
 layout = "######################
 ######################
 rrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrr
+ssssssssssssssssssssss
 yyyyyyyyyyyyyyyyyyyyyy
 gggggggggggggggggggggg
 gggggggggggggggggggggg
@@ -58,6 +58,24 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
+[node name="TimetableWest" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(48, 35)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_16x16.png"
+placeholder_size = Vector2i(28, 21)
+placeholder_color = Color(0.329,0.302,0.318, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(201, 296, 28, 21)
+
+[node name="TimetableEast" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(304, 35)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_16x16.png"
+placeholder_size = Vector2i(28, 21)
+placeholder_color = Color(0.329,0.302,0.318, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(201, 296, 28, 21)
+
 [node name="BenchW" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(56, 180)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Frontal_1.png"
@@ -74,11 +92,84 @@ placeholder_color = Color(0.251,0.439,0.314, 1)
 collision_size = Vector2(44, 10)
 collision_offset = Vector2(0, -5)
 
+[node name="LogStand" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(96, 88)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_44.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.624,0.506,0.361, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/LogStand"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.stationmaster.defeated"}
+
+[node name="StationLog" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(96, 88)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_2.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.871,0.831,0.714, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/StationLog"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.stationmaster.defeated"}
+
+[node name="LetterBench" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(176, 89)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Frontal_1.png"
+placeholder_size = Vector2i(48, 16)
+placeholder_color = Color(0.263,0.361,0.345, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/LetterBench"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.stationmaster.defeated"}
+
+[node name="BenchLetter" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(176, 90)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.863,0.827,0.710, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/BenchLetter"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.stationmaster.defeated"}
+
+[node name="PorterCase" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(256, 88)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Baggage_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.604,0.451,0.349, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/PorterCase"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.stationmaster.defeated"}
+
+[node name="PorterTicket" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(264, 89)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.863,0.827,0.710, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/PorterTicket"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.stationmaster.defeated"}
+
 [node name="Testimony1" type="Area2D" parent="Entities"]
-position = Vector2(96, 76)
+position = Vector2(96, 93)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_t_station_log"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_STATION_LOG"
 dialogue_id = &"t_station_log"
 
 [node name="Condition" type="Node" parent="Entities/Testimony1"]
@@ -86,10 +177,11 @@ script = ExtResource("10_cond")
 show_if = {"flag": "boss.stationmaster.defeated"}
 
 [node name="Testimony2" type="Area2D" parent="Entities"]
-position = Vector2(176, 76)
+position = Vector2(176, 93)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_t_letter"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_STATION_LETTER"
 dialogue_id = &"t_letter"
 
 [node name="Condition" type="Node" parent="Entities/Testimony2"]
@@ -97,10 +189,11 @@ script = ExtResource("10_cond")
 show_if = {"flag": "boss.stationmaster.defeated"}
 
 [node name="Testimony3" type="Area2D" parent="Entities"]
-position = Vector2(256, 76)
+position = Vector2(256, 93)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_t_porter"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_STATION_PORTER"
 dialogue_id = &"t_porter"
 
 [node name="Condition" type="Node" parent="Entities/Testimony3"]
@@ -127,6 +220,7 @@ position = Vector2(176, 124)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_recon_memory_station"
 area_size = Vector2(40, 20)
+prompt_key = "PROMPT_STATION_RECONSTRUCT"
 interaction_priority = 30
 dialogue_id = &"recon_memory_station"
 
@@ -148,93 +242,3 @@ area_size = Vector2(30, 10)
 prompt_key = "PROMPT_LEAVE_MEMORY"
 target_scene_id = &"echo_ward"
 target_spawn_id = &"from_memory_station"
-
-[node name="Scatter136_207" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(136, 207)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Plant_Vase_1.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(12, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
-
-[node name="Scatter216_207" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(216, 207)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Black_Couple_Wait_Seat_1.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(28, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
-
-[node name="Scatter312_207" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(312, 207)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Baggage_1.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(12, 6)
-collision_offset = Vector2(0, -3)
-
-[node name="Litter7_171" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(7, 171)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Example_Crack_4.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter22_157" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(22, 157)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Crack_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter214_123" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(214, 123)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Crack_5.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter217_157" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(217, 157)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_1.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter268_143" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(268, 143)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Pressed_Can_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter330_103" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(330, 103)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Crack_1.png"
-placeholder_size = Vector2i(32, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter339_94" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(339, 94)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Crack_4.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter338_207" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(338, 207)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Plastic_Bag_3.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
