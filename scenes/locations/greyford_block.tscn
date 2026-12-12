@@ -340,7 +340,7 @@ position = Vector2(404, 262)
 interaction_id = &"junk_street"
 
 [node name="RepairCart" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(300, 286)
+position = Vector2(124, 268)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Street_Food_Cart_1.png"
 placeholder_size = Vector2i(48, 48)
 placeholder_color = Color(0.627,0.376,0.188, 1)
@@ -353,7 +353,7 @@ script = ExtResource("10_cond")
 show_if = {"flag": "biz.unlocked"}
 
 [node name="StallUse" parent="Entities" instance=ExtResource("18_screen")]
-position = Vector2(300, 290)
+position = Vector2(124, 272)
 interaction_id = &"use_stall"
 screen = "business"
 
@@ -903,7 +903,7 @@ collision_offset = Vector2(0, -3)
 casts_shadow = true
 
 [node name="MyCar" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(150, 344)
+position = Vector2(150, 352)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Left_3.png"
 placeholder_size = Vector2i(64, 48)
 placeholder_color = Color(0.251,0.627,0.502, 1)
@@ -916,7 +916,7 @@ script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
 
 [node name="MyCarUse" type="Area2D" parent="Entities"]
-position = Vector2(150, 350)
+position = Vector2(150, 360)
 script = ExtResource("5_inspect")
 interaction_id = &"use_my_car"
 area_size = Vector2(60, 16)
