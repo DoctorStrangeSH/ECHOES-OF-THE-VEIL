@@ -107,6 +107,13 @@ jobs:
           grep -Fx "ARCHIVE: 0 failed" archive.log
           ! grep -E "SCRIPT ERROR|ARCHIVE FAIL" archive.log
 
+      - name: Keepers' stairs, Seal decisions and old room saves
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/seal_walk_test.tscn 2>&1 | tee seal-walk.log
+          grep -Fx "SEAL ROUTE: 0 failed" seal-walk.log
+          ! grep -E "SCRIPT ERROR|SEAL FAIL" seal-walk.log
+
       - name: Rook Repairs story gate, walkable interactions and save migration
         run: |
           set -o pipefail
