@@ -2102,7 +2102,8 @@ flowchart TD
   jonah_hub -->|"Got any work?"| jonah_jobs1
   jonah_hub -->|"Could you spare some scrap to… ⟨{flag: jobs.intro, not_flag: jobs.scrap…⟩"| jonah_jobs_gift
   jonah_hub -->|"About the radio... ⟨{not_quest_started: case_radio}⟩"| jonah_offer
-  jonah_hub -->|"About Rosalind... ⟨{quest_active: case_rosalind}⟩"| jonah_sister_remind
+  jonah_hub -->|"About my trip to Lantern Row ⟨{quest_active: case_rosalind, has_item:…⟩"| jonah_page1
+  jonah_hub -->|"About Rosalind... ⟨{quest_active: case_rosalind, not: {has…⟩"| jonah_sister_remind
   jonah_hub -->|"Remind me what the bell needs? ⟨{quest_stage: [case_bell, parts]}⟩"| jonah_parts_hint
   jonah_hub -->|"Heard about the Margaret Elle… ⟨{knows: [jonah_rook, margaret_ellery]}⟩"| jonah_ship
   jonah_hub -->|"Anything strange happen to yo… ⟨{quest_active: case_two_maps, not_quest…⟩"| jonah_strange1
@@ -2112,8 +2113,8 @@ flowchart TD
   jonah_hub -->|"Will you stand with me at the… ⟨{quest_stage: [case_anchor, gather], no…⟩"| jonah_anchor_no
   jonah_hub -->|"Could Rosalind ever come up t… ⟨{flag: rosalind.reunited, all: [{flag: …⟩"| jonah_rr1
   jonah_hub -->|"Do you know anyone selling a … ⟨{all: [{not_flag: car.owned}, {relation…⟩"| jonah_car1
-  jonah_hub_end_15(["end"])
-  jonah_hub -->|"Goodbye."| jonah_hub_end_15
+  jonah_hub_end_16(["end"])
+  jonah_hub -->|"Goodbye."| jonah_hub_end_16
   jonah_tram1["tram1<br/>Jonah Rook: 'They closed the line in eighty-nine. Took up t…"]
   jonah_tram1 --> jonah_tram2
   jonah_tram2["tram2<br/>Jonah Rook: 'So I go and check. Every time.' He smiles with…"]

@@ -65,6 +65,44 @@ func finish_dialogue() -> void:
 		await get_tree().process_frame
 
 
+func choose(key: String) -> bool:
+	for i in 12:
+		if not DialogueService.is_active:
+			return false
+		for j in DialogueService._visible_choices.size():
+			if DialogueService._visible_choices[j].get("text") == key:
+				DialogueService.choose(j)
+				await get_tree().process_frame
+				return true
+		if not DialogueService._visible_choices.is_empty():
+			return false
+		DialogueService.advance()
+		await get_tree().process_frame
+	return false
+
+
+func resolve_rosalind(tell: bool) -> void:
+	var room := SceneFlow.current_location as Location
+	var pl := room.player
+	await walk_axis(pl, 1, 142)
+	await walk_axis(pl, 0, 121)
+	await walk_axis(pl, 1, 120)
+	expect(await focus(pl, &"talk_jonah_rook"), "the page can be brought to Jonah at his counter")
+	await use_key()
+	expect(DialogueService.current_id == &"jonah", "ordinary interaction starts Jonah's conversation")
+	expect(await choose("JONAH_REPORT_ROSALIND"), "the radio reminder still gives access to the page")
+	expect(await choose("JONAH_TELL_TRUTH" if tell else "JONAH_SPARE"), "the original Rosalind choice is available")
+	# Do not advance arbitrary hub choices if a preceding check failed.
+	if DialogueService._visible_choices.is_empty():
+		await finish_dialogue()
+	DialogueService.end()
+	var expected := "told" if tell else "spared"
+	expect(Journal.cases[&"case_rosalind"].get("outcome") == expected, "the journal records " + expected)
+	expect(Journal.has_evidence(&"e_census_page") and Inventory.count(&"ledger_page") == int(not tell), "the evidence remains and only telling Jonah transfers the physical page")
+	expect(Inventory.count(&"tram_token") == int(tell), "only telling the truth grants the tram token")
+	expect(Journal.case_stage(&"case_radio") == &"deliver" and GameState.has_flag(&"has_radio"), "the separate delivery stays pending")
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://rook-shop-test-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -119,6 +157,27 @@ func exercise() -> void:
 	room = SceneFlow.current_location as Location
 	pl = room.player
 	expect(pl.position.is_equal_approx(Vector2(119, 177)) and Journal.has_evidence(&"e_rook_note"), "migration returns to the doorway without losing the lead")
+	# Set up the overlap without changing story choices or bypassing the actual
+	# door, movement, dialogue and save paths under test.
+	GameState.set_flag(&"met.jonah_rook", true)
+	GameState.set_flag(&"has_radio", true)
+	Journal.start_case(&"case_radio")
+	Journal.start_case(&"case_rosalind")
+	Inventory.add(&"ledger_page", 1)
+	Journal.add_evidence(&"e_census_page")
+	Journal.set_case_stage(&"case_rosalind", &"page")
+	expect(SaveService.save_game() == OK, "the shared checkpoint is saved before choosing")
+	await resolve_rosalind(true)
+	expect(SaveService.load_game() and await entered(&"rook_shop"), "the checkpoint restores the original decision")
+	await resolve_rosalind(false)
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"rook_shop"), "the spared branch reloads")
+	expect(Journal.cases[&"case_rosalind"].get("outcome") == "spared" and Journal.has_evidence(&"e_census_page") and Inventory.count(&"ledger_page") == 1, "the spared outcome and retained page survive reloading")
+	pl = (SceneFlow.current_location as Location).player
+	expect(await focus(pl, &"talk_jonah_rook"), "Jonah remains approachable after the story reloads")
+	await use_key()
+	expect(not await choose("JONAH_REPORT_ROSALIND"), "keeping the page does not reopen the resolved choice")
+	DialogueService.end()
+
 	await walk_axis(pl, 1, 183)
 	expect(await focus(pl, &"door_shop_exit"), "the exit is reachable by normal movement")
 	await use_key()

@@ -1295,9 +1295,18 @@
       "next": "offer"
      },
      {
+      "text": "JONAH_REPORT_ROSALIND",
+      "if": {
+       "quest_active": "case_rosalind",
+       "has_item": "ledger_page"
+      },
+      "next": "page1"
+     },
+     {
       "text": "JONAH_ASK_SISTER",
       "if": {
-       "quest_active": "case_rosalind"
+       "quest_active": "case_rosalind",
+       "not": {"has_item": "ledger_page"}
       },
       "next": "sister_remind"
      },
