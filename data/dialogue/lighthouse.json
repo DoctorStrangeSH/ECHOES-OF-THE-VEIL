@@ -87,10 +87,13 @@
      },
      {
       "text": "HESTER_AFTER",
-      "if": {
-       "quest_done": "case_lighthouse"
-      },
+      "if": {"quest_outcome": ["case_lighthouse", "remembered"]},
       "next": "after"
+     },
+     {
+      "text": "HESTER_AFTER",
+      "if": {"quest_outcome": ["case_lighthouse", "rested"]},
+      "next": "after_fault"
      },
      {
       "text": "HESTER_COMPANION_ASK",
@@ -262,6 +265,11 @@
     "text": "HESTER_AFTER_REAL",
     "next": "hub"
    },
+   "after_fault": {
+    "speaker": "NPC_HESTER",
+    "text": "HESTER_AFTER_FAULT",
+    "next": "hub"
+   },
    "join": {
     "speaker": "NPC_HESTER",
     "text": "HESTER_JOIN",
@@ -296,6 +304,10 @@
      "period": "night"
     },
     "node": "after_real"
+   },
+   {
+    "if": {"flag": "world.lamp_quiet", "period": "night"},
+    "node": "after_quiet"
    }
   ],
   "start": "idle",
@@ -319,6 +331,10 @@
       "add_evidence": "e_flash_count"
      }
     ],
+    "next": null
+   },
+   "after_quiet": {
+    "text": "LH_WATCH_QUIET",
     "next": null
    },
    "after_real": {

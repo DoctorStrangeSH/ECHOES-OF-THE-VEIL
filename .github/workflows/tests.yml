@@ -185,7 +185,14 @@ jobs:
           grep -Fx "CAFE: 0 failed" cafe.log
           ! grep -E "SCRIPT ERROR|CAFE FAIL" cafe.log
 
-      - name: Lighthouse escape from the locked archive route
+      - name: Coverage of the story and transit location roster
+        run: |
+          set -o pipefail
+          ./godot --headless --path . res://tests/world_purpose_test.tscn 2>&1 | tee world-purpose.log
+          grep -Fx "WORLD PURPOSE: 0 failed" world-purpose.log
+          ! grep -E "SCRIPT ERROR|WORLD PURPOSE FAIL" world-purpose.log
+
+      - name: Lighthouse return visits and distinct consequences
         run: |
           set -o pipefail
           ./godot --headless --fixed-fps 60 --path . res://tests/lighthouse_locker_test.tscn 2>&1 | tee lighthouse.log

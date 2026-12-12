@@ -128,10 +128,58 @@ func exercise() -> void:
 		"the standalone side quest survives save and load")
 	expect(Journal.has_evidence(&"e_ship_register_lifeboat") and Inventory.count(&"scrap") == stock - 3,
 		"clue and expenditure both persist")
-	DialogueService.start(&"hester", {"npc": &"hester_ashby"})
-	expect(await pick("HESTER_ANSWER") and await pick("HESTER_SAY_REAL"), "local evidence opens the existing ending without an archive key")
-	await finish_dialogue()
-	expect(Journal.cases[CASE].get("outcome") == "remembered" and GameState.has_flag(&"world.lamp_counts"),
-		"Hester’s decision still has the same world consequence")
+	for remember: bool in [true, false]:
+		if not remember:
+			expect(SaveService.load_game() and await entered(&"lighthouse_point"), "reload the fork before choosing")
+		var coins := Inventory.money
+		var resonance := Inventory.resonance
+		var relation := GameState.get_relationship(&"hester_ashby")
+		var civic := Society.get_standing(&"civic")
+		var unwritten := Society.get_standing(&"unwritten")
+		var keepers := Society.get_standing(&"keepers")
+		WorldClock.wait_until_hour(15)
+		expect(await speak_to_hester(), "Hester is reachable on her afternoon route")
+		expect(await pick("HESTER_ANSWER") and await pick("HESTER_SAY_REAL" if remember else "HESTER_SAY_FAULT"),
+			"the local copy supports either decision without an archive key")
+		await finish_dialogue()
+		expect(Journal.cases[CASE].get("outcome") == ("remembered" if remember else "rested")
+			and GameState.has_flag(&"world.lamp_counts") == remember and GameState.has_flag(&"world.lamp_quiet") != remember,
+			"the choice changes what happens at the lighthouse")
+		expect(SaveService.save_game(2) == OK and SaveService.load_game(2) and await entered(&"lighthouse_point"),
+			"the completed choice survives a reload")
+		WorldClock.wait_until_hour(23)
+		room = SceneFlow.current_location as Location
+		watch = room.get_node("Entities/WatchTheLight") as InspectInteractable
+		room.player.place(watch.global_position + Vector2(0, 10), Vector2.UP)
+		expect(await focus(room.player, &"watch_the_light"), "the same breakwater can be revisited at night")
+		await use_key()
+		expect(DialogueService._node.get("text") == ("LH_WATCH_AFTER" if remember else "LH_WATCH_QUIET"),
+			"the nightly observation matches the saved decision")
+		expect(is_instance_valid(room._npcs.get(&"hester_ashby")) == remember, "Hester only keeps her night watch if the light still counts")
+		await finish_dialogue()
+		WorldClock.wait_until_hour(15)
+		expect(await speak_to_hester(), "daytime revisit reaches Hester on either branch")
+		expect(await pick("HESTER_AFTER") and DialogueService._node.get("text") == ("HESTER_AFTER_REAL" if remember else "HESTER_AFTER_FAULT"),
+			"Hester’s follow-up reflects the actual ending")
+		DialogueService.end()
+		expect(await speak_to_hester() and not await pick("HESTER_ANSWER"), "the completed choice cannot be repeated")
+		DialogueService.end()
+		expect(Inventory.money == coins + (0 if remember else 10)
+			and Inventory.resonance == resonance + (2 if remember else 0)
+			and GameState.get_relationship(&"hester_ashby") == relation + (2 if remember else 1)
+			and Society.get_standing(&"civic") == civic + (0 if remember else 1)
+			and Society.get_standing(&"unwritten") == unwritten + int(remember)
+			and Society.get_standing(&"keepers") == keepers + int(remember), "revisiting and loading never pays the choice twice")
+
 	print("LIGHTHOUSE: %d failed" % failed)
 	get_tree().quit(int(failed > 0))
+
+
+func speak_to_hester() -> bool:
+	var place := SceneFlow.current_location as Location
+	var npc := place._npcs.get(&"hester_ashby") as Npc
+	if not is_instance_valid(npc):
+		return false
+	npc._talk.interact(place.player)
+	await get_tree().process_frame
+	return DialogueService.current_id == &"hester"

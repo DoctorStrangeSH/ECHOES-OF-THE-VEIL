@@ -78,6 +78,7 @@ func check_agnes_outcome(answer: String, outcome: String) -> void:
 	var keepers_before := Society.get_standing(&"keepers")
 	var open_before := Society.get_standing(&"open_hand")
 	var civic_before := Society.get_standing(&"civic")
+	var relation_before := GameState.get_relationship(&"mara_venn")
 	await use_key()
 	expect(await choose(answer), "Mara offers " + outcome)
 	await finish_dialogue()
@@ -93,6 +94,34 @@ func check_agnes_outcome(answer: String, outcome: String) -> void:
 	expect(SaveService.save_game(2) == OK and SaveService.load_game(2) and await entered(&"municipal_archive"), outcome + " can be saved and loaded")
 	expect(Journal.cases[&"case_eleventh"].get("outcome") == outcome and Inventory.count(&"agnes_file") == int(hidden)
 		and Journal.has_evidence(&"e_rosalind_archived"), outcome + " and both clues persist after loading")
+	if hidden:
+		# Fixture: the fact reaches Mara after the lie, not as an immediate choice effect.
+		Society.tell(&"mara_venn", &"agnes_signed")
+	DialogueService.start(&"mara", {"npc": &"mara_venn"})
+	expect(not await choose(answer), outcome + " cannot be chosen a second time after loading")
+	if hidden:
+		expect(DialogueService._node.get("text") == "MARA_LIE_FOUND", "Mara confronts the lie only after learning the fact")
+	DialogueService.end()
+	expect(GameState.get_relationship(&"mara_venn") == clampi(relation_before + (2 if published else (1 if sealed else -4)), -10, 10),
+		outcome + " only applies the intended relationship consequence")
+	if hidden:
+		var after_confrontation := GameState.get_relationship(&"mara_venn")
+		DialogueService.start(&"mara", {"npc": &"mara_venn"})
+		expect(DialogueService._node.get("text") != "MARA_LIE_FOUND" and GameState.get_relationship(&"mara_venn") == after_confrontation,
+			"Mara’s confrontation is a one-off reaction")
+		DialogueService.end()
+	if published:
+		# The saved public decision has a one-off reaction outside Mara’s dialogue.
+		GameState.set_flag(&"met.ivo_calder")
+		var ivo_before := GameState.get_relationship(&"ivo_calder")
+		DialogueService.start(&"ivo", {"npc": &"ivo_calder"})
+		expect(DialogueService._node.get("text") == "IVO_RECORDS" and GameState.has_flag(&"ivo.reacted_records"),
+			"Ivo reacts to published records after loading")
+		await finish_dialogue()
+		DialogueService.start(&"ivo", {"npc": &"ivo_calder"})
+		expect(DialogueService._node.get("text") != "IVO_RECORDS" and GameState.get_relationship(&"ivo_calder") == ivo_before - 1,
+			"Ivo’s reaction cannot trigger a second relationship change")
+		DialogueService.end()
 	expect(SaveService.load_game(1) and await entered(&"municipal_archive"), "the original pre-choice checkpoint is restored")
 
 

@@ -1397,10 +1397,11 @@ flowchart TD
   hester_hub -->|"Seven of what? ⟨{quest_stage: [case_lighthouse, registr…⟩"| hester_register
   hester_hub -->|"I found what the light is cou… ⟨{quest_stage: [case_lighthouse, answer]}⟩"| hester_answer1
   hester_hub -->|"What was this place?"| hester_point1
-  hester_hub -->|"About the light... ⟨{quest_done: case_lighthouse}⟩"| hester_after
+  hester_hub -->|"About the light... ⟨{quest_outcome: [case_lighthouse, remem…⟩"| hester_after
+  hester_hub -->|"About the light... ⟨{quest_outcome: [case_lighthouse, reste…⟩"| hester_after_fault
   hester_hub -->|"Would you walk with me for a … ⟨{can_join: hester_ashby, not: {companio…⟩"| hester_join
-  hester_hub_end_8(["end"])
-  hester_hub -->|"Goodbye."| hester_hub_end_8
+  hester_hub_end_9(["end"])
+  hester_hub -->|"Goodbye."| hester_hub_end_9
   hester_light1["light1<br/>Hester Ashby: 'Seven sweeps, and it stops dead. Stares at not…"]
   hester_light1 --> hester_light2
   hester_light2["light2<br/>Hester Ashby: 'The council engineer says it's the relay. I sa…"]
@@ -1420,6 +1421,8 @@ flowchart TD
   hester_point1 --> hester_hub
   hester_after["after<br/>Hester Ashby: 'It still counts. Some nights I count along wit…"]
   hester_after --> hester_hub
+  hester_after_fault["after_fault<br/>Hester Ashby: “The council replaced the relay. The light turn…"]
+  hester_after_fault --> hester_hub
   hester_join["join<br/>Hester Ashby: 'Forty years I've not been further than the mar…"]
 ```
 
@@ -1432,11 +1435,13 @@ flowchart TD
   lighthouse_watch_START -->|"{quest_stage: [case_lighthouse, watch],…"| lighthouse_watch_count1
   lighthouse_watch_START -->|"{quest_stage: [case_lighthouse, watch]}"| lighthouse_watch_wait
   lighthouse_watch_START -->|"{flag: world.lamp_counts, period: night}"| lighthouse_watch_after_real
+  lighthouse_watch_START -->|"{flag: world.lamp_quiet, period: night}"| lighthouse_watch_after_quiet
   lighthouse_watch_idle["idle<br/>The end of the breakwater. The lighthouse sweep…"]
   lighthouse_watch_wait["wait<br/>In daylight the lamp is just glass. Hester said…"]
   lighthouse_watch_count1["count1<br/>You count. One sweep of the beam, two... seven.…"]
   lighthouse_watch_count1 --> lighthouse_watch_count2
   lighthouse_watch_count2["count2<br/>Seven again. And for the space of one breath, l…"]
+  lighthouse_watch_after_quiet["after_quiet<br/>You wait for the pause after seven. The beam tu…"]
   lighthouse_watch_after_real["after_real<br/>Seven sweeps, a pause. Somewhere out in the dar…"]
 ```
 
