@@ -37,6 +37,7 @@
    ]
   ],
   "carve": [
+   ["p", 2, 8, 12, 1],
    [
     "g",
     0,
@@ -138,7 +139,8 @@
    "name": "ResonatorLook",
    "id": "inspect_resonator",
    "x": 224,
-   "y": 140,
+   "y": 126,
+   "prompt": "PROMPT_ARCHIVE_RESONATOR",
    "area": [
     30,
     16
