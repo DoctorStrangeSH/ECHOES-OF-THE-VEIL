@@ -64,23 +64,26 @@ var _swing: Tween
 
 # The pack splits each window into a 32px starter and a 16px right jamb.
 # Omit the middle pane rather than stretching into adjacent wall fixtures.
-const WINDOW_ENDS := {
-	"Bedroom_Singles_Shadowless_421.png": "Bedroom_Singles_Shadowless_422.png",
-	"Bedroom_Singles_Shadowless_423.png": "Bedroom_Singles_Shadowless_424.png",
-}
+const WINDOW_FRAMES_PATH := "res://data/tiles/window_frames.json"
+static var _window_ends: Dictionary = {}
+static var _window_ends_loaded := false
 static var _windows: Dictionary = {}
 
 
 func prop_texture() -> Texture2D:
 	var file := texture_path.get_file()
-	if region.has_area() or not WINDOW_ENDS.has(file):
+	if not _window_ends_loaded:
+		var frames: Variant = DataFiles.read_json(WINDOW_FRAMES_PATH)
+		_window_ends = frames if frames is Dictionary else {}
+		_window_ends_loaded = true
+	if region.has_area() or not _window_ends.has(file):
 		return AssetLibrary.load_texture(texture_path)
 	if _windows.has(texture_path):
 		return _windows[texture_path]
 	var start := AssetLibrary.load_texture(texture_path)
 	if start == null or start.get_size() != Vector2(32, 48):
 		return start
-	var end_piece := AssetLibrary.load_texture(texture_path.get_base_dir().path_join(WINDOW_ENDS[file]))
+	var end_piece := AssetLibrary.load_texture(texture_path.get_base_dir().path_join(_window_ends[file]))
 	var frame := start.get_image()
 	frame.convert(Image.FORMAT_RGBA8)
 	var left := Rect2i(0, 0, 16, 48)

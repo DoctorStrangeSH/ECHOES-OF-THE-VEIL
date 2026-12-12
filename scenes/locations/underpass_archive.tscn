@@ -111,8 +111,8 @@ area_size = Vector2(370, 180)
 position = Vector2(224, 126)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_resonator"
-prompt_key = "PROMPT_ARCHIVE_RESONATOR"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_ARCHIVE_RESONATOR"
 interaction_priority = 30
 dialogue_id = &"resonator_found"
 

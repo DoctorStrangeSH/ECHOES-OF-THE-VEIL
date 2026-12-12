@@ -13,6 +13,7 @@ needs the private art submodule (assets/limezu); the game itself does not.
 Usage:
   python3 tools/regions/build_regions.py                 # build every region
   python3 tools/regions/build_regions.py harbour --preview
+  python3 tools/regions/build_regions.py --preview-only  # draw maps without changing scenes
   python3 tools/regions/build_regions.py --check         # fail if scenes are stale
   python3 tools/regions/build_regions.py --format        # rewrite specs canonically
 """
@@ -27,6 +28,7 @@ ART = os.path.join(ROOT, 'assets', 'limezu')
 REGIONS = os.path.join(ROOT, 'data', 'regions')
 PREVIEWS = os.path.join(ROOT, 'build', 'region_previews')
 PAL = json.load(open(os.path.join(ROOT, 'data', 'tiles', 'palettes.json')))
+WINDOW_ENDS = json.load(open(os.path.join(ROOT, 'data', 'tiles', 'window_frames.json')))
 ALIASES = json.load(open(os.path.join(REGIONS, '_aliases.json')))
 SRC = {'modern_exteriors': ART + '/modern_exteriors', 'modern_interiors': ART + '/modern_interiors'}
 _sizes = {}
@@ -518,6 +520,27 @@ def under_char(rows, x, y, joins, fallback):
     return fallback
 
 
+def preview_prop(n):
+    """Match WorldProp's atlas crop and complete window jambs in the preview."""
+    path = local(n['tex'])
+    with Image.open(path) as src:
+        im = src.convert('RGBA')
+    if n.get('region'):
+        x, y, w, h = n['region']
+        im = im.crop((x, y, x + w, y + h))
+    elif im.size == (32, 48) and os.path.basename(path) in WINDOW_ENDS:
+        frame = os.path.join(os.path.dirname(path), WINDOW_ENDS[os.path.basename(path)])
+        right = im.crop((0, 0, 16, 48)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        if os.path.isfile(frame):
+            with Image.open(frame) as src:
+                if src.size == (16, 48):
+                    right = src.convert('RGBA')
+        im.paste(right, (16, 0))  # replace transparent pixels too, just as blit_rect does
+    if n.get('flip'):
+        im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    return im
+
+
 def preview(out, palette, layout, nodes, clean=False):
     """Debug picture: tiles, props, NPCs, interaction areas and markers.
     clean=True: only tiles and always-visible props (for the city map)."""
@@ -553,8 +576,7 @@ def preview(out, palette, layout, nodes, clean=False):
     drawables=[]
     for n in nodes:
         if n['kind']=='prop' and not (clean and n.get('show_if')):
-            im=Image.open(local(n['tex'])).convert('RGBA')
-            if n.get('region'): r=n['region']; im=im.crop((r[0],r[1],r[0]+r[2],r[1]+r[3]))
+            im=preview_prop(n)
             drawables.append((n['layer']!='FloorDecor', n['y'], im, n['x']-im.width//2, n['y']-im.height))
         if n['kind']=='npc':
             im=Image.open(SRC['modern_interiors']+f'/2_Characters/Character_Generator/0_Premade_Characters/16x16/{n["premade"]}.png').convert('RGBA')
@@ -680,7 +702,7 @@ def all_ids():
     return sorted(f[:-5] for f in os.listdir(REGIONS) if f.endswith('.json') and not f.startswith('_'))
 
 
-def build(rid, out_path, want_preview=False):
+def build(rid, out_path, want_preview=False, clean_preview=False):
     spec = load_spec(rid)
     if spec['id'] != rid:
         raise SystemExit(f'{rid}.json: id is {spec["id"]}')
@@ -690,11 +712,12 @@ def build(rid, out_path, want_preview=False):
         nodes += dress(nodes, lay, spec['dress'], rid)
     if spec.get('scatter'):
         nodes += scatter(nodes, lay, spec['scatter'], rid)
-    write_tscn(out_path, rid, spec['name_key'], spec['palette'], lay, nodes,
-               margin=spec.get('camera_margin_tiles', 0), opts=options_of(spec))
+    if out_path is not None:
+        write_tscn(out_path, rid, spec['name_key'], spec['palette'], lay, nodes,
+                   margin=spec.get('camera_margin_tiles', 0), opts=options_of(spec))
     if want_preview:
         os.makedirs(PREVIEWS, exist_ok=True)
-        preview(os.path.join(PREVIEWS, rid + '.png'), spec['palette'], lay, nodes)
+        preview(os.path.join(PREVIEWS, rid + '.png'), spec['palette'], lay, nodes, clean=clean_preview)
     return nodes
 
 
@@ -723,8 +746,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('ids', nargs='*')
     ap.add_argument('--preview', action='store_true', help='also write build/region_previews/<id>.png')
-    ap.add_argument('--check', action='store_true', help='compare with committed scenes, write nothing')
-    ap.add_argument('--format', action='store_true', help='rewrite the JSON specs canonically')
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument('--check', action='store_true', help='compare with committed scenes, write nothing')
+    modes.add_argument('--format', action='store_true', help='rewrite the JSON specs canonically')
+    modes.add_argument('--preview-only', action='store_true', help='draw static room cards without rewriting .tscn files')
     a = ap.parse_args()
     ids = a.ids or all_ids()
     if a.format:
@@ -739,7 +764,9 @@ def main():
     stale = []
     for rid in ids:
         target = scene_path(rid)
-        if a.check:
+        if a.preview_only:
+            build(rid, None, want_preview=True, clean_preview=True)
+        elif a.check:
             tmp = target + '.check'
             build(rid, tmp)
             same = os.path.exists(target) and open(tmp).read() == open(target).read()
@@ -749,6 +776,8 @@ def main():
         else:
             nodes = build(rid, target, a.preview)
             print(f'{rid}: {len(nodes)} nodes')
+    if a.preview_only:
+        print(f'{len(ids)} static previews written')
     if a.check:
         if stale:
             raise SystemExit('stale scenes (run tools/regions/build_regions.py): ' + ', '.join(stale))

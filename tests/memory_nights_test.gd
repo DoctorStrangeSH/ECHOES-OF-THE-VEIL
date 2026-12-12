@@ -82,7 +82,7 @@ func walk_to_evidence(pl: Player, target: InspectInteractable) -> void:
 
 
 func check_reconstruction_pending(room: Location, site: Dictionary, inspect: InspectInteractable, line: String) -> void:
-	if site.case in ["hospital", "station"]:
+	if site.case in ["home", "hospital", "station"]:
 		await walk_to_evidence(room.player, inspect)
 	else:
 		inspect.interact(room.player)
@@ -106,7 +106,7 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 		var evidence_id: StringName = site.evidence[i]
 		var truth := String(Journal.evidence_defs[evidence_id]["truth"])
 		var verdict := truth if accurate else ("edited" if truth != "edited" else "authentic")
-		if site.case in ["hospital", "station"]:
+		if site.case in ["home", "hospital", "station"]:
 			await walk_to_evidence(room.player, paper)
 		else:
 			paper.interact(room.player)
@@ -142,7 +142,7 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 		expect(picked and Journal.verdict_of(evidence_id) == verdict, "verdict comes from inspecting the evidence: %s" % evidence_id)
 		if i < 2:
 			await check_reconstruction_pending(room, site, inspect, "RECON_WAIT_ONE" if i == 0 else "RECON_WAIT_TWO")
-	if site.case in ["hospital", "station"]:
+	if site.case in ["home", "hospital", "station"]:
 		await walk_to_evidence(room.player, inspect)
 	else:
 		inspect.interact(room.player)
@@ -185,7 +185,30 @@ func exercise() -> void:
 			return
 		await finish_dialogue()
 		expect(memory_marker() == "", "no exit marker interrupts the current investigation: %s" % site.case)
-		if site.case == "hospital":
+		if site.case == "home":
+			var kitchen := SceneFlow.current_location as Location
+			var props := ["DiaryDesk", "NoticeTable", "NeighbourChair"]
+			var prompts := ["PROMPT_HOME_DIARY", "PROMPT_HOME_NOTICE", "PROMPT_HOME_NEIGHBOUR"]
+			expect((kitchen.ground as TilePainter).palette_id == "memory_kitchen", "the home memory looks like a kitchen")
+			for j in 3:
+				var prop := kitchen.get_node_or_null("FloorDecor/" + props[j]) as WorldProp
+				var evidence := kitchen.get_node("Entities/Testimony%d" % (j + 1)) as InspectInteractable
+				expect(prop != null and not prop.visible and prop.position.x == evidence.position.x
+					and prop.collision_size == Vector2.ZERO and evidence.prompt_key == prompts[j],
+					"each named kitchen clue is aligned and clear of combat")
+				expect(not evidence.enabled, "kitchen evidence stays hidden before the fight")
+			var lodger := kitchen.get_node("Entities/Reviser") as Reviser
+			lodger.set_physics_process(false)
+			await walk_axis(kitchen.player, 1, 180)
+			expect(GameState.has_flag(&"boss.lodger.engaged"), "ordinary movement wakes the Lodger")
+			lodger.health.take_damage(lodger.health.max_health, kitchen.player.global_position)
+			for j in 100:
+				await get_tree().physics_frame
+			expect(GameState.has_flag(site.boss) and not GameState.has_flag(&"boss.lodger.engaged"), "the actual defeat clears the kitchen arena")
+			for name in props:
+				var prop := kitchen.get_node_or_null("FloorDecor/" + name) as WorldProp
+				expect(prop != null and prop.visible, "the memory reveals its kitchen prop: %s" % name)
+		elif site.case == "hospital":
 			var room := SceneFlow.current_location as Location
 			var stations := ["NurseLogDesk", "AdmissionsDesk", "DoctorStatementDesk"]
 			var prompts := ["PROMPT_HOSPITAL_NURSE_LOG", "PROMPT_HOSPITAL_ADMISSIONS", "PROMPT_HOSPITAL_DOCTOR"]

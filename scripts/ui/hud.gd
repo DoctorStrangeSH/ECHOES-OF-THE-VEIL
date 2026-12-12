@@ -31,6 +31,8 @@ var _objective_t := 0.0
 var _toast_label: Label
 var _toast_queue: Array[String] = []
 var _toast_busy := false
+var _toast_is_location := false
+var _toast_tween: Tween
 var _choices: PackedStringArray = []
 var _portrait_box: Control
 var _portrait: LayeredCharacterSprite
@@ -53,9 +55,13 @@ func _ready() -> void:
 	DialogueService.dialogue_ended.connect(_on_dialogue_ended)
 	EventHub.interaction_focus_changed.connect(_on_focus_changed)
 	EventHub.toast_requested.connect(show_toast)
+	EventHub.location_name_requested.connect(show_location_name)
 	EventHub.player_health_changed.connect(_on_health_changed)
 	SaveService.saved.connect(func(_slot: int) -> void: show_toast(tr("TOAST_SAVED")))
-	SceneFlow.transition_started.connect(func() -> void: _on_focus_changed(""))
+	SceneFlow.transition_started.connect(func() -> void:
+		_on_focus_changed("")
+		_clear_location_name()
+	)
 
 
 ## The pinned case's current objective, plus its deadline if it has one.
@@ -157,19 +163,45 @@ func show_toast(text: String) -> void:
 		_next_toast()
 
 
+func show_location_name(text: String) -> void:
+	if text.is_empty():
+		_clear_location_name()
+		return
+	if _toast_busy and not _toast_is_location:
+		_toast_queue.push_front(_toast_label.text)
+	_start_toast(text, true)
+
+
+func _clear_location_name() -> void:
+	if not _toast_is_location:
+		return
+	if _toast_tween != null:
+		_toast_tween.kill()
+	_toast_label.modulate.a = 0.0
+	_next_toast()
+
+
 func _next_toast() -> void:
 	if _toast_queue.is_empty():
 		_toast_busy = false
+		_toast_is_location = false
 		return
+	_start_toast(_toast_queue.pop_front(), false)
+
+
+func _start_toast(text: String, is_location: bool) -> void:
+	if _toast_tween != null and _toast_tween.is_valid():
+		_toast_tween.kill()
 	_toast_busy = true
-	_toast_label.text = _toast_queue.pop_front()
+	_toast_is_location = is_location
+	_toast_label.text = text
 	_toast_label.modulate.a = 1.0
 	# Below the controls card while it is up, so the two never overlap.
 	_toast_label.position.y = (_controls.position.y + _controls.size.y + 4.0) if _controls.visible else 22.0
-	var tween := create_tween()
-	tween.tween_interval(1.6)
-	tween.tween_property(_toast_label, "modulate:a", 0.0, 0.4)
-	tween.finished.connect(_next_toast)
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(1.6)
+	_toast_tween.tween_property(_toast_label, "modulate:a", 0.0, 0.4)
+	_toast_tween.finished.connect(_next_toast)
 
 
 func _on_line_shown(speaker: String, text: String, choices: PackedStringArray) -> void:

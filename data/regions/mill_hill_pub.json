@@ -1,7 +1,7 @@
 {
  "id": "mill_hill_pub",
  "name_key": "LOC_MH_PUB",
- "palette": "rented_room",
+ "palette": "millstone_pub",
  "options": {
   "outdoors": false,
   "music": "village"
@@ -27,7 +27,7 @@
   },
   {
    "kind": "furn",
-   "furn": "bookcase_bottles",
+   "furn": "bookcase_jars",
    "x": 120,
    "y": 64
   },
@@ -57,9 +57,10 @@
   },
   {
    "kind": "furn",
-   "furn": "table_wood",
+   "furn": "table_cloth_red",
    "x": 56,
-   "y": 124
+   "y": 124,
+   "name": "CardsTable"
   },
   {
    "kind": "furn",
@@ -105,7 +106,7 @@
   },
   {
    "kind": "furn",
-   "furn": "rug_round",
+   "furn": "rug_blue",
    "x": 140,
    "y": 150
   },

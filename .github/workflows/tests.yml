@@ -199,6 +199,13 @@ jobs:
           grep -Fx "LIGHTHOUSE: 0 failed" lighthouse.log
           ! grep -E "SCRIPT ERROR|LIGHTHOUSE FAIL" lighthouse.log
 
+      - name: Millstone layout, bar, cards and return door
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/millstone_layout_test.tscn 2>&1 | tee millstone.log
+          grep -Fx "MILLSTONE: 0 failed" millstone.log
+          ! grep -E "SCRIPT ERROR|MILLSTONE FAIL" millstone.log
+
       - name: Greyford title and save choice
         run: |
           set -o pipefail

@@ -33,13 +33,13 @@ enter_condition = {"not_flag": "memory_home.entered"}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "rented_room"
+palette_id = "memory_kitchen"
 layout = "######################
 #WWWWWWWWWWWWWWWWWWWW#
 #wwwwwwwwwwwwwwwwwwww#
-#ffffffffffffffffffff#
-#ffffffffffffffffffff#
-#ffffffffffffffffffff#
+#cccccccccccccccccccc#
+#cccccccccccccccccccc#
+#cccccccccccccccccccc#
 #ffffffffffffffffffff#
 #ffffffffffffffffffff#
 #ffffffffffffffffffff#
@@ -58,14 +58,93 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
-[node name="Dresser" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(40, 64)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_55.png"
+[node name="Cooker" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(38, 61)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_148.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Cupboard" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(70, 61)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_121.png"
 placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.541,0.376,0.251, 1)
-collision_size = Vector2(21, 8)
-collision_offset = Vector2(0.5, -10)
-casts_shadow = true
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Sink" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(112, 61)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_141.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="SinkBoard" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(144, 61)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_122.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="KitchenWindow" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(222, 61)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_421.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="DiaryDesk" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(96, 94)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_25.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/DiaryDesk"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.lodger.defeated"}
+
+[node name="NoticeTable" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(176, 94)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_32.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/NoticeTable"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.lodger.defeated"}
+
+[node name="NeighbourChair" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(256, 94)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_92.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/NeighbourChair"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.lodger.defeated"}
+
+[node name="PackingCrate" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(283, 99)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_43.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="FloorDecor/PackingCrate"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.lodger.defeated"}
 
 [node name="Lamp" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(312, 64)
@@ -76,28 +155,12 @@ collision_size = Vector2(8, 6)
 collision_offset = Vector2(0, -3)
 casts_shadow = true
 
-[node name="Bed" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(32, 180)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_141.png"
-placeholder_size = Vector2i(16, 48)
-placeholder_color = Color(0.816,0.627,0.690, 1)
-collision_size = Vector2(14, 40)
-collision_offset = Vector2(0, -20)
-casts_shadow = true
-
-[node name="Toys" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(320, 180)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_301.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.627,0.439,0.314, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
 [node name="Testimony1" type="Area2D" parent="Entities"]
-position = Vector2(96, 76)
+position = Vector2(96, 99)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_t_child_diary"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_HOME_DIARY"
 dialogue_id = &"t_child_diary"
 
 [node name="Condition" type="Node" parent="Entities/Testimony1"]
@@ -105,10 +168,11 @@ script = ExtResource("10_cond")
 show_if = {"flag": "boss.lodger.defeated"}
 
 [node name="Testimony2" type="Area2D" parent="Entities"]
-position = Vector2(176, 76)
+position = Vector2(176, 99)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_t_eviction"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_HOME_NOTICE"
 dialogue_id = &"t_eviction"
 
 [node name="Condition" type="Node" parent="Entities/Testimony2"]
@@ -116,10 +180,11 @@ script = ExtResource("10_cond")
 show_if = {"flag": "boss.lodger.defeated"}
 
 [node name="Testimony3" type="Area2D" parent="Entities"]
-position = Vector2(256, 76)
+position = Vector2(256, 99)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_t_neighbour"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_HOME_NEIGHBOUR"
 dialogue_id = &"t_neighbour"
 
 [node name="Condition" type="Node" parent="Entities/Testimony3"]
@@ -146,6 +211,7 @@ position = Vector2(176, 124)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_recon_memory_home"
 area_size = Vector2(40, 20)
+prompt_key = "PROMPT_HOME_RECONSTRUCT"
 interaction_priority = 30
 dialogue_id = &"recon_memory_home"
 
@@ -167,69 +233,3 @@ area_size = Vector2(30, 10)
 prompt_key = "PROMPT_LEAVE_MEMORY"
 target_scene_id = &"echo_ward"
 target_spawn_id = &"from_memory_home"
-
-[node name="Dress77_37" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(77, 37)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_61.png"
-placeholder_size = Vector2i(32, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress117_48" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(117, 48)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_451.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress158_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(158, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_41.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress198_46" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(198, 46)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_470.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress239_37" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(239, 37)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_61.png"
-placeholder_size = Vector2i(32, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress279_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(279, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_44.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="DressPlant0" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(26, 206)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_13.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
-
-[node name="DressPlant1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(326, 206)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_14.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
