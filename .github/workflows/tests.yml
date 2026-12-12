@@ -65,6 +65,13 @@ jobs:
           grep -Eq '^CAR ROUND TRIP: [0-9]+ checks, 0 failed$' car-round-trip.log
           ! grep -E "SCRIPT ERROR|CAR FAIL" car-round-trip.log
 
+      - name: Ferry timetable and safe return after a late island save
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ferry_timetable_test.tscn 2>&1 | tee ferry.log
+          grep -Eq '^FERRY TIMETABLE: [0-9]+ checks, 0 failed$' ferry.log
+          ! grep -E "SCRIPT ERROR|FERRY FAIL" ferry.log
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail
