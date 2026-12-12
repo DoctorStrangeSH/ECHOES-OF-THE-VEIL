@@ -74,6 +74,28 @@ func choose(key: String) -> bool:
 	return false
 
 
+func check_agnes_outcome(answer: String, outcome: String) -> void:
+	var keepers_before := Society.get_standing(&"keepers")
+	var open_before := Society.get_standing(&"open_hand")
+	var civic_before := Society.get_standing(&"civic")
+	await use_key()
+	expect(await choose(answer), "Mara offers " + outcome)
+	await finish_dialogue()
+	var published := outcome == "published"
+	var sealed := outcome == "sealed"
+	var hidden := outcome == "hidden"
+	expect(Journal.cases[&"case_eleventh"].get("outcome") == outcome and Inventory.count(&"agnes_file") == int(hidden), outcome + " records the choice and handles the file")
+	expect(GameState.has_flag(&"world.records_published") == published and GameState.has_flag(&"world.records_sealed") == sealed and GameState.has_flag(&"mara.lied") == hidden, outcome + " keeps its distinct world consequence")
+	expect(Society.get_standing(&"open_hand") == open_before + (2 if published else 0)
+		and Society.get_standing(&"civic") == civic_before - (2 if published else 0)
+		and Society.get_standing(&"keepers") == keepers_before + (2 if sealed else 0), outcome + " grants only the intended faction changes")
+	expect(Journal.has_evidence(&"e_rosalind_archived") and Inventory.count(&"paper_lantern") == 1, outcome + " leaves Rosalind's handoff intact")
+	expect(SaveService.save_game(2) == OK and SaveService.load_game(2) and await entered(&"municipal_archive"), outcome + " can be saved and loaded")
+	expect(Journal.cases[&"case_eleventh"].get("outcome") == outcome and Inventory.count(&"agnes_file") == int(hidden)
+		and Journal.has_evidence(&"e_rosalind_archived"), outcome + " and both clues persist after loading")
+	expect(SaveService.load_game(1) and await entered(&"municipal_archive"), "the original pre-choice checkpoint is restored")
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://archive-test-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -148,8 +170,17 @@ func exercise() -> void:
 	await use_key()
 	expect(DialogueService._node.get("text") == "MARA_FILE_ASK" and not await choose("MARA_GIVE_PAGE") and Inventory.count(&"paper_lantern") == 1, "Agnes's original choice remains and the charm cannot be repeated")
 	var agnes_answers: Array = DialogueService._visible_choices.map(func(choice): return choice["text"])
-	expect(agnes_answers == ["MARA_FILE_SHOW", "MARA_FILE_SEAL", "MARA_FILE_LIE"], "all three Agnes dispositions remain available in their original order")
+	expect(agnes_answers == ["MARA_FILE_SHOW", "MARA_FILE_SEAL", "MARA_FILE_LIE", "MARA_FILE_LATER"], "three outcomes and a way to step away")
+	expect(TranslationServer.get_translation_object("ru").get_message("MARA_FILE_SEAL").contains("запереть")
+		and TranslationServer.get_translation_object("en").get_message("MARA_FILE_SEAL").contains("lock"), "both languages disclose the irreversible seal")
+	expect(await choose("MARA_FILE_LATER") and not DialogueService.is_active, "step away without forcing a choice")
 	DialogueService.end()
+	expect(Journal.case_stage(&"case_eleventh") == &"choice" and Inventory.has(&"agnes_file") and Journal.has_evidence(&"e_rosalind_archived"), "deferring leaves the handoff and original decision intact")
+	await check_agnes_outcome("MARA_FILE_SHOW", "published")
+	await check_agnes_outcome("MARA_FILE_SEAL", "sealed")
+	await check_agnes_outcome("MARA_FILE_LIE", "hidden")
+	room = SceneFlow.current_location as Location
+	pl = room.player
 	await walk_axis(pl, 0, 101)
 
 	Journal.start_case(&"case_lighthouse")
