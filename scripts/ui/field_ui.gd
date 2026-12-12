@@ -34,3 +34,41 @@ static func button(b: Button, compact := false) -> void:
 		b.add_theme_color_override(key, BRASS)
 	if not compact:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+
+## Shared materials for the pause-menu pages, independent of the art pack.
+const DESK := Color("172630")
+const WELL := Color("101a22")
+const MUTED := Color("b4c7c7")
+const EDGE := Color("476260")
+
+
+static func desk_style(fill: Color, edge: Color = EDGE, x := 6, y := 5) -> StyleBoxFlat:
+	var s := strip(fill, edge, x, y)
+	s.set_border_width_all(1)
+	s.set_corner_radius_all(2)
+	return s
+
+
+static func desk_button(b: Button, compact := false) -> void:
+	button(b, compact)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.add_theme_stylebox_override("disabled", desk_style(WELL, Color("2f4046"), 5, 3))
+	b.add_theme_color_override("font_disabled_color", Color("9bafb2"))
+
+
+static func section(parent: Container, title: String) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", desk_style(WELL))
+	parent.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	panel.add_child(box)
+	var label := Label.new()
+	label.text = title
+	label.add_theme_font_size_override("font_size", 9)
+	label.add_theme_color_override("font_color", BRASS)
+	box.add_child(label)
+	return box

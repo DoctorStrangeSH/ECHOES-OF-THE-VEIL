@@ -143,6 +143,13 @@ jobs:
           grep -q '^FIELD OK:' field-ui.log
           ! grep -E "SCRIPT ERROR|FIELD FAIL" field-ui.log
 
+      - name: Inventory and character screens in both languages and sizes
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/field_kit_test.tscn 2>&1 | tee field-kit.log
+          grep -Fx "KIT failures: 0" field-kit.log
+          ! grep -E "SCRIPT ERROR|KIT FAIL" field-kit.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log
