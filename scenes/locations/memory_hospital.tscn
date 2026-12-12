@@ -33,7 +33,7 @@ enter_condition = {"not_flag": "memory_hospital.entered"}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "echo_corridor"
+palette_id = "memory_hospital"
 layout = "######################
 #WWWWWWWWWWWWWWWWWWWW#
 #wwwwwwwwwwwwwwwwwwww#
@@ -60,45 +60,85 @@ y_sort_enabled = true
 
 [node name="FilingW" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(40, 64)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_57.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.416,0.416,0.376, 1)
-collision_size = Vector2(28, 8)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_56.png"
+placeholder_size = Vector2i(32, 37)
+placeholder_color = Color(0.463,0.557,0.529, 1)
+collision_size = Vector2(25, 8)
 collision_offset = Vector2(0, -4)
+region = Rect2(0, 0, 32, 37)
 casts_shadow = true
 
 [node name="FilingE" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(312, 64)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_71.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.416,0.416,0.376, 1)
-collision_size = Vector2(28, 8)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_58.png"
+placeholder_size = Vector2i(32, 37)
+placeholder_color = Color(0.463,0.557,0.529, 1)
+collision_size = Vector2(25, 8)
 collision_offset = Vector2(0, -4)
+region = Rect2(0, 0, 32, 37)
 casts_shadow = true
 
 [node name="Cot" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(32, 180)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_141.png"
-placeholder_size = Vector2i(16, 48)
-placeholder_color = Color(0.816,0.847,0.816, 1)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_178.png"
+placeholder_size = Vector2i(32, 42)
+placeholder_color = Color(0.725,0.792,0.784, 1)
 collision_size = Vector2(14, 40)
 collision_offset = Vector2(0, -20)
+region = Rect2(0, 0, 32, 42)
 casts_shadow = true
 
 [node name="Cot2" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(320, 180)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_141.png"
-placeholder_size = Vector2i(16, 48)
-placeholder_color = Color(0.816,0.847,0.816, 1)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_181.png"
+placeholder_size = Vector2i(32, 42)
+placeholder_color = Color(0.725,0.792,0.784, 1)
 collision_size = Vector2(14, 40)
 collision_offset = Vector2(0, -20)
+region = Rect2(0, 0, 32, 42)
 casts_shadow = true
+
+[node name="NurseLogDesk" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(96, 69)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_132.png"
+placeholder_size = Vector2i(32, 22)
+placeholder_color = Color(0.459,0.533,0.529, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(0, 0, 32, 22)
+
+[node name="AdmissionsDesk" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(176, 69)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_129.png"
+placeholder_size = Vector2i(32, 22)
+placeholder_color = Color(0.459,0.533,0.529, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(0, 0, 32, 22)
+
+[node name="DoctorStatementDesk" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(256, 69)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_133.png"
+placeholder_size = Vector2i(32, 22)
+placeholder_color = Color(0.459,0.533,0.529, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(0, 0, 32, 22)
+
+[node name="DutyRota" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(256, 48)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_49.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.604,0.659,0.651, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
 
 [node name="Testimony1" type="Area2D" parent="Entities"]
 position = Vector2(96, 76)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_t_nurse_log"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_HOSPITAL_NURSE_LOG"
 dialogue_id = &"t_nurse_log"
 
 [node name="Condition" type="Node" parent="Entities/Testimony1"]
@@ -110,6 +150,7 @@ position = Vector2(176, 76)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_t_admissions"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_HOSPITAL_ADMISSIONS"
 dialogue_id = &"t_admissions"
 
 [node name="Condition" type="Node" parent="Entities/Testimony2"]
@@ -121,6 +162,7 @@ position = Vector2(256, 76)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_t_doctor"
 area_size = Vector2(30, 16)
+prompt_key = "PROMPT_HOSPITAL_DOCTOR"
 dialogue_id = &"t_doctor"
 
 [node name="Condition" type="Node" parent="Entities/Testimony3"]
@@ -168,69 +210,3 @@ area_size = Vector2(30, 10)
 prompt_key = "PROMPT_LEAVE_MEMORY"
 target_scene_id = &"echo_ward"
 target_spawn_id = &"from_memory_hospital"
-
-[node name="Dress76_41" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(76, 41)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_428.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress116_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(116, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_45.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress156_41" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(156, 41)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_428.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress196_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(196, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_41.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress236_41" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(236, 41)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_428.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress276_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(276, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_43.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="DressPlant0" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(26, 206)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_17.png"
-placeholder_size = Vector2i(16, 48)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
-
-[node name="DressPlant1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(326, 206)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_18.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true

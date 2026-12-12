@@ -51,10 +51,43 @@ func from_ward(site: Dictionary) -> bool:
 	return await entered(site.scene)
 
 
+func walk_axis(pl: Player, axis: int, target: float) -> void:
+	var direction := 1 if pl.position[axis] < target else -1
+	var actions := [&"move_left", &"move_right"] if axis == 0 else [&"move_up", &"move_down"]
+	var action: StringName = actions[int(direction > 0)]
+	Input.action_press(action)
+	for i in 420:
+		if (pl.position[axis] - target) * direction >= 0:
+			break
+		await get_tree().physics_frame
+	Input.action_release(action)
+	for i in 6:
+		await get_tree().physics_frame
+
+
+func hospital_use(pl: Player, target: InspectInteractable) -> void:
+	# Leave room between the evidence stands and the approach corridor.
+	await walk_axis(pl, 1, 150)
+	await walk_axis(pl, 0, target.position.x)
+	await walk_axis(pl, 1, target.position.y + 9)
+	expect(pl._focused == target, "ordinary walking finds %s" % target.interaction_id)
+	if pl._focused != target:
+		return
+	for down: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = &"interact"
+		event.pressed = down
+		get_viewport().push_input(event, true)
+		await get_tree().process_frame
+
+
 func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 	var room := SceneFlow.current_location as Location
 	var inspect := room.find_child("Reconstruct", true, false) as InspectInteractable
-	inspect.interact(room.player)
+	if site.case == "hospital":
+		await hospital_use(room.player, inspect)
+	else:
+		inspect.interact(room.player)
 	await finish_dialogue()
 	expect(not GameState.has_flag(StringName("site.%s.done" % site.case)), "reconstruction won't proceed without verdicts: %s" % site.case)
 	for i in 3:
@@ -65,7 +98,10 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 		var evidence_id: StringName = site.evidence[i]
 		var truth := String(Journal.evidence_defs[evidence_id]["truth"])
 		var verdict := truth if accurate else ("edited" if truth != "edited" else "authentic")
-		paper.interact(room.player)
+		if site.case == "hospital":
+			await hospital_use(room.player, paper)
+		else:
+			paper.interact(room.player)
 		for j in 8:
 			if not DialogueService.is_active or not DialogueService._visible_choices.is_empty():
 				break
@@ -79,7 +115,10 @@ func reconstruct_memory(site: Dictionary, accurate: bool) -> void:
 				break
 		await finish_dialogue()
 		expect(picked and Journal.verdict_of(evidence_id) == verdict, "verdict comes from inspecting the evidence: %s" % evidence_id)
-	inspect.interact(room.player)
+	if site.case == "hospital":
+		await hospital_use(room.player, inspect)
+	else:
+		inspect.interact(room.player)
 	await finish_dialogue()
 	var result := "true" if accurate else "distorted"
 	expect(GameState.has_flag(StringName("site.%s.%s" % [site.case, result])), "reconstruction follows the chosen verdicts: %s" % site.case)
@@ -119,7 +158,28 @@ func exercise() -> void:
 			return
 		await finish_dialogue()
 		expect(memory_marker() == "", "no exit marker interrupts the current investigation: %s" % site.case)
-		GameState.set_flag(site.boss)
+		if site.case == "hospital":
+			var room := SceneFlow.current_location as Location
+			var stations := ["NurseLogDesk", "AdmissionsDesk", "DoctorStatementDesk"]
+			var prompts := ["PROMPT_HOSPITAL_NURSE_LOG", "PROMPT_HOSPITAL_ADMISSIONS", "PROMPT_HOSPITAL_DOCTOR"]
+			expect((room.ground as TilePainter).palette_id == "memory_hospital", "hospital has its own floor finish")
+			for j in 3:
+				var stand := room.get_node_or_null("Entities/" + stations[j]) as WorldProp
+				var evidence := room.get_node("Entities/Testimony%d" % (j + 1)) as InspectInteractable
+				expect(stand != null and stand.position.x == evidence.position.x and evidence.prompt_key == prompts[j],
+					"named testimony is aligned to a visible hospital stand")
+				expect(not evidence.enabled, "testimony is unavailable before the fight")
+			var boss := room.get_node("Entities/Reviser") as Reviser
+			boss.set_physics_process(false)
+			await walk_axis(room.player, 1, 180)
+			expect(GameState.has_flag(&"boss.matron.engaged"), "walking into the unchanged arena wakes the Matron")
+			# Fixture damage runs the real defeat event without testing balance.
+			boss.health.take_damage(boss.health.max_health, room.player.global_position)
+			for j in 100:
+				await get_tree().physics_frame
+			expect(GameState.has_flag(site.boss) and not GameState.has_flag(&"boss.matron.engaged"), "the actual defeat clears the arena")
+		else:
+			GameState.set_flag(site.boss)
 		await get_tree().process_frame
 		if i == 2:
 			break
