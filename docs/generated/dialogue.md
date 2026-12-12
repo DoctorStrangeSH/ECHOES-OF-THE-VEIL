@@ -1944,9 +1944,9 @@ flowchart TD
   mara_START -->|"{quest_stage: [case_kindness, truth], f…"| mara_kn_stay1
   mara_START -->|"{quest_stage: [case_kindness, truth], f…"| mara_kn_leave1
   mara_START -->|"{flag: mara.lied, knows: [mara_venn, ag…"| mara_lie_found
-  mara_START -->|"{quest_stage: [case_eleventh, start]}"| mara_arch_in1
-  mara_START -->|"{quest_stage: [case_eleventh, search]}"| mara_arch_wait
-  mara_START -->|"{quest_stage: [case_eleventh, choice]}"| mara_file_ask
+  mara_START -->|"{quest_stage: [case_eleventh, start], s…"| mara_arch_in1
+  mara_START -->|"{quest_stage: [case_eleventh, search], …"| mara_arch_wait
+  mara_START -->|"{quest_stage: [case_eleventh, choice], …"| mara_file_ask
   mara_START -->|"{not_flag: met.mara_venn}"| mara_intro1
   mara_START -->|"{knows: [mara_venn, reported_door], not…"| mara_reported
   mara_START -->|"{flag: door.vanished, not_flag: mara.he…"| mara_echo_shared

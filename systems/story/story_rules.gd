@@ -12,7 +12,7 @@ extends RefCounted
 ##   {"verdicts_correct_at_least": [["e1", "e2", "e3"], 2]}  {"count_at_least": [[c1, c2, ...], n]}
 ##   {"quest_active": "id"}  {"quest_done": "id"}  {"quest_failed": "id"}  {"quest_stage": ["id", "stage"]} (open cases only)
 ##   {"not_quest_started": "id"}
-##   {"period": "night" | ["morning", "afternoon"]}  {"weather": "rain"}
+##   {"scene": "id"}  {"period": "night" | ["morning", "afternoon"]}  {"weather": "rain"}
 ##   {"relationship_at_least": ["npc", 2]}  {"remembers": ["npc", "event"]}
 ##   {"has_item": "id" | ["id", n]}  {"money_at_least": n}
 ##   {"stat_at_least": ["perception", 3]}  {"level_at_least": 5}
@@ -107,6 +107,8 @@ static func _check(key: String, arg: Variant) -> bool:
 		"quest_stage":  # only while the case is open: a closed case keeps its last stage
 			return Journal.case_status(StringName(arg[0])) == Journal.STATUS_ACTIVE \
 				and Journal.case_stage(StringName(arg[0])) == StringName(arg[1])
+		"scene":
+			return GameState.current_scene_id == StringName(arg)
 		"period":
 			if arg is Array:
 				return WorldClock.get_period() in arg

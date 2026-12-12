@@ -55,7 +55,8 @@
      "quest_stage": [
       "case_eleventh",
       "start"
-     ]
+     ],
+     "scene": "municipal_archive"
     },
     "node": "arch_in1"
    },
@@ -64,7 +65,8 @@
      "quest_stage": [
       "case_eleventh",
       "search"
-     ]
+     ],
+     "scene": "municipal_archive"
     },
     "node": "arch_wait"
    },
@@ -73,7 +75,8 @@
      "quest_stage": [
       "case_eleventh",
       "choice"
-     ]
+     ],
+     "scene": "municipal_archive"
     },
     "node": "file_ask"
    },
