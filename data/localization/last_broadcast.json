@@ -1,0 +1,178 @@
+{
+ "BOAT_TITLE": {
+  "en": "The Bread Boat",
+  "ru": "Хлебный катер"
+ },
+ "BOAT_SUMMARY": {
+  "en": "A boat calls the Mooring from 1962. Its signal cuts out before the reply.",
+  "ru": "Катер из шестьдесят второго вызывает «Причал». Перед ответом связь обрывается."
+ },
+ "BOAT_ASK_LOU": {
+  "en": "Why is the dial tied down?",
+  "ru": "Зачем ты примотал ручку?"
+ },
+ "BOAT_OFFER": {
+  "en": "“Last time I turned it, somebody asked if the bread boat had made it home. Listen for yourself. The set’s over there.”",
+  "ru": "«Стоило мне повернуть ручку, как кто-то спросил, вернулся ли хлебный катер. Сам послушай. Вон приёмник»."
+ },
+ "BOAT_SIGNAL": {
+  "en": "The needle twitches. “November, sixty-two. Bread boat calling the Mooring. Can you hear us?” In the hiss, someone taps a spoon against a glass.",
+  "ru": "Стрелка дрогнула. «Ноябрь, шестьдесят второй. Хлебный катер вызывает „Причал“. Слышите нас?» Сквозь шипение слышно, как ложка стучит о стакан."
+ },
+ "BOAT_ACCEPT": {
+  "en": "Ask Lou who remembers the boat.",
+  "ru": "Спросить у Лу, кто помнит катер."
+ },
+ "BOAT_STOP": {
+  "en": "Let go of the dial.",
+  "ru": "Отпустить ручку."
+ },
+ "BOAT_LISTEN": {
+  "en": "Lou points across the street. “Martha’s mum packed those loaves. Nell’s dad took them out. Catch Nell at the fish stall before evening.”",
+  "ru": "Лу кивает в сторону пекарни. «Мать Марты паковала хлеб. Отец Нелл развозил. До вечера Нелл на рыбном рынке в гавани»."
+ },
+ "BOAT_ASK_MARTHA": {
+  "en": "How did the bakery call the boat?",
+  "ru": "Как из пекарни вызывали катер?"
+ },
+ "BOAT_ASK_NELL": {
+  "en": "How did the bread boat answer?",
+  "ru": "Как отвечали с хлебного катера?"
+ },
+ "BOAT_LEAD_MARTHA": {
+  "en": "“Mum held the bell down until the dough sank under her thumb. One long ring. The café took over at dusk, when the ovens went cold.”",
+  "ru": "«Мама держала звонок, пока тесто под пальцем не осядет. Один длинный. В сумерках печи гасли, и на связь выходило кафе»."
+ },
+ "BOAT_LEAD_NELL": {
+  "en": "“Dad answered with two quick taps of a spoon. I’ve forgotten his voice. If you hear it at Lou’s, I’d like the first listen. Alone.” “The harbour office still has the log.”",
+  "ru": "«Папа дважды быстро стучал ложкой. Я уже не помню его голос. Если услышите у Лу, дайте мне послушать первой. Одной». «А журнал всё ещё в конторе гавани»."
+ },
+ "BOAT_RECALL_MARTHA": {
+  "en": "The bakery signal again?",
+  "ru": "Напомни сигнал пекарни."
+ },
+ "BOAT_RECALL_NELL": {
+  "en": "What came after the bell?",
+  "ru": "А после звонка?"
+ },
+ "BOAT_EARLY": {
+  "en": "The set in the Mooring only answers at dusk. The bakery calls first. The boat answers.",
+  "ru": "Радио в «Причале» оживает вечером. Первой звонит пекарня, потом отвечает катер."
+ },
+ "BOAT_TUNE": {
+  "en": "There are three scratches on the dial. How did the two ends of the line sound together?",
+  "ru": "На ручке три зарубки. Как звучали вызов и ответ вместе?"
+ },
+ "BOAT_SHORT": {
+  "en": "Two short, one long.",
+  "ru": "Два коротких, один длинный."
+ },
+ "BOAT_LONG": {
+  "en": "One long, two short.",
+  "ru": "Один длинный, два коротких."
+ },
+ "BOAT_DOUBLE": {
+  "en": "Two long, two short.",
+  "ru": "Два длинных, два коротких."
+ },
+ "BOAT_WRONG": {
+  "en": "A teaspoon rattles in an empty cup. The needle slips back.",
+  "ru": "В пустой чашке дребезжит ложка. Стрелка возвращается назад."
+ },
+ "BOAT_VOICE": {
+  "en": "“All twelve home. Nell, sweetheart, the end piece is yours.” A man starts to sing. Lou reaches for the speaker switch.",
+  "ru": "«Все двенадцать дома. Нелл, родная, горбушка твоя». Мужчина начинает петь. Лу тянется к выключателю динамика."
+ },
+ "BOAT_DECIDE": {
+  "en": "Lou whispers, “Half the room lost someone that night. They’ve never heard this.” The tape is running.",
+  "ru": "Лу шепчет: «Половина зала в ту ночь кого-то потеряла. Они этого не слышали». Катушки магнитофона крутятся."
+ },
+ "BOAT_SHARE": {
+  "en": "Play it for the room.",
+  "ru": "Включить звук для всех."
+ },
+ "BOAT_KEEP": {
+  "en": "Save the tape for Nell.",
+  "ru": "Оставить запись для Нелл."
+ },
+ "BOAT_MUSIC": {
+  "en": "The café sings along. Where the tape skips, the room carries the tune.",
+  "ru": "В кафе подпевают. Там, где заедает плёнка, зал подхватывает мелодию."
+ },
+ "BOAT_QUIET": {
+  "en": "The speaker is silent. In the box marked “Nell”, twelve names in Lou’s careful hand.",
+  "ru": "Динамик молчит. На коробке с надписью «Нелл» аккуратным почерком Лу выведены двенадцать имён."
+ },
+ "BOAT_AFTER": {
+  "en": "About the recording…",
+  "ru": "Насчёт записи…"
+ },
+ "BOAT_LOU_PUBLIC": {
+  "en": "“We do the last verse ourselves now. There’s always somebody who knows it.”",
+  "ru": "«Последний куплет теперь поём сами. Всегда найдётся кто-то, кто его знает»."
+ },
+ "BOAT_LOU_PRIVATE": {
+  "en": "“I put headphones by the counter. She can listen here whenever she wants.”",
+  "ru": "«Я положил у стойки наушники. Пусть слушает здесь, когда захочет»."
+ },
+ "BOAT_MARTHA_PUBLIC": {
+  "en": "“Someone sang Mum’s part. For a second I thought it was her. Turned out it was me.”",
+  "ru": "«Кто-то запел мамину партию. На миг мне показалось, что это она. Оказалось, я сама»."
+ },
+ "BOAT_MARTHA_PRIVATE": {
+  "en": "“Tell Nell I’ll keep the end piece warm.”",
+  "ru": "«Передайте Нелл, я оставлю ей тёплую горбушку»."
+ },
+ "BOAT_NELL_PUBLIC": {
+  "en": "“Everyone on the quay calls me ‘sweetheart’ now. I wanted that bit for myself.”",
+  "ru": "«Теперь вся пристань зовёт меня „родная“. А мне хотелось хоть это оставить себе»."
+ },
+ "BOAT_NELL_PRIVATE": {
+  "en": "“Thank you. I thought I’d forgotten his laugh. Turns out I do it exactly the same.”",
+  "ru": "«Спасибо. Думала, что забыла его смех. А я ведь смеюсь точь-в-точь как он»."
+ },
+ "LOC_HARBOUR_OFFICE": {
+  "en": "Harbour office",
+  "ru": "Контора гавани"
+ },
+ "OFFICE_WEATHER": {
+  "en": "The brass needle is stuck. Someone has pinned today’s forecast underneath: “Look out the window.”",
+  "ru": "Латунная стрелка заела. Под ней кнопкой приколот прогноз на сегодня: «Выгляни в окно»."
+ },
+ "OFFICE_REGISTER": {
+  "en": "Forty boat names, eleven drawers still in use. The others have little paper boats folded from notices of closure.",
+  "ru": "Сорок названий судов. В ходу ещё одиннадцать папок. В остальных бумажные кораблики, сложенные из приказов о списании."
+ },
+ "OFFICE_OLD": {
+  "en": "November 1962. Bread boat, twelve aboard. The return column is empty. In the margin: “Ask at the Mooring. Their radio stayed on.”",
+  "ru": "Ноябрь 1962-го. Хлебный катер, на борту двенадцать человек. Графа «Возвращение» пуста. На полях: «Спросить в кафе „Причал“. У них работало радио»."
+ },
+ "OFFICE_OPEN": {
+  "en": "Dispatch book, November 1962. “At dusk, call from the ovens first. Listen for the crew’s reply.” Below it, twelve names with no time of arrival.",
+  "ru": "Журнал за ноябрь 1962-го. «В сумерках первый вызов от печей. Дождаться ответа команды». Ниже двенадцать имён без отметки о прибытии."
+ },
+ "OFFICE_OFFER": {
+  "en": "A blank line beside the twelve names. Agatha has left a pencil for witnesses. You can record what you heard without naming the family.",
+  "ru": "Против двенадцати имён пустая строка. Агата оставила карандаш для свидетелей. Можно записать услышанное, не упоминая семью."
+ },
+ "OFFICE_SIGN": {
+  "en": "Add a note: “Heard by radio: all twelve home.”",
+  "ru": "Дополнить: «По радио сообщили: все двенадцать дома»."
+ },
+ "OFFICE_LEAVE": {
+  "en": "Leave the entry as it is.",
+  "ru": "Оставить запись как есть."
+ },
+ "OFFICE_AMENDED": {
+  "en": "Beneath the official blank, a line in your own hand: “Heard by radio: all twelve home.”",
+  "ru": "Под пустой казённой графой вашей рукой приписано: «По радио сообщили: все двенадцать дома»."
+ },
+ "OFFICE_ASK": {
+  "en": "Did you see the note in the log?",
+  "ru": "Вы видели приписку в журнале?"
+ },
+ "OFFICE_AGATHA": {
+  "en": "“I did. The town struck them off in ink. One line in pencil, and I know where to start looking.”",
+  "ru": "«Видела. Город вычеркнул их чернилами. А теперь у меня одна карандашная строчка, и я знаю, откуда начать поиски»."
+ }
+}

@@ -685,5 +685,31 @@
    "scene": "ropeworks_office",
    "node": "Cabinet"
   }
+ },
+ "case_last_broadcast": {
+  "listen/nell": {
+   "npc": "nell_goodwin"
+  },
+  "listen/martha": {
+   "npc": "martha_pell"
+  },
+  "dial": {
+   "scene": "cafe",
+   "node": "CafeRadioLook",
+   "period": "evening"
+  },
+  "listen": {
+   "leads": [
+    {
+     "if": {
+      "not_flag": "air.nell"
+     },
+     "npc": "nell_goodwin"
+    },
+    {
+     "npc": "martha_pell"
+    }
+   ]
+  }
  }
 }

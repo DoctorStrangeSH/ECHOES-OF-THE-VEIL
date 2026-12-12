@@ -229,7 +229,8 @@
     150
    ],
    "scenes": [
-    "greyford_harbour"
+    "greyford_harbour",
+    "harbour_office"
    ],
    "stop": [
     "greyford_harbour",
@@ -249,6 +250,10 @@
     {
      "name": "MAP_PLACE_FISH_MARKET",
      "hours": "MAP_HOURS_DAYLIGHT"
+    },
+    {
+     "name": "LOC_HARBOUR_OFFICE",
+     "hours": "MAP_HOURS_ALWAYS"
     },
     {
      "name": "MAP_PLACE_FERRY",
