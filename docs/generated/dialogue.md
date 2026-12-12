@@ -677,9 +677,13 @@ flowchart TD
   recon_memory_hospital_START --> recon_memory_hospital_wait
   recon_memory_hospital_START -->|"{flag: site.hospital.done}"| recon_memory_hospital_after
   recon_memory_hospital_START -->|"{judged: [e_t_nurse_log, e_t_admissions…"| recon_memory_hospital_r1
-  recon_memory_hospital_wait["wait<br/>The night won't come together yet. Judge every …"]
+  recon_memory_hospital_START -->|"{count_at_least: [[{judged: [e_t_nurse_…"| recon_memory_hospital_wait_two
+  recon_memory_hospital_START -->|"{count_at_least: [[{judged: [e_t_nurse_…"| recon_memory_hospital_wait_one
+  recon_memory_hospital_wait["wait<br/>The night won't come together yet. You haven't …"]
   recon_memory_hospital_after["after<br/>The records room, as you put it back together: …"]
   recon_memory_hospital_r1["r1<br/>You lay the three accounts side by side and let…"]
+  recon_memory_hospital_wait_one["wait_one<br/>You've judged one of the three accounts. Two ar…"]
+  recon_memory_hospital_wait_two["wait_two<br/>You've judged two of the three accounts. One is…"]
 ```
 
 ### t_child_diary
@@ -753,9 +757,13 @@ flowchart TD
   recon_memory_home_START --> recon_memory_home_wait
   recon_memory_home_START -->|"{flag: site.home.done}"| recon_memory_home_after
   recon_memory_home_START -->|"{judged: [e_t_child_diary, e_t_eviction…"| recon_memory_home_r1
-  recon_memory_home_wait["wait<br/>The night won't come together yet. Judge every …"]
+  recon_memory_home_START -->|"{count_at_least: [[{judged: [e_t_child_…"| recon_memory_home_wait_two
+  recon_memory_home_START -->|"{count_at_least: [[{judged: [e_t_child_…"| recon_memory_home_wait_one
+  recon_memory_home_wait["wait<br/>The night won't come together yet. You haven't …"]
   recon_memory_home_after["after<br/>The kitchen as you put it back together. Seven …"]
   recon_memory_home_r1["r1<br/>You lay the three accounts side by side and let…"]
+  recon_memory_home_wait_one["wait_one<br/>You've judged one of the three accounts. Two ar…"]
+  recon_memory_home_wait_two["wait_two<br/>You've judged two of the three accounts. One is…"]
 ```
 
 ### t_station_log
@@ -829,9 +837,13 @@ flowchart TD
   recon_memory_station_START --> recon_memory_station_wait
   recon_memory_station_START -->|"{flag: site.station.done}"| recon_memory_station_after
   recon_memory_station_START -->|"{judged: [e_t_station_log, e_t_letter, …"| recon_memory_station_r1
-  recon_memory_station_wait["wait<br/>The night won't come together yet. Judge every …"]
+  recon_memory_station_START -->|"{count_at_least: [[{judged: [e_t_statio…"| recon_memory_station_wait_two
+  recon_memory_station_START -->|"{count_at_least: [[{judged: [e_t_statio…"| recon_memory_station_wait_one
+  recon_memory_station_wait["wait<br/>The night won't come together yet. You haven't …"]
   recon_memory_station_after["after<br/>The platform as you put it back together. The c…"]
   recon_memory_station_r1["r1<br/>You lay the three accounts side by side and let…"]
+  recon_memory_station_wait_one["wait_one<br/>You've judged one of the three accounts. Two ar…"]
+  recon_memory_station_wait_two["wait_two<br/>You've judged two of the three accounts. One is…"]
 ```
 
 ## act5.json
