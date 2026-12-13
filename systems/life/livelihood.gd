@@ -273,15 +273,22 @@ func home_mods() -> Array:
 
 # --- Rent --------------------------------------------------------------------------
 
-func _collect_rent(amount: int) -> void:
-	var paid := mini(amount, Inventory.money)
-	Inventory.money -= paid
-	rent_debt += amount - paid
-	Inventory.changed.emit()
-	if amount - paid > 0:
-		EventHub.toast_requested.emit(tr("TOAST_RENT_SHORT") % (amount - paid))
-	elif amount > 0:
-		EventHub.toast_requested.emit(tr("TOAST_RENT_PAID") % amount)
+## Bills are visible obligations, not automatic debits. A timed ticket,
+## dialogue or night's sleep must never silently spend the player's budget.
+func rent_installment() -> int:
+	return mini(RENT, rent_debt)
+
+
+func pay_rent() -> bool:
+	var amount := rent_installment()
+	if amount <= 0 or Inventory.money < amount:
+		return false
+	rent_debt -= amount
+	Inventory.spend_money(amount)
+	EventHub.toast_requested.emit(tr("TOAST_RENT_PAID") % amount)
+	Sfx.play(&"coin")
+	changed.emit()
+	return true
 
 
 # --- Stall (business) ------------------------------------------------------------
@@ -363,11 +370,8 @@ func _on_day_started(day: int) -> void:
 	if bool(report["open"]):
 		EventHub.toast_requested.emit(tr("TOAST_STALL_REPORT") % [int(report["sold"]), int(report["income"])])
 	if day > 1 and (day - 1) % RENT_EVERY_DAYS == 0:
-		_collect_rent(RENT)
-	elif rent_debt > 0 and Inventory.money > 0:
-		var debt := rent_debt
-		rent_debt = 0
-		_collect_rent(debt)
+		rent_debt += RENT
+		EventHub.toast_requested.emit(tr("TOAST_RENT_DUE") % rent_debt)
 	done_today.clear()
 	_offer_jobs(day)
 	changed.emit()
@@ -394,7 +398,7 @@ func from_dict(data: Dictionary) -> void:
 	active = _ids(data.get("active", []), job_defs)
 	done_today = _ids(data.get("done_today", []), job_defs)
 	done_once = _ids(data.get("done_once", []), job_defs)
-	rent_debt = int(data.get("rent_debt", 0))
+	rent_debt = maxi(0, int(data.get("rent_debt", 0)))
 	home = _ids(data.get("home", []), upgrade_defs)
 	var s: Variant = data.get("stall", {})
 	stall = {"open": false, "tier": "fair", "stock": 0, "reputation": 0, "upgrades": [], "report": {}}

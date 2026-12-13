@@ -130,12 +130,14 @@ jobs:
           grep -Eq '^PORT PAYDAY: [0-9]+ checks, 0 failed$' port-payday.log
           ! grep -E "SCRIPT ERROR|PORT FAIL" port-payday.log
 
-      - name: Home purchases, crafting and distinct talent outcomes
+      - name: City wages, housing, voluntary rent and distinct talent outcomes
         run: |
           set -o pipefail
-          ./godot --headless --fixed-fps 60 --path . res://tests/home_base_test.tscn 2>&1 | tee home-base.log
-          grep -Eq '^HOME BASE: [0-9]+ checks, 0 failed$' home-base.log
-          ! grep -E "SCRIPT ERROR|HOME FAIL" home-base.log
+          for lang in ru en; do
+            ECHOES_HOME_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/home_base_test.tscn 2>&1 | tee "home-base-$lang.log"
+            grep -Eq '^HOME BASE: [0-9]+ checks, 0 failed$' "home-base-$lang.log"
+            ! grep -E "SCRIPT ERROR|HOME FAIL" "home-base-$lang.log"
+          done
 
       - name: Millwood hiking loop, campsite, and safe swimming
         run: |

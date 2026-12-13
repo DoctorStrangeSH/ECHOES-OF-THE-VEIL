@@ -163,6 +163,9 @@ func exercise() -> void:
 		return
 	expect(Inventory.money == 12, "one optional repair paid for both trips; £12 remains")
 	expect(await entered(&"ashbridge") and SaveService.save_game() == OK and SaveService.load_game() and await entered(&"ashbridge"), "the shared travel progress persists after landing")
+	# A last boat/plane missed on the eve of rent always leaves a way home.
+	# Set the fixture clock; all booking and charges still go through the UI.
+	WorldClock.from_dict({"day": 7, "minute": 21 * 60, "weather": "clear"})
 	await key(KEY_E)
 	expect(chart.is_open() and chart.mode == "plane" and chart._root.ticket.text.contains(tr("TRAVEL_FREE_RETURN")), "Ashbridge passenger gate offers a free way home")
 	await key(KEY_E)
@@ -171,4 +174,6 @@ func exercise() -> void:
 		finish()
 		return
 	expect(Inventory.money == 12 and Journal.case_status(&"case_door") == story, "both trips return home without new charges or plot advancement")
+	expect(WorldClock.day == 8 and Livelihood.rent_debt == 15 and Inventory.money == 12,
+		"waiting for the free flight over rent day creates a bill without spending gear money")
 	finish()
