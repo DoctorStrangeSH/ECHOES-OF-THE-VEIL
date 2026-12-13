@@ -35,11 +35,11 @@ wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
 oooooooooooooooooooooooooooooooooooooooo
 oooooooooooooooooooooooooooooooooooooooo
 ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
+sssssssssssssssssssssooooooooossssssssss
+sssssssssssssssssssssooooooooossssssssss
+sssssssssssssssssssssooooooooossssssssss
+sssssssssssssssssssssooooooooosssssbbsss
+sssssssssssssssssssssssssssssssssssbbsss
 ssssssssssssssssssssssssssssssssssssssss
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
@@ -74,7 +74,7 @@ area_size = Vector2(30, 16)
 lines = PackedStringArray("QUAY_ANNEX_LOOK")
 
 [node name="LightTower" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(288, 160)
+position = Vector2(334, 153)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Light_Tower_1.png"
 placeholder_size = Vector2i(64, 64)
 placeholder_color = Color(0.627,0.627,0.627, 1)
@@ -86,7 +86,7 @@ light_radius = 80
 casts_shadow = true
 
 [node name="Excavator" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(400, 156)
+position = Vector2(417, 153)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Excavator_1.png"
 placeholder_size = Vector2i(48, 96)
 placeholder_color = Color(0.816,0.627,0.125, 1)
@@ -95,7 +95,7 @@ collision_offset = Vector2(0, -10)
 casts_shadow = true
 
 [node name="Lifter" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(80, 154)
+position = Vector2(79, 140)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Scissor_Lifter_1.png"
 placeholder_size = Vector2i(48, 64)
 placeholder_color = Color(0.878,0.502,0.125, 1)
@@ -104,7 +104,7 @@ collision_offset = Vector2(0, -6)
 casts_shadow = true
 
 [node name="Stack1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(340, 110)
+position = Vector2(356, 112)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Stacked_Material_1.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.565,0.627, 1)
@@ -113,7 +113,7 @@ collision_offset = Vector2(0, 0)
 casts_shadow = true
 
 [node name="Stack2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(372, 110)
+position = Vector2(399, 112)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Stacked_Material_1.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.565,0.627, 1)
@@ -122,7 +122,7 @@ collision_offset = Vector2(0, 0)
 casts_shadow = true
 
 [node name="Stack3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(460, 112)
+position = Vector2(453, 112)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Stacked_Material_1.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.565,0.627, 1)
@@ -270,4 +270,32 @@ placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
 collision_size = Vector2(10, 6)
 collision_offset = Vector2(0, -3)
+casts_shadow = true
+
+[node name="WorksBollardWest" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(341, 156)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Props_3.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.380,0.353,0.329, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+
+[node name="WorksBollardEast" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(477, 156)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Props_3.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.380,0.353,0.329, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+
+[node name="StairLandingLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(577, 170)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.278,0.275,0.314, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(1.00, 0.82, 0.50, 1)
+light_offset = Vector2(0, -54)
+light_radius = 60
 casts_shadow = true

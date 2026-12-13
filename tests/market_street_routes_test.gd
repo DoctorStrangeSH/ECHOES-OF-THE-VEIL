@@ -142,11 +142,12 @@ func exercise() -> void:
 		for i in 5:
 			await get_tree().physics_frame
 		expect(player._focused == use, id + " reachable from shops")
-	var lane_y := int(street.traffic.bottom) - 2
+	var rows := (street.get_node("Ground") as TilePainter).layout.split("\n")
 	for id in ["ParkedCar", "MyCar"]:
 		var car := entities.get_node(id) as WorldProp
 		var top := car.position.y + car.collision_offset.y - car.collision_size.y / 2
-		expect(top > lane_y and car.position.y <= road_bottom, id + " footprint clear of moving lane")
+		expect(top >= road_bottom, id + " footprint clear of moving lane")
+		expect(rows[int(car.position.y / 16)][int(car.position.x / 16)] == "o", id + " sits in a stone parking bay")
 	var use_car := entities.get_node("MyCarUse") as Interactable
 	var own_car := entities.get_node("MyCar") as WorldProp
 	expect(use_car.position.y >= road_bottom and use_car.position.distance_to(own_car.position) <= 10, "car accessible at south kerb")

@@ -46,18 +46,18 @@ ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssssssssssssss
+sbbbbbbssssssssssssssssbbbbbbbsssssssssssssbbbbbbs
+sbbbbbbssssssssssssssssbbbbbbbsssssssssssssbbbbbbs
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+sssssssssssssssssooooossssssssooooosssssssssssssss
+sssssssssssssssssooooossssssssooooosssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssssssssssssss
-gggggggggggggggggggggggggggggggggggggggggggggggggg
+gggssssggggggggggggssssggggggggggggssssggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggggggggg"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -359,7 +359,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Bench0" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(80, 404)
+position = Vector2(80, 424)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.439,0.439,0.439, 1)
@@ -368,7 +368,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Bench1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(336, 404)
+position = Vector2(336, 424)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.439,0.439,0.439, 1)
@@ -377,7 +377,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Bench2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(592, 404)
+position = Vector2(592, 424)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.439,0.439,0.439, 1)
@@ -458,7 +458,7 @@ collision_offset = Vector2(0, -3)
 casts_shadow = true
 
 [node name="ParkedCar" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(520, 366)
+position = Vector2(520, 394)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Left_1.png"
 placeholder_size = Vector2i(64, 48)
 placeholder_color = Color(0.251,0.376,0.753, 1)
@@ -643,7 +643,7 @@ spawn_id = &"coach_stop"
 facing = Vector2(0, 1)
 
 [node name="MyCar" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(300, 366)
+position = Vector2(312, 394)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Left_3.png"
 placeholder_size = Vector2i(64, 48)
 placeholder_color = Color(0.251,0.627,0.502, 1)
@@ -656,7 +656,7 @@ script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
 
 [node name="MyCarUse" type="Area2D" parent="Entities"]
-position = Vector2(300, 372)
+position = Vector2(312, 402)
 script = ExtResource("5_inspect")
 interaction_id = &"use_my_car"
 area_size = Vector2(60, 16)

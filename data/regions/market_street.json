@@ -22,18 +22,18 @@
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
+  "sbbbbbbssssssssssssssssbbbbbbbsssssssssssssbbbbbbs",
+  "sbbbbbbssssssssssssssssbbbbbbbsssssssssssssbbbbbbs",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "sssssssssssssssssooooossssssssooooosssssssssssssss",
+  "sssssssssssssssssooooossssssssooooosssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggssssggggggggggggssssggggggggggggssssggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggg"
  ],
  "nodes": [
@@ -448,7 +448,7 @@
    "name": "Bench0",
    "tex": "@city/Bench_2.png",
    "x": 80,
-   "y": 404,
+   "y": 424,
    "col": [
     44,
     10
@@ -464,7 +464,7 @@
    "name": "Bench1",
    "tex": "@city/Bench_2.png",
    "x": 336,
-   "y": 404,
+   "y": 424,
    "col": [
     44,
     10
@@ -480,7 +480,7 @@
    "name": "Bench2",
    "tex": "@city/Bench_2.png",
    "x": 592,
-   "y": 404,
+   "y": 424,
    "col": [
     44,
     10
@@ -624,7 +624,7 @@
    "name": "ParkedCar",
    "tex": "@vehicle/Car_Left_1.png",
    "x": 520,
-   "y": 366,
+   "y": 394,
    "col": [
     60,
     24
@@ -907,8 +907,8 @@
    "kind": "prop",
    "name": "MyCar",
    "tex": "@vehicle/Car_Left_3.png",
-   "x": 300,
-   "y": 366,
+   "x": 312,
+   "y": 394,
    "col": [
     56,
     20
@@ -927,8 +927,8 @@
    "kind": "inspect",
    "name": "MyCarUse",
    "id": "use_my_car",
-   "x": 300,
-   "y": 372,
+   "x": 312,
+   "y": 402,
    "area": [
     60,
     12

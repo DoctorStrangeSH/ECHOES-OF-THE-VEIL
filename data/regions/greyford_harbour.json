@@ -23,8 +23,8 @@
   "oooooooooooooooooooooooooooooooooooooooooo",
   "oooooooooooooooooooooooooooooooooooooooooo",
   "oooooooooooooooooooooooooooooooooooooooooo",
-  "ssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssss",
+  "ssoooooooooooosssoooooosssssoooossssssssss",
+  "ssoooooooooooosssoooooosssssoooossssssssss",
   "ssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssss",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
@@ -32,8 +32,8 @@
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "ssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssss",
-  "gggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggsssssggggggggssssgggggggsssssgggggg",
+  "gggggggsssssggggggggssssgggggggsssssgggggg",
   "gggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggg",
@@ -324,7 +324,7 @@
    "name": "FishCrate1",
    "tex": "@camp/Fish_Crate_1.png",
    "x": 288,
-   "y": 272,
+   "y": 258,
    "color": "#6080a0",
    "col": [
     24,
@@ -340,7 +340,7 @@
    "name": "FishCrate2",
    "tex": "@camp/Fish_Crate_5.png",
    "x": 320,
-   "y": 272,
+   "y": 264,
    "color": "#6080a0",
    "col": [
     24,
@@ -356,7 +356,7 @@
    "name": "FishCrate3",
    "tex": "@camp/Fish_Crate_3.png",
    "x": 352,
-   "y": 272,
+   "y": 258,
    "color": "#6080a0",
    "col": [
     24,
@@ -729,7 +729,10 @@
      600,
      292
     ],
-    "hester_coffee": [493, 293],
+    "hester_coffee": [
+     493,
+     293
+    ],
     "ferry_pier": [
      336,
      120
