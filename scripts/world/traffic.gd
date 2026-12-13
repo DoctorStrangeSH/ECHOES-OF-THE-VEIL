@@ -21,6 +21,8 @@ const ACCELERATION := 32.0
 const EDGE_BUFFER := 42.0
 const EDGE_FADE_LENGTH := 34.0
 
+static var _painted_bounds: Dictionary = {}
+
 var lanes: Array = []
 var width := 640.0
 var _vehicles: Array[Dictionary] = []
@@ -165,13 +167,17 @@ func _spawn(lane_idx: int, x: float, blockers: Array[Rect2] = []) -> void:
 	if sprite.texture == null:
 		sprite.texture = AssetLibrary.placeholder(Vector2i(112, 64) if bus else Vector2i(72, 48), Color(0.4, 0.5, 0.7))
 	var raw := sprite.texture.get_size()
-	var image := sprite.texture.get_image()
-	var bounds := Rect2i(Vector2i.ZERO, Vector2i(raw))
-	if image != null and not image.is_empty():
-		if not image.is_compressed() or image.decompress() == OK:
+	var key := sprite.texture.resource_path
+	var bounds: Rect2i = _painted_bounds.get(key, Rect2i())
+	if not bounds.has_area():
+		bounds = Rect2i(Vector2i.ZERO, Vector2i(raw))
+		var image := sprite.texture.get_image()
+		if image != null and not image.is_empty() and (not image.is_compressed() or image.decompress() == OK):
 			var painted := image.get_used_rect()
 			if painted.has_area():
 				bounds = painted
+		if not key.is_empty():
+			_painted_bounds[key] = bounds
 	var factor := minf(CAR_SCALE, (float(lane.height) - 1.0) / float(bounds.size.y))
 	var size := Vector2(bounds.size) * factor
 	sprite.centered = false

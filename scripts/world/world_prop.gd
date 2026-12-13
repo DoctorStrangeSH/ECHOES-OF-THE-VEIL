@@ -131,7 +131,17 @@ func _ready() -> void:
 	var size := _sprite.texture.get_size() if not _sprite.region_enabled else _sprite.region_rect.size
 	_tall = size.y >= 28.0 and get_parent() != null and get_parent().name != "FloorDecor"
 	set_process(_tall)
-	if casts_shadow:
+	# Low street furniture needs a soft contact beneath its feet, not a
+	# full mirrored silhouette. Include log/seating art below 24px too.
+	var file := texture_path.get_file().to_lower()
+	var bench := "bench" in file and collision_size.x > 0.0 and collision_size.y > 0.0
+	var low := casts_shadow and size.y <= 36.0 and collision_size.x >= 18.0
+	if (bench or low) and get_parent().name != "FloorDecor":
+		var contact := ContactShadow.new()
+		contact.radius = Vector2(collision_size.x * 0.46, clampf(collision_size.y * 0.28, 1.4, 3.0))
+		contact.position = Vector2(collision_offset.x, collision_offset.y + collision_size.y * 0.44)
+		add_child(contact, false, Node.INTERNAL_MODE_FRONT)
+	elif casts_shadow:
 		_shadow = Sprite2D.new()
 		_shadow.texture = _sprite.texture
 		_shadow.region_enabled = _sprite.region_enabled

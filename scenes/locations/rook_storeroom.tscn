@@ -91,7 +91,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Boxes1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(48, 120)
+position = Vector2(90, 108)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_41.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.690,0.541,0.314, 1)

@@ -443,8 +443,8 @@
    "kind": "prop",
    "name": "CottageBench",
    "tex": "@camp/Cut_Wood_Bench_1.png",
-   "x": 136,
-   "y": 283,
+   "x": 106,
+   "y": 270,
    "color": "#6a5545",
    "col": [
     25,

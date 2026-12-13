@@ -14,9 +14,13 @@ const SPEC_PATH := "res://data/world/open_world.json"
 const FILLER_INDEX := "res://data/world/filler_index.json"
 const FILLER_DIR := "res://scenes/world/filler/"
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
-## Load what is this far (px) beyond the screen; free what is twice as far.
+## Mount the next nearby chunk without spending a frame on distant scenery.
 const LOAD_MARGIN := 420.0
+const KEEP_MARGIN := 840.0
 const STREAM_EVERY := 0.25
+# A driver can move 52.5 world pixels between stream ticks. Preserve all
+# collision in view and more than two ticks ahead, even at driving speed.
+const STREAM_SAFE_MARGIN := 112.0
 
 static var _spec: Dictionary = {}
 
@@ -112,20 +116,52 @@ func _stream(at: Vector2, now: bool) -> void:
 	var view := Vector2(480, 270)
 	if player != null and player.has_node("Camera2D"):
 		view = get_viewport_rect().size / (player.get_node("Camera2D") as Camera2D).zoom
-	var near := Rect2(at - view / 2.0, view).grow(LOAD_MARGIN)
-	var far := near.grow(LOAD_MARGIN)
+	var screen := Rect2(at - view / 2.0, view)
+	var near := screen.grow(LOAD_MARGIN)
+	var required := screen.grow(STREAM_SAFE_MARGIN)
+	var far := screen.grow(KEEP_MARGIN)
+	var next_piece: Dictionary = {}
+	var distance := INF
+	var retire_piece: Dictionary = {}
 	for id: String in _pieces:
 		var p: Dictionary = _pieces[id]
 		var r: Rect2 = p["rect"]
 		if p["node"] == null and near.intersects(r):
-			var loc: Location = load(String(p["path"])).instantiate()
-			loc.chunk_mode = true
-			loc.position = r.position
-			add_child(loc)
-			p["node"] = loc
+			if now or required.intersects(r):
+				_mount_piece(p)
+			else:
+				var d := at.distance_squared_to(at.clamp(r.position, r.end))
+				if d < distance:
+					distance = d
+					next_piece = p
 		elif p["node"] != null and not far.intersects(r) and p["node"] != active and String(id) != String(_room_street):
-			(p["node"] as Node).queue_free()
-			p["node"] = null
+			if now:
+				_retire_piece(p)
+			elif retire_piece.is_empty():
+				retire_piece = p
+	# Don't bring several decorative outskirts into the scene tree in the
+	# same walking frame. Arrival/restore still builds every safety piece.
+	if not now and not next_piece.is_empty():
+		_mount_piece(next_piece)
+	if not retire_piece.is_empty():
+		_retire_piece(retire_piece)
+
+
+func _mount_piece(piece: Dictionary) -> void:
+	var packed := load(String(piece["path"])) as PackedScene
+	if packed == null:
+		push_error("OpenWorld: cannot load " + String(piece["path"]))
+		return
+	var loc := packed.instantiate() as Location
+	loc.chunk_mode = true
+	loc.position = (piece["rect"] as Rect2).position
+	add_child(loc)
+	piece["node"] = loc
+
+
+func _retire_piece(piece: Dictionary) -> void:
+	(piece["node"] as Node).queue_free()
+	piece["node"] = null
 
 
 func _track_active() -> void:
@@ -389,6 +425,9 @@ func enter_room(id: StringName, spawn_id: StringName, local_pos: Variant = null,
 	var r: Location = load(String(SceneFlow.LOCATIONS[id])).instantiate()
 	r.chunk_mode = true
 	r.room_mode = true
+	var painter := r.get_node("Ground") as TilePainter
+	if painter != null:
+		painter.base_collision_layer = Location.LAYER_ROOM
 	# Line the room's way out up with the street door.
 	var exit_local := Vector2.ZERO
 	for d in r.find_children("*", "DoorInteractable", true, false):
