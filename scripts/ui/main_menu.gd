@@ -9,6 +9,7 @@ const IVORY := Color("#ffefd2")
 var _buttons: VBoxContainer
 var _subtitle: Label
 var _footer: Label
+var _art_notice: Label
 var _debug_target := 0
 var _settings: SettingsScreen
 var _debug_button: Button
@@ -109,10 +110,9 @@ func _refresh() -> void:
 	var resume := _buttons.get_child(1) as Button
 	resume.disabled = _resume_slot == 0
 	resume.focus_mode = Control.FOCUS_NONE if resume.disabled else Control.FOCUS_ALL
-	var footer := tr("CREDITS_LIMEZU") + "\nHiraeth · Scott Buckley · CC BY 4.0"
-	if not AssetLibrary.has_limezu():
-		footer += "\n" + tr("MENU_NO_ASSETS")
-	_footer.text = footer
+	_footer.text = tr("CREDITS_LIMEZU") + "\nHiraeth · Scott Buckley · CC BY 4.0"
+	_art_notice.text = tr("MENU_NO_ASSETS")
+	_art_notice.visible = not AssetLibrary.has_limezu()
 	if _debug_button != null:
 		_debug_button.text = tr("MENU_DEBUG_START") % DebugStart.TARGETS[_debug_target]
 
@@ -190,5 +190,20 @@ func _build() -> void:
 	_footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_footer.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_footer.add_theme_font_size_override("font_size", 7)
+	_footer.add_theme_constant_override("line_spacing", 1)
 	_footer.add_theme_color_override("font_color", Color("#b2c2bf"))
 	add_child(_footer)
+
+	# Missing artwork is a build warning, not a third credit line.
+	_art_notice = Label.new()
+	_art_notice.name = "PlaceholderArtNotice"
+	_art_notice.position = Vector2(220, 14)
+	_art_notice.size = Vector2(246, 30)
+	_art_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_art_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_art_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art_notice.add_theme_font_size_override("font_size", 7)
+	_art_notice.add_theme_color_override("font_color", IVORY)
+	_art_notice.add_theme_constant_override("outline_size", 3)
+	_art_notice.add_theme_color_override("font_outline_color", Color("#08141f"))
+	add_child(_art_notice)
