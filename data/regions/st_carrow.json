@@ -23,17 +23,17 @@
   "wwwwwwdddgggggggggggggggggggggggggggdddwwwww",
   "wwwwwwdddgggggggggggggggggggggggggggdddwwwww",
   "wwwwwwdddgggggggggggggggggggggggggggdddwwwww",
-  "wwwwwwdddgoogggggggggooggggggggggooodddwwwww",
-  "wwwwwwddddoogggggggggoogggggggggggoddddwwwww",
-  "wwwwwwwdddoogggggggggoogggggggggggodddwwwwww",
-  "wwwwwwwdddoogggggggggooggggggggggdodddwwwwww",
-  "wwwwwwwwddoodggggggggoooogggggggddoddwwwwwww",
+  "wwwwwwdddgooggggggggoooogggggggggooodddwwwww",
+  "wwwwwwddddoogggggggggoooggggggggoooddddwwwww",
+  "wwwwwwwdddooggggggggoooogggggggggoodddwwwwww",
+  "wwwwwwwdddooogggggggoooogggggggggoodddwwwwww",
+  "wwwwwwwwddoooggggggoooooogggggggoooddwwwwwww",
   "wwwwwwwwwdooooooooooooooooooooooooodwwwwwwww",
   "wwwwwwwwwwwddddddggggoogggggddddddwwwwwwwwww",
-  "wwwwwwwwwwwwwddddddddppdddddddddwwwwwwwwwwww",
-  "wwwwwwwwwwwwwwwddddddppdddddddwwwwwwwwwwwwww",
-  "wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwddddddppppppdddddddwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwddddppppppdddddwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwppppwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwppppwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww"
@@ -191,8 +191,8 @@
    "kind": "prop",
    "name": "Gull1",
    "tex": "@beachp/Seagull_Front.png",
-   "x": 260,
-   "y": 370,
+   "x": 246,
+   "y": 362,
    "color": "#f0f0f0",
    "col": [
     0,
@@ -223,8 +223,8 @@
    "kind": "prop",
    "name": "Gull3",
    "tex": "@beachp/Seagull_Right.png",
-   "x": 420,
-   "y": 360,
+   "x": 409,
+   "y": 375,
    "color": "#f0f0f0",
    "col": [
     0,
@@ -287,8 +287,8 @@
    "kind": "prop",
    "name": "Nets",
    "tex": "@camp/Pier_Clothes_3.png",
-   "x": 230,
-   "y": 262,
+   "x": 215,
+   "y": 272,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -303,8 +303,8 @@
    "kind": "prop",
    "name": "FishCrate",
    "tex": "@camp/Fish_Crate_2.png",
-   "x": 253,
-   "y": 282,
+   "x": 236,
+   "y": 283,
    "color": "#6080a0",
    "col": [
     24,
@@ -336,8 +336,8 @@
    "kind": "prop",
    "name": "FishBucket",
    "tex": "@camp/Fish_Bucket_3.png",
-   "x": 372,
-   "y": 420,
+   "x": 373,
+   "y": 441,
    "color": "#6080a0",
    "col": [
     10,
@@ -443,8 +443,8 @@
    "kind": "prop",
    "name": "CottageBench",
    "tex": "@camp/Cut_Wood_Bench_1.png",
-   "x": 106,
-   "y": 270,
+   "x": 230,
+   "y": 301,
    "color": "#6a5545",
    "col": [
     25,
@@ -503,6 +503,121 @@
      380
     ]
    }
+  },
+  {
+   "kind": "prop",
+   "name": "LandingCrates",
+   "tex": "@camp/Pier_Crates_2.png",
+   "x": 317,
+   "y": 389,
+   "color": "#68685e",
+   "col": [
+    11,
+    6
+   ],
+   "off": [
+    0,
+    -3
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "PierWestPost",
+   "tex": "res://assets/original/millwood-jetty-post.png",
+   "x": 324,
+   "y": 432,
+   "color": "#68685e",
+   "col": [
+    4,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "PierEastPost",
+   "tex": "res://assets/original/millwood-jetty-post.png",
+   "x": 372,
+   "y": 432,
+   "color": "#68685e",
+   "col": [
+    4,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "LandingLifeBuoy",
+   "tex": "@camp/Life_Buoy_1.png",
+   "x": 382,
+   "y": 385,
+   "color": "#68685e",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "LandingLamp",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 386,
+   "y": 379,
+   "color": "#68685e",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "ChapelGrasses",
+   "tex": "@camp/Moss_2.png",
+   "x": 516,
+   "y": 204,
+   "color": "#68685e",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "CottageGrasses",
+   "tex": "@camp/Moss_1.png",
+   "x": 246,
+   "y": 220,
+   "color": "#68685e",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
   }
  ]
 }
