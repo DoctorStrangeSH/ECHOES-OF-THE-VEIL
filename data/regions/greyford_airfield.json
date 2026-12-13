@@ -4,7 +4,7 @@
  "palette": "greyford_exterior",
  "options": {
   "outdoors": true,
-  "traffic": {"top": 256, "bottom": 304, "crossing": -1}
+  "traffic": {"top": 256, "bottom": 304, "crossing": 304}
  },
  "layout": [
   "gggggggggggggggggggggggggggggggggggggggg",
@@ -15,19 +15,19 @@
   "ggggggoooooooooooooooogggggggggggggggggg",
   "ggggggoooooooooooooooogggggggggggggggggg",
   "ggggggoooooooooooooooogggggggggggggggggg",
-  "ggggggoooooooooooooooogggggggggggggggggg",
-  "ggggggoooooooooooooooogggggggggggggggggg",
-  "ggggggoooooooooooooooogggggggggggggggggg",
-  "ggggggoooooooooooooooogggggggggggggggggg",
-  "ggggggoooooooooooooooogggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggg",
-  "ssssssssssssssssssssssssssssssssssssssss",
+  "ggggoooooooooooooooooogggggggggggggggggg",
+  "ggggoooooooooooooooooogggggggggggggggggg",
+  "ggggooooooooooooooooooggssssssgggggggggg",
+  "ggggggooooooooooooooooggssssssbbbbbbbggg",
+  "ggggggooooooooooooooooggssssssbbbbbbbggg",
+  "ggggggggggggooooggggggggssssssbbbbbbbggg",
+  "sssssssssssssssssssssssssssssssbbbbbbsss",
   "ssssssssssssssssssssssssssssssssssssssss",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
-  "ssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssss",
+  "sssssssooooossssssssssssssssssssssssssss",
+  "sssssssooooossssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssss"
  ],
  "nodes": [
@@ -145,8 +145,8 @@
    "kind": "prop",
    "name": "Light",
    "tex": "@work/Light_Tower_1.png",
-   "x": 560,
-   "y": 120,
+   "x": 78,
+   "y": 163,
    "col": [
     16,
     8
@@ -155,14 +155,23 @@
     0,
     -4
    ],
-   "color": "#808080"
+   "color": "#808080",
+   "light": {
+    "color": [
+     0.78,
+     0.87,
+     1.0
+    ],
+    "height": 32,
+    "radius": 57
+   }
   },
   {
    "kind": "prop",
    "name": "BusStopSign",
    "tex": "@vehicle/Bus_Stop_Sign_1.png",
    "x": 320,
-   "y": 248,
+   "y": 222,
    "col": [
     6,
     4
@@ -178,7 +187,7 @@
    "name": "BusStopUse",
    "id": "use_bus_stop",
    "x": 320,
-   "y": 256,
+   "y": 230,
    "screen": "map:travel",
    "prompt": "PROMPT_BUS"
   },
@@ -282,7 +291,7 @@
    "name": "MyCar",
    "tex": "@vehicle/Car_Left_3.png",
    "x": 150,
-   "y": 290,
+   "y": 328,
    "col": [
     56,
     20
@@ -302,7 +311,7 @@
    "name": "MyCarUse",
    "id": "use_my_car",
    "x": 150,
-   "y": 296,
+   "y": 334,
    "area": [
     60,
     12
@@ -313,6 +322,70 @@
     "flag": "car.owned",
     "not_flag": "car.away"
    }
+  },
+  {
+   "kind": "prop",
+   "name": "PassengerShelter",
+   "tex": "@vehicle/Bus_Stop_1.png",
+   "x": 552,
+   "y": 204,
+   "col": [
+    52,
+    10
+   ],
+   "off": [
+    0,
+    -5.0
+   ],
+   "color": "#7f7060"
+  },
+  {
+   "kind": "prop",
+   "name": "PassengerLamp",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 594,
+   "y": 225,
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2.0
+   ],
+   "color": "#474650"
+  },
+  {
+   "kind": "prop",
+   "name": "ApronCone3",
+   "tex": "@work/Cone_1.png",
+   "x": 198,
+   "y": 207,
+   "col": [
+    8,
+    4
+   ],
+   "off": [
+    0,
+    -2.0
+   ],
+   "color": "#d58042"
+  },
+  {
+   "kind": "prop",
+   "name": "ApronCone4",
+   "tex": "@work/Cone_1.png",
+   "x": 250,
+   "y": 207,
+   "col": [
+    8,
+    4
+   ],
+   "off": [
+    0,
+    -2.0
+   ],
+   "color": "#d58042"
   }
  ]
 }
