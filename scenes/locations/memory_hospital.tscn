@@ -42,10 +42,10 @@ layout = "######################
 #ffffffffffffffffffff#
 #ffffffffffffffffffff#
 #ffffffffffffffffffff#
-#ffffffffffffffffffff#
-#ffffffffffffffffffff#
-#ffffffffffffffffffff#
-#ffffffffffffffffffff#
+#ccccffffffffffffcccc#
+#ccccffffffffffffcccc#
+#ccccffffffffffffcccc#
+#ccccffffffffffffcccc#
 #ffffffffffffffffffff#
 ##########ff##########"
 
@@ -210,3 +210,39 @@ area_size = Vector2(30, 10)
 prompt_key = "PROMPT_LEAVE_MEMORY"
 target_scene_id = &"echo_ward"
 target_spawn_id = &"from_memory_hospital"
+
+[node name="WestBedCabinet" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(59, 174)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_145.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.647,0.663,0.627, 1)
+collision_size = Vector2(13, 6)
+collision_offset = Vector2(-0.5, -8)
+casts_shadow = true
+
+[node name="EastBedCabinet" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(292, 174)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_148.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.647,0.663,0.627, 1)
+collision_size = Vector2(13, 6)
+collision_offset = Vector2(-0.5, -8)
+casts_shadow = true
+
+[node name="WestPrivacyScreen" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(39, 139)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_185.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.667,0.643,0.627, 1)
+collision_size = Vector2(17, 5)
+collision_offset = Vector2(-0.5, -18.5)
+casts_shadow = true
+
+[node name="EastPrivacyScreen" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(312, 139)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_185.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.667,0.643,0.627, 1)
+collision_size = Vector2(17, 5)
+collision_offset = Vector2(-0.5, -18.5)
+casts_shadow = true

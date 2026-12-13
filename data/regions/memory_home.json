@@ -22,9 +22,9 @@
   "######################",
   "#WWWWWWWWWWWWWWWWWWWW#",
   "#wwwwwwwwwwwwwwwwwwww#",
-  "#cccccccccccccccccccc#",
-  "#cccccccccccccccccccc#",
-  "#cccccccccccccccccccc#",
+  "#cccccccccfffffffffff#",
+  "#cccccccccfffffffffff#",
+  "#cccccccccfffffffffff#",
   "#ffffffffffffffffffff#",
   "#ffffffffffffffffffff#",
   "#ffffffffffffffffffff#",
@@ -258,6 +258,13 @@
    "scene": "echo_ward",
    "spawn": "from_memory_home",
    "prompt": "PROMPT_LEAVE_MEMORY"
+  },
+  {
+   "kind": "furn",
+   "name": "NeighbourRug",
+   "furn": "rug_check",
+   "x": 253,
+   "y": 108
   }
  ]
 }
