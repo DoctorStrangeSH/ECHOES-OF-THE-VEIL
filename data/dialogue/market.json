@@ -652,6 +652,26 @@
       }
      },
      {
+      "text": "CLUB_ASK_STEP",
+      "next": "club_step",
+      "if": {
+       "all": [
+        {
+         "quest_outcome": [
+          "case_last_round",
+          "boxer"
+         ]
+        },
+        {
+         "period": "evening"
+        },
+        {
+         "scene": "gym"
+        }
+       ]
+      }
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -846,6 +866,25 @@
     "speaker": "NPC_SOL",
     "text": "ROUND_AFTER_BOX",
     "next": "hub"
+   },
+   "club_step": {
+    "speaker": "NPC_SOL",
+    "text": "CLUB_STEP_OFFER",
+    "choices": [
+     {
+      "text": "CLUB_START_STEP",
+      "next": null,
+      "effects": [
+       {
+        "open_screen": "club:boxer"
+       }
+      ]
+     },
+     {
+      "text": "ROUND_NOT_NOW",
+      "next": "hub"
+     }
+    ]
    }
   }
  },
@@ -982,9 +1021,55 @@
     "speaker": "NPC_GYM_RUNNER",
     "text": "DAY_RUNNER_CAFE",
     "next": null
+   },
+   "barlow_hub": {
+    "speaker": "NPC_GYM_RUNNER",
+    "text": "CLUB_RUN_OFFER",
+    "choices": [
+     {
+      "text": "CLUB_START_RUN",
+      "next": null,
+      "effects": [
+       {
+        "open_screen": "club:runner"
+       }
+      ]
+     },
+     {
+      "text": "ROUND_NOT_NOW",
+      "next": null
+     }
+    ]
+   },
+   "barlow_rain": {
+    "speaker": "NPC_GYM_RUNNER",
+    "text": "CLUB_RUN_RAIN",
+    "next": null
    }
   },
   "entries": [
+   {
+    "if": {
+     "scene": "greyford_park"
+    },
+    "node": "barlow_hub"
+   },
+   {
+    "if": {
+     "scene": "gym",
+     "weather": "rain",
+     "period": "morning",
+     "all": [
+      {
+       "quest_outcome": [
+        "case_last_round",
+        "runner"
+       ]
+      }
+     ]
+    },
+    "node": "barlow_rain"
+   },
    {
     "node": "neighbour_after_run",
     "if": {

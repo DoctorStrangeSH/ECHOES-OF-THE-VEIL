@@ -1688,8 +1688,9 @@ flowchart TD
   sol_hub -->|"Tell Sol how both drills went. ⟨{quest_stage: [case_last_round, return]}⟩"| sol_round_choice
   sol_hub -->|"Ask whether anyone tried the … ⟨{quest_outcome: [case_last_round, runne…⟩"| sol_round_after_run
   sol_hub -->|"Ask whether anyone tried the … ⟨{quest_outcome: [case_last_round, boxer…⟩"| sol_round_after_box
-  sol_hub_end_8(["end"])
-  sol_hub -->|"'I'll be off.'"| sol_hub_end_8
+  sol_hub -->|"Can you show me Inez’s steps? ⟨{all: [{quest_outcome: [case_last_round…⟩"| sol_club_step
+  sol_hub_end_9(["end"])
+  sol_hub -->|"'I'll be off.'"| sol_hub_end_9
   sol_lift["lift<br/>Sol Okafor: The kettlebell leaves the floor with a sound li…"]
   sol_lift --> sol_hub
   sol_photo1["photo1<br/>Sol Okafor: Behind the counter, half hidden by a calendar, …"]
@@ -1700,7 +1701,7 @@ flowchart TD
   sol_notice --> sol_hub
   sol_round_intro["round_intro<br/>Sol Okafor: “Barlow used to run here before work. Inez woul…"]
   sol_round_intro --> sol_round_invite
-  sol_round_invite["round_invite<br/>Sol Okafor: “I crossed both out when the roof went. Try the…"]
+  sol_round_invite["round_invite<br/>Sol Okafor: “The roof came down, and I was the only one wit…"]
   sol_round_invite -->|"“I’ll try both.”"| sol_round_start
   sol_round_invite -->|"“Not yet.”"| sol_hub
   sol_round_start["round_start<br/>Sol Okafor: “The bike counts if the belt’s occupied. The ol…"]
@@ -1710,10 +1711,14 @@ flowchart TD
   sol_round_choice -->|"“Not yet.”"| sol_hub
   sol_round_runner["round_runner<br/>Sol Okafor: Sol writes BARLOW at the top. “He kept these in…"]
   sol_round_boxer["round_boxer<br/>Sol Okafor: Sol writes INEZ at the top. “She taught me to s…"]
-  sol_round_after_run["round_after_run<br/>Sol Okafor: “Two dockers asked if I’d open half an hour ear…"]
+  sol_round_after_run["round_after_run<br/>Sol Okafor: “The dockers are measuring the old loop at the …"]
   sol_round_after_run --> sol_hub
-  sol_round_after_box["round_after_box<br/>Sol Okafor: “The kids have stopped asking how hard Inez cou…"]
+  sol_round_after_box["round_after_box<br/>Sol Okafor: “They’re not asking how hard she could hit anym…"]
   sol_round_after_box --> sol_hub
+  sol_club_step["club_step<br/>Sol Okafor: “Start between the bags. Lead with your feet, n…"]
+  sol_club_step_end_0(["end"])
+  sol_club_step -->|"Practise the footwork."| sol_club_step_end_0
+  sol_club_step -->|"“Not yet.”"| sol_hub
 ```
 
 ### gym_cardio
@@ -1774,9 +1779,17 @@ flowchart TD
 flowchart TD
   gym_runner_START(("start"))
   gym_runner_START --> gym_runner_say
+  gym_runner_START -->|"{scene: greyford_park}"| gym_runner_barlow_hub
+  gym_runner_START -->|"{scene: gym, weather: rain, period: mor…"| gym_runner_barlow_rain
   gym_runner_START -->|"{scene: cafe}"| gym_runner_neighbour_after_run
   gym_runner_say["say<br/>Nell Ward: I run before my shift. The treadmill on the lef…"]
   gym_runner_neighbour_after_run["neighbour_after_run<br/>Nell Ward: At the gym I count minutes. Here I watch the bo…"]
+  gym_runner_barlow_hub["barlow_hub<br/>Nell Ward: “Barlow started here while the rest were trudgi…"]
+  gym_runner_barlow_hub_end_0(["end"])
+  gym_runner_barlow_hub -->|"Run Barlow’s loop."| gym_runner_barlow_hub_end_0
+  gym_runner_barlow_hub_end_1(["end"])
+  gym_runner_barlow_hub -->|"“Not yet.”"| gym_runner_barlow_hub_end_1
+  gym_runner_barlow_rain["barlow_rain<br/>Nell Ward: “No park run in this rain. The slabs are slick.…"]
 ```
 
 ### gym_boxer

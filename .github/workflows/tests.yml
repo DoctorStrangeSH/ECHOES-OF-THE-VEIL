@@ -107,6 +107,13 @@ jobs:
           grep -Eq '^BREAD BOAT: [0-9]+ checks, 0 failed$' bread-boat.log
           ! grep -E "SCRIPT ERROR|BOAT FAIL" bread-boat.log
 
+      - name: Last Round running club and footwork on the real map
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/club_drill_test.tscn 2>&1 | tee club-drills.log
+          grep -Eq '^CLUB DRILLS: [0-9]+ checks, 0 failed$' club-drills.log
+          ! grep -E "SCRIPT ERROR|CLUB FAIL" club-drills.log
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail

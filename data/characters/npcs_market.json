@@ -135,6 +135,28 @@
   "dialogue": "gym_runner",
   "schedule": [
    {
+    "period": "morning",
+    "if": {
+     "all": [
+      {
+       "quest_outcome": [
+        "case_last_round",
+        "runner"
+       ]
+      },
+      {
+       "not": {
+        "weather": "rain"
+       }
+      }
+     ]
+    },
+    "scene": "greyford_park",
+    "anchor": "barlow_start",
+    "facing": "down",
+    "activity": "look"
+   },
+   {
     "period": [
      "morning",
      "afternoon"
