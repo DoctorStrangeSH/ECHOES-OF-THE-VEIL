@@ -54,6 +54,8 @@ extends StaticBody2D
 @export var light_show_if: Dictionary = {}
 ## Casts a sun shadow outdoors (tall solid things). Set by the build tool.
 @export var casts_shadow: bool = false
+## Ground decoration veneer, not a furnishing for the map density audit.
+@export var ground_veneer := false
 
 ## How see-through a tall thing gets while you stand behind it.
 const BEHIND_ALPHA := 0.42

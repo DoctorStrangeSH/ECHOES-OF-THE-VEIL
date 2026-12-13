@@ -5,14 +5,7 @@
  "options": {
   "outdoors": true,
   "music": "harbour",
-  "traffic": {
-   "lanes": [
-    {
-     "y": 318,
-     "dir": -1
-    }
-   ]
-  }
+  "traffic": {"top": 288, "bottom": 336, "crossing": -1}
  },
  "layout": [
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",

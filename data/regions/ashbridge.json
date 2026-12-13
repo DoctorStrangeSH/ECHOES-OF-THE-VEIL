@@ -4,14 +4,7 @@
  "palette": "greyford_exterior",
  "options": {
   "outdoors": true,
-  "traffic": {
-   "lanes": [
-    {
-     "y": 354,
-     "dir": -1
-    }
-   ]
-  }
+  "traffic": {"top": 320, "bottom": 368, "crossing": -1}
  },
  "layout": [
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",

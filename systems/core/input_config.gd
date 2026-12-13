@@ -50,6 +50,7 @@ func _defaults() -> Dictionary:
 		&"character": [_key(KEY_C)],
 		&"inventory": [_key(KEY_I)],
 		&"pause": [_key(KEY_ESCAPE), _button(JOY_BUTTON_START)],
+		&"controls_help": [_key(KEY_F1)],
 		&"quick_save": [_key(KEY_F5)],
 		&"quick_load": [_key(KEY_F9)],
 	}

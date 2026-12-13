@@ -52,7 +52,7 @@ func exercise() -> void:
 		for i in 5:
 			await get_tree().physics_frame
 		expect(player._focused == use, id + " reachable from shops")
-	var lane_y := int(street.traffic.lanes[0].y)
+	var lane_y := int(street.traffic.bottom) - 2
 	for id in ["ParkedCar", "MyCar"]:
 		var car := entities.get_node(id) as WorldProp
 		var top := car.position.y + car.collision_offset.y - car.collision_size.y / 2

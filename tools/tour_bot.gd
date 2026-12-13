@@ -181,6 +181,9 @@ func _measure(loc: Node) -> Dictionary:
 	var textures := {}
 	for n in _all(loc):
 		if n is Sprite2D and n.is_visible_in_tree() and n.texture != null and not _is_actor(n):
+			var prop := n.get_parent() as WorldProp
+			if prop != null and prop.ground_veneer:
+				continue
 			var r: Rect2 = n.get_rect()
 			rects.append(Rect2(n.to_global(r.position), r.size * n.global_scale.abs()))
 			textures[n.texture.resource_path] = true

@@ -22,6 +22,10 @@ errors, notes = [], []
 # Original work generated in this repo may be tracked: the soundtrack.
 ORIGINAL = re.compile(r'^assets/music/[a-z0-9_]+\.ogg$')
 ORIGINAL_PROPS = {
+    'assets/original/greyford-park-paving.png': '78ed8b9208af390912d8525ace48413c73635ff032929f0af05de345b4162a87',
+    'assets/original/greyford-quay-coping.png': '6510009e93fc75991122e3894f0036d84516e4f581ffe0c2f4d837befdf4e12c',
+    'assets/original/greyford-tidal-water.png': 'faa5edd0466a3839591e43e166e54d691ac09f38a6ba08c9f091dc0509e231a0',
+    'assets/original/veil-oak-door.png': '299ad811d19cb92bccbeffaa621e53fa51caf8a9067c59d661fdb56c3176e91f',
     'assets/original/port-manifest.png': '3ee7c5a46cd3fd5d441cf2065584807d4ca25a2b74f7f8bd41901a2e17c7c8d8',
     'assets/original/passenger-sign.png': '1b2d43e3257d4e9a7032754ab0560b3341a7531bd7840243fbb51d7160c82a88',
     'assets/original/park-match-board.png': '4fd8359bf06059a4e97b42e536c02b22911dd04da23588bf230c209caeaa09d1',

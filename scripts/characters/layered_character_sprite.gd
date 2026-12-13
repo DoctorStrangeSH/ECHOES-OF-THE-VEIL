@@ -137,6 +137,24 @@ func _apply_frame() -> void:
 	_sync_overlay(spec, rect)
 
 
+## Visible pixel bounds of the current pose, relative to the feet anchor.
+## UI previews use this instead of centering the whole transparent sheet frame.
+func pose_bounds() -> Rect2:
+	var bounds := Rect2()
+	for sprite in _layers:
+		var frame := sprite.texture.get_image()
+		if frame == null or frame.is_empty():
+			continue
+		if sprite.region_enabled:
+			frame = frame.get_region(Rect2i(sprite.region_rect))
+		var ink := frame.get_used_rect()
+		if not ink.has_area():
+			continue
+		var layer_bounds := Rect2(sprite.position + sprite.offset + Vector2(ink.position), Vector2(ink.size))
+		bounds = layer_bounds if not bounds.has_area() else bounds.merge(layer_bounds)
+	return bounds
+
+
 ## A held prop (the book) over layered characters while an activity needs it.
 func _sync_overlay(spec: Dictionary, rect: Rect2) -> void:
 	var want: String = spec.get("overlay", "")

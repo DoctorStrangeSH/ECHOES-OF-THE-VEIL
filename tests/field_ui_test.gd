@@ -18,6 +18,15 @@ func settle() -> void:
 		await get_tree().process_frame
 
 
+func press_f1() -> void:
+	for down: bool in [true, false]:
+		var key := InputEventKey.new()
+		key.physical_keycode = KEY_F1
+		key.pressed = down
+		Input.parse_input_event(key)
+		await settle()
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://field-ui-test-%s" % Time.get_ticks_usec()
 	var game := ROOT.instantiate()
@@ -31,6 +40,27 @@ func exercise() -> void:
 			break
 	DialogueService.end()
 	var hud: Hud = game.hud
+	await settle()
+	var help := hud._controls.get_node("Text") as Label
+	expect(hud._controls.visible and help.text == tr("HUD_CONTROLS_INTRO"), "new game shows only a short controls hint")
+	# Walking shortens the reminder without altering the player's action.
+	Input.action_press(&"move_right")
+	await settle()
+	Input.action_release(&"move_right")
+	expect(hud._controls_intro_t <= Hud.CONTROLS_AFTER_MOVING_SECONDS, "walking shortens the hint")
+	hud._update_controls_card(Hud.CONTROLS_AFTER_MOVING_SECONDS)
+	expect(not hud._controls.visible, "short hint expires without obstructing the town")
+	for locale in ["ru", "en"]:
+		Localization.set_locale(locale)
+		await press_f1()
+		expect(hud._controls.visible and help.text.begins_with(tr("HUD_CONTROLS")), locale + " F1 opens a full reference on demand")
+		await press_f1()
+		expect(not hud._controls.visible, "F1 closes the reference without reopening the intro")
+	(hud._keys_hint.get_child(-1) as Button).pressed.emit()
+	expect(hud._controls.visible, "the mouse help button also retrieves controls")
+	SceneFlow.transition_started.emit()
+	await settle()
+	expect(not hud._controls.visible, "travel clears the reference without replaying the intro")
 	EventHub.location_name_requested.emit("First location")
 	EventHub.location_name_requested.emit("Second location")
 	expect(hud._toast_label.text == "Second location" and not hud._toast_queue.has("First location"),

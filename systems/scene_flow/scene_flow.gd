@@ -9,6 +9,7 @@ extends Node
 signal location_entered(scene_id: StringName)
 signal transition_started
 signal transition_finished
+signal new_game_started
 
 ## Scene registry: stable ID -> scene path. Every scene in scenes/locations is
 ## registered by its file name; nothing to add by hand.
@@ -70,7 +71,8 @@ func begin_new_game(profile: Dictionary) -> void:
 		GameState.player_appearance = profile["appearance"]
 	GameState.set_flag(StringName("background.%s" % GameState.background), true)
 	Inventory.money = 20
-	enter_game_from_state()
+	await enter_game_from_state()
+	new_game_started.emit()
 
 
 ## Enters GameState.current_scene_id (used by New Game and Load).

@@ -89,7 +89,7 @@ func _ready() -> void:
 		t.name = "Traffic"
 		t.y_sort_enabled = true
 		entities.add_child(t)
-		t.setup(traffic, float(bounds.end.x))
+		t.setup(traffic, float(bounds.end.x), $FloorDecor)
 	Incidents.populate(self)
 	if Crowd.defs().has(location_id):
 		var crowd := Crowd.new()
@@ -138,7 +138,7 @@ func _ready_as_chunk() -> void:
 		t.name = "Traffic"
 		t.y_sort_enabled = true
 		entities.add_child(t)
-		t.setup(traffic, float(_bounds_px().end.x))
+		t.setup(traffic, float(_bounds_px().end.x), $FloorDecor)
 	Incidents.populate(self)
 	if Crowd.defs().has(location_id):
 		var crowd := Crowd.new()

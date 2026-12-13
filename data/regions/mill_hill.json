@@ -5,14 +5,7 @@
  "options": {
   "outdoors": true,
   "music": "village",
-  "traffic": {
-   "lanes": [
-    {
-     "y": 340,
-     "dir": -1
-    }
-   ]
-  }
+  "traffic": {"top": 304, "bottom": 352, "crossing": -1}
  },
  "layout": [
   "gggggggggggggggggggggggggggggggggggggggggggggggggg",

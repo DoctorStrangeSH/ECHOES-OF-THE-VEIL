@@ -9,6 +9,8 @@ const CHOICE_SPEEDUP := 3.0
 const Field := preload("res://scripts/ui/field_ui.gd")
 const NARRATOR_INK := Color("f5d399")
 const TOAST_QUEUE_MAX := 4
+const CONTROLS_INTRO_SECONDS := 6.0
+const CONTROLS_AFTER_MOVING_SECONDS := 1.2
 
 var _prompt_panel: PanelContainer
 var _prompt_label: Label
@@ -26,7 +28,8 @@ var _objective: Label
 var _guide: Label
 var _keys_hint: HBoxContainer
 var _controls: PanelContainer
-var _controls_t := 0.0
+var _controls_intro_t := 0.0
+var _controls_reference := false
 var _objective_t := 0.0
 var _toast_label: Label
 var _toast_queue: Array[String] = []
@@ -58,7 +61,12 @@ func _ready() -> void:
 	EventHub.location_name_requested.connect(show_location_name)
 	EventHub.player_health_changed.connect(_on_health_changed)
 	SaveService.saved.connect(func(_slot: int) -> void: show_toast(tr("TOAST_SAVED")))
+	SceneFlow.new_game_started.connect(func() -> void:
+		_controls_intro_t = CONTROLS_INTRO_SECONDS
+	)
 	SceneFlow.transition_started.connect(func() -> void:
+		_controls_intro_t = 0.0
+		_controls_reference = false
 		_on_focus_changed("")
 		_clear_location_name()
 	)
@@ -83,22 +91,29 @@ func _guide_line() -> String:
 	return QuestGuide.describe(QuestGuide.target(Journal.pinned))
 
 
-## First minutes of a new game: a small card with the controls. Disappears
-## after 30 seconds on screen, and never comes back.
+## A short first-start hint; the full reference appears only on request.
 func _update_controls_card(delta: float) -> void:
-	if GameState.has_flag(&"ui.controls_seen"):
-		_controls.visible = false
+	if _dialogue_panel.visible or SceneFlow.is_transitioning:
+		_controls.hide()
 		return
-	_controls.visible = not _dialogue_panel.visible
+	if _controls_intro_t > 0.0:
+		var move := Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
+		if not move.is_zero_approx() and not GameState.is_player_locked():
+			_controls_intro_t = minf(_controls_intro_t, CONTROLS_AFTER_MOVING_SECONDS)
+		_controls_intro_t = maxf(0.0, _controls_intro_t - delta)
+	_controls.visible = _controls_reference or _controls_intro_t > 0.0
 	if _controls.visible:
-		_controls_t += delta
-	if _controls_t > 30.0:
-		GameState.set_flag(&"ui.controls_seen")
+		var label := _controls.get_node("Text") as Label
+		var line := tr("HUD_CONTROLS") + "\n" + tr("HUD_CONTROLS_CLOSE") if _controls_reference else tr("HUD_CONTROLS_INTRO")
+		if label.text != line:
+			label.text = line
+			_controls.reset_size()
 
 
 func _process(delta: float) -> void:
 	visible = GameState.is_playing and not get_tree().paused
 	if not visible:
+		_controls_reference = false
 		return
 	var clock := tr("HUD_CLOCK") % [WorldClock.day, WorldClock.time_text(), tr("PERIOD_" + WorldClock.get_period().to_upper())]
 	if WorldClock.weather == "rain":
@@ -114,7 +129,6 @@ func _process(delta: float) -> void:
 		_objective.text = _objective_line()
 		_guide.text = _guide_line()
 		_label_bar()
-		(_controls.get_node("Text") as Label).text = tr("HUD_CONTROLS")
 	_objective.visible = GameSettings.shows_objective() and not _dialogue_panel.visible and _objective.text != ""
 	_guide.visible = _objective.visible and GameSettings.shows_guide() and _guide.text != ""
 	_keys_hint.visible = not _dialogue_panel.visible
@@ -129,7 +143,18 @@ func _process(delta: float) -> void:
 			_reveal_choices()
 
 
+func _toggle_control_reference() -> void:
+	_controls_intro_t = 0.0
+	_controls_reference = not _controls_reference
+	_update_controls_card(0.0)
+
+
 func _input(event: InputEvent) -> void:
+	if GameState.is_playing and not get_tree().paused and not SceneFlow.is_transitioning and not DialogueService.is_active:
+		if event.is_action_pressed(&"controls_help"):
+			_toggle_control_reference()
+			get_viewport().set_input_as_handled()
+			return
 	if not DialogueService.is_active or not _dialogue_panel.visible:
 		return
 	# A left click anywhere but on a choice moves the conversation on, like E.
@@ -288,17 +313,25 @@ func _on_focus_changed(prompt: String) -> void:
 	_prompt_label.text = "[%s] %s" % [UiTheme.action_hint(&"interact"), prompt]
 
 
-const BAR := [["journal", &"journal"], ["inventory", &"inventory"], ["character", &"character"], ["map", &"map"], ["wait", &"wait"], ["game", &"pause"]]
+const BAR := [["journal", &"journal"], ["inventory", &"inventory"], ["character", &"character"], ["map", &"map"], ["wait", &"wait"], ["game", &"pause"], ["controls", &"controls_help"]]
 
 
 func _label_bar() -> void:
 	for i in BAR.size():
 		var b := _keys_hint.get_child(i) as Button
-		b.text = "%s %s" % [UiTheme.action_hint(BAR[i][1]), tr("HUD_BAR_" + String(BAR[i][0]).to_upper())]
+		var title := tr("HUD_BAR_" + String(BAR[i][0]).to_upper())
+		if BAR[i][0] == "controls":
+			b.text = "?"
+			b.tooltip_text = title
+		else:
+			b.text = "%s %s" % [UiTheme.action_hint(BAR[i][1]), title]
 
 
 func _on_bar(what: String) -> void:
 	if DialogueService.is_active:
+		return
+	if what == "controls":
+		_toggle_control_reference()
 		return
 	if what == "wait":
 		var e := InputEventAction.new()
@@ -474,6 +507,8 @@ func _build() -> void:
 	_controls = PanelContainer.new()
 	_controls.add_theme_stylebox_override("panel", Field.strip(Field.NIGHT, Field.SEA, 6, 4))
 	var cl := Label.new()
+	_controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cl.add_theme_color_override("font_color", Field.IVORY)
 	cl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cl.custom_minimum_size.x = 215

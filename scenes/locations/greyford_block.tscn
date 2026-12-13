@@ -26,7 +26,7 @@ location_id = &"greyford_block"
 name_key = "LOC_GREYFORD_BLOCK"
 enter_dialogue_id = &"intro"
 enter_condition = {"not_flag": "intro.done"}
-traffic = {"lanes": [{"y": 318, "dir": -1}]}
+traffic = {"top": 288, "bottom": 330, "crossing": 328}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
@@ -105,11 +105,11 @@ casts_shadow = true
 
 [node name="ImpossibleDoor" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(328, 160)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_4_13.png"
-placeholder_size = Vector2i(80, 64)
-placeholder_color = Color(0.435,0.498,0.690, 1)
-collision_size = Vector2(76, 36)
-collision_offset = Vector2(0, -32)
+texture_path = "res://assets/original/veil-oak-door.png"
+placeholder_size = Vector2i(36, 44)
+placeholder_color = Color(0.439,0.282,0.239, 1)
+collision_size = Vector2(25, 8)
+collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Shimmer" type="Node" parent="Entities/ImpossibleDoor"]

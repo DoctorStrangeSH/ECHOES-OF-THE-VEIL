@@ -100,25 +100,7 @@
    ],
    "placeholder": "#8e8e96"
   },
-  "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
-   "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#3f8fb4"
-  }
+  "w": {"texture": "res://assets/original/greyford-tidal-water.png", "tiles": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], "solid": true, "placeholder": "#4199aa"}
  },
  "rented_room": {
   "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 41], [35, 41], [34, 42], [35, 42]], "placeholder": "#b39984", "grid": [2, 2]},
@@ -588,25 +570,7 @@
    ],
    "placeholder": "#8e8e96"
   },
-  "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
-   "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#3f8fb4"
-  },
+  "w": {"texture": "res://assets/original/greyford-tidal-water.png", "tiles": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], "solid": true, "placeholder": "#4199aa"},
   "d": {
    "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_16x16.png",
    "tiles": [
@@ -1094,25 +1058,7 @@
    ],
    "placeholder": "#8e8e96"
   },
-  "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
-   "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#3f8fb4"
-  },
+  "w": {"texture": "res://assets/original/greyford-tidal-water.png", "tiles": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], "solid": true, "placeholder": "#4199aa"},
   "d": {
    "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_16x16.png",
    "tiles": [
@@ -1253,25 +1199,7 @@
    ],
    "placeholder": "#8e8e96"
   },
-  "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
-   "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#3f8fb4"
-  },
+  "w": {"texture": "res://assets/original/greyford-tidal-water.png", "tiles": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], "solid": true, "placeholder": "#4199aa"},
   "d": {
    "blob": 0,
    "opaque": true,

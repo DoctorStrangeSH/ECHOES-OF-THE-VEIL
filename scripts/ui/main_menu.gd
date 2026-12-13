@@ -1,11 +1,10 @@
 class_name MainMenu
 extends Control
 ## Greyford waterfront. Compose in the same 480 × 270 coordinates as the HUD.
-const QUAY := preload("res://assets/title/greyford.webp")
+const HARBOUR_BACKDROP := preload("res://scripts/ui/harbour_title_backdrop.gd")
 const AMBER := Color("#ffc477")
 const MIST := Color("#a7d6c6")
 const IVORY := Color("#ffefd2")
-const RIPPLE_X := [257, 303, 337, 445]
 
 var _buttons: VBoxContainer
 var _subtitle: Label
@@ -14,36 +13,48 @@ var _debug_target := 0
 var _settings: SettingsScreen
 var _debug_button: Button
 var _resume_slot := 0
-var _clock := 0.0
+var _scrim: GradientTexture2D
 
 
 func _ready() -> void:
 	theme = UiTheme.get_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_build_backdrop()
 	_build()
 	_refresh()
 	(_buttons.get_child(1 if _resume_slot > 0 else 0) as Button).grab_focus()
 
 
-func _process(delta: float) -> void:
-	var last := int(_clock * 8)
-	_clock += delta
-	if int(_clock * 8) != last and (_settings == null or not _settings.visible):
-		queue_redraw()
+func _build_backdrop() -> void:
+	var viewport := HARBOUR_BACKDROP.new() as SubViewport
+	viewport.name = "HarbourBackdrop"
+	add_child(viewport)
+	var picture := TextureRect.new()
+	picture.name = "HarbourView"
+	picture.texture = viewport.get_texture()
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_SCALE
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.show_behind_parent = true
+	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(picture)
+
+	var ink := Gradient.new()
+	ink.offsets = PackedFloat32Array([0.0, 0.28, 0.46, 0.64, 1.0])
+	ink.colors = PackedColorArray([
+		Color("#06141cf7"), Color("#06141cde"), Color("#06141c80"),
+		Color("#06141c25"), Color("#06141c08")])
+	_scrim = GradientTexture2D.new()
+	_scrim.width = 480
+	_scrim.height = 4
+	_scrim.gradient = ink
 
 
 func _draw() -> void:
-	draw_texture_rect(QUAY, Rect2(Vector2.ZERO, size), false)
-	# Broken reflections, below each of the four lamps in the painting.
-	for i in 16:
-		var phase := i * 5.3 + _clock * (1.3 + (i % 3) * 0.28)
-		var x: int = RIPPLE_X[i % 4] + roundi(sin(phase) * 4.0)
-		var y := 174 + i * 5 % 22
-		if i % 4 == 3:
-			y = 161 + i % 13
-		draw_rect(Rect2(x, y, 1 + i % 3, 0.5), Color(AMBER, 0.24 * (1 + sin(phase))))
+	if _scrim != null:
+		draw_texture_rect(_scrim, Rect2(Vector2.ZERO, size), false)
 	draw_rect(Rect2(41, 90, 130, 0.5), Color(AMBER, 0.6))
-	draw_rect(Rect2(0, 245, size.x, 25), Color("#050d16df"))
+	draw_rect(Rect2(0, 245, size.x, 25), Color("#050d16ef"))
 
 
 func _on_new_game() -> void:

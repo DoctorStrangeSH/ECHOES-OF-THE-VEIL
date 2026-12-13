@@ -409,6 +409,7 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
             L+= [f'position = {v(n["x"],n["y"])}', f'texture_path = "{n["tex"]}"', f'placeholder_size = Vector2i({n["ph"][0]}, {n["ph"][1]})',
                  f'placeholder_color = Color.html("{n["color"]}")' if False else f'placeholder_color = Color({",".join(f"{c/255:.3f}" for c in bytes.fromhex(n["color"][1:]))}, 1)',
                  f'collision_size = {v(*n["col"])}', f'collision_offset = {v(*n["off"])}']
+            if n.get('ground_veneer'): L.append('ground_veneer = true')
             if n.get('draw_offset'): L.append(f'draw_offset = {v(*n["draw_offset"])}')
             if n.get('region'): L.append('region = Rect2(%d, %d, %d, %d)' % tuple(n['region']))
             lt = light_of(n)

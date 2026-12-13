@@ -14,6 +14,7 @@ extends CharacterBody2D
 const LAYER_WORLD := 1 << 0
 const LAYER_PLAYER := 1 << 1
 const LAYER_NPC := 1 << 3
+const LAYER_TRAFFIC := 1 << 7
 const BASE_MAX_HEALTH := 5
 const COURIER_SPRINT_BONUS := 1.12
 
@@ -100,7 +101,7 @@ func _ready() -> void:
 	add_child(_swing)
 	add_to_group(&"player")
 	collision_layer = LAYER_PLAYER
-	collision_mask = LAYER_WORLD | LAYER_NPC
+	collision_mask = LAYER_WORLD | LAYER_NPC | LAYER_TRAFFIC
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	sensor.collision_layer = 0
 	sensor.collision_mask = Interactable.LAYER_INTERACTABLE
@@ -776,5 +777,5 @@ func enter_room_layer(room: Node) -> void:
 
 func leave_room_layer() -> void:
 	focus_root = null
-	collision_mask = LAYER_WORLD | LAYER_NPC
+	collision_mask = LAYER_WORLD | LAYER_NPC | LAYER_TRAFFIC
 	z_index = 0

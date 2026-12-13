@@ -26,7 +26,7 @@ location_id = &"greyford_harbour"
 name_key = "LOC_HARBOUR"
 outdoors = true
 music = "harbour"
-traffic = {"lanes": [{"y": 330, "dir": -1}]}
+traffic = {"top": 304, "bottom": 352, "crossing": -1}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
@@ -70,6 +70,15 @@ y_sort_enabled = true
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="NpcAnchors" type="Node2D" parent="."]
+
+[node name="QuayCoping" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(336, 199)
+texture_path = "res://assets/original/greyford-quay-coping.png"
+placeholder_size = Vector2i(672, 199)
+placeholder_color = Color(1.000,1.000,1.000, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
 
 [node name="Boat1" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(144, 150)

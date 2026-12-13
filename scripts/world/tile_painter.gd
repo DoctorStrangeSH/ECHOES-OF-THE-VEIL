@@ -154,7 +154,7 @@ func _paint_plain(cell: Vector2i, brush: Dictionary) -> void:
 ## of decor on the plain middle tiles, the way LimeZu's own scenes are dressed.
 func _paint_blob(rows: PackedStringArray, x: int, y: int, ch: String, brush: Dictionary, brushes: Dictionary, blob_layer: TileMapLayer, decor_layer: TileMapLayer) -> void:
 	var joins: String = brush["joins"]
-	var mask := blob_mask(rows, x, y, joins)
+	var mask := blob_mask(rows, x, y, joins, context_margin > 0)
 	var tiles: Dictionary = brush["blob"]
 	var cell := Vector2i(x, y)
 	blob_layer.set_cell(cell, brush["source"], tiles.get(mask, tiles[255]))
@@ -173,13 +173,16 @@ func _paint_blob(rows: PackedStringArray, x: int, y: int, ch: String, brush: Dic
 
 ## Which neighbours continue the same terrain. Off-map counts as continuing,
 ## so terrain running into the map edge has no border drawn there.
-static func blob_mask(rows: PackedStringArray, x: int, y: int, joins: String) -> int:
+## A streamed filler leaves blanks where a loaded district owns the ground.
+## Do not outline those ownership boundaries as if they were paving.
+static func blob_mask(rows: PackedStringArray, x: int, y: int, joins: String, bridge_owned_cells := false) -> int:
 	var same := func(dx: int, dy: int) -> bool:
 		var yy := y + dy
 		var xx := x + dx
 		if yy < 0 or yy >= rows.size() or xx < 0 or xx >= rows[yy].length():
 			return true
-		return rows[yy][xx] in joins
+		var ch := rows[yy][xx]
+		return ch in joins or (bridge_owned_cells and ch == " ")
 	var n: bool = same.call(0, -1)
 	var e: bool = same.call(1, 0)
 	var s: bool = same.call(0, 1)
