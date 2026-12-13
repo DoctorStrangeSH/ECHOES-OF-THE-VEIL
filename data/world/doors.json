@@ -601,7 +601,17 @@
    "to": "st_carrow"
   }
  ],
+ "st_carrow_gallery": [
+  {
+   "node": "StairsDown",
+   "to": "st_carrow_lighthouse"
+  }
+ ],
  "st_carrow_lighthouse": [
+  {
+   "node": "LadderUp",
+   "to": "st_carrow_gallery"
+  },
   {
    "node": "ExitDoor",
    "to": "st_carrow"

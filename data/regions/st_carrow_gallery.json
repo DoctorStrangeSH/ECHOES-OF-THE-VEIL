@@ -1,0 +1,77 @@
+{
+ "id": "st_carrow_gallery",
+ "name_key": "LOC_ST_CARROW_GALLERY",
+ "palette": "st_carrow_chapel",
+ "options": {
+  "outdoors": false,
+  "music": "hester",
+  "fixed_tint": {
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "layout": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "#ffffffffffffffffff#",
+  "#ffffffffffffffffff#",
+  "#ffffffffffffffffff#",
+  "#ffffffffffffffffff#",
+  "#ffffffffffffffffff#",
+  "#ffffffffffffffffff#",
+  "#########ff#########"
+ ],
+ "nodes": [
+  {
+   "kind": "signal_view",
+   "name": "SignalView",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "kind": "inspect",
+   "name": "Shutter",
+   "id": "inspect_carrow_ladder",
+   "x": 222,
+   "y": 118,
+   "area": [
+    24,
+    16
+   ],
+   "dialogue": "carrow_lamp",
+   "prompt": "PROMPT_CARROW_SHUTTER"
+  },
+  {
+   "kind": "spawn",
+   "name": "Stairs",
+   "id": "stairs",
+   "x": 160,
+   "y": 166,
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "StairsDown",
+   "id": "door_carrow_gallery_down",
+   "x": 160,
+   "y": 184,
+   "area": [
+    30,
+    16
+   ],
+   "scene": "st_carrow_lighthouse",
+   "spawn": "ladder_landing",
+   "prompt": "PROMPT_CARROW_DESCEND"
+  }
+ ]
+}

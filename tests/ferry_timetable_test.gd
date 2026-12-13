@@ -227,8 +227,13 @@ func chapel_loop() -> void:
 		expect(false, "the chapel door leads back to the island")
 		return
 	expect(current_player().global_position.distance_to(island + Vector2(552, 268)) < 4.0, "exit returns right outside the chapel")
-	# Fixture for the already-covered lighthouse choice, not a chapel effect.
-	GameState.set_flag(&"carrow.answered")
+	var afternoon := WorldClock.to_dict()
+	await gallery_loop(island)
+	if failed > 0:
+		return
+	WorldClock.from_dict(afternoon) # Restore the original late-ferry fixture clock.
+	await walk_down_to(island.y + 342)
+	await walk_to_x(island.x + 552)
 	await walk_up_to(island.y + 263)
 	await key(KEY_E)
 	if not await entered(&"st_carrow_chapel"):
@@ -242,6 +247,86 @@ func chapel_loop() -> void:
 	await walk_down_to(room_origin.y + 200)
 	await key(KEY_E)
 	expect(await entered(&"st_carrow"), "return to St Carrow for the late ferry")
+
+
+func gallery_loop(island: Vector2) -> void:
+	await walk_down_to(island.y + 342)
+	await walk_to_x(island.x + 352)
+	await walk_up_to(island.y + 271)
+	expect(focused(&"door_st_carrow_lighthouse"), "walk from the chapel to the lighthouse: %v" % (current_player().global_position - island))
+	if not focused(&"door_st_carrow_lighthouse"):
+		return
+	await key(KEY_E)
+	if not await entered(&"st_carrow_lighthouse"):
+		expect(false, "exterior door leads to the lighthouse")
+		return
+	await walk_to_x(128)
+	await walk_up_to(80)
+	expect(focused(&"door_carrow_to_gallery"), "the ladder can be approached normally")
+	await key(KEY_E)
+	if not await entered(&"st_carrow_gallery"):
+		expect(false, "climbing the ladder actually reaches the gallery")
+		return
+	expect(WorldMap.city_of(GameState.current_scene_id) == "st_carrow", "gallery belongs to the island")
+	var signal_view = SceneFlow.current_location.get_node("FloorDecor/SignalView")
+	await walk_to_x(222)
+	await walk_up_to(124)
+	expect(focused(&"inspect_carrow_ladder"), "walk to the lantern shutter")
+	await key(KEY_E)
+	expect(DialogueService.current_id == &"carrow_lamp" and transcript.back() == tr("CARROW_LAMP_DAY"), "daytime view has no night decision")
+	expect(signal_view.mainland_glow() == 0.0 and signal_view.island_glow() == 0.0, "daylight does not animate the beacon")
+	DialogueService.end()
+	await settle(12)
+	WorldClock.wait_until_hour(23)
+	await key(KEY_E)
+	expect(DialogueService.current_id == &"carrow_lamp" and transcript.back() == tr("CARROW_LAMP_1"), "the same shutter shows the choice at night")
+	var beat := 0.96
+	var distinct_pulses := 0
+	signal_view.set_process(false)
+	for i in 8:
+		signal_view.phase = (float(i) + 0.35) * beat
+		distinct_pulses += int(signal_view.mainland_glow() > 0.95)
+	expect(distinct_pulses == 7 and signal_view.island_glow() == 0.0, "seven mainland flashes leave the eighth beat dark")
+	signal_view.set_process(true)
+	DialogueService.advance()
+	DialogueService.choose(1)
+	expect(not GameState.has_flag(&"carrow.answered"), "just watching leaves the lantern shutter closed")
+	await settle(12)
+	await key(KEY_E)
+	DialogueService.advance()
+	DialogueService.choose(0)
+	expect(GameState.has_flag(&"carrow.answered") and signal_view.answering, "answering starts the single island flash")
+	await settle(18)
+	expect(signal_view.island_glow() > 0.5 and signal_view.mainland_glow() == 0.0, "the island fills the eighth beat, not the mainland")
+	if OS.has_environment("CARROW_GALLERY_CAPTURE") and DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(OS.get_environment("CARROW_GALLERY_CAPTURE"))
+	DialogueService.end()
+	await settle(70)
+	expect(not signal_view.answering and signal_view.island_glow() == 0.0, "the answer expires and does not repeat")
+	await key(KEY_F5)
+	await key(KEY_F9)
+	if not await entered(&"st_carrow_gallery"):
+		expect(false, "quickload reopens the gallery")
+		return
+	signal_view = SceneFlow.current_location.get_node("FloorDecor/SignalView")
+	expect(GameState.has_flag(&"carrow.answered") and not signal_view.answering, "a save remembers the choice, not the one-shot animation")
+	await key(KEY_E)
+	expect(DialogueService.current_id == &"carrow_lamp" and transcript.back() == tr("CARROW_LAMP_AGAIN"), "returning to the shutter does not award a second answer")
+	DialogueService.end()
+	await settle(12)
+	await walk_to_x(160)
+	await walk_down_to(179)
+	expect(focused(&"door_carrow_gallery_down"), "the path back to the stairs is clear")
+	await key(KEY_E)
+	if not await entered(&"st_carrow_lighthouse"):
+		expect(false, "stairs return to the keeper's room")
+		return
+	expect(current_player().position.distance_to(Vector2(128, 89)) < 4.0, "arrive at the ladder landing, not the island")
+	await walk_to_x(120)
+	await walk_down_to(148)
+	await key(KEY_E)
+	expect(await entered(&"st_carrow"), "lighthouse exit leads back to the island")
 
 
 func record_line(_speaker: String, line: String, _choices: PackedStringArray) -> void:

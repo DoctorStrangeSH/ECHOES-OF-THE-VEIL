@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/location.gd" id="1_loc"]
+[ext_resource type="Script" path="res://scripts/world/tile_painter.gd" id="2_paint"]
+[ext_resource type="PackedScene" path="res://scenes/props/world_prop.tscn" id="3_prop"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="4_spawn"]
+[ext_resource type="Script" path="res://scripts/interaction/inspect_interactable.gd" id="5_inspect"]
+[ext_resource type="Script" path="res://scripts/interaction/door_interactable.gd" id="6_door"]
+[ext_resource type="Script" path="res://scripts/interaction/rest_interactable.gd" id="7_rest"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc.tscn" id="8_npc"]
+[ext_resource type="Script" path="res://scripts/world/veil_shimmer.gd" id="9_shimmer"]
+[ext_resource type="Script" path="res://scripts/world/conditional_visibility.gd" id="10_cond"]
+[ext_resource type="Script" path="res://scripts/world/npc_anchor.gd" id="11_anchor"]
+[ext_resource type="PackedScene" path="res://scenes/combat/echo_enemy.tscn" id="12_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/encounter.gd" id="13_encounter"]
+[ext_resource type="PackedScene" path="res://scenes/combat/census_taker.tscn" id="14_boss"]
+[ext_resource type="Script" path="res://scripts/combat/boss_arena.gd" id="15_arena"]
+[ext_resource type="PackedScene" path="res://scenes/world/item_pickup.tscn" id="16_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/world/repair_spot.tscn" id="17_spot"]
+[ext_resource type="PackedScene" path="res://scenes/world/screen_interactable.tscn" id="18_screen"]
+[ext_resource type="PackedScene" path="res://scenes/world/junk_pile.tscn" id="19_junk"]
+[ext_resource type="Script" path="res://scripts/world/carrow_signal_view.gd" id="carrow_signal_view"]
+
+[node name="StCarrowGallery" type="Node2D"]
+script = ExtResource("1_loc")
+location_id = &"st_carrow_gallery"
+name_key = "LOC_ST_CARROW_GALLERY"
+outdoors = false
+music = "hester"
+fixed_tint = Color(1, 1, 1, 1)
+
+[node name="Ground" type="TileMapLayer" parent="."]
+script = ExtResource("2_paint")
+palette_id = "st_carrow_chapel"
+layout = "####################
+####################
+####################
+####################
+####################
+#ffffffffffffffffff#
+#ffffffffffffffffff#
+#ffffffffffffffffff#
+#ffffffffffffffffff#
+#ffffffffffffffffff#
+#ffffffffffffffffff#
+#########ff#########"
+
+[node name="FloorDecor" type="Node2D" parent="."]
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="NpcAnchors" type="Node2D" parent="."]
+
+[node name="SignalView" type="Node2D" parent="FloorDecor"]
+position = Vector2(16, 10)
+script = ExtResource("carrow_signal_view")
+
+[node name="Shutter" type="Area2D" parent="Entities"]
+position = Vector2(222, 118)
+script = ExtResource("5_inspect")
+interaction_id = &"inspect_carrow_ladder"
+area_size = Vector2(24, 16)
+prompt_key = "PROMPT_CARROW_SHUTTER"
+dialogue_id = &"carrow_lamp"
+
+[node name="Stairs" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(160, 166)
+script = ExtResource("4_spawn")
+spawn_id = &"stairs"
+facing = Vector2(0, -1)
+
+[node name="StairsDown" type="Area2D" parent="Entities"]
+position = Vector2(160, 184)
+script = ExtResource("6_door")
+interaction_id = &"door_carrow_gallery_down"
+area_size = Vector2(30, 16)
+prompt_key = "PROMPT_CARROW_DESCEND"
+target_scene_id = &"st_carrow_lighthouse"
+target_spawn_id = &"ladder_landing"

@@ -129,11 +129,18 @@ dialogue_id = &"carrow_log"
 
 [node name="LadderUp" type="Area2D" parent="Entities"]
 position = Vector2(128, 72)
-script = ExtResource("5_inspect")
-interaction_id = &"inspect_carrow_ladder"
+script = ExtResource("6_door")
+interaction_id = &"door_carrow_to_gallery"
 area_size = Vector2(20, 16)
 prompt_key = "PROMPT_CLIMB"
-dialogue_id = &"carrow_lamp"
+target_scene_id = &"st_carrow_gallery"
+target_spawn_id = &"stairs"
+
+[node name="LadderLanding" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(128, 89)
+script = ExtResource("4_spawn")
+spawn_id = &"ladder_landing"
+facing = Vector2(0, 1)
 
 [node name="A_desk" type="Marker2D" parent="NpcAnchors"]
 position = Vector2(150, 100)
