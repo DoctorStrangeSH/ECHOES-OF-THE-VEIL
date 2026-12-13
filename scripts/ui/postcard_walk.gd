@@ -5,6 +5,8 @@ extends CanvasLayer
 
 const STARTED := &"postcards.started"
 const ALBUM := &"postcards.album"
+const EXHIBIT := &"postcards.exhibit"
+const EXHIBIT_DAY := &"postcards.exhibit_day"
 const EXPOSURE := 1.15
 const WIDTH := 152
 const HEIGHT := 86
@@ -58,6 +60,43 @@ func board() -> void:
 	_caption = tr(key(id, "NAME")) + "  ·  %d/3" % (_view_index if _view_index else 3)
 	_show_for = 4.0
 	_ui.queue_redraw()
+
+
+static func album_complete() -> bool:
+	var album: Dictionary = GameState.get_flag(ALBUM, {})
+	for id in ORDER:
+		if not album.has(id):
+			return false
+	return true
+
+
+static func exhibit_subject() -> String:
+	var id := String(GameState.get_flag(EXHIBIT, ""))
+	return id if ORDER.has(id) and album_complete() else ""
+
+
+static func exhibit_open() -> bool:
+	var promised_day := int(GameState.get_flag(EXHIBIT_DAY, 0))
+	return not exhibit_subject().is_empty() and promised_day > 0 and WorldClock.day > promised_day
+
+
+func exhibit() -> void:
+	if not album_complete():
+		return
+	var id := exhibit_subject()
+	if id.is_empty():
+		DialogueService.start(&"mooring_photo_exhibit")
+	elif not exhibit_open():
+		DialogueService.show_lines(PackedStringArray(["PHOTO_EXHIBIT_PENDING"]), "NPC_LOU")
+	else:
+		var photo: Dictionary = _album().get(id, {})
+		_preview = _unpack(String(photo.get("thumb", "")))
+		_caption = tr(key(id, "NAME"))
+		_show_for = 6.0
+		_ui.queue_redraw()
+		if not GameState.has_flag(&"postcards.exhibit_seen"):
+			GameState.set_flag(&"postcards.exhibit_seen")
+			DialogueService.show_lines(PackedStringArray([key(id, "COMMENT")]), "NPC_LOU")
 
 
 static func key(id: String, suffix: String) -> String:
@@ -154,7 +193,7 @@ func _finish(id: String, token: int) -> void:
 		_caption = tr(key(id, "NAME")) + "  ·  %d/3" % album.size()
 		_show_for = 2.4
 		Sfx.play(&"ui_click", .14)
-		EventHub.toast_requested.emit(tr("PHOTO_DONE") if album.size() == ORDER.size() else tr("PHOTO_SAVED"))
+		EventHub.toast_requested.emit(tr("PHOTO_DONE") if album_complete() else tr("PHOTO_SAVED"))
 	_ui.queue_redraw()
 
 

@@ -2096,6 +2096,23 @@ flowchart TD
   millwood_lookout_log_evening["evening<br/>Six o’clock. There’s still light on the path do…"]
 ```
 
+## mooring_photo_exhibit.json
+
+### mooring_photo_exhibit
+
+```mermaid
+flowchart TD
+  mooring_photo_exhibit_START(("start"))
+  mooring_photo_exhibit_START --> mooring_photo_exhibit_offer
+  mooring_photo_exhibit_offer["offer<br/>Lou Ferrante: I have room for one print. Which bit of Greyfor…"]
+  mooring_photo_exhibit_offer -->|"Marta’s window"| mooring_photo_exhibit_promised
+  mooring_photo_exhibit_offer -->|"The park fountain"| mooring_photo_exhibit_promised
+  mooring_photo_exhibit_offer -->|"The quiet harbour"| mooring_photo_exhibit_promised
+  mooring_photo_exhibit_offer_end_3(["end"])
+  mooring_photo_exhibit_offer -->|"I'll decide later"| mooring_photo_exhibit_offer_end_3
+  mooring_photo_exhibit_promised["promised<br/>Lou Ferrante: Leave the print with me. It'll be up tomorrow."]
+```
+
 ## park.json
 
 ### kid_hoops

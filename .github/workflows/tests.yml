@@ -61,12 +61,14 @@ jobs:
             ! grep -E "SCRIPT ERROR|DOMINO FAIL" "domino-$lang.log"
           done
 
-      - name: Greyford postcard walk, exposure and saved album
+      - name: Greyford postcard walk and next-day Mooring exhibit
         run: |
           set -o pipefail
-          ./godot --headless --fixed-fps 60 --path . res://tests/postcard_walk_test.tscn 2>&1 | tee postcards.log
-          grep -Eq '^POSTCARD: [0-9]+ checks, 0 failed$' postcards.log
-          ! grep -E "SCRIPT ERROR|POSTCARD FAIL" postcards.log
+          for lang in ru en; do
+            ECHOES_POSTCARD_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/postcard_walk_test.tscn 2>&1 | tee "postcards-$lang.log"
+            grep -Eq '^POSTCARD: [0-9]+ checks, 0 failed$' "postcards-$lang.log"
+            ! grep -E "SCRIPT ERROR|POSTCARD FAIL" "postcards-$lang.log"
+          done
 
       - name: Greyford day, wages or future thanks
         run: |

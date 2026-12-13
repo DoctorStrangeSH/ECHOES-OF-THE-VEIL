@@ -138,6 +138,8 @@ func _on_screen_requested(screen: String) -> void:
 		if not SceneFlow.is_transitioning and not get_tree().paused:
 			if screen == "photo:board" and GameState.current_scene_id == &"market_street":
 				postcards.board()
+			elif screen == "photo:exhibit" and GameState.current_scene_id == &"cafe":
+				postcards.exhibit()
 			else:
 				postcards.take(screen.trim_prefix("photo:"))
 	elif screen == "table:domino":
