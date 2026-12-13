@@ -268,6 +268,9 @@ func gallery_loop(island: Vector2) -> void:
 		expect(false, "climbing the ladder actually reaches the gallery")
 		return
 	expect(WorldMap.city_of(GameState.current_scene_id) == "st_carrow", "gallery belongs to the island")
+	var layers := SceneFlow.current_location.get_node("FloorDecor/SignalView")
+	var vista := layers.get_child(0) as Sprite2D
+	expect(vista != null and vista.texture is CompressedTexture2D and vista.texture.resource_path.ends_with(".png"), "the actual gallery uses a raster panorama, even without the private art pack")
 	var signal_view = SceneFlow.current_location.get_node("FloorDecor/SignalView")
 	await walk_to_x(222)
 	await walk_up_to(124)
@@ -299,6 +302,7 @@ func gallery_loop(island: Vector2) -> void:
 	await settle(18)
 	expect(signal_view.island_glow() > 0.5 and signal_view.mainland_glow() == 0.0, "the island fills the eighth beat, not the mainland")
 	if OS.has_environment("CARROW_GALLERY_CAPTURE") and DisplayServer.get_name() != "headless":
+		await key(KEY_E) # Reveal the full line before photographing the one-shot.
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(OS.get_environment("CARROW_GALLERY_CAPTURE"))
 	DialogueService.end()

@@ -1,7 +1,7 @@
 {
  "id": "st_carrow_gallery",
  "name_key": "LOC_ST_CARROW_GALLERY",
- "palette": "st_carrow_chapel",
+ "palette": "st_carrow_gallery",
  "options": {
   "outdoors": false,
   "music": "hester",
