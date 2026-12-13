@@ -47,6 +47,19 @@ func walk(action: StringName, frames: int) -> void:
 	await settle(8)
 
 
+func walk_axis(pl: Player, axis: int, target: float) -> void:
+	var positive := pl.global_position[axis] < target
+	var actions := [&"move_left", &"move_right"] if axis == 0 else [&"move_up", &"move_down"]
+	var action: StringName = actions[int(positive)]
+	Input.action_press(action)
+	for i in 360:
+		if (pl.global_position[axis] >= target) if positive else (pl.global_position[axis] <= target):
+			break
+		await settle(1)
+	Input.action_release(action)
+	await settle(8)
+
+
 func cabin() -> Control:
 	for node in SceneFlow.get_children():
 		var view := node.get_node_or_null("PassengerWindow") as Control
@@ -85,14 +98,18 @@ func exercise() -> void:
 	var original_day := WorldClock.day
 	var pl := current_player()
 	var origin := OpenWorld.region_origin(&"greyford_airfield")
-	pl.place(origin + Vector2(440, 237), Vector2.UP)
+	await walk_axis(pl, 0, origin.x + 440)
+	pl._face(Vector2.UP)
 	await settle()
+	expect(pl.global_position.distance_to(origin + Vector2(440, 240)) < 8, "walk from the bus to the helicopter desk along the public pavement")
 	await key(KEY_E)
 	var chart := game.world_map as WorldMapScreen
 	expect(chart.is_open() and chart.mode == "air" and WorldMap.route_to("ashbridge", "air").get("fare") == 40, "original helicopter taxi remains separate and on demand")
 	await key(KEY_ESCAPE)
-	pl.place(origin + Vector2(526, 238), Vector2.UP)
+	await walk_axis(pl, 0, origin.x + 526)
+	pl._face(Vector2.UP)
 	await settle()
+	expect(pl.global_position.distance_to(origin + Vector2(526, 240)) < 8, "walk from the helicopter desk to the passenger shelter without entering the apron")
 	await key(KEY_E)
 	expect(chart.is_open() and chart.mode == "plane" and chart.selected == "ashbridge", "the marked passenger board opens its own flight chart")
 	if not chart.is_open():
@@ -134,6 +151,19 @@ func exercise() -> void:
 	expect(cabin() == null and Inventory.money == 0 and WorldClock.day == original_day, "flight ends naturally, without another fare")
 	var ash := OpenWorld.region_origin(&"ashbridge")
 	expect(current_player().global_position.is_equal_approx(ash + Vector2(570, 416)), "Ashbridge shuttle stop, not the helicopter spawn")
+	pl = current_player()
+	await walk_axis(pl, 1, ash.y + 432)
+	await walk_axis(pl, 0, ash.x + 200)
+	await walk_axis(pl, 1, ash.y + 302)
+	pl._face(Vector2.UP)
+	await settle()
+	expect(is_instance_valid(pl._focused) and pl._focused.interaction_id == &"door_ash_museum", "the passenger stop leads on foot over the zebra to the museum door")
+	await walk_axis(pl, 1, ash.y + 432)
+	await walk_axis(pl, 0, ash.x + 570)
+	await walk_axis(pl, 1, ash.y + 416)
+	pl._face(Vector2.UP)
+	await settle()
+	expect(pl.global_position.distance_to(ash + Vector2(570, 416)) < 8, "walk back to the same passenger stop before saving")
 	WorldClock.wait_until_hour(21)
 	await key(KEY_F5)
 	var before_player := current_player().get_instance_id()

@@ -4,7 +4,7 @@
  "palette": "greyford_exterior",
  "options": {
   "outdoors": true,
-  "traffic": {"top": 320, "bottom": 368, "crossing": -1}
+  "traffic": {"top": 320, "bottom": 368, "crossing": 200}
  },
  "layout": [
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
@@ -25,15 +25,15 @@
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
+  "sssssssssbbbbbbbssssssssssssssssssssssssssssssssss",
+  "sssssssssbbbbbbbssssssssssssssssssssssssssssssssss",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssoooooooooooooooooooooossssssssssssss",
-  "ssssssssssssssoooooooooooooooooooooossssssssssssss",
-  "ssgggggggggsssoooooooooooooooooooooossssggggggggss",
+  "sssssssssssbbbsssssssssssssssssssbbbbbbbssssssssss",
+  "sssssssssssbbbooooooooooooooooooobbbbbbbssssssssss",
+  "sssssssssssbbbooooooooooooooooooobbbbbbbssssssssss",
+  "ssgggggggggbbboooooooooooooooooooooossssggggggggss",
   "ssgggggggggsssoooooooooooooooooooooossssggggggggss",
   "ssgggggggggsssoooooooooooooooooooooossssggggggggss",
   "ssgggggggggsssoooooooooooooooooooooossssggggggggss",
@@ -526,6 +526,54 @@
      122
     ]
    }
+  },
+  {
+   "kind": "prop",
+   "name": "PassengerShelter",
+   "tex": "@vehicle/Bus_Stop_1.png",
+   "x": 607,
+   "y": 393,
+   "col": [
+    52,
+    10
+   ],
+   "off": [
+    0,
+    -5.0
+   ],
+   "color": "#7f7060"
+  },
+  {
+   "kind": "prop",
+   "name": "PassengerLamp",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 644,
+   "y": 418,
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2.0
+   ],
+   "color": "#474650"
+  },
+  {
+   "kind": "prop",
+   "name": "MuseumCrossingLamp",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 238,
+   "y": 388,
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2.0
+   ],
+   "color": "#474650"
   }
  ]
 }

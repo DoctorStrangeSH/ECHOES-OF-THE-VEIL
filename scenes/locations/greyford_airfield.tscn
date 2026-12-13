@@ -25,7 +25,7 @@ script = ExtResource("1_loc")
 location_id = &"greyford_airfield"
 name_key = "LOC_AIRFIELD"
 outdoors = true
-traffic = {"top": 256, "bottom": 304, "crossing": -1}
+traffic = {"top": 256, "bottom": 304, "crossing": 304}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
@@ -38,19 +38,19 @@ ggggggoooooooooooooooogggggggggggggggggg
 ggggggoooooooooooooooogggggggggggggggggg
 ggggggoooooooooooooooogggggggggggggggggg
 ggggggoooooooooooooooogggggggggggggggggg
-ggggggoooooooooooooooogggggggggggggggggg
-ggggggoooooooooooooooogggggggggggggggggg
-ggggggoooooooooooooooogggggggggggggggggg
-ggggggoooooooooooooooogggggggggggggggggg
-ggggggoooooooooooooooogggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggg
-ssssssssssssssssssssssssssssssssssssssss
+ggggoooooooooooooooooogggggggggggggggggg
+ggggoooooooooooooooooogggggggggggggggggg
+ggggooooooooooooooooooggssssssgggggggggg
+ggggggooooooooooooooooggssssssbbbbbbbggg
+ggggggooooooooooooooooggssssssbbbbbbbggg
+ggggggggggggooooggggggggssssssbbbbbbbggg
+sssssssssssssssssssssssssssssssbbbbbbsss
 ssssssssssssssssssssssssssssssssssssssss
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
+sssssssooooossssssssssssssssssssssssssss
+sssssssooooossssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssss"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -148,19 +148,19 @@ collision_size = Vector2(8, 4)
 collision_offset = Vector2(0, -2)
 
 [node name="Light" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(560, 120)
+position = Vector2(78, 163)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Light_Tower_1.png"
 placeholder_size = Vector2i(64, 64)
 placeholder_color = Color(0.502,0.502,0.502, 1)
 collision_size = Vector2(16, 8)
 collision_offset = Vector2(0, -4)
-light_color = Color(0.95, 0.95, 1.00, 1)
-light_offset = Vector2(0, -58)
-light_radius = 80
+light_color = Color(0.78, 0.87, 1.00, 1)
+light_offset = Vector2(0, -32)
+light_radius = 57
 casts_shadow = true
 
 [node name="BusStopSign" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(320, 248)
+position = Vector2(320, 222)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Stop_Sign_1.png"
 placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.188,0.376,0.627, 1)
@@ -169,7 +169,7 @@ collision_offset = Vector2(0, -2)
 casts_shadow = true
 
 [node name="BusStopUse" parent="Entities" instance=ExtResource("18_screen")]
-position = Vector2(320, 256)
+position = Vector2(320, 230)
 interaction_id = &"use_bus_stop"
 screen = "map:travel"
 prompt_key = "PROMPT_BUS"
@@ -228,7 +228,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="MyCar" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(150, 290)
+position = Vector2(150, 328)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Left_3.png"
 placeholder_size = Vector2i(64, 48)
 placeholder_color = Color(0.251,0.627,0.502, 1)
@@ -241,7 +241,7 @@ script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
 
 [node name="MyCarUse" type="Area2D" parent="Entities"]
-position = Vector2(150, 296)
+position = Vector2(150, 334)
 script = ExtResource("5_inspect")
 interaction_id = &"use_my_car"
 area_size = Vector2(60, 16)
@@ -251,3 +251,40 @@ dialogue_id = &"car"
 [node name="Condition" type="Node" parent="Entities/MyCarUse"]
 script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
+
+[node name="PassengerShelter" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(552, 204)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Stop_1.png"
+placeholder_size = Vector2i(80, 48)
+placeholder_color = Color(0.498,0.439,0.376, 1)
+collision_size = Vector2(52, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="PassengerLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(594, 225)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.278,0.275,0.314, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(1.00, 0.82, 0.50, 1)
+light_offset = Vector2(0, -54)
+light_radius = 60
+casts_shadow = true
+
+[node name="ApronCone3" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(198, 207)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Cone_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.835,0.502,0.259, 1)
+collision_size = Vector2(8, 4)
+collision_offset = Vector2(0, -2)
+
+[node name="ApronCone4" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(250, 207)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Cone_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.835,0.502,0.259, 1)
+collision_size = Vector2(8, 4)
+collision_offset = Vector2(0, -2)
