@@ -42,6 +42,8 @@
   {"kind": "furn", "name": "EntryPlant", "furn": "plant_small", "x": 209, "y": 209},
   {"kind": "prop", "name": "PublicMenu", "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_74.png", "x": 99, "y": 129, "col": [10, 6], "color": "#b19a71"},
   {"kind": "furn", "name": "FrontTable", "furn": "cafe_table", "x": 65, "y": 188},
+  {"kind": "prop", "name": "DominoPieces", "tex": "res://assets/original/mooring-dominoes.png", "x": 65, "y": 188, "off": [0, -11], "col": [0, 0], "color": "#c8bc92"},
+  {"kind": "screen", "name": "DominoTableUse", "id": "play_cafe_domino", "x": 65, "y": 197, "screen": "table:domino", "prompt": "DOMINO_PROMPT"},
   {"kind": "furn", "name": "FrontChairWest", "furn": "cafe_chair_left", "x": 48, "y": 190},
   {"kind": "furn", "name": "FrontChairEast", "furn": "cafe_chair_right", "x": 82, "y": 190},
   {"kind": "inspect", "name": "BoardLook", "id": "inspect_cafe_board", "x": 99, "y": 137, "area": [24, 10], "lines": ["FLAVOR_CAFE_BOARD"], "prompt": "CAFE_PROMPT_BOARD"},
