@@ -62,7 +62,7 @@
   {
    "kind": "prop",
    "name": "BasketballCourt",
-   "tex": "modern_exteriors/Modern_Exteriors_16x16/Modern_Exteriors_Complete_Singles_16x16/ME_Singles_School_16x16_Basketball_Court_5.png",
+   "tex": "res://assets/original/greyford-basketball-court.png",
    "x": 136,
    "y": 520,
    "color": "#8a7a70",
@@ -79,7 +79,7 @@
   {
    "kind": "prop",
    "name": "SoccerField",
-   "tex": "modern_exteriors/Modern_Exteriors_16x16/Modern_Exteriors_Complete_Singles_16x16/ME_Singles_School_16x16_Soccer_Court_2.png",
+   "tex": "res://assets/original/greyford-football-pitch.png",
    "x": 600,
    "y": 528,
    "color": "#4a8a3a",

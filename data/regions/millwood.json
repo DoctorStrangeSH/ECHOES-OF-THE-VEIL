@@ -46,6 +46,18 @@
  ],
  "nodes": [
   {
+   "kind": "prop",
+   "name": "MillwoodLakeBank",
+   "tex": "res://assets/original/millwood-lake-bank.png",
+   "x": 448,
+   "y": 576,
+   "color": "#ffffff",
+   "col": [0, 0],
+   "off": [0, 0],
+   "layer": "FloorDecor",
+   "ground_veneer": true
+  },
+  {
    "template": "building",
    "tex": "@camp/Mobile_House_Medium_1.png",
    "x": 208,
@@ -154,7 +166,7 @@
   {
    "kind": "prop",
    "name": "Buoy1",
-   "tex": "@camp/Buoy_1.png",
+   "tex": "res://assets/original/millwood-buoy-red.png",
    "x": 560,
    "y": 150,
    "color": "#6a7a5a",
@@ -171,7 +183,7 @@
   {
    "kind": "prop",
    "name": "Buoy2",
-   "tex": "@camp/Buoy_3.png",
+   "tex": "res://assets/original/millwood-buoy-green.png",
    "x": 700,
    "y": 120,
    "color": "#6a7a5a",
@@ -222,7 +234,7 @@
   {
    "kind": "prop",
    "name": "PierPost1",
-   "tex": "@camp/Pier_Pole_1.png",
+   "tex": "res://assets/original/millwood-jetty-post.png",
    "x": 604,
    "y": 226,
    "color": "#6a7a5a",
@@ -238,7 +250,7 @@
   {
    "kind": "prop",
    "name": "PierPost2",
-   "tex": "@camp/Pier_Pole_1.png",
+   "tex": "res://assets/original/millwood-jetty-post.png",
    "x": 644,
    "y": 226,
    "color": "#6a7a5a",
@@ -1353,7 +1365,7 @@
   {
    "kind": "prop",
    "name": "BathingBuoy1",
-   "tex": "@camp/Buoy_1.png",
+   "tex": "res://assets/original/millwood-buoy-red.png",
    "x": 516,
    "y": 272,
    "color": "#c26949",
@@ -1370,7 +1382,7 @@
   {
    "kind": "prop",
    "name": "BathingBuoy2",
-   "tex": "@camp/Buoy_1.png",
+   "tex": "res://assets/original/millwood-buoy-red.png",
    "x": 546,
    "y": 272,
    "color": "#c26949",
@@ -1387,7 +1399,7 @@
   {
    "kind": "prop",
    "name": "BathingBuoy3",
-   "tex": "@camp/Buoy_1.png",
+   "tex": "res://assets/original/millwood-buoy-red.png",
    "x": 576,
    "y": 272,
    "color": "#c26949",
@@ -1404,7 +1416,7 @@
   {
    "kind": "prop",
    "name": "BathingBuoy4",
-   "tex": "@camp/Buoy_1.png",
+   "tex": "res://assets/original/millwood-buoy-red.png",
    "x": 602,
    "y": 272,
    "color": "#c26949",
@@ -1421,7 +1433,7 @@
   {
    "kind": "prop",
    "name": "BathingBuoyWest",
-   "tex": "@camp/Buoy_1.png",
+   "tex": "res://assets/original/millwood-buoy-red.png",
    "x": 510,
    "y": 306,
    "color": "#c26949",

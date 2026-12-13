@@ -148,9 +148,18 @@ position = Vector2(616, 272)
 script = ExtResource("11_anchor")
 anchor_id = &"pier"
 
+[node name="MillwoodLakeBank" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(448, 576)
+texture_path = "res://assets/original/millwood-lake-bank.png"
+placeholder_size = Vector2i(896, 576)
+placeholder_color = Color(1.000,1.000,1.000, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+
 [node name="Buoy1" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(560, 150)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Buoy_1.png"
+texture_path = "res://assets/original/millwood-buoy-red.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
 collision_size = Vector2(0, 0)
@@ -158,7 +167,7 @@ collision_offset = Vector2(0, 0)
 
 [node name="Buoy2" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(700, 120)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Buoy_3.png"
+texture_path = "res://assets/original/millwood-buoy-green.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
 collision_size = Vector2(0, 0)
@@ -182,7 +191,7 @@ collision_offset = Vector2(0, 0)
 
 [node name="PierPost1" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(604, 226)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Pole_1.png"
+texture_path = "res://assets/original/millwood-jetty-post.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.416,0.478,0.353, 1)
 collision_size = Vector2(14, 4)
@@ -191,7 +200,7 @@ casts_shadow = true
 
 [node name="PierPost2" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(644, 226)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Pole_1.png"
+texture_path = "res://assets/original/millwood-jetty-post.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.416,0.478,0.353, 1)
 collision_size = Vector2(14, 4)
@@ -885,7 +894,7 @@ lines = PackedStringArray("MILLWOOD_BATHING_SIGN")
 
 [node name="BathingBuoy1" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(516, 272)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Buoy_1.png"
+texture_path = "res://assets/original/millwood-buoy-red.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.761,0.412,0.286, 1)
 collision_size = Vector2(0, 0)
@@ -893,7 +902,7 @@ collision_offset = Vector2(0, 0)
 
 [node name="BathingBuoy2" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(546, 272)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Buoy_1.png"
+texture_path = "res://assets/original/millwood-buoy-red.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.761,0.412,0.286, 1)
 collision_size = Vector2(0, 0)
@@ -901,7 +910,7 @@ collision_offset = Vector2(0, 0)
 
 [node name="BathingBuoy3" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(576, 272)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Buoy_1.png"
+texture_path = "res://assets/original/millwood-buoy-red.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.761,0.412,0.286, 1)
 collision_size = Vector2(0, 0)
@@ -909,7 +918,7 @@ collision_offset = Vector2(0, 0)
 
 [node name="BathingBuoy4" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(602, 272)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Buoy_1.png"
+texture_path = "res://assets/original/millwood-buoy-red.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.761,0.412,0.286, 1)
 collision_size = Vector2(0, 0)
@@ -917,7 +926,7 @@ collision_offset = Vector2(0, 0)
 
 [node name="BathingBuoyWest" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(510, 306)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Buoy_1.png"
+texture_path = "res://assets/original/millwood-buoy-red.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.761,0.412,0.286, 1)
 collision_size = Vector2(0, 0)
