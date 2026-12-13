@@ -591,6 +591,10 @@
  ],
  "st_carrow": [
   {
+   "node": "LighthouseDoor",
+   "to": "st_carrow_lighthouse"
+  },
+  {
    "node": "ChapelDoor",
    "to": "st_carrow_chapel"
   }

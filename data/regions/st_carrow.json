@@ -23,12 +23,12 @@
   "wwwwwwdddgggggggggggggggggggggggggggdddwwwww",
   "wwwwwwdddgggggggggggggggggggggggggggdddwwwww",
   "wwwwwwdddgggggggggggggggggggggggggggdddwwwww",
-  "wwwwwwdddggggggggggggoogggggggggggggdddwwwww",
-  "wwwwwwddddgggggggggggooggggggggggggddddwwwww",
-  "wwwwwwwddddggggggggggoogggggggggggddddwwwwww",
-  "wwwwwwwdddddgggggggggooggggggggggdddddwwwwww",
-  "wwwwwwwwdddddggggggggoogggggggggdddddwwwwwww",
-  "wwwwwwwwwddddddggggggoogggggggddddddwwwwwwww",
+  "wwwwwwdddgoogggggggggooggggggggggooodddwwwww",
+  "wwwwwwddddoogggggggggoogggggggggggoddddwwwww",
+  "wwwwwwwdddoogggggggggoogggggggggggodddwwwwww",
+  "wwwwwwwdddoogggggggggooggggggggggdodddwwwwww",
+  "wwwwwwwwddoodggggggggoooogggggggddoddwwwwwww",
+  "wwwwwwwwwdooooooooooooooooooooooooodwwwwwwww",
   "wwwwwwwwwwwddddddggggoogggggddddddwwwwwwwwww",
   "wwwwwwwwwwwwwddddddddppdddddddddwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwddddddppdddddddwwwwwwwwwwwwww",
@@ -46,14 +46,32 @@
    "y": 256,
    "name": "Lighthouse",
    "depth": 40,
-   "inset": 24,
-   "door": {
-    "id": "door_st_carrow_lighthouse",
-    "scene": "st_carrow_lighthouse",
-    "spawn": "entrance",
-    "spawn_id": "lighthouse_front",
-    "x": 352
-   }
+   "inset": 24
+  },
+  {
+   "kind": "door",
+   "name": "LighthouseDoor",
+   "id": "door_st_carrow_lighthouse",
+   "x": 352,
+   "y": 262,
+   "area": [
+    20,
+    14
+   ],
+   "scene": "st_carrow_lighthouse",
+   "spawn": "entrance",
+   "prompt": "PROMPT_CARROW_ENTER_LIGHTHOUSE"
+  },
+  {
+   "kind": "spawn",
+   "name": "LighthouseFront",
+   "id": "lighthouse_front",
+   "x": 352,
+   "y": 276,
+   "facing": [
+    0,
+    1
+   ]
   },
   {
    "template": "building",
@@ -174,7 +192,7 @@
    "name": "Gull1",
    "tex": "@beachp/Seagull_Front.png",
    "x": 260,
-   "y": 330,
+   "y": 370,
    "color": "#f0f0f0",
    "col": [
     0,
@@ -237,8 +255,8 @@
    "kind": "prop",
    "name": "Tree2",
    "tex": "@ftree/Tree_Pine_Dark_Green_Big_16x16.png",
-   "x": 470,
-   "y": 300,
+   "x": 459,
+   "y": 294,
    "color": "#3f7f3f",
    "col": [
     14,
@@ -285,8 +303,8 @@
    "kind": "prop",
    "name": "FishCrate",
    "tex": "@camp/Fish_Crate_2.png",
-   "x": 300,
-   "y": 330,
+   "x": 253,
+   "y": 282,
    "color": "#6080a0",
    "col": [
     24,
@@ -356,6 +374,86 @@
    "y": 320,
    "item": "mushroom",
    "tex": "@camp/Mushrooms_6.png"
+  },
+  {
+   "kind": "prop",
+   "name": "VillageFingerpost",
+   "tex": "@beachp/Direction_Pole_Big.png",
+   "x": 376,
+   "y": 329,
+   "color": "#94785c",
+   "col": [
+    6,
+    5
+   ],
+   "off": [
+    0,
+    -3
+   ],
+   "keep_col": true
+  },
+  {
+   "kind": "inspect",
+   "name": "ReadVillageFingerpost",
+   "id": "read_carrow_fingerpost",
+   "x": 376,
+   "y": 344,
+   "area": [
+    22,
+    14
+   ],
+   "prompt": "PROMPT_CARROW_FINGERPOST",
+   "lines": [
+    "CARROW_FINGERPOST_LINES"
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "JunctionLamp",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 403,
+   "y": 329,
+   "color": "#7e7886",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "ChapelLamp",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 574,
+   "y": 278,
+   "color": "#7e7886",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "CottageBench",
+   "tex": "@camp/Cut_Wood_Bench_1.png",
+   "x": 136,
+   "y": 283,
+   "color": "#6a5545",
+   "col": [
+    25,
+    8
+   ],
+   "off": [
+    0,
+    -4
+   ]
   },
   {
    "kind": "prop",
