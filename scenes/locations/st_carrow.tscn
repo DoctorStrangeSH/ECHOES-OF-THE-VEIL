@@ -47,12 +47,12 @@ wwwwwwdddgggggggggggggggggggggggggggdddwwwww
 wwwwwwdddgggggggggggggggggggggggggggdddwwwww
 wwwwwwdddgggggggggggggggggggggggggggdddwwwww
 wwwwwwdddgggggggggggggggggggggggggggdddwwwww
-wwwwwwdddggggggggggggoogggggggggggggdddwwwww
-wwwwwwddddgggggggggggooggggggggggggddddwwwww
-wwwwwwwddddggggggggggoogggggggggggddddwwwwww
-wwwwwwwdddddgggggggggooggggggggggdddddwwwwww
-wwwwwwwwdddddggggggggoogggggggggdddddwwwwwww
-wwwwwwwwwddddddggggggoogggggggddddddwwwwwwww
+wwwwwwdddgoogggggggggooggggggggggooodddwwwww
+wwwwwwddddoogggggggggoogggggggggggoddddwwwww
+wwwwwwwdddoogggggggggoogggggggggggodddwwwwww
+wwwwwwwdddoogggggggggooggggggggggdodddwwwwww
+wwwwwwwwddoodggggggggoooogggggggddoddwwwwwww
+wwwwwwwwwdooooooooooooooooooooooooodwwwwwwww
 wwwwwwwwwwwddddddggggoogggggddddddwwwwwwwwww
 wwwwwwwwwwwwwddddddddppdddddddddwwwwwwwwwwww
 wwwwwwwwwwwwwwwddddddppdddddddwwwwwwwwwwwwww
@@ -88,6 +88,7 @@ position = Vector2(352, 262)
 script = ExtResource("6_door")
 interaction_id = &"door_st_carrow_lighthouse"
 area_size = Vector2(20, 14)
+prompt_key = "PROMPT_CARROW_ENTER_LIGHTHOUSE"
 target_scene_id = &"st_carrow_lighthouse"
 target_spawn_id = &"entrance"
 
@@ -174,7 +175,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Gull1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(260, 330)
+position = Vector2(260, 370)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Seagull_Front.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.941,0.941,0.941, 1)
@@ -207,7 +208,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Tree2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(470, 300)
+position = Vector2(459, 294)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Trees_16x16/Tree_Pine_Dark_Green_Big_16x16.png"
 placeholder_size = Vector2i(64, 96)
 placeholder_color = Color(0.247,0.498,0.247, 1)
@@ -233,7 +234,7 @@ collision_size = Vector2(10, 4)
 collision_offset = Vector2(0, -4)
 
 [node name="FishCrate" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(300, 330)
+position = Vector2(253, 282)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Fish_Crate_2.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
@@ -281,6 +282,55 @@ forage_id = &"carrow_mush_2"
 item_id = &"mushroom"
 amount = 1
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mushrooms_6.png"
+
+[node name="VillageFingerpost" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(376, 329)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Direction_Pole_Big.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.580,0.471,0.361, 1)
+collision_size = Vector2(6, 5)
+collision_offset = Vector2(0, -3)
+casts_shadow = true
+
+[node name="ReadVillageFingerpost" type="Area2D" parent="Entities"]
+position = Vector2(376, 344)
+script = ExtResource("5_inspect")
+interaction_id = &"read_carrow_fingerpost"
+area_size = Vector2(22, 16)
+prompt_key = "PROMPT_CARROW_FINGERPOST"
+lines = PackedStringArray("CARROW_FINGERPOST_LINES")
+
+[node name="JunctionLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(403, 329)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.494,0.471,0.525, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(1.00, 0.82, 0.50, 1)
+light_offset = Vector2(0, -54)
+light_radius = 60
+casts_shadow = true
+
+[node name="ChapelLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(574, 278)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.494,0.471,0.525, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(1.00, 0.82, 0.50, 1)
+light_offset = Vector2(0, -54)
+light_radius = 60
+casts_shadow = true
+
+[node name="CottageBench" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(136, 283)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_Bench_1.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.416,0.333,0.271, 1)
+collision_size = Vector2(25, 8)
+collision_offset = Vector2(0, -4)
 
 [node name="FerrySign" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(384, 400)

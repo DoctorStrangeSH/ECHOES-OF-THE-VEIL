@@ -168,6 +168,22 @@ func chapel_loop() -> void:
 	var island := OpenWorld.region_origin(&"st_carrow")
 	Localization.set_locale(OS.get_environment("CARROW_LOCALE") if OS.has_environment("CARROW_LOCALE") else "ru")
 	DialogueService.line_shown.connect(record_line)
+	var ground := (SceneFlow.current_location as Location).ground as TilePainter
+	var rows := ground.layout.split("\n")
+	expect(rows[21].substr(10, 25) == "o".repeat(25) and rows[22][21] == "o" and rows[16][34] == "o", "native paving connects the pier spine and the chapel fork")
+	await walk_up_to(island.y + 344)
+	await walk_to_x(island.x + 376)
+	expect(focused(&"read_carrow_fingerpost"), "the physical sign is reachable from the ferry landing")
+	var clock := WorldClock.minute_of_day
+	await key(KEY_E)
+	expect(DialogueService.is_active and not transcript.is_empty() and transcript[-1] == tr("CARROW_FINGERPOST_LINES"), "the sign names the lighthouse, chapel, cottages and return pier")
+	expect(WorldClock.minute_of_day == clock and Inventory.money == 0 and not GameState.has_flag(&"carrow.answered"), "reading the sign neither advances the clock nor changes the story")
+	if OS.has_environment("CARROW_PATH_CAPTURE") and DisplayServer.get_name() != "headless":
+		await key(KEY_E)
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(OS.get_environment("CARROW_PATH_CAPTURE"))
+	DialogueService.end()
+	await settle(12)
 	await walk_up_to(island.y + 342)
 	await walk_to_x(island.x + 552)
 	await walk_up_to(island.y + 264)
