@@ -1449,7 +1449,7 @@
   },
   "g": {
    "blob": 12,
-   "under": "s",
+   "under_all": "s",
    "placeholder": "#4f8f4a",
    "decor": {
     "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
