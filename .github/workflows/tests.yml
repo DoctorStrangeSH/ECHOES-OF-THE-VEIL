@@ -389,6 +389,13 @@ jobs:
           grep -Fx "AVENUE failures: 0" avenue.log
           ! grep -E "SCRIPT ERROR|AVENUE FAIL" avenue.log
 
+      - name: Staged districts preserve road tiles, props, and collision
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/stream_stage_test.tscn 2>&1 | tee streaming-stage.log
+          grep -Fx "STAGE failures: 0" streaming-stage.log
+          ! grep -E "SCRIPT ERROR|STAGE FAIL|will make owner" streaming-stage.log
+
       - name: Market pavement, entrances, and live neighbourhood notices
         run: |
           set -o pipefail

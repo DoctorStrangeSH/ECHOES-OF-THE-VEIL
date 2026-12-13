@@ -45,6 +45,15 @@ static var _runtime_tilesets: Dictionary = {}
 var _paint_queued := false
 var _inlay: FloorInlay
 var _swim_cells: Dictionary = {}
+# Only an offscreen outdoor chunk sets this before entering the tree.
+var defer_initial_paint := false
+var _paint_rows := PackedStringArray()
+var _paint_palette: Dictionary = {}
+var _paint_brushes: Dictionary = {}
+var _paint_blob_layer: TileMapLayer
+var _paint_decor_layer: TileMapLayer
+var _paint_x := 0
+var _paint_y := 0
 
 
 class FloorInlay extends Node2D:
@@ -55,7 +64,8 @@ class FloorInlay extends Node2D:
 
 
 func _ready() -> void:
-	paint()
+	if not defer_initial_paint:
+		paint()
 
 
 func _queue_paint() -> void:
@@ -66,48 +76,73 @@ func _queue_paint() -> void:
 
 
 func paint() -> void:
+	begin_paint()
+	advance_paint()
+
+
+func begin_paint() -> void:
 	_paint_queued = false
 	if is_instance_valid(_inlay):
 		_inlay.free()
 	clear()
 	_swim_cells.clear()
-	var palette := load_palette(palette_id)
-	if palette.is_empty():
+	_paint_rows.clear()
+	_paint_palette = load_palette(palette_id)
+	if _paint_palette.is_empty():
 		push_warning("TilePainter: palette '%s' not found" % palette_id)
 		return
 	var built: Dictionary
 	var key := "%s|%d" % [palette_id, base_collision_layer]
 	if Engine.is_editor_hint():
-		built = build_tileset(palette, base_collision_layer)
+		built = build_tileset(_paint_palette, base_collision_layer)
 	else:
 		if not _runtime_tilesets.has(key):
-			_runtime_tilesets[key] = build_tileset(palette, base_collision_layer)
+			_runtime_tilesets[key] = build_tileset(_paint_palette, base_collision_layer)
 		built = _runtime_tilesets[key]
 	tile_set = built["tileset"]
-	var brushes: Dictionary = built["brushes"]
-	var rows := layout.split("\n")
-	var blob_layer := _overlay("BlobLayer", tile_set)
-	var decor_layer := _overlay("DecorLayer", tile_set)
+	_paint_brushes = built["brushes"]
+	_paint_rows = layout.split("\n")
+	_paint_blob_layer = _overlay("BlobLayer", tile_set)
+	_paint_decor_layer = _overlay("DecorLayer", tile_set)
+	_paint_x = context_margin
+	_paint_y = context_margin
+
+
+## Reserve the synchronous form for a normal arrival or a nearby safety fallback.
+func advance_paint(cell_limit: int = -1, deadline_us: int = -1) -> bool:
+	if _paint_rows.is_empty():
+		return true
+	var cells := 0
 	var m := context_margin
-	for y in range(m, rows.size() - m):
-		var row: String = rows[y]
-		for x in range(m, row.length() - m):
+	while _paint_y < _paint_rows.size() - m:
+		var row := _paint_rows[_paint_y]
+		while _paint_x < row.length() - m:
+			if (cell_limit >= 0 and cells >= cell_limit) or (deadline_us >= 0 and cells > 0 and Time.get_ticks_usec() >= deadline_us):
+				return false
+			var x := _paint_x
+			_paint_x += 1
+			cells += 1
 			var ch := row[x]
 			if ch in EMPTY_CHARS:
 				continue
-			if not brushes.has(ch):
-				push_warning("TilePainter: no brush for '%s' at %d,%d" % [ch, x, y])
+			if not _paint_brushes.has(ch):
+				push_warning("TilePainter: no brush for '%s' at %d,%d" % [ch, x, _paint_y])
 				continue
-			var brush: Dictionary = brushes[ch]
+			var brush: Dictionary = _paint_brushes[ch]
 			if brush.has("blob"):
-				_paint_blob(rows, x, y, ch, brush, brushes, blob_layer, decor_layer)
+				_paint_blob(_paint_rows, x, _paint_y, ch, brush, _paint_brushes, _paint_blob_layer, _paint_decor_layer)
 				continue
-			var cell := Vector2i(x, y)
+			var cell := Vector2i(x, _paint_y)
 			_paint_plain(cell, brush)
 			if brush.get("swimmable", false):
 				_swim_cells[cell] = true
-
-	_finish_floor(rows, palette)
+		_paint_y += 1
+		_paint_x = m
+	_finish_floor(_paint_rows, _paint_palette)
+	_paint_rows.clear()
+	_paint_brushes = {}
+	_paint_palette = {}
+	return true
 
 
 ## The playable water uses an explicit brush on one authored map. All other

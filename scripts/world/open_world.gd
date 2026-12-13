@@ -21,6 +21,7 @@ const STREAM_EVERY := 0.25
 # A driver can move 52.5 world pixels between stream ticks. Preserve all
 # collision in view and more than two ticks ahead, even at driving speed.
 const STREAM_SAFE_MARGIN := 112.0
+const STAGE_SLICE_US := 3500
 
 static var _spec: Dictionary = {}
 
@@ -29,6 +30,8 @@ var active: Location = null
 var _pieces := {}  # id -> {rect: Rect2 (px), path: String, node: Location or null, region: bool}
 var _tint: CanvasModulate
 var _stream_t := 0.0
+var _staged_piece: Dictionary = {}
+var _staged_location: Location
 
 
 static func spec() -> Dictionary:
@@ -103,12 +106,15 @@ func place_player(region_id: StringName, spawn_id: StringName, local_pos: Varian
 
 
 func _process(delta: float) -> void:
-	_stream_t -= delta
-	if _stream_t > 0.0 or player == null:
+	if player == null:
 		return
-	_stream_t = STREAM_EVERY
-	_stream(player.global_position, false)
-	_track_active()
+	_stream_t -= delta
+	if _stream_t <= 0.0:
+		_stream_t = STREAM_EVERY
+		_stream(player.global_position, false)
+		_track_active()
+	if _staged_location != null:
+		_step_stream_stage()
 
 
 ## Loads pieces near `at` and frees the far ones.
@@ -120,6 +126,13 @@ func _stream(at: Vector2, now: bool) -> void:
 	var near := screen.grow(LOAD_MARGIN)
 	var required := screen.grow(STREAM_SAFE_MARGIN)
 	var far := screen.grow(KEEP_MARGIN)
+	if now and _staged_location != null:
+		if near.intersects(_staged_piece.rect):
+			_step_stream_stage(true)
+		else:
+			_cancel_stream_stage()
+	elif _staged_location != null and not far.intersects(_staged_piece.rect):
+		_cancel_stream_stage()
 	var next_piece: Dictionary = {}
 	var distance := INF
 	var retire_piece: Dictionary = {}
@@ -127,9 +140,12 @@ func _stream(at: Vector2, now: bool) -> void:
 		var p: Dictionary = _pieces[id]
 		var r: Rect2 = p["rect"]
 		if p["node"] == null and near.intersects(r):
-			if now or required.intersects(r):
+			if _staged_location != null and p.path == _staged_piece.path:
+				if required.intersects(r):
+					_step_stream_stage(true)
+			elif now or required.intersects(r):
 				_mount_piece(p)
-			else:
+			elif _staged_location == null:
 				var d := at.distance_squared_to(at.clamp(r.position, r.end))
 				if d < distance:
 					distance = d
@@ -141,10 +157,38 @@ func _stream(at: Vector2, now: bool) -> void:
 				retire_piece = p
 	# Don't bring several decorative outskirts into the scene tree in the
 	# same walking frame. Arrival/restore still builds every safety piece.
-	if not now and not next_piece.is_empty():
-		_mount_piece(next_piece)
+	if not now and _staged_location == null and not next_piece.is_empty():
+		_begin_stream_stage(next_piece)
 	if not retire_piece.is_empty():
 		_retire_piece(retire_piece)
+
+
+func _begin_stream_stage(piece: Dictionary) -> void:
+	var packed := load(String(piece["path"])) as PackedScene
+	if packed == null:
+		push_error("OpenWorld: cannot prepare " + String(piece["path"]))
+		return
+	var loc := packed.instantiate() as Location
+	loc.chunk_mode = true
+	loc.position = (piece["rect"] as Rect2).position
+	loc.prepare_stream()
+	_staged_piece = piece
+	_staged_location = loc
+	add_child(loc)
+
+
+func _step_stream_stage(immediate := false) -> void:
+	var deadline := -1 if immediate else Time.get_ticks_usec() + STAGE_SLICE_US
+	if _staged_location.advance_stream(deadline):
+		_staged_piece["node"] = _staged_location
+		_staged_location = null
+		_staged_piece = {}
+
+
+func _cancel_stream_stage() -> void:
+	_staged_location.queue_free()
+	_staged_location = null
+	_staged_piece = {}
 
 
 func _mount_piece(piece: Dictionary) -> void:
