@@ -286,7 +286,7 @@
    "kind": "furn",
    "furn": "grandfather_clock",
    "x": 184,
-   "y": 66
+   "y": 103
   },
   {
    "kind": "furn",
@@ -305,7 +305,7 @@
    "name": "ClockLook",
    "id": "inspect_theo_clock",
    "x": 184,
-   "y": 74,
+   "y": 110,
    "area": [
     16,
     10

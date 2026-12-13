@@ -137,6 +137,24 @@ func test_input_actions_registered() -> void:
 		check(InputMap.has_action(a) and not InputMap.action_get_events(a).is_empty(), "action %s" % a)
 
 
+func test_runtime_tilesets_reuse_atlases_without_sharing_room_collisions() -> void:
+	var street := TilePainter.new()
+	var duplicate_street := TilePainter.new()
+	var room := TilePainter.new()
+	room.base_collision_layer = Location.LAYER_ROOM
+	for layer: TilePainter in [street, duplicate_street, room]:
+		layer.palette_id = "greyford_exterior"
+		layer.layout = "sss"
+		add_child(layer)
+	check(street.tile_set == duplicate_street.tile_set, "repeated street palette uses one atlas")
+	check(street.tile_set != room.tile_set, "street and cutaway room never write the same physics layer")
+	check(street.tile_set.get_physics_layer_collision_layer(0) == 1, "street collision stays on the world layer")
+	check(room.tile_set.get_physics_layer_collision_layer(0) == Location.LAYER_ROOM, "cutaway collision lives on the room layer")
+	check(street.get_used_rect() == room.get_used_rect(), "cache keys do not alter painted bounds")
+	for layer: TilePainter in [street, duplicate_street, room]:
+		layer.free()
+
+
 func test_tile_painter() -> void:
 	check(TilePainter.pick_index(0, 0, 4, Vector2i(2, 2)) == 0, "grid 0,0")
 	check(TilePainter.pick_index(1, 0, 4, Vector2i(2, 2)) == 1, "grid 1,0")

@@ -255,8 +255,8 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -11)
 casts_shadow = true
 
-[node name="GrandfatherClock_184_66" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(184, 66)
+[node name="GrandfatherClock_184_103" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(184, 103)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_90.png"
 placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -283,7 +283,7 @@ collision_offset = Vector2(0, -12)
 casts_shadow = true
 
 [node name="ClockLook" type="Area2D" parent="Entities"]
-position = Vector2(184, 74)
+position = Vector2(184, 110)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_theo_clock"
 area_size = Vector2(20, 16)

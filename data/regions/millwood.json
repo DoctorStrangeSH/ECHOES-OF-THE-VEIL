@@ -267,8 +267,8 @@
    "kind": "prop",
    "name": "PierBarrel",
    "tex": "@camp/Pier_Barrel_1.png",
-   "x": 646,
-   "y": 300,
+   "x": 655,
+   "y": 328,
    "color": "#6a7a5a",
    "col": [
     10,
@@ -1273,7 +1273,7 @@
    "name": "FishBucket",
    "tex": "@camp/Fish_Bucket_1.png",
    "x": 648,
-   "y": 306,
+   "y": 346,
    "col": [
     10,
     6

@@ -43,11 +43,15 @@ static func place_light(l: PointLight2D) -> void:
 
 
 static func place_shadow(s: Sprite2D) -> void:
-	var a := 0.0 if not outdoors else 0.26 * (1.0 - night)
+	var a := 0.0 if not outdoors else 0.18 * (1.0 - night)
 	s.visible = a > 0.01
 	s.modulate = Color(0, 0, 0, a)
-	s.scale = Vector2(1.0, -0.42)
-	s.skew = 0.85 * sun
+	# Keep the point of contact fixed. Tall facades no longer throw a
+	# second almost-building onto the road, hiding curb and lane markings.
+	var height: float = s.region_rect.size.y if s.region_enabled else float(s.texture.get_height())
+	var projection := minf(0.30, 20.0 / maxf(1.0, height))
+	var drift := -sun * minf(0.44, 28.0 / maxf(1.0, height))
+	s.transform = Transform2D(Vector2.RIGHT, Vector2(drift, -projection), Vector2.ZERO)
 
 
 ## Called when the time or the place changes.

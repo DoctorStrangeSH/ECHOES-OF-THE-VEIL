@@ -22,6 +22,9 @@ const SW := 32
 const W := 64
 const NW := 128
 
+# Rooms revealed in place must not rewrite a cached street TileSet.
+var base_collision_layer := 1
+
 @export var palette_id: String = "":
 	set(value):
 		palette_id = value
@@ -33,6 +36,11 @@ const NW := 128
 	set(value):
 		layout = value
 		_queue_paint()
+
+# Runtime palettes are a fixed part of the build. Reuse atlases and polygon
+# definitions across chunks; the cells and their physics bodies stay per map.
+static var _runtime_palettes: Dictionary = {}
+static var _runtime_tilesets: Dictionary = {}
 
 var _paint_queued := false
 var _inlay: FloorInlay
@@ -67,7 +75,14 @@ func paint() -> void:
 	if palette.is_empty():
 		push_warning("TilePainter: palette '%s' not found" % palette_id)
 		return
-	var built := build_tileset(palette)
+	var built: Dictionary
+	var key := "%s|%d" % [palette_id, base_collision_layer]
+	if Engine.is_editor_hint():
+		built = build_tileset(palette, base_collision_layer)
+	else:
+		if not _runtime_tilesets.has(key):
+			_runtime_tilesets[key] = build_tileset(palette, base_collision_layer)
+		built = _runtime_tilesets[key]
 	tile_set = built["tileset"]
 	var brushes: Dictionary = built["brushes"]
 	var rows := layout.split("\n")
@@ -239,20 +254,22 @@ static func pick_variant(x: int, y: int, count: int) -> int:
 
 
 static func load_palette(id: String) -> Dictionary:
-	if not FileAccess.file_exists(PALETTES_PATH):
-		return {}
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(PALETTES_PATH))
-	if not data is Dictionary or not data.has(id):
-		return {}
-	return data[id]
+	if Engine.is_editor_hint() or _runtime_palettes.is_empty():
+		var data: Variant = DataFiles.read_json(PALETTES_PATH)
+		if not data is Dictionary:
+			return {}
+		if Engine.is_editor_hint():
+			return data.get(id, {})
+		_runtime_palettes = data
+	return _runtime_palettes.get(id, {})
 
 
 ## Returns {tileset: TileSet, brushes: {char: {source, coords: Array[Vector2i], grid: Vector2i}}}.
-static func build_tileset(palette: Dictionary) -> Dictionary:
+static func build_tileset(palette: Dictionary, collision_layer := 1) -> Dictionary:
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(AssetLibrary.TILE_SIZE, AssetLibrary.TILE_SIZE)
 	ts.add_physics_layer()
-	ts.set_physics_layer_collision_layer(0, 1)
+	ts.set_physics_layer_collision_layer(0, collision_layer)
 	ts.set_physics_layer_collision_mask(0, 0)
 	# Only add the extra layer for a palette that actually has swimming cells.
 	var water_layer := -1

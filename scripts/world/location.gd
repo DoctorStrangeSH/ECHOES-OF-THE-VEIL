@@ -120,8 +120,11 @@ func _ready_as_chunk() -> void:
 		ground.z_index = 0
 		$FloorDecor.z_index = 0
 		var ts := ground.tile_set
-		if ts != null and ts.get_physics_layers_count() > 0:
-			ts.set_physics_layer_collision_layer(0, LAYER_ROOM)
+		if not ground is TilePainter and ts != null and ts.get_physics_layers_count() > 0:
+			# Authored non-generated maps may still share an editor resource.
+			var room_tiles := ts.duplicate() as TileSet
+			room_tiles.set_physics_layer_collision_layer(0, LAYER_ROOM)
+			ground.tile_set = room_tiles
 		for body in find_children("*", "CollisionObject2D", true, false):
 			if body is StaticBody2D or body is CharacterBody2D:
 				(body as CollisionObject2D).collision_layer = LAYER_ROOM
