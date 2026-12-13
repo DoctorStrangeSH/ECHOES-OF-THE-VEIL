@@ -581,10 +581,15 @@ func test_rent_and_debt_are_gentle() -> void:
 	for i in 7:
 		WorldClock.sleep_until_hour(7)
 	check(WorldClock.day == 8, "a week passed")
-	check(Inventory.money == 0 and Livelihood.rent_debt == 5, "short rent becomes debt, not eviction")
+	check(Inventory.money == 10 and Livelihood.rent_debt == 15, "the bill accrues without taking the starting budget")
+	check(not Livelihood.pay_rent() and Inventory.money == 10, "cannot claim an installment for less than its price")
 	Inventory.money = 20
 	WorldClock.sleep_until_hour(7)
-	check(Livelihood.rent_debt == 0 and Inventory.money == 15, "debt collected when possible")
+	check(Livelihood.rent_debt == 15 and Inventory.money == 20, "later income is not swept overnight")
+	check(Livelihood.pay_rent() and Livelihood.rent_debt == 0 and Inventory.money == 5, "explicit payment costs exactly the balance")
+	check(not Livelihood.pay_rent() and Inventory.money == 5, "a settled bill cannot charge twice")
+	Livelihood.from_dict({"rent_debt": 5})
+	check(Livelihood.rent_installment() == 5 and Livelihood.pay_rent() and Inventory.money == 0, "legacy partial arrears remain payable at the original balance")
 	GameState.reset_for_new_game()
 
 

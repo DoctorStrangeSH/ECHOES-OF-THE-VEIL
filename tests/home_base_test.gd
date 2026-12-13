@@ -100,11 +100,48 @@ func exercise() -> void:
 	await open_bed()
 	expect(DialogueService.current_id == &"rest" and choice_index("REST_DAY_NAP") < 0, "ordinary bed cannot take a daytime nap")
 	DialogueService.end()
-	Inventory.money = 100
+	var original_story := Journal.case_status(&"case_door")
+	SceneFlow.travel(&"harbour_office", &"entrance")
+	if not await entered(&"harbour_office"):
+		expect(false, "port office loaded for the city-living route")
+		finish()
+		return
+	current_player().place(Vector2(124, 125), Vector2.UP)
+	await settle()
+	await key(KEY_E)
+	var work := game.work as WorkScreen
+	var fault := String(Livelihood.port_docket(WorldClock.day)["fault_mark"])
+	if not work.is_open() or work.mode != "port_shift":
+		expect(false, "the manifest can start the only shift needed for the bed")
+		finish()
+		return
+	await click(work._list.find_child("Crate_" + fault, true, false))
+	await click(work._port_submit)
+	expect(Inventory.money == 36 and Livelihood.port_receipt().get("correct", false), "one accurate shift brings the real £20 opening wallet to £36")
+	await key(KEY_ESCAPE)
+	SceneFlow.travel(&"rented_room", &"from_street")
+	if not await entered(&"rented_room"):
+		expect(false, "room reopens after the shift")
+		finish()
+		return
+	EventHub.screen_requested.emit("shop:halloway")
+	await settle()
+	var bed := button_containing(work._list, tr("UPG_GOOD_BED"))
+	if bed == null or bed.disabled:
+		expect(false, "the first real shift makes the bed affordable")
+		finish()
+		return
+	await click(bed)
+	expect(Livelihood.has_home_upgrade(&"good_bed") and Inventory.money == 6 and Journal.case_status(&"case_door") == original_story,
+		"one shift buys a £30 bed, leaves £6 and doesn't advance the investigation")
+	await key(KEY_ESCAPE)
+	# Remaining upgrades are separate fixtures for UI and persistence, not
+	# part of the one-shift economy assertion above.
+	Inventory.money = 70
 	EventHub.screen_requested.emit("shop:halloway")
 	await settle()
 	var ui := game.work as WorkScreen
-	for upgrade in ["UPG_GOOD_BED", "UPG_WORKBENCH", "UPG_LANTERN_SHELF"]:
+	for upgrade in ["UPG_WORKBENCH", "UPG_LANTERN_SHELF"]:
 		var button := button_containing(ui._list, tr(upgrade))
 		if button == null:
 			expect(false, "missing shop entry " + upgrade)
@@ -113,7 +150,7 @@ func exercise() -> void:
 		await click(button)
 		button = button_containing(ui._list, tr(upgrade))
 		expect(button != null and button.disabled and button.text.contains(tr("SHOP_OWNED")), upgrade + " charged once and marked owned")
-	expect(Inventory.money == 5, "£30 + £40 + £25 exactly")
+	expect(Inventory.money == 5, "£40 + £25 exactly from the other-upgrades fixture")
 	expect(is_equal_approx(Inventory.stat("flash_cooldown_mult"), 0.85), "lantern shelf preserves its advertised combat bonus")
 	await key(KEY_ESCAPE)
 	current_player().health.take_damage(1, current_player().position)
@@ -155,6 +192,26 @@ func exercise() -> void:
 	await open_bed()
 	expect(choice_index("REST_DAY_NAP") >= 0, "next day renews the nap")
 	DialogueService.end()
+	WorldClock.from_dict({"day": 7, "minute": 20 * 60, "weather": "clear"})
+	WorldClock.sleep_until_hour(8)
+	EventHub.screen_requested.emit("shop:halloway")
+	await settle()
+	var rent := ui._list.find_child("PayRent", true, false) as Button
+	expect(rent != null and rent.disabled and Inventory.money == 5 and Livelihood.rent_debt == 15,
+		"rent is visibly due and does not drain an unaffordable wallet across midnight")
+	Inventory.add_money(15)
+	await settle()
+	rent = ui._list.find_child("PayRent", true, false) as Button
+	if rent != null and not rent.disabled:
+		var scroll := ui._list.get_parent() as ScrollContainer
+		expect(scroll.get_global_rect().encloses(rent.get_global_rect()), "the due payment is visible before the shop upgrades")
+		if OS.has_environment("ECHOES_RENT_SHOT") and DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(OS.get_environment("ECHOES_RENT_SHOT"))
+		await click(rent)
+	expect(Livelihood.rent_debt == 0 and Inventory.money == 5 and ui._list.find_child("PayRent", true, false) == null,
+		"the rent button explicitly pays one bill and then disappears")
+	await key(KEY_ESCAPE)
 	await exercise_builds()
 	finish()
 

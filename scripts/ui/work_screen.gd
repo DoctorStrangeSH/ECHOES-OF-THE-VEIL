@@ -134,6 +134,14 @@ func _fill_shop(shop: StringName) -> void:
 		if not any:
 			_list.add_child(_label(tr("SHOP_NOTHING_TO_SELL"), UiTheme.INK_DIM))
 		return
+	if shop == &"halloway" and Livelihood.rent_debt > 0:
+		var amount := Livelihood.rent_installment()
+		_list.add_child(_label(tr("SHOP_RENT_BALANCE") % Livelihood.rent_debt, UiTheme.ACCENT))
+		var pay := _button(tr("SHOP_PAY_RENT") % amount, func() -> void: Livelihood.pay_rent())
+		pay.name = "PayRent"
+		pay.disabled = Inventory.money < amount
+		_list.add_child(pay)
+		_list.add_child(_label(tr("SHOP_RENT_OPTIONAL"), UiTheme.INK_DIM, 8))
 	var entries: Array = def.get("buy", [])
 	for i in entries.size():
 		var e: Dictionary = entries[i]
