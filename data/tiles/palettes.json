@@ -1096,6 +1096,8 @@
  },
  "salt_tunnels": {
   "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 27], [47, 27], [46, 28], [47, 28]], "placeholder": "#645b55", "grid": [2, 2]},
+  "r": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 25], [47, 25], [46, 26], [47, 26]], "placeholder": "#6f6c68", "grid": [2, 2]},
+  "d": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 43], [35, 43], [34, 44], [35, 44]], "grid": [2, 2], "placeholder": "#7c6f63"},
   "p": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 25], [47, 25], [46, 26], [47, 26]], "placeholder": "#6f6c68", "grid": [2, 2]},
   "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[1, 41]], "solid": true, "placeholder": "#8a8680"},
   "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[1, 42]], "solid": true, "placeholder": "#6e6a66"},

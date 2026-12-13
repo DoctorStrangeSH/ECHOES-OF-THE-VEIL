@@ -396,6 +396,13 @@ jobs:
           grep -Fx "STAGE failures: 0" streaming-stage.log
           ! grep -E "SCRIPT ERROR|STAGE FAIL|will make owner" streaming-stage.log
 
+      - name: Walk the Salt Stair and Tally layouts
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/salt_room_routes_test.tscn 2>&1 | tee salt-room-routes.log
+          grep -Fx "SALT ROOM failures: 0" salt-room-routes.log
+          ! grep -E "SCRIPT ERROR|SALT ROOM FAIL" salt-room-routes.log
+
       - name: Market pavement, entrances, and live neighbourhood notices
         run: |
           set -o pipefail

@@ -7,9 +7,9 @@
   "combat_enabled": true,
   "fixed_tint": {
    "color": [
-    0.86,
-    0.9,
-    1.0,
+    0.8,
+    0.84,
+    0.96,
     1.0
    ]
   },
@@ -21,14 +21,14 @@
   "#wwwwwwwwwwwwwwwwwwwwwwwwwwwwww#",
   "#ffffffffffffffffffffffffffffff#",
   "#ffffffffffffffffffffffffffffff#",
-  "#fffffffffffffffffffppppppppppf#",
-  "#fffffffffffffffffffppppppppppf#",
-  "ffffffffffffffffffffppppppppppf#",
-  "ffffffffffffffffffffppppppppppf#",
-  "#fffffffffffffffffffppppppppppf#",
-  "#fffffffffffffffffffppppppppppf#",
-  "#fffffffffffffffffffppppppppppf#",
-  "#fffffffffffffffffffppppppppppf#",
+  "#ffffffrrrffffffffffffffddddddf#",
+  "#ffffffrrrffffffffffffffddddddf#",
+  "rrrrrrrrrrrrrrrrrrrrrrffddddddf#",
+  "rrrrrrrrrrrrrrrrrrrrrrffddddddf#",
+  "#fffffffffffffffffffffffddddddf#",
+  "#ffffffffffffffffffffffffffffff#",
+  "#ffffffffffffffffffffffffffffff#",
+  "#ffffffffffffffffffffffffffffff#",
   "#ffffffffffffffffffffffffffffff#",
   "#ffffffffffffffffffffffffffffff#",
   "################################"
@@ -273,7 +273,7 @@
    "name": "Coffin",
    "tex": "@hal/49.png",
    "x": 470,
-   "y": 236,
+   "y": 228,
    "color": "#7a7068",
    "col": [
     28,
@@ -304,8 +304,8 @@
    "kind": "prop",
    "name": "Barrel",
    "tex": "@camp/Pier_Barrel_1.png",
-   "x": 330,
-   "y": 236,
+   "x": 406,
+   "y": 229,
    "color": "#7a7068",
    "col": [
     12,
@@ -393,6 +393,137 @@
   {
    "kind": "encounter",
    "flag": "salt.tally_cleared"
+  },
+  {
+   "kind": "prop",
+   "name": "TallyAisleLamp",
+   "tex": "@camp/Lantern_1.png",
+   "x": 32,
+   "y": 108,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0.0
+   ],
+   "color": "#706561",
+   "light": {
+    "color": [
+     0.95,
+     0.66,
+     0.38
+    ],
+    "height": 8,
+    "radius": 34
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "TallyDeskLamp",
+   "tex": "@camp/Lantern_1.png",
+   "x": 465,
+   "y": 117,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0.0
+   ],
+   "color": "#706561",
+   "light": {
+    "color": [
+     1.0,
+     0.73,
+     0.43
+    ],
+    "height": 8,
+    "radius": 34
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "TallyChair",
+   "tex": "@library/41.png",
+   "x": 408,
+   "y": 119,
+   "col": [
+    12,
+    8
+   ],
+   "off": [
+    0,
+    -4.0
+   ],
+   "color": "#706561"
+  },
+  {
+   "kind": "prop",
+   "name": "TallyCounterLow",
+   "tex": "@library/44.png",
+   "x": 466,
+   "y": 82,
+   "col": [
+    30,
+    10
+   ],
+   "off": [
+    0,
+    -5.0
+   ],
+   "color": "#706561"
+  },
+  {
+   "kind": "prop",
+   "name": "TallyPapers",
+   "tex": "@subway/Ground_Paper_1.png",
+   "x": 392,
+   "y": 117,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0.0
+   ],
+   "color": "#706561",
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "TallyEntranceSupport",
+   "tex": "@subway/Big_Pillar.png",
+   "x": 328,
+   "y": 93,
+   "col": [
+    15,
+    8
+   ],
+   "off": [
+    0,
+    -4.0
+   ],
+   "color": "#706561"
+  },
+  {
+   "kind": "prop",
+   "name": "TallyLowerRack",
+   "tex": "@library/55.png",
+   "x": 370,
+   "y": 229,
+   "col": [
+    26,
+    10
+   ],
+   "off": [
+    0,
+    -5.0
+   ],
+   "color": "#706561"
   }
  ]
 }
