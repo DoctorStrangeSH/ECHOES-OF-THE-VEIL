@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Echoes of the Veil · The tide remembers. Original chamber score.
 
-Render with: python3 tools/music/compose.py [title harbour ...]
+Render with: python3 tools/music/compose.py [harbour night ...]
+The final title cue uses recorded instruments: see recorded_title.py.
+The original synthesized title chart is retained as a development reference.
+
 Requires numpy, scipy and FFmpeg. No recordings, drums or external samples.
 """
 import argparse
@@ -225,9 +228,12 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('names',nargs='*')
     args=parser.parse_args()
-    unknown=set(args.names)-CHARTS.keys()
+    synthetic=[name for name in CHARTS if name!='title']
+    unknown=set(args.names)-set(synthetic)
+    if 'title' in unknown:
+        parser.error('render the in-game title with recorded_title.py')
     if unknown:
         parser.error(f'unknown cue: {sorted(unknown)}')
     with ProcessPoolExecutor(max_workers=2) as pool:
-        for report in pool.map(render,args.names or CHARTS):
+        for report in pool.map(render,args.names or synthetic):
             print(report,flush=True)

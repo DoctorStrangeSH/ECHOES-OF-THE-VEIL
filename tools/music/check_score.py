@@ -13,6 +13,7 @@ import numpy as np
 
 from compose import CHARTS, OUT, make_song
 from synth import SR
+from recorded_title import TEMPI
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -23,12 +24,14 @@ def inspect(cue, path):
     (stream,) = json.loads(info)["streams"]
     assert stream["codec_name"] == "vorbis", cue
     assert (int(stream["sample_rate"]), stream["channels"]) == (SR, 2), cue
-    assert stream["tags"]["title"] == CHARTS[cue].title, cue
+    title = "A Light Across Greyford" if cue == "title" else CHARTS[cue].title
+    assert stream["tags"]["title"] == title, cue
     pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path),
                                    "-acodec", "pcm_f32le", "-f", "f32le", "-"])
     audio = np.frombuffer(pcm, dtype="<f4").reshape(-1, 2)
     assert np.isfinite(audio).all(), cue
-    expected = round(make_song(cue).length * SR)
+    seconds = sum(240/bpm for bpm in TEMPI) if cue == "title" else make_song(cue).length
+    expected = round(seconds * SR)
     # Decoders may omit a small Vorbis pre-roll packet.
     assert abs(len(audio) - expected) < 2048, cue
     peak = float(np.abs(audio).max())

@@ -18,3 +18,22 @@
 с libvorbis. Сгенерированные OGG лежат в `assets/music/`.
 Техническая проверка: `python3 tools/music/check_score.py` и
 `godot --headless --script tools/score_player_probe.gd`.
+
+## Тестовая тема меню: A Light Across Greyford
+
+Заменён только `title.ogg`. Это новое исполнение оригинального мотива, а не
+ремастер старого файла: сначала играет камерное пианино, затем вступают
+виолончели. В партитуре 24 такта с дышащим темпом, паузами и изменением динамики.
+Без ударных и синтезированных инструментов. Остальные 15 тем не менялись.
+
+Записи: Knight Upright Piano (Simon Dalzell / Ivy Audio,
+[Versilian Community Sample Library](https://github.com/sgossner/VCSL));
+Cello Section, sustains (Versilian Studios,
+[VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE)).
+Обе библиотеки: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Сборка содержит только сведённую композицию, не исходные WAV.
+
+Партитура, рендер и точные пути/ревизии исходных записей:
+`tools/music/recorded_title.py` и `tools/music/recorded_title_sources.json`.
+Запустить `python3 tools/music/recorded_title.py ПАПКА_С_WAV`.
+Перед рендером скрипт сверяет размер и Git SHA каждой записи.
