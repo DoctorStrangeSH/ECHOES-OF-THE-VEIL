@@ -57,6 +57,46 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
+[node name="Drain1" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(144, 96)
+texture_path = "res://assets/original/flooded-underpass-drains.png"
+placeholder_size = Vector2i(32, 64)
+placeholder_color = Color(0.247,0.357,0.412, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+region = Rect2(0, 0, 32, 64)
+
+[node name="Drain2" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(144, 208)
+texture_path = "res://assets/original/flooded-underpass-drains.png"
+placeholder_size = Vector2i(32, 80)
+placeholder_color = Color(0.247,0.357,0.412, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+region = Rect2(32, 0, 32, 80)
+
+[node name="Drain3" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(320, 112)
+texture_path = "res://assets/original/flooded-underpass-drains.png"
+placeholder_size = Vector2i(32, 80)
+placeholder_color = Color(0.247,0.357,0.412, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+region = Rect2(32, 0, 32, 80)
+
+[node name="Drain4" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(320, 208)
+texture_path = "res://assets/original/flooded-underpass-drains.png"
+placeholder_size = Vector2i(32, 64)
+placeholder_color = Color(0.247,0.357,0.412, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+region = Rect2(0, 0, 32, 64)
+
 [node name="Pillar1" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(64, 80)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Big_Pillar.png"
