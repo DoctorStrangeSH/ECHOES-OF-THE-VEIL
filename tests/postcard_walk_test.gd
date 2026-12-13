@@ -59,7 +59,28 @@ func capture(name: String, walker: PostcardWalk, id: String, offset := Vector2(0
 	expect(walker._album().has(id), id + " exposure completes")
 	expect(not spot(name).can_interact(player()), id + " does not replace the ordinary interaction after capture")
 
+func check_viewfinder_crop() -> void:
+	# Two render scales: a bright outer band must never enter the print.
+	var logical := Vector2(480, 270)
+	for factor: int in [1, 3]:
+		var source := Image.create_empty(480 * factor, 270 * factor, false, Image.FORMAT_RGBA8)
+		source.fill(Color.RED)
+		var pixels := Rect2i(130 * factor, roundi((126.0 - 110.0 * 86.0 / 152.0) * factor),
+			220 * factor, 0)
+		pixels.size.y = roundi((126.0 + 110.0 * 86.0 / 152.0) * factor) - pixels.position.y
+		source.fill_rect(pixels, Color.BLUE)
+		source.fill_rect(Rect2i(pixels.position, Vector2i(pixels.size.x / 2, pixels.size.y / 2)), Color.GREEN)
+		var print_image := PostcardWalk._framed_thumbnail(source, logical)
+		expect(print_image.get_size() == Vector2i(152, 86)
+			and print_image.get_pixel(0, 0) == Color.GREEN
+			and print_image.get_pixel(151, 0) == Color.BLUE
+			and print_image.get_pixel(0, 85) == Color.BLUE
+			and print_image.get_pixel(151, 85) == Color.BLUE,
+			"the print matches all viewfinder edges at %dx render scale" % factor)
+
+
 func exercise() -> void:
+	check_viewfinder_crop()
 	var locale := OS.get_environment("ECHOES_POSTCARD_LOCALE")
 	if locale in ["ru", "en"]:
 		Localization.set_locale(locale)
@@ -104,6 +125,7 @@ func exercise() -> void:
 	expect(not walker.take("harbour") and walker._album().size() == 2, "night exposure denied without losing progress")
 	WorldClock.wait_until_hour(18)
 	await capture("PostcardHarbour", walker, "harbour")
+	expect(stage.hud.visible, "the HUD returns after taking the photo")
 	expect(walker._album().size() == 3 and not get_tree().paused, "whole walk stays in the world")
 	if DisplayServer.get_name() != "headless":
 		expect(PostcardWalk._unpack(walker._album()["bakery"].get("thumb", "")) != null, "bakery print pixels survived the mid-walk save")
@@ -124,5 +146,8 @@ func exercise() -> void:
 	if not capture_path.is_empty() and DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(capture_path)
+	# Let Godot release the album textures before the renderer shuts down.
+	walker._reset()
+	await frames(3)
 	print("POSTCARD: %d checks, %d failed" % [checks, fails])
 	get_tree().quit(fails)

@@ -8,6 +8,7 @@ const ALBUM := &"postcards.album"
 const EXPOSURE := 1.15
 const WIDTH := 152
 const HEIGHT := 86
+const FRAME_WIDTH := 220.0
 const ORDER := ["bakery", "fountain", "harbour"]
 const SPOTS := {"bakery": &"market_street", "fountain": &"greyford_park", "harbour": &"greyford_harbour"}
 
@@ -22,6 +23,7 @@ var _view_index := 0
 var _preview: Texture2D
 var _caption := ""
 var _ui: Control
+var hud: CanvasLayer
 
 
 func _ready() -> void:
@@ -126,16 +128,20 @@ func _process(delta: float) -> void:
 func _finish(id: String, token: int) -> void:
 	var photo := Image.new()
 	if DisplayServer.get_name() != "headless":
-		# Let the viewfinder disappear before taking the centre of the game's frame.
+		# Hide the interface for the exposure frame, not for the whole walk.
+		var show_hud := is_instance_valid(hud) and hud.visible
+		if show_hud:
+			hud.hide()
+		var marker := _actor._focus_mark if is_instance_valid(_actor) else null
+		if is_instance_valid(marker):
+			marker.hide()
+		var viewport_size := _ui.size
 		await RenderingServer.frame_post_draw
+		if show_hud and is_instance_valid(hud):
+			hud.show()
+		# The player's regular focus update restores its marker next tick.
 		var frame := get_viewport().get_texture().get_image()
-		if frame != null and not frame.is_empty():
-			var sz := frame.get_size()
-			var crop := Vector2i(roundi(sz.x * .64), roundi(sz.y * .64))
-			# Push the crop upwards slightly: the foreground subject is above the hero.
-			var top := Vector2i((sz.x - crop.x) / 2, roundi(sz.y * .17))
-			photo = frame.get_region(Rect2i(top, crop))
-			photo.resize(WIDTH, HEIGHT, Image.INTERPOLATE_NEAREST)
+		photo = _framed_thumbnail(frame, viewport_size)
 	if token != _epoch or GameState.current_scene_id != SPOTS[id] or SceneFlow.is_transitioning:
 		return
 	_capture_pending = false
@@ -152,6 +158,27 @@ func _finish(id: String, token: int) -> void:
 	_ui.queue_redraw()
 
 
+static func _viewfinder(viewport_size: Vector2) -> Rect2:
+	var frame_size := Vector2(FRAME_WIDTH, FRAME_WIDTH * HEIGHT / WIDTH)
+	return Rect2((viewport_size - frame_size) * .5 + Vector2(0, -9), frame_size)
+
+
+static func _framed_thumbnail(frame: Image, viewport_size: Vector2) -> Image:
+	if frame == null or frame.is_empty() or viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return Image.new()
+	# The capture is in render pixels; the viewfinder is in logical UI units.
+	var scale := Vector2(frame.get_size()) / viewport_size
+	var box := _viewfinder(viewport_size)
+	var top := Vector2i((box.position * scale).round())
+	var bottom := Vector2i((box.end * scale).round())
+	var bounds := Rect2i(top, bottom - top).intersection(Rect2i(Vector2i.ZERO, frame.get_size()))
+	if not bounds.has_area():
+		return Image.new()
+	var photo := frame.get_region(bounds)
+	photo.resize(WIDTH, HEIGHT, Image.INTERPOLATE_NEAREST)
+	return photo
+
+
 static func _unpack(encoded: String) -> Texture2D:
 	if encoded.is_empty() or encoded.length() > 90000:
 		return null
@@ -165,7 +192,7 @@ func _draw_overlay() -> void:
 	var vp := _ui.size
 	var font := _ui.get_theme_default_font()
 	if not _subject.is_empty():
-		var box := Rect2((vp - Vector2(220, 122)) * .5 + Vector2(0, -9), Vector2(220, 122))
+		var box := _viewfinder(vp)
 		var ink := Color("#fff1cc")
 		for dx in [-1, 1]:
 			for dy in [-1, 1]:

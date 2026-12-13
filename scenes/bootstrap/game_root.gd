@@ -32,6 +32,7 @@ func _ready() -> void:
 	add_child(domino)
 	postcards = PostcardWalk.new()
 	postcards.name = "Postcards"
+	postcards.hud = hud
 	add_child(postcards)
 	city_map = MapScreen.new()
 	add_child(city_map)
