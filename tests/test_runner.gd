@@ -1451,6 +1451,19 @@ func test_blob_terrain_masks() -> void:
 	seam[1] = "ggs"
 	check(TilePainter.blob_mask(seam, 1, 1, "g", true) & TilePainter.E == 0, "a real grass-to-paving edge still gets a border")
 
+	# The opaque dirt brush contains its own grassy edges. Drawing a second
+	# grass silhouette next to it opens transparent seams on farm paths.
+	for id in ["brookside", "millwood", "open_world"]:
+		var p := TilePainter.load_palette(id)
+		var joins := "g" + String(p["g"].get("joins", ""))
+		check(TilePainter.blob_mask(PackedStringArray(["gd"]), 0, 0, joins) == 255, id + " grass meets dirt without a gap")
+		check(TilePainter.blob_mask(PackedStringArray(["gs"]), 0, 0, joins) & TilePainter.E == 0, id + " still keeps the paving edge")
+	var lake := TilePainter.load_palette("millwood")
+	check(lake["w"]["texture"] == lake["u"]["texture"] and lake["w"]["tiles"] == lake["u"]["tiles"],
+		"deep water and the playable swim zone share exactly the same surface")
+	check(lake["w"]["solid"] and lake["u"]["swimmable"] and not lake["u"].get("solid", false),
+		"water artwork must not change the swimming boundary")
+
 	var blob: Variant = DataFiles.read_json("res://data/tiles/blob47.json")
 	check(blob is Dictionary and blob["tiles"].size() == 47 and blob["tiles"].has("255") and blob["tiles"].has("0"), "47-tile blob table")
 
