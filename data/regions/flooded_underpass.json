@@ -103,6 +103,86 @@
  },
  "nodes": [
   {
+   "kind": "prop",
+   "name": "Drain1",
+   "tex": "res://assets/original/flooded-underpass-drains.png",
+   "region": [
+    0,
+    0,
+    32,
+    64
+   ],
+   "x": 144,
+   "y": 96,
+   "layer": "FloorDecor",
+   "ground_veneer": true,
+   "col": [
+    0,
+    0
+   ],
+   "color": "#3f5b69"
+  },
+  {
+   "kind": "prop",
+   "name": "Drain2",
+   "tex": "res://assets/original/flooded-underpass-drains.png",
+   "region": [
+    32,
+    0,
+    32,
+    80
+   ],
+   "x": 144,
+   "y": 208,
+   "layer": "FloorDecor",
+   "ground_veneer": true,
+   "col": [
+    0,
+    0
+   ],
+   "color": "#3f5b69"
+  },
+  {
+   "kind": "prop",
+   "name": "Drain3",
+   "tex": "res://assets/original/flooded-underpass-drains.png",
+   "region": [
+    32,
+    0,
+    32,
+    80
+   ],
+   "x": 320,
+   "y": 112,
+   "layer": "FloorDecor",
+   "ground_veneer": true,
+   "col": [
+    0,
+    0
+   ],
+   "color": "#3f5b69"
+  },
+  {
+   "kind": "prop",
+   "name": "Drain4",
+   "tex": "res://assets/original/flooded-underpass-drains.png",
+   "region": [
+    0,
+    0,
+    32,
+    64
+   ],
+   "x": 320,
+   "y": 208,
+   "layer": "FloorDecor",
+   "ground_veneer": true,
+   "col": [
+    0,
+    0
+   ],
+   "color": "#3f5b69"
+  },
+  {
    "template": "row",
    "prop": {
     "tex": "@subway/Big_Pillar.png",

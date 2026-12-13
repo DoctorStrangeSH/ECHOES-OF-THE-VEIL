@@ -7,6 +7,7 @@ extends Node2D
 
 const DEEP := 0.5
 const TICK := 1.4
+const SURFACE := preload("res://assets/original/flood-surface.png")
 
 var size := Vector2(360, 170)
 var islands: Array[Rect2] = []
@@ -62,18 +63,46 @@ func _exit_tree() -> void:
 		player.wading = 1.0
 
 
-func _draw() -> void:
-	if level <= 0.0:
-		return
+## Geometry shared by the visual and the rules: each dry island punches a
+## hole in the water, rather than getting a pale rectangle painted on it.
+func surface_rects() -> Array[Rect2]:
+	var regions: Array[Rect2] = []
+	if level <= 0.02:
+		return regions
 	var top := water_top()
-	var deep := level >= DEEP
-	draw_rect(Rect2(0, top, size.x, size.y - top), Color(0.25, 0.45, 0.75, 0.42 if deep else 0.3))
-	var t := Time.get_ticks_msec() / 400.0
-	for i in int(size.x / 12.0):
-		var x := i * 12.0
-		var y := top + sin(t + i * 0.7) * 1.5
-		draw_line(Vector2(x, y), Vector2(x + 7.0, y), Color(0.85, 0.95, 1.0, 0.7), 1.0)
-	for r in islands:
-		if r.end.y > top:
-			draw_rect(r, Color(0.9, 0.85, 0.7, 0.18))
-			draw_rect(r, Color(1.0, 0.95, 0.8, 0.6), false, 1.0)
+	regions.append(Rect2(0, top, size.x, size.y - top))
+	for island in islands:
+		var remain: Array[Rect2] = []
+		for piece in regions:
+			var cut := piece.intersection(island)
+			if not cut.has_area():
+				remain.append(piece)
+				continue
+			for r: Rect2 in [
+				Rect2(piece.position, Vector2(piece.size.x, cut.position.y - piece.position.y)),
+				Rect2(Vector2(piece.position.x, cut.end.y), Vector2(piece.size.x, piece.end.y - cut.end.y)),
+				Rect2(Vector2(piece.position.x, cut.position.y), Vector2(cut.position.x - piece.position.x, cut.size.y)),
+				Rect2(Vector2(cut.end.x, cut.position.y), Vector2(piece.end.x - cut.end.x, cut.size.y)),
+			]:
+				if r.has_area():
+					remain.append(r)
+		regions = remain
+	return regions
+
+
+func _draw() -> void:
+	var tile := SURFACE.get_size()
+	var alpha := 1.0 if level >= DEEP else 0.76
+	for piece in surface_rects():
+		# Clip whole raster tiles to the wet parts; world-relative phase prevents
+		# the pattern from jumping as the front moves past a dry island.
+		for y in range(floori(piece.position.y / tile.y), ceili(piece.end.y / tile.y)):
+			for x in range(floori(piece.position.x / tile.x), ceili(piece.end.x / tile.x)):
+				var tile_pos := Vector2(x, y) * tile
+				var crop := piece.intersection(Rect2(tile_pos, tile))
+				if crop.has_area():
+					draw_texture_rect_region(SURFACE, crop, Rect2(crop.position - tile_pos, crop.size),
+						Color(1.0, 1.0, 1.0, alpha))
+		if is_equal_approx(piece.position.y, water_top()):
+			var wave := Rect2(piece.position, Vector2(piece.size.x, minf(1, piece.size.y)))
+			draw_rect(wave, Color(0.52, 0.67, 0.74, 0.55))

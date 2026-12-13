@@ -24,6 +24,7 @@ var visual_only := false
 var require_art := false
 var night_pass := false
 var reveal_memories := false
+var walk_pass := false
 var capture_failed := false
 var report := {"states": {}, "errors": []}
 var _errors: Array = []
@@ -59,6 +60,8 @@ func _ready() -> void:
 			night_pass = true
 		elif a == "--reveal-memories":
 			reveal_memories = true
+		elif a == "--walk":
+			walk_pass = true
 	if DisplayServer.get_name() == "headless":
 		push_error("TOUR requires a graphical display, not --headless")
 		get_tree().quit(2)
@@ -165,6 +168,8 @@ func _tour_region(state: String, id: StringName) -> Dictionary:
 		DialogueService.end()
 		await _snap_whole(loc, tag + "_night_map")
 		await _snap(tag + "_night_view")
+	if visual_only and walk_pass:
+		info["walk"] = await _walk_preview(loc, tag)
 	info["used"] = [] if visual_only else await _use_everything(loc, id)
 	info["screens"] = _screens.duplicate()
 	_screens.clear()
@@ -172,6 +177,28 @@ func _tour_region(state: String, id: StringName) -> Dictionary:
 	info.erase("errors_before")
 	print("tour %s/%s: %s" % [state, id, JSON.stringify(info["metrics"])])
 	return info
+
+
+## Move at the native scale with the normal input and physics. The fixture
+## travels between regions, but takes no shortcuts within this preview.
+func _walk_preview(loc: Node, tag: String) -> Dictionary:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null:
+		return {"moved_px": 0.0, "why": "no player"}
+	var origin := player.global_position
+	for action: StringName in [&"move_up", &"move_right", &"move_left", &"move_down"]:
+		Input.action_press(action)
+		for _step in 15:
+			await get_tree().physics_frame
+		Input.action_release(action)
+		await _frames(3)
+		if not is_instance_valid(player) or not is_instance_valid(loc) or SceneFlow.current_location != loc:
+			return {"moved_px": 0.0, "why": "crossed a scene boundary"}
+		var distance := origin.distance_to(player.global_position)
+		if distance >= 10.0:
+			await _snap(tag + "_walk")
+			return {"moved_px": snappedf(distance, 0.1), "action": String(action)}
+	return {"moved_px": snappedf(origin.distance_to(player.global_position), 0.1), "why": "constrained spawn"}
 
 
 ## How much of the walkable floor has something near it, and how varied it is.
@@ -323,7 +350,7 @@ func _snap_whole(loc: Node, tag: String) -> void:
 	rect = Rect2(ground.to_global(rect.position * 16.0), rect.size * 16.0)
 	var view := get_viewport().get_visible_rect().size
 	var zoom := minf(view.x / rect.size.x, view.y / rect.size.y)
-	var saved := [cam.zoom, cam.limit_left, cam.limit_top, cam.limit_right, cam.limit_bottom, cam.position_smoothing_enabled, cam.global_position]
+	var saved := [cam.zoom, cam.limit_left, cam.limit_top, cam.limit_right, cam.limit_bottom, cam.position_smoothing_enabled, cam.global_position, cam.offset]
 	var layers := _ui_layers(true)
 	cam.limit_left = -100000
 	cam.limit_top = -100000
@@ -342,9 +369,12 @@ func _snap_whole(loc: Node, tag: String) -> void:
 	cam.limit_bottom = saved[4]
 	cam.position_smoothing_enabled = saved[5]
 	cam.global_position = saved[6]
-	for l in layers:
-		l.visible = true
-		l.process_mode = Node.PROCESS_MODE_INHERIT
+	cam.offset = saved[7]
+	for row: Array in layers:
+		var layer := row[0] as CanvasLayer
+		if is_instance_valid(layer):
+			layer.visible = true
+			layer.process_mode = int(row[1])
 	await _frames(2)
 
 
@@ -352,7 +382,7 @@ func _ui_layers(hide: bool) -> Array:
 	var out: Array = []
 	for n in _all(get_tree().root):
 		if n is CanvasLayer and n.visible:
-			out.append(n)
+			out.append([n, n.process_mode])
 			if hide:
 				n.visible = false
 				n.process_mode = Node.PROCESS_MODE_DISABLED

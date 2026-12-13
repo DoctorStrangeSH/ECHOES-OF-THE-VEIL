@@ -58,6 +58,9 @@ ORIGINAL_PROPS = {
     'assets/original/carrow-lookout-distant-lighthouse.png': '0ab6d4794db93e6a5b8113f58244d49b740e6e39813877759256824afbed0a33',
     'assets/original/carrow-lookout-lantern.png': '262ea3f01410fb0b931c9bd4cc9272ab442897c7756cdf45ce659e9e0c0c418e',
     'assets/original/carrow-lookout-shore.png': 'fea0289b6e290f38500475935821ef7caac7f6b944811907b98c5a7c612c15c5',
+    # Original tunnel-water raster assets.
+    'assets/original/flood-surface.png': '5e8aa8c031f9faf20b3c4f2a71e20df713cc5db830b31e9b6bf0f5c6aacadf76',
+    'assets/original/flooded-underpass-drains.png': '69d7cad9455087f7a60fbd523cda6f338930e321b684e916a85ac5b939b2b99c',
     'assets/original/anchor-engine.png': '331da6e2b4caa6f7e78965d1fb1548f644db80fb4ac2645d1eac204c6f238f09',
     'assets/original/seal-engine.png': '497da8c631f30c0adce5d2fd1487af56619313c653681994d36ffdfdd3d555b2',
 }

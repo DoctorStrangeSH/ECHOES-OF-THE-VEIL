@@ -1055,6 +1055,15 @@ func test_flood_water_and_islands() -> void:
 	check(not w.is_wet(Vector2(50, 30)), "above it is dry")
 	check(not w.is_wet(Vector2(20, 70)), "islands stay dry")
 	check(not w.is_wet(Vector2(150, 80)), "outside the arena is dry")
+	for level in [0.1, 0.5, 0.73, 1.0]:
+		w.level = level
+		var draw_pieces := w.surface_rects()
+		var draw_area := 0.0
+		for piece: Rect2 in draw_pieces:
+			check(not piece.intersects(w.islands[0]), "dry islands have no raster water")
+			draw_area += piece.get_area()
+		var expected := Rect2(0, w.water_top(), 100, 100 - w.water_top())
+		check(is_equal_approx(draw_area, expected.get_area() - expected.intersection(w.islands[0]).get_area()), "drawn water matches the wet arena at %s" % level)
 	w.free()
 	var a := (load("res://scenes/combat/archivist.tscn") as PackedScene).instantiate() as Archivist
 	add_child(a)

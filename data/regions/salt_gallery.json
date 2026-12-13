@@ -28,12 +28,77 @@
   "#fffppppppppppppppppppppppppfff#",
   "#fffppppppppppppppppppppppppfff#",
   "#fffppppppppppppppppppppppppfff#",
-  "#ffffffffffffffffffffffffffffff#",
-  "#ffffffffffffffffffffffffffffff#",
+  "#fffffffppppppppppppppppfffffff#",
+  "#fffffffppppppppppppppppfffffff#",
   "#ffffffffffffffffffffffffffffff#",
   "################################"
  ],
  "nodes": [
+  {
+   "kind": "prop",
+   "name": "SaltBagStack",
+   "tex": "@hal/97.png",
+   "x": 113,
+   "y": 65,
+   "color": "#726b66",
+   "col": [
+    22,
+    7
+   ],
+   "layer": "Entities",
+   "off": [
+    0,
+    -4
+   ],
+   "keep_col": true
+  },
+  {
+   "kind": "prop",
+   "name": "MortarChips",
+   "tex": "@grave/Stone_7.png",
+   "x": 335,
+   "y": 75,
+   "color": "#8b8481",
+   "col": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "EndPillar1",
+   "tex": "@subway/Big_Pillar.png",
+   "x": 172,
+   "y": 93,
+   "color": "#716d7c",
+   "col": [
+    14,
+    8
+   ],
+   "layer": "Entities",
+   "off": [
+    0,
+    -4
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "EndPillar2",
+   "tex": "@subway/Big_Pillar.png",
+   "x": 390,
+   "y": 93,
+   "color": "#716d7c",
+   "col": [
+    14,
+    8
+   ],
+   "layer": "Entities",
+   "off": [
+    0,
+    -4
+   ]
+  },
   {
    "kind": "prop",
    "name": "Sluice",
