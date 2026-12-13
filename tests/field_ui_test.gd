@@ -56,7 +56,11 @@ func exercise() -> void:
 		expect(hud._controls.visible and help.text.begins_with(tr("HUD_CONTROLS")), locale + " F1 opens a full reference on demand")
 		await press_f1()
 		expect(not hud._controls.visible, "F1 closes the reference without reopening the intro")
+	expect(hud._actions_button.visible and not hud._keys_hint.visible, "shortcuts are collapsed by default")
+	hud._actions_button.pressed.emit()
+	expect(hud._keys_hint.visible, "mouse opens shortcuts on demand")
 	(hud._keys_hint.get_child(-1) as Button).pressed.emit()
+	expect(not hud._keys_hint.visible, "choosing a shortcut closes the tray")
 	expect(hud._controls.visible, "the mouse help button also retrieves controls")
 	SceneFlow.transition_started.emit()
 	await settle()
@@ -80,6 +84,8 @@ func exercise() -> void:
 		hud._objective_t = 0
 		hud._on_focus_changed(tr("JOURNAL_TITLE"))
 		await settle()
+		hud._actions_button.pressed.emit()
+		await settle()
 		print(locale, " ", screen, " ", hud._keys_hint.get_global_rect(), " ", hud._prompt_panel.get_global_rect())
 		expect(screen.encloses(hud._keys_hint.get_global_rect()), "actions fit")
 		expect(not hud._keys_hint.get_global_rect().intersects(hud._prompt_panel.get_global_rect()), "prompt clear of actions")
@@ -93,7 +99,7 @@ func exercise() -> void:
 			expect(get_viewport().gui_get_focus_owner() != null, "focus on tab %d" % i)
 		GameMenu.instance.close()
 		await settle()
-		expect(not get_tree().paused, "journal returns to play")
+		expect(not get_tree().paused and not hud._keys_hint.visible, "journal returns to a clear playfield")
 		var answers := []
 		for i in 9:
 			answers.append({"text": tr("JOURNAL_TITLE").repeat(15), "next": null})

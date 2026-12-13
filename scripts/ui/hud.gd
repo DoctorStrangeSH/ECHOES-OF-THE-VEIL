@@ -27,6 +27,7 @@ var _wallet: Label
 var _objective: Label
 var _guide: Label
 var _keys_hint: HBoxContainer
+var _actions_button: Button
 var _controls: PanelContainer
 var _controls_intro_t := 0.0
 var _controls_reference := false
@@ -67,6 +68,7 @@ func _ready() -> void:
 	SceneFlow.transition_started.connect(func() -> void:
 		_controls_intro_t = 0.0
 		_controls_reference = false
+		_keys_hint.hide()
 		_on_focus_changed("")
 		_clear_location_name()
 	)
@@ -114,6 +116,7 @@ func _process(delta: float) -> void:
 	visible = GameState.is_playing and not get_tree().paused
 	if not visible:
 		_controls_reference = false
+		_keys_hint.hide()
 		return
 	var clock := tr("HUD_CLOCK") % [WorldClock.day, WorldClock.time_text(), tr("PERIOD_" + WorldClock.get_period().to_upper())]
 	if WorldClock.weather == "rain":
@@ -131,7 +134,9 @@ func _process(delta: float) -> void:
 		_label_bar()
 	_objective.visible = GameSettings.shows_objective() and not _dialogue_panel.visible and _objective.text != ""
 	_guide.visible = _objective.visible and GameSettings.shows_guide() and _guide.text != ""
-	_keys_hint.visible = not _dialogue_panel.visible
+	_actions_button.visible = not _dialogue_panel.visible and not SceneFlow.is_transitioning
+	if not _actions_button.visible:
+		_keys_hint.hide()
 	_update_controls_card(delta)
 	if _dialogue_panel.visible and _text_label.visible_ratio < 1.0:
 		var cps := GameSettings.chars_per_second()
@@ -317,6 +322,7 @@ const BAR := [["journal", &"journal"], ["inventory", &"inventory"], ["character"
 
 
 func _label_bar() -> void:
+	_actions_button.tooltip_text = tr("HUD_BAR_ACTIONS")
 	for i in BAR.size():
 		var b := _keys_hint.get_child(i) as Button
 		var title := tr("HUD_BAR_" + String(BAR[i][0]).to_upper())
@@ -330,6 +336,7 @@ func _label_bar() -> void:
 func _on_bar(what: String) -> void:
 	if DialogueService.is_active:
 		return
+	_keys_hint.hide()
 	if what == "controls":
 		_toggle_control_reference()
 		return
@@ -488,8 +495,7 @@ func _build() -> void:
 	_guide.add_theme_constant_override("line_spacing", -2)
 	quest_box.add_child(_guide)
 
-	# A row of small buttons in the corner: the same things the keys open,
-	# for the mouse. Each says its key too.
+	# Mouse access stays available, but shortcuts no longer cover the street.
 	_keys_hint = HBoxContainer.new()
 	_keys_hint.add_theme_constant_override("separation", 1)
 	for spec: Array in BAR:
@@ -501,8 +507,22 @@ func _build() -> void:
 		_keys_hint.add_child(b)
 	root.add_child(_keys_hint)
 	_keys_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 3)
+	_keys_hint.offset_left -= 22.0
+	_keys_hint.offset_right -= 22.0
 	_keys_hint.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_keys_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_keys_hint.hide()
+	_actions_button = Button.new()
+	_actions_button.text = "⋯"
+	_actions_button.focus_mode = Control.FOCUS_NONE
+	_actions_button.custom_minimum_size = Vector2(18, 14)
+	_actions_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	Field.button(_actions_button, true)
+	_actions_button.pressed.connect(func() -> void: _keys_hint.visible = not _keys_hint.visible)
+	root.add_child(_actions_button)
+	_actions_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 3)
+	_actions_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_actions_button.grow_vertical = Control.GROW_DIRECTION_BEGIN
 
 	_controls = PanelContainer.new()
 	_controls.add_theme_stylebox_override("panel", Field.strip(Field.NIGHT, Field.SEA, 6, 4))

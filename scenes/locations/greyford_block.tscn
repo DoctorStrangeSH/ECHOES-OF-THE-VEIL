@@ -26,7 +26,7 @@ location_id = &"greyford_block"
 name_key = "LOC_GREYFORD_BLOCK"
 enter_dialogue_id = &"intro"
 enter_condition = {"not_flag": "intro.done"}
-traffic = {"top": 288, "bottom": 330, "crossing": 328}
+traffic = {"top": 288, "bottom": 352, "crossing": 328}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")

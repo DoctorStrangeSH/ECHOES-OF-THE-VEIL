@@ -93,6 +93,7 @@
   "HUD_BAR_INVENTORY": {"en": "Things", "ru": "Вещи"},
   "HUD_BAR_CHARACTER": {"en": "Character", "ru": "Герой"},
   "HUD_BAR_MAP": {"en": "Map", "ru": "Карта"},
+  "HUD_BAR_ACTIONS": {"en": "Quick actions", "ru": "Быстрые действия"},
   "HUD_BAR_WAIT": {"en": "Wait", "ru": "Ждать"},
   "HUD_BAR_GAME": {"en": "Menu", "ru": "Меню"},
   "INV_SLOT_WEAPON": {"en": "Weapon: drag one here", "ru": "Оружие: перетащите сюда"},
