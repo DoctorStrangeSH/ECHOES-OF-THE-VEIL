@@ -54,8 +54,8 @@ rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 ssssssssssssssssssssssssssssssssssssssss
-gggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggg
+gggggsssssgggggggggggggggggggggssssssggg
+gggggsssssgggggggggggggggggggggssssssggg
 gggggggggggggggggggggggggggggggggggggggg"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -258,7 +258,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Flowers1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(168, 392)
+position = Vector2(75, 408)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.816,0.439,0.565, 1)
@@ -266,7 +266,7 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="Flowers2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(312, 392)
+position = Vector2(257, 410)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.816,0.439,0.565, 1)
@@ -274,7 +274,7 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="Flowers3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(368, 392)
+position = Vector2(389, 410)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.816,0.439,0.565, 1)
@@ -282,7 +282,7 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="Flowers4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(488, 392)
+position = Vector2(475, 408)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.816,0.439,0.565, 1)
