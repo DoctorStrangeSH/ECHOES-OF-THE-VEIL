@@ -31,7 +31,9 @@ func exercise() -> void:
 		quit(1)
 		return
 	var locations: Dictionary = data_files.location_scenes()
-	check(locations.size() >= 58 and ResourceLoader.exists("res://scenes/locations/municipal_archive.tscn") and ResourceLoader.exists("res://assets/title/greyford.webp"), "the world roster and original title artwork are in the package")
+	check(locations.size() >= 58 and ResourceLoader.exists("res://scenes/locations/municipal_archive.tscn") and ResourceLoader.exists("res://assets/title/greyford.webp"), "the world roster and pause illustration are in the package")
+	var title_view := bootstrap.get_node_or_null("MenuLayer/MainMenu/HarbourBackdrop/HarbourDiorama/SceneryGround")
+	check(title_view != null, "the playable harbour can be rendered in the exported title menu")
 	for id: StringName in [&"millwood_caravan", &"millwood_lookout", &"millwood_tackle"]:
 		var scene_path: String = locations.get(id, "")
 		check(not scene_path.is_empty() and ResourceLoader.exists(scene_path) and FileAccess.file_exists("res://data/regions/%s.json" % id), "%s scene and region data are in the package" % id)

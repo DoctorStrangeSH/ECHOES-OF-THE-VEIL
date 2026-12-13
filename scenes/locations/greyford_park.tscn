@@ -72,6 +72,15 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
+[node name="ParkPaving" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(352, 528)
+texture_path = "res://assets/original/greyford-park-paving.png"
+placeholder_size = Vector2i(704, 528)
+placeholder_color = Color(1.000,1.000,1.000, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+
 [node name="BasketballCourt" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(136, 520)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/Modern_Exteriors_Complete_Singles_16x16/ME_Singles_School_16x16_Basketball_Court_5.png"
@@ -116,7 +125,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="BenchN1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(72, 204)
+position = Vector2(72, 218)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -125,7 +134,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="BenchN2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(168, 204)
+position = Vector2(168, 218)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.416,0.541,0.353, 1)

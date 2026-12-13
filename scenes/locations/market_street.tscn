@@ -25,7 +25,7 @@ script = ExtResource("1_loc")
 location_id = &"market_street"
 name_key = "LOC_MARKET_STREET"
 outdoors = true
-traffic = {"lanes": [{"y": 334, "dir": -1}]}
+traffic = {"top": 304, "bottom": 342, "crossing": 216}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")

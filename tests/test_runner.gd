@@ -1445,6 +1445,12 @@ func test_blob_terrain_masks() -> void:
 	check(TilePainter.blob_mask(rows, 1, 1, "g") == TilePainter.E | TilePainter.S | TilePainter.SE, "top-left corner tile joins east and south")
 	check(TilePainter.blob_mask(rows, 2, 1, "g") == TilePainter.E | TilePainter.S | TilePainter.W | TilePainter.SE | TilePainter.SW, "top edge tile")
 	check(TilePainter.blob_mask(PackedStringArray(["g"]), 0, 0, "g") == 255, "terrain running off the map has no border")
+	var seam := PackedStringArray(["gg ", "gg ", "gg "])
+	check(TilePainter.blob_mask(seam, 1, 1, "g", true) == 255, "filler grass joins across cells drawn by another district")
+	check(TilePainter.blob_mask(seam, 1, 1, "g") & TilePainter.E == 0, "an intentional blank in an ordinary layout does not join")
+	seam[1] = "ggs"
+	check(TilePainter.blob_mask(seam, 1, 1, "g", true) & TilePainter.E == 0, "a real grass-to-paving edge still gets a border")
+
 	var blob: Variant = DataFiles.read_json("res://data/tiles/blob47.json")
 	check(blob is Dictionary and blob["tiles"].size() == 47 and blob["tiles"].has("255") and blob["tiles"].has("0"), "47-tile blob table")
 

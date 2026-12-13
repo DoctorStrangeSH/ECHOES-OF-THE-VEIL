@@ -5,6 +5,8 @@ extends Control
 ## Works without the art packs (placeholder colour instead of layers).
 
 const BACKGROUNDS_PATH := "res://data/characters/backgrounds.json"
+const PREVIEW_SCALE := 2.5
+const PREVIEW_PADDING := 7.0
 const PRONOUNS := ["they", "she", "he"]
 const PLACEHOLDER_COLORS := [
 	Color(0.35, 0.55, 0.85), Color(0.8, 0.45, 0.4), Color(0.45, 0.7, 0.45), Color(0.75, 0.6, 0.3),
@@ -45,6 +47,8 @@ var _color_idx := 0
 var _has_assets := false
 
 var _preview: LayeredCharacterSprite
+var _preview_holder: Control
+var _preview_ink := Rect2()
 var _name_edit: LineEdit
 var _pronoun_button: Button
 var _bg_desc: Label
@@ -124,11 +128,23 @@ func _apply() -> void:
 	# A still figure, facing you: easier to judge than one that turns and walks.
 	_preview.play(&"idle", LayeredCharacterSprite.Dir.DOWN, true)
 	_preview.set_process(false)
+	_preview_ink = _preview.pose_bounds()
+	_center_preview()
 	for row in _rows:
 		var style := row.styles[row.style_idx] if not row.styles.is_empty() else ""
 		row.style_label.text = tr("CC_NONE") if style.is_empty() else "%d/%d" % [row.style_idx + (0 if row.optional else 1), row.styles.size() - (1 if row.optional else 0)]
 		var n: int = 0 if style.is_empty() else (row.variants[style] as Array).size()
 		row.var_label.text = "-" if n <= 1 else "%d/%d" % [row.var_idx + 1, n]
+
+
+func _center_preview() -> void:
+	if not _preview_ink.has_area() or _preview_holder.size == Vector2.ZERO:
+		return
+	var room := (_preview_holder.size - Vector2.ONE * PREVIEW_PADDING * 2.0).max(Vector2.ONE)
+	var fit := room / _preview_ink.size
+	var zoom := minf(PREVIEW_SCALE, minf(fit.x, fit.y))
+	_preview.scale = Vector2.ONE * zoom
+	_preview.position = (_preview_holder.size * 0.5 - _preview_ink.get_center() * zoom).round()
 
 
 func _step(row: LayerRow, what: String, delta: int) -> void:
@@ -255,12 +271,12 @@ func _build() -> void:
 	var stage := PanelContainer.new()
 	stage.custom_minimum_size = Vector2(160, 84)
 	left.add_child(stage)
-	var holder := Control.new()
-	stage.add_child(holder)
+	_preview_holder = Control.new()
+	_preview_holder.clip_contents = true
+	stage.add_child(_preview_holder)
 	_preview = LayeredCharacterSprite.new()
-	_preview.scale = Vector2(2.5, 2.5)
-	_preview.position = Vector2(72, 80)
-	holder.add_child(_preview)
+	_preview_holder.add_child(_preview)
+	_preview_holder.resized.connect(_center_preview)
 
 	_name_edit = LineEdit.new()
 	_name_edit.placeholder_text = tr("CC_NAME_PLACEHOLDER")

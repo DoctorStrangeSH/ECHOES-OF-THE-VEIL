@@ -7,14 +7,7 @@
   "enter_condition": {
    "not_flag": "intro.done"
   },
-  "traffic": {
-   "lanes": [
-    {
-     "y": 318,
-     "dir": -1
-    }
-   ]
-  }
+  "traffic": {"top": 288, "bottom": 330, "crossing": 328}
  },
  "layout": [
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
@@ -112,18 +105,18 @@
   {
    "kind": "prop",
    "name": "ImpossibleDoor",
-   "tex": "@building/Condo_4_13.png",
+   "tex": "res://assets/original/veil-oak-door.png",
    "x": 328,
    "y": 160,
    "col": [
-    76,
-    36
+    25,
+    8
    ],
    "off": [
     0,
-    -32
+    -4
    ],
-   "color": "#6f7fb0",
+   "color": "#70483d",
    "children": [
     "Shimmer"
    ],

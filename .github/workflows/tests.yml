@@ -366,6 +366,13 @@ jobs:
           ./godot --headless --fixed-fps 60 --path . res://tests/market_street_routes_test.tscn 2>&1 | tee market-routes.log
           ! grep -E "SCRIPT ERROR|MARKET FAIL" market-routes.log
 
+      - name: Two-way street traffic, pedestrian collision and queue spacing
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/traffic_safety_test.tscn 2>&1 | tee traffic-safety.log
+          grep -Fx "TRAFFIC failures: 0" traffic-safety.log
+          ! grep -E "SCRIPT ERROR|TRAFFIC FAIL" traffic-safety.log
+
       - name: Harbour entrances, promenade and fishing walk
         run: |
           set -o pipefail

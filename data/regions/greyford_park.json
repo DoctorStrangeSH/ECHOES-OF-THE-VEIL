@@ -43,6 +43,24 @@
  "nodes": [
   {
    "kind": "prop",
+   "name": "ParkPaving",
+   "tex": "res://assets/original/greyford-park-paving.png",
+   "x": 352,
+   "y": 528,
+   "color": "#ffffff",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor",
+   "ground_veneer": true
+  },
+  {
+   "kind": "prop",
    "name": "BasketballCourt",
    "tex": "modern_exteriors/Modern_Exteriors_16x16/Modern_Exteriors_Complete_Singles_16x16/ME_Singles_School_16x16_Basketball_Court_5.png",
    "x": 136,
@@ -112,7 +130,7 @@
    "name": "BenchN1",
    "tex": "@city/Bench_2.png",
    "x": 72,
-   "y": 204,
+   "y": 218,
    "color": "#6a8a5a",
    "col": [
     44,
@@ -128,7 +146,7 @@
    "name": "BenchN2",
    "tex": "@city/Bench_2.png",
    "x": 168,
-   "y": 204,
+   "y": 218,
    "color": "#6a8a5a",
    "col": [
     44,
