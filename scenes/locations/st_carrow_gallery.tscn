@@ -25,19 +25,18 @@
 script = ExtResource("1_loc")
 location_id = &"st_carrow_gallery"
 name_key = "LOC_ST_CARROW_GALLERY"
-outdoors = false
+outdoors = true
 music = "hester"
-fixed_tint = Color(1, 1, 1, 1)
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
 palette_id = "st_carrow_gallery"
-layout = "####################
-####################
-####################
-####################
-####################
-#ffffffffffffffffff#
+layout = "gggggggddwwwwwwwwwww
+ggggggggddwwwwwwwwww
+gggggggddwwwwwwwwwww
+ddggggddwwwwwwwwwwww
+wwddddwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwww
 #ffffffffffffffffff#
 #ffffffffffffffffff#
 #ffffffffffffffffff#
@@ -54,8 +53,64 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
+[node name="ScallopedShore" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(84, 88)
+texture_path = "res://assets/original/carrow-lookout-shore.png"
+placeholder_size = Vector2i(168, 88)
+placeholder_color = Color(0.859,0.627,0.341, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+
+[node name="GreyfordDistantLight" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(84, 53)
+texture_path = "res://assets/original/carrow-lookout-distant-lighthouse.png"
+placeholder_size = Vector2i(31, 41)
+placeholder_color = Color(0.561,0.510,0.463, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="WestShale" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(29, 62)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Stone_7.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.471,0.463,0.467, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="EastShale" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(133, 39)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Stone_3.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.471,0.463,0.467, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Lantern" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(222, 109)
+texture_path = "res://assets/original/carrow-lookout-lantern.png"
+placeholder_size = Vector2i(26, 42)
+placeholder_color = Color(0.710,0.553,0.392, 1)
+collision_size = Vector2(15, 6)
+collision_offset = Vector2(0, -4)
+light_color = Color(0.98, 0.78, 0.62, 1)
+light_offset = Vector2(0, -25)
+light_radius = 49
+
+[node name="WorkLight" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(66, 147)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.580,0.569,0.608, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(1.00, 0.89, 0.72, 1)
+light_offset = Vector2(0, -33)
+light_radius = 44
+casts_shadow = true
+
 [node name="SignalView" type="Node2D" parent="FloorDecor"]
-position = Vector2(16, 10)
+position = Vector2(0, 0)
 script = ExtResource("carrow_signal_view")
 
 [node name="Shutter" type="Area2D" parent="Entities"]

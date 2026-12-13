@@ -1312,7 +1312,33 @@
    "placeholder": "#23222c"
   },
   "f": {
-   "texture": "res://assets/original/carrow-gallery-granite.png",
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
+   "tiles": [
+    [
+     25,
+     9
+    ],
+    [
+     26,
+     9
+    ],
+    [
+     25,
+     10
+    ],
+    [
+     26,
+     10
+    ]
+   ],
+   "grid": [
+    2,
+    2
+   ],
+   "placeholder": "#77757d"
+  },
+  "w": {
+   "texture": "res://assets/original/greyford-tidal-water.png",
    "tiles": [
     [
      0,
@@ -1331,6 +1357,14 @@
      0
     ],
     [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
      0,
      1
     ],
@@ -1347,43 +1381,118 @@
      1
     ],
     [
-     0,
-     2
+     4,
+     1
     ],
     [
-     1,
-     2
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     0,
-     3
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     3,
-     3
+     5,
+     1
     ]
    ],
-   "grid": [
-    4,
-    4
+   "solid": true,
+   "placeholder": "#4199aa"
+  },
+  "d": {
+   "texture": "res://assets/original/greyford-tidal-water.png",
+   "tiles": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
    ],
-   "placeholder": "#58575e"
+   "solid": true,
+   "placeholder": "#4199aa"
+  },
+  "g": {
+   "blob": 12,
+   "under_all": "s",
+   "placeholder": "#4f8f4a",
+   "decor": {
+    "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
+    "tiles": [
+     [
+      25,
+      2
+     ],
+     [
+      26,
+      2
+     ],
+     [
+      27,
+      2
+     ]
+    ],
+    "density": 0.14
+   },
+   "solid": true
+  },
+  "s": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_16x16.png",
+   "tiles": [
+    [
+     9,
+     7
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     12,
+     7
+    ]
+   ],
+   "placeholder": "#e2b467",
+   "solid": true
   }
  }
 }

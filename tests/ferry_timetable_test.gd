@@ -268,9 +268,12 @@ func gallery_loop(island: Vector2) -> void:
 		expect(false, "climbing the ladder actually reaches the gallery")
 		return
 	expect(WorldMap.city_of(GameState.current_scene_id) == "st_carrow", "gallery belongs to the island")
-	var layers := SceneFlow.current_location.get_node("FloorDecor/SignalView")
-	var vista := layers.get_child(0) as Sprite2D
-	expect(vista != null and vista.texture is CompressedTexture2D and vista.texture.resource_path.ends_with(".png"), "the actual gallery uses a raster panorama, even without the private art pack")
+	var gallery := SceneFlow.current_location as Location
+	var lantern := gallery.get_node("FloorDecor/Lantern") as WorldProp
+	var tower := gallery.get_node("FloorDecor/GreyfordDistantLight") as WorldProp
+	expect(lantern.prop_texture() is CompressedTexture2D and tower.prop_texture() is CompressedTexture2D, "lantern and distant lighthouse use PNG sprites without the private art pack")
+	var terrain := TilePainter.load_palette("st_carrow_gallery")
+	expect(terrain["w"] == TilePainter.load_palette("cavenmouth")["w"], "the lookout uses the same water tile brush as the coast")
 	var signal_view = SceneFlow.current_location.get_node("FloorDecor/SignalView")
 	await walk_to_x(222)
 	await walk_up_to(124)

@@ -3,24 +3,16 @@
  "name_key": "LOC_ST_CARROW_GALLERY",
  "palette": "st_carrow_gallery",
  "options": {
-  "outdoors": false,
-  "music": "hester",
-  "fixed_tint": {
-   "color": [
-    1,
-    1,
-    1,
-    1
-   ]
-  }
+  "outdoors": true,
+  "music": "hester"
  },
  "layout": [
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "####################",
-  "#ffffffffffffffffff#",
+  "gggggggddwwwwwwwwwww",
+  "ggggggggddwwwwwwwwww",
+  "gggggggddwwwwwwwwwww",
+  "ddggggddwwwwwwwwwwww",
+  "wwddddwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww",
   "#ffffffffffffffffff#",
   "#ffffffffffffffffff#",
   "#ffffffffffffffffff#",
@@ -30,10 +22,116 @@
  ],
  "nodes": [
   {
+   "kind": "prop",
+   "name": "ScallopedShore",
+   "tex": "res://assets/original/carrow-lookout-shore.png",
+   "x": 84,
+   "y": 88,
+   "color": "#dba057",
+   "col": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor",
+   "ground_veneer": true
+  },
+  {
+   "kind": "prop",
+   "name": "GreyfordDistantLight",
+   "tex": "res://assets/original/carrow-lookout-distant-lighthouse.png",
+   "x": 84,
+   "y": 53,
+   "color": "#8f8276",
+   "col": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor",
+   "light": false
+  },
+  {
+   "kind": "prop",
+   "name": "WestShale",
+   "tex": "@grave/Stone_7.png",
+   "x": 29,
+   "y": 62,
+   "color": "#787677",
+   "col": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "EastShale",
+   "tex": "@grave/Stone_3.png",
+   "x": 133,
+   "y": 39,
+   "color": "#787677",
+   "col": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "Lantern",
+   "tex": "res://assets/original/carrow-lookout-lantern.png",
+   "x": 222,
+   "y": 109,
+   "color": "#b58d64",
+   "col": [
+    15,
+    6
+   ],
+   "off": [
+    0,
+    -4
+   ],
+   "layer": "FloorDecor",
+   "keep_col": true,
+   "light": {
+    "color": [
+     0.98,
+     0.78,
+     0.62
+    ],
+    "height": 25,
+    "radius": 49
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "WorkLight",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 66,
+   "y": 147,
+   "color": "#94919b",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ],
+   "light": {
+    "color": [
+     1,
+     0.89,
+     0.72
+    ],
+    "height": 33,
+    "radius": 44
+   }
+  },
+  {
    "kind": "signal_view",
    "name": "SignalView",
-   "x": 16,
-   "y": 10
+   "x": 0,
+   "y": 0
   },
   {
    "kind": "inspect",
