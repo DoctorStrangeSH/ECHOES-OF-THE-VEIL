@@ -376,6 +376,8 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
          ('Script','res://scripts/combat/boss_arena.gd','15_arena'),('PackedScene','res://scenes/world/item_pickup.tscn','16_pickup'),
          ('PackedScene','res://scenes/world/repair_spot.tscn','17_spot'),('PackedScene','res://scenes/world/screen_interactable.tscn','18_screen'),
          ('PackedScene','res://scenes/world/junk_pile.tscn','19_junk')]
+    if any(n['kind'] == 'screen' and n.get('screen', '').startswith('photo:') for n in nodes):
+        ext.append(('Script', 'res://scripts/life/postcard_spot.gd', 'postcard_spot'))
     if any(n['kind'] == 'beacon' for n in nodes):
         ext.append(('Script', 'res://scripts/world/lighthouse_beacon.gd', 'lighthouse_beacon'))
     if any(n['kind'] == 'plot' for n in nodes):
@@ -468,7 +470,12 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
                 L+=['',f'[node name="Condition" type="Node" parent="Entities/{n["name"]}"]','script = ExtResource("10_cond")',f'show_if = {_j.dumps(n["show_if"])}']
         elif k in ('spot','screen','junk'):
             rid={'spot':'17_spot','screen':'18_screen','junk':'19_junk'}[k]
-            L+=[f'[node name="{n["name"]}" parent="Entities" instance=ExtResource("{rid}")]',f'position = {v(n["x"],n["y"])}',f'interaction_id = &"{n["id"]}"']
+            if k == 'screen' and n['screen'].startswith('photo:'):
+                L+=[f'[node name="{n["name"]}" type="Area2D" parent="Entities"]',
+                    f'position = {v(n["x"],n["y"])}','script = ExtResource("postcard_spot")',f'interaction_id = &"{n["id"]}"',
+                    f'area_size = {v(*n.get("area", [16,16]))}']
+            else:
+                L+=[f'[node name="{n["name"]}" parent="Entities" instance=ExtResource("{rid}")]',f'position = {v(n["x"],n["y"])}',f'interaction_id = &"{n["id"]}"']
             if k=='spot': L.append(f'spot_id = &"{n["spot"]}"')
             if k=='screen': L.append(f'screen = "{n["screen"]}"')
             if n.get('prompt'): L.append(f'prompt_key = "{n["prompt"]}"')
