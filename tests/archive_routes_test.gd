@@ -138,7 +138,7 @@ func exercise() -> void:
 		DialogueService.end()
 	SceneFlow.travel(&"greyford_block", &"archive_front")
 	await entered(&"greyford_block")
-	var street := SceneFlow.current_location
+	var street := SceneFlow.current_location as Location
 	var street_door := street.get_node("Entities/ArchiveDoor") as DoorInteractable
 	var street_player := SceneFlow.open_world.player
 	street_door.interact(street_player)
@@ -153,9 +153,12 @@ func exercise() -> void:
 	GameState.change_relationship(&"mara_venn", 3)
 	for i in 240:
 		await get_tree().process_frame
-	await walk_axis(street_player, 1, (street as Location).global_position.y + 308)
-	await walk_axis(street_player, 0, (street as Location).global_position.x + 364)
-	await walk_axis(street_player, 1, (street as Location).global_position.y + 269)
+	# Both targets are on the north side. Follow the clear strip between
+	# the plaza furniture and the first lane; do not walk along the lane.
+	var kerb_y: float = street.global_position.y + float(street.traffic["top"])
+	await walk_axis(street_player, 1, kerb_y)
+	await walk_axis(street_player, 0, street.global_position.x + 364)
+	await walk_axis(street_player, 1, street.global_position.y + 269)
 	expect(await focus(street_player, &"talk_mara_venn"), "walk from the archive frontage to Mara in the square")
 	await use_key()
 	expect(DialogueService._node.get("text") == "MARA_ELEVENTH_1", "Mara offers Agnes's case during a regular talk")
@@ -166,9 +169,9 @@ func exercise() -> void:
 	await finish_dialogue()
 	DialogueService.end()
 	expect(Journal.case_stage(&"case_eleventh") == &"start", "a repeated daytime talk does not skip the appointment")
-	await walk_axis(street_player, 1, (street as Location).global_position.y + 308)
-	await walk_axis(street_player, 0, (street as Location).global_position.x + 208)
-	await walk_axis(street_player, 1, (street as Location).global_position.y + 259)
+	await walk_axis(street_player, 1, kerb_y)
+	await walk_axis(street_player, 0, street.global_position.x + 208)
+	await walk_axis(street_player, 1, street.global_position.y + 259)
 	WorldClock.wait_until_hour(23)
 	expect(await focus(street_player, &"door_archive_street"), "walk to the named archive door with the key")
 	await use_key()
