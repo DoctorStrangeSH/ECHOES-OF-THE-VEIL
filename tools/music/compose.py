@@ -2,7 +2,7 @@
 """Echoes of the Veil · The tide remembers. Original chamber score.
 
 Render with: python3 tools/music/compose.py [harbour night ...]
-The released menu cue is licensed separately; see docs/production/chamber-score.ru.md.
+Historical prototype only; see docs/production/chamber-score.ru.md.
 The original synthesized title chart is retained as a development reference.
 
 Requires numpy, scipy and FFmpeg. No recordings, drums or external samples.
@@ -18,7 +18,7 @@ import numpy as np
 from synth import SR, midi
 from chamber import Chamber
 
-OUT = Path(__file__).resolve().parents[2] / "assets/music"
+OUT = Path(__file__).resolve().parents[2] / "build/prototype-music"
 
 H = {
     # Pedal bass, inner voices and singing top voice. Inversions are deliberate.
@@ -234,6 +234,7 @@ if __name__ == '__main__':
         parser.error('the in-game title is licensed separately')
     if unknown:
         parser.error(f'unknown cue: {sorted(unknown)}')
+    OUT.mkdir(exist_ok=True, parents=True)
     with ProcessPoolExecutor(max_workers=2) as pool:
         for report in pool.map(render,args.names or synthetic):
             print(report,flush=True)

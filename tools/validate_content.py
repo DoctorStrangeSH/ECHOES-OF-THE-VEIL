@@ -493,17 +493,22 @@ for f in sorted(glob.glob('data/regions/*.json')):
     if 'LOC_' + rid.upper() not in S:
         err(f'{f}: no LOC_{rid.upper()} string (the quest guide names the place by it)')
 
-# Music: every piece a region or dialogue asks for exists (R10a).
+# Music: every cue requested by content has a release recording in the manifest.
+score = load("data/audio/score.json")
+score_cues = score.get("cues", {})
+score_tracks = score.get("tracks", {})
+if set(score_cues.values()) != set(score_tracks):
+    err("score: missing or unused release recordings")
 for f in sorted(glob.glob('data/regions/*.json')):
     if os.path.basename(f).startswith('_'):
         continue
-    m = json.load(open(f)).get('options', {}).get('music')
-    if m and not os.path.exists(f'assets/music/{m}.ogg'):
-        err(f'{f}: music "{m}" has no assets/music/{m}.ogg')
+    cue = json.load(open(f)).get('options', {}).get('music')
+    if cue and cue not in score_cues:
+        err(f'{f}: music "{cue}" is not in the release cue map')
 for f in sorted(glob.glob('data/dialogue/*.json')):
     for did, d in json.load(open(f)).items():
-        if isinstance(d, dict) and d.get('music') and not os.path.exists(f'assets/music/{d["music"]}.ogg'):
-            err(f'{f}: dialogue {did} music "{d["music"]}" has no file')
+        if isinstance(d, dict) and d.get('music') and d['music'] not in score_cues:
+            err(f'{f}: dialogue {did} has unknown cue "{d["music"]}"')
 
 if _sp.run([sys.executable, 'tools/regions/door_graph.py', '--check']).returncode != 0:
     err('data/world/doors.json is stale: run tools/regions/door_graph.py')

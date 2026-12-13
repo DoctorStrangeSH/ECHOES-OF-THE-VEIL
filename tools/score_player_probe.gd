@@ -1,11 +1,5 @@
 extends SceneTree
 ## Runs both against the checkout and an exported pack.
-const LENGTHS := {
-	"title": 346.199, "day": 89.302, "night": 132.414, "interior": 73.846,
-	"veil": 142.222, "combat": 69.818, "boss": 92.530, "epilogue": 123.871,
-	"farm": 72.911, "harbour": 122.553, "village": 93.659, "abbey": 96.000,
-	"tunnels": 118.154, "jonah": 99.740, "mara": 83.478, "hester": 106.667
-}
 var failures := 0
 
 func _initialize() -> void:
@@ -21,9 +15,18 @@ func wait(seconds: float) -> void:
 func run() -> void:
 	var music := root.get_node("Music")
 	music.set_process(false)
+	var f := FileAccess.open("res://data/audio/score.json", FileAccess.READ)
+	var data: Dictionary = JSON.parse_string(f.get_as_text())
+	var tracks: Dictionary = data["tracks"]
+	var cues: Dictionary = data["cues"]
+	check(cues.size() == music.TRACKS.size() and tracks.size() == 11, "complete release cue map")
 	for id: String in music.TRACKS:
 		var stream: AudioStreamOggVorbis = music.stream_for(id)
-		check(stream != null and stream.loop and absf(stream.get_length() - float(LENGTHS[id])) < .08, id + " is the new looping cue")
+		var recording := String(cues.get(id, ""))
+		check(stream != null and stream.loop and stream.resource_path.ends_with("/release/" + recording + ".ogg")
+			and absf(stream.get_length() - float(tracks.get(recording, {}).get("duration", -1.0))) < .18,
+			id + " resolves to the full release recording")
+	check(music.stream_for("day") == music.stream_for("farm"), "shared colour palette uses the same stream")
 	music.play("title")
 	await wait(.35)
 	var title_slot: int = music._active

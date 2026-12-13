@@ -1,5 +1,7 @@
 # Echoes of the Veil · The Tide Remembers
 
+> Архив экспериментов, не саундтрек 1.0. Актуальный набор: [релизный саундтрек](release-score.ru.md).
+
 16 оригинальных камерных тем без ударных, битов, внешних сэмплов и записей.
 В главном меню мотив ля–ре–фа–ми звучит на фортепиано и возвращается в гавани;
 в эпилоге тот же вопрос отвечает себе мажором. Дневная улица и деревня
@@ -15,9 +17,8 @@
 
 Исходники партитуры и инструментов: `tools/music/compose.py`,
 `tools/music/chamber.py`. Для рендера нужны Python, numpy, scipy и FFmpeg
-с libvorbis. Сгенерированные OGG лежат в `assets/music/`.
-Техническая проверка: `python3 tools/music/check_score.py` и
-`godot --headless --script tools/score_player_probe.gd`.
+с libvorbis. Прототипы рендерятся в `build/prototype-music/`.
+Проверки релизного набора приведены в актуальном документе.
 
 ## Предыдущий эксперимент: A Light Across Greyford
 
