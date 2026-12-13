@@ -1316,7 +1316,7 @@ flowchart TD
   agatha_i2 --> agatha_hub
   agatha_hub["hub<br/>Agatha Moss: Agatha taps the barometer. It still says «Chang…"]
   agatha_hub -->|"When will the ferry run?"| agatha_ferry
-  agatha_hub -->|"I could look at the engine. ⟨{all: [{not_flag: ferry.running}, {not_…⟩"| agatha_fix
+  agatha_hub -->|"I could look at the engine. ⟨{not_flag: ferry.running, can_take_job:…⟩"| agatha_fix
   agatha_hub -->|"How's the ferry? ⟨{flag: ferry.running}⟩"| agatha_running
   agatha_hub -->|"Tell me about the harbour."| agatha_harbour
   agatha_hub -->|"Did you see the note in the l… ⟨{flag: air.correction}⟩"| agatha_log

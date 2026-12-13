@@ -338,20 +338,11 @@
      {
       "text": "AGATHA_OFFER_FIX",
       "if": {
-       "all": [
-        {
-         "not_flag": "ferry.running"
-        },
-        {
-         "not_flag": "ferry.fix_offered"
-        }
-       ]
+       "not_flag": "ferry.running",
+       "can_take_job": "ferry_engine"
       },
       "next": "fix",
       "effects": [
-       {
-        "set_flag": "ferry.fix_offered"
-       },
        {
         "accept_job": "ferry_engine"
        }

@@ -96,6 +96,7 @@ flags_read, flags_set = defaultdict(set), set()
 RULE_KEYS = {
     'add_evidence': 'evidence', 'evidence': 'evidence', 'not_evidence': 'evidence',
     'quest_start': 'case', 'quest_active': 'case', 'quest_done': 'case', 'not_quest_started': 'case',
+    'accept_job': 'job', 'can_take_job': 'job',
     'hypothesis': 'hyp', 'not_hypothesis': 'hyp', 'tell': 'fact', 'publish': 'fact', 'knows': 'fact', 'not_knows': 'fact',
 }
 
@@ -650,7 +651,7 @@ CHECK = {
     'stage': lambda a: a[1] in J['cases'].get(a[0], {}).get('stages', {}),
     'outcome': lambda a: a[1] in J['cases'].get(a[0], {}).get('outcomes', {}),
     'item': lambda a: a in I, 'npc': lambda a: a in N or a == 'player', 'faction': lambda a: a in FACTION,
-    'fact': lambda a: a in FACT, 'screen': screen_ok,
+    'fact': lambda a: a in FACT, 'job': lambda a: a in JOBS, 'screen': screen_ok,
 }
 for kind, a, where in refs:
     if not CHECK[kind](a):
