@@ -242,6 +242,21 @@ collision_size = Vector2(10, 12)
 collision_offset = Vector2(0, -6)
 casts_shadow = true
 
+[node name="DominoPieces" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(65, 188)
+texture_path = "res://assets/original/mooring-dominoes.png"
+placeholder_size = Vector2i(14, 10)
+placeholder_color = Color(0.784,0.737,0.573, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+draw_offset = Vector2(0, -11)
+
+[node name="DominoTableUse" parent="Entities" instance=ExtResource("18_screen")]
+position = Vector2(65, 197)
+interaction_id = &"play_cafe_domino"
+screen = "table:domino"
+prompt_key = "DOMINO_PROMPT"
+
 [node name="FrontChairWest" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(48, 190)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/24_Ice_Cream_Shop_Singles_Shadowless/Ice_Cream_Shop_Singles_Shadowless_77.png"

@@ -52,6 +52,15 @@ jobs:
       - name: Unit tests
         run: ./godot --headless --path . res://tests/test_runner.tscn
 
+      - name: Café dominoes, daily record and save restore
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_DOMINO_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/cafe_domino_test.tscn 2>&1 | tee "domino-$lang.log"
+            grep -Eq '^DOMINO: [0-9]+ checks, 0 failed$' "domino-$lang.log"
+            ! grep -E "SCRIPT ERROR|DOMINO FAIL" "domino-$lang.log"
+          done
+
       - name: Greyford day, wages or future thanks
         run: |
           set -o pipefail

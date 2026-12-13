@@ -13,6 +13,7 @@ extends Node
 @onready var repair: RepairMinigame = $Repair
 @onready var epilogue: EpilogueScreen = $Epilogue
 var sport: SportMinigame
+var domino: DominoTable
 var cards: CardTable
 var city_map: MapScreen
 var world_map: WorldMapScreen
@@ -25,6 +26,9 @@ func _ready() -> void:
 	add_child(sport)
 	cards = CardTable.new()
 	add_child(cards)
+	domino = DominoTable.new()
+	domino.name = "DominoTable"
+	add_child(domino)
 	city_map = MapScreen.new()
 	add_child(city_map)
 	world_map = WorldMapScreen.new()
@@ -125,6 +129,9 @@ func _on_screen_requested(screen: String) -> void:
 			var m := FootballMatch.new()
 			loc.add_child(m)
 			m.start(loc)
+	elif screen == "table:domino":
+		if GameState.current_scene_id == &"cafe" and not SceneFlow.is_transitioning:
+			domino.start()
 	elif screen.begins_with("cards:"):
 		cards.start(screen.trim_prefix("cards:"))
 	elif screen.begins_with("sport:"):
