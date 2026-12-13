@@ -29,12 +29,12 @@ in_place = true
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "rented_room"
+palette_id = "millwood_caravan"
 layout = "#########
 #WWWWWWW#
 #wwwwwww#
-#fffffff#
-#fffffff#
+#ffffccc#
+#ffffccc#
 #fffffff#
 #fffffff#
 #fffffff#
@@ -67,7 +67,7 @@ collision_size = Vector2(22, 8)
 collision_offset = Vector2(1, -5)
 
 [node name="KitchenShelf" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(36, 69)
+position = Vector2(47, 69)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/12_Kitchen_Singles_Shadowless/Kitchen_Singles_Shadowless_121.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -94,7 +94,7 @@ collision_offset = Vector2(0, -12)
 casts_shadow = true
 
 [node name="ByTheDoor" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(119, 123)
+position = Vector2(120, 129)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_104.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -122,3 +122,22 @@ area_size = Vector2(28, 12)
 prompt_key = "PROMPT_EXIT"
 target_scene_id = &"millwood"
 target_spawn_id = &"outside_millwood_caravan"
+
+[node name="MealMat" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(35, 124)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_385.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="KitchenLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(66, 59)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_540.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(1.00, 0.78, 0.54, 1)
+light_offset = Vector2(0, -8)
+light_radius = 47

@@ -7,37 +7,37 @@
   "music": "village"
  },
  "layout": [
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggddddddddddddddddddddddddggggg",
+  "ggggggggggggggggggggggggggggggggggggggppppppgggggggggggg",
+  "gggggggggggggggggggggggggggdddddddddddppppppdddddddggggg",
   "gggggggggggggggggggggggggggdgggwwwwwwwwwwwwwwwwwggdggggg",
   "gggggggggggggggggggggggggggdggwwwwwwwwwwwwwwwwwwwgdggggg",
   "ggggggggggggggggggggggggggddggwwwwwwwwwwwwwwwwwwwwdddggg",
   "ggggggggggggggggggggggggggdggwwwwwwwwwwwwwwwwwwwwwwgdggg",
   "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
   "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
-  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
-  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
-  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
-  "gggggggggggdddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
-  "ggggggggggggddggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
-  "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
+  "gggggggggggddddgggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggddddddddgggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggdddddddddggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggdddddddddggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggddddddddgggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggddddddggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
   "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
   "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
   "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
   "ggggggggggggddggggggggggggdgwwwwuuuuuuppwwwwwwwwwwwwdggg",
   "ggggggggggggddggggggggggggdggwwwuuuuuuppwwwwwwwwwwwgdggg",
   "ggggggggggggddggggggggggggdgggwwuuuuuuppwwwwwwwwwwggdggg",
-  "ggggggggggggddggggggggdgggdgggggggggggppggggggggggggdggg",
-  "ggggggggggggddggggggggdgggdggggggggggggggggggggdggggdggg",
-  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddgdddddddddddddddddddddddd",
-  "ggggggggggggggggggggggggggggggggggdggggddddddddddddddggg",
+  "ggggggggggggddgggggggdddggdgggggggggggppggggddddggggdggg",
+  "ooggggggggggddggggggddddggdggggggggggpppgggddddddgggdgoo",
+  "oooddddddddddddddddddddddddddddddddddpppdddddddddddddooo",
+  "oooddddddddddddddddddddddddddddgdddddddddddddddddddddooo",
+  "ooggggggggggggggggggggggggggggggggdggddddddddddddddddgoo",
   "ggggggggggggggggggggggggggggggggggdgddddgggggggggggggggg",
-  "ggggggggggggggggggggggggggggggggggdgdggggggggggggggggggg",
-  "ggggggggggggggggggggggggggggggggggdgdggggggggggggggggggg",
-  "ggggggggggggggggggggggggggggggggggdgdggggggggggggggggggg",
-  "ggggggggggggggggggggggggggggggggggdddggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggddddddddggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggdddddddddggggggggggggggg",
+  "gggggggggggggggggggggggggggggggddddddddddggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggddddddddgggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggdddddgggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
@@ -52,8 +52,14 @@
    "x": 448,
    "y": 576,
    "color": "#ffffff",
-   "col": [0, 0],
-   "off": [0, 0],
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
    "layer": "FloorDecor",
    "ground_veneer": true
   },
@@ -102,8 +108,8 @@
    "kind": "prop",
    "name": "AdaLantern",
    "tex": "@camp/Lantern_1.png",
-   "x": 282,
-   "y": 162,
+   "x": 257,
+   "y": 173,
    "color": "#6a7a5a",
    "col": [
     6,
@@ -112,14 +118,23 @@
    "off": [
     0,
     -2
-   ]
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.7,
+     0.42
+    ],
+    "height": 12,
+    "radius": 58
+   }
   },
   {
    "kind": "prop",
    "name": "AdaStump",
    "tex": "@camp/Stump_1.png",
-   "x": 150,
-   "y": 206,
+   "x": 154,
+   "y": 204,
    "color": "#6a7a5a",
    "col": [
     24,
@@ -134,8 +149,8 @@
    "kind": "prop",
    "name": "AdaClothes",
    "tex": "@camp/Pier_Clothes_2.png",
-   "x": 120,
-   "y": 150,
+   "x": 145,
+   "y": 160,
    "color": "#6a7a5a",
    "col": [
     6,
@@ -267,8 +282,8 @@
    "kind": "prop",
    "name": "PierBarrel",
    "tex": "@camp/Pier_Barrel_1.png",
-   "x": 655,
-   "y": 328,
+   "x": 657,
+   "y": 350,
    "color": "#6a7a5a",
    "col": [
     10,
@@ -378,14 +393,29 @@
    "off": [
     0,
     -3
-   ]
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.54,
+     0.26
+    ],
+    "height": 7,
+    "radius": 82,
+    "show_if": {
+     "period": [
+      "evening",
+      "night"
+     ]
+    }
+   }
   },
   {
    "kind": "prop",
    "name": "CampLog",
    "tex": "@camp/Cut_Wood_Bench_1.png",
-   "x": 632,
-   "y": 446,
+   "x": 627,
+   "y": 436,
    "color": "#6a7a5a",
    "col": [
     26,
@@ -1272,8 +1302,8 @@
    "kind": "prop",
    "name": "FishBucket",
    "tex": "@camp/Fish_Bucket_1.png",
-   "x": 648,
-   "y": 346,
+   "x": 640,
+   "y": 342,
    "col": [
     10,
     6
@@ -1539,6 +1569,105 @@
     0,
     1
    ]
+  },
+  {
+   "kind": "prop",
+   "name": "NorthLookoutBench",
+   "tex": "@camp/Cut_Wood_Bench_1.png",
+   "x": 622,
+   "y": 16,
+   "color": "#696353",
+   "col": [
+    25,
+    6
+   ],
+   "off": [
+    0,
+    -3
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "LookoutPathLantern",
+   "tex": "@camp/Lantern_1.png",
+   "x": 370,
+   "y": 328,
+   "color": "#696353",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ],
+   "light": {
+    "color": [
+     1,
+     0.71,
+     0.42
+    ],
+    "height": 8,
+    "radius": 56
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "TackleAwningCrates",
+   "tex": "@camp/Pier_Crates_2.png",
+   "x": 680,
+   "y": 346,
+   "color": "#696353",
+   "col": [
+    14,
+    7
+   ],
+   "off": [
+    0,
+    -3
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "TacklePathLantern",
+   "tex": "@camp/Lantern_1.png",
+   "x": 776,
+   "y": 350,
+   "color": "#696353",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ],
+   "light": {
+    "color": [
+     1,
+     0.71,
+     0.42
+    ],
+    "height": 8,
+    "radius": 55
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "JettyLifeRing",
+   "tex": "@camp/Life_Buoy_1.png",
+   "x": 604,
+   "y": 332,
+   "color": "#696353",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
   }
  ]
 }

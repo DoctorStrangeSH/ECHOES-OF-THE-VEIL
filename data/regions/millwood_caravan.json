@@ -1,7 +1,7 @@
 {
  "id": "millwood_caravan",
  "name_key": "LOC_MILLWOOD_CARAVAN",
- "palette": "rented_room",
+ "palette": "millwood_caravan",
  "options": {
   "outdoors": false,
   "in_place": true
@@ -10,8 +10,8 @@
   "#########",
   "#WWWWWWW#",
   "#wwwwwww#",
-  "#fffffff#",
-  "#fffffff#",
+  "#ffffccc#",
+  "#ffffccc#",
   "#fffffff#",
   "#fffffff#",
   "#fffffff#",
@@ -36,7 +36,7 @@
    "kind": "furn",
    "name": "KitchenShelf",
    "furn": "kitchen_cabinet",
-   "x": 36,
+   "x": 47,
    "y": 69
   },
   {
@@ -57,8 +57,8 @@
    "kind": "furn",
    "name": "ByTheDoor",
    "furn": "coat_stand",
-   "x": 119,
-   "y": 123
+   "x": 120,
+   "y": 129
   },
   {
    "kind": "screen",
@@ -93,6 +93,30 @@
    "scene": "millwood",
    "spawn": "outside_millwood_caravan",
    "prompt": "PROMPT_EXIT"
+  },
+  {
+   "kind": "furn",
+   "name": "MealMat",
+   "furn": "rug_check",
+   "x": 35,
+   "y": 124
+  },
+  {
+   "kind": "furn",
+   "name": "KitchenLamp",
+   "furn": "lamp_small",
+   "x": 66,
+   "y": 59,
+   "depth": 0,
+   "light": {
+    "color": [
+     1,
+     0.78,
+     0.54
+    ],
+    "height": 8,
+    "radius": 47
+   }
   }
  ]
 }

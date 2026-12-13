@@ -29,8 +29,8 @@
    "kind": "prop",
    "name": "RodRack",
    "tex": "@fishing/66.png",
-   "x": 127,
-   "y": 80,
+   "x": 133,
+   "y": 72,
    "col": [
     24,
     10
@@ -45,8 +45,8 @@
    "kind": "prop",
    "name": "BaitDisplay",
    "tex": "@fishing/15.png",
-   "x": 35,
-   "y": 72,
+   "x": 38,
+   "y": 63,
    "col": [
     30,
     11
@@ -61,8 +61,8 @@
    "kind": "prop",
    "name": "TackleCase",
    "tex": "@fishing/27.png",
-   "x": 39,
-   "y": 113,
+   "x": 38,
+   "y": 96,
    "col": [
     29,
     12
@@ -78,7 +78,7 @@
    "name": "FoldedLandingNet",
    "tex": "@fishing/71.png",
    "x": 137,
-   "y": 108,
+   "y": 105,
    "col": [
     20,
     10
@@ -122,6 +122,23 @@
    "scene": "millwood",
    "spawn": "outside_millwood_tackle",
    "prompt": "PROMPT_EXIT"
+  },
+  {
+   "kind": "furn",
+   "name": "DryStagingLight",
+   "furn": "lamp_small",
+   "x": 111,
+   "y": 62,
+   "depth": 0,
+   "light": {
+    "color": [
+     1,
+     0.76,
+     0.5
+    ],
+    "height": 9,
+    "radius": 55
+   }
   }
  ]
 }
