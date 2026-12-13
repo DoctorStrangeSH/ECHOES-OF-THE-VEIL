@@ -156,8 +156,9 @@ def mix(bank):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('recordings',type=Path)
-    parser.add_argument('--output',type=Path,default=ROOT/'assets/music/title.ogg')
+    parser.add_argument('--output',type=Path,default=ROOT/'build/prototype-music/title.ogg')
     args=parser.parse_args()
+    args.output.parent.mkdir(exist_ok=True, parents=True)
     render=mix(sample_bank(args.recordings))
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-',
         '-c:a','libvorbis','-q:a','5','-metadata','title=A Light Across Greyford',

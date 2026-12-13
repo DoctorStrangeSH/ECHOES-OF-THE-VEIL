@@ -19,8 +19,6 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 os.chdir(ROOT)
 ART = 'assets/limezu'
 errors, notes = [], []
-# Original work generated in this repo may be tracked: the soundtrack.
-ORIGINAL = re.compile(r'^assets/music/[a-z0-9_]+\.ogg$')
 ORIGINAL_PROPS = {
     'assets/original/greyford-photo-notice.png': '634623b5a7df206ebc5b706139c2a8aab339f880638191ab05a3cf8e0a11de9b',
     'assets/original/mooring-dominoes.png': 'f5c5bc8cd3b0eb4e3ef1a30cca76dcf52e4e53ee2e94a1e177f2b82fbc59360d',
@@ -83,8 +81,6 @@ for f in tracked:
         with open(f, 'rb') as art_file:
             if hashlib.sha256(art_file.read()).hexdigest() != ORIGINAL_PROPS[f]:
                 errors.append(f'{f}: unexpected original prop; verify rights before updating the hash')
-    elif ORIGINAL.match(f):
-        pass  # our own generated music (tools/music/compose.py)
     elif BINARY.search(f):
         errors.append(f'{f}: binary asset tracked in the public repo (LimeZu files may not be redistributed)')
     elif f.endswith('.wav') and not f.startswith('assets/audio/sfx/'):

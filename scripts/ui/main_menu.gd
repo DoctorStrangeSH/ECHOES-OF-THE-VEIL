@@ -110,7 +110,7 @@ func _refresh() -> void:
 	var resume := _buttons.get_child(1) as Button
 	resume.disabled = _resume_slot == 0
 	resume.focus_mode = Control.FOCUS_NONE if resume.disabled else Control.FOCUS_ALL
-	_footer.text = tr("CREDITS_LIMEZU") + "\nHiraeth · Scott Buckley · CC BY 4.0"
+	_footer.text = tr("CREDITS_LIMEZU") + "\nScott Buckley · CC BY 4.0"
 	_art_notice.text = tr("MENU_NO_ASSETS")
 	_art_notice.visible = not AssetLibrary.has_limezu()
 	if _debug_button != null:

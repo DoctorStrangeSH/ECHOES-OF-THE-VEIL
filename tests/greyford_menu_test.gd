@@ -59,7 +59,7 @@ func exercise() -> void:
 		menu._refresh()
 		await wait_frames(4)
 		expect(menu._subtitle.text == tr("TITLE_GREYFORD"), locale + " district")
-		expect(menu._footer.text.contains("Hiraeth · Scott Buckley · CC BY 4.0")
+		expect(menu._footer.text.contains("Scott Buckley · CC BY 4.0")
 			and menu._art_notice.visible == not AssetLibrary.has_limezu(),
 			locale + " maps attribution and fallback notice to separate controls")
 		for target: Vector2i in [Vector2i(1366, 768), Vector2i(1920, 1080)]:

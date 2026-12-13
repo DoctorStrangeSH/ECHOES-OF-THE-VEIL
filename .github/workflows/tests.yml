@@ -34,6 +34,12 @@ jobs:
           mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
           chmod +x godot
 
+      - name: Install and verify the release score
+        run: |
+          command -v ffmpeg >/dev/null || sudo apt-get install -y ffmpeg
+          python3 tools/music/install_score.py
+          python3 tools/music/check_score.py
+
       # LimeZu art is not in the repo (license), so CI runs with placeholders.
       - name: Import project
         run: ./godot --headless --path . --import || true
@@ -45,6 +51,7 @@ jobs:
           trap 'rm -rf -- "$pack_dir"' EXIT
           ./godot --headless --path . --export-pack "Windows x64" "$pack_dir/EchoesOfTheVeil.pck"
           GODOT="$PWD/godot" bash tools/check_windows_package.sh "$pack_dir/EchoesOfTheVeil.pck"
+          ./godot --headless --fixed-fps 60 --main-pack "$pack_dir/EchoesOfTheVeil.pck" --script "$PWD/tools/score_player_probe.gd"
 
       - name: Compile all scripts
         run: ./godot --headless --path . res://tools/check_scripts.tscn

@@ -17,3 +17,6 @@ desktop.ini
 .vscode/
 __pycache__/
 /build/
+
+# Derivatives from the pinned CC BY score catalogue (tools/music/install_score.py).
+/assets/music/
