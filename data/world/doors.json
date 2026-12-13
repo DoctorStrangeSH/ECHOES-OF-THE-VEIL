@@ -589,7 +589,18 @@
    "to": "salt_stair"
   }
  ],
- "st_carrow": [],
+ "st_carrow": [
+  {
+   "node": "ChapelDoor",
+   "to": "st_carrow_chapel"
+  }
+ ],
+ "st_carrow_chapel": [
+  {
+   "node": "ShoreDoor",
+   "to": "st_carrow"
+  }
+ ],
  "st_carrow_lighthouse": [
   {
    "node": "ExitDoor",

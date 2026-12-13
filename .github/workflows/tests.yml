@@ -100,12 +100,14 @@ jobs:
           grep -Eq '^CAR ROUND TRIP: [0-9]+ checks, 0 failed$' car-round-trip.log
           ! grep -E "SCRIPT ERROR|CAR FAIL" car-round-trip.log
 
-      - name: Ferry timetable and safe return after a late island save
+      - name: Ferry timetable, St Carrow chapel, and late return in both languages
         run: |
           set -o pipefail
-          ./godot --headless --fixed-fps 60 --path . res://tests/ferry_timetable_test.tscn 2>&1 | tee ferry.log
-          grep -Eq '^FERRY TIMETABLE: [0-9]+ checks, 0 failed$' ferry.log
-          ! grep -E "SCRIPT ERROR|FERRY FAIL" ferry.log
+          for lang in ru en; do
+            CARROW_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/ferry_timetable_test.tscn 2>&1 | tee "ferry-$lang.log"
+            grep -Eq '^FERRY TIMETABLE: [0-9]+ checks, 0 failed$' "ferry-$lang.log"
+            ! grep -E "SCRIPT ERROR|FERRY FAIL" "ferry-$lang.log"
+          done
 
       - name: Passenger flight, cabin transition, and next-day return
         run: |

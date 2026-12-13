@@ -122,12 +122,20 @@ collision_size = Vector2(72, 40)
 collision_offset = Vector2(0, -20)
 casts_shadow = true
 
-[node name="ChapelLook" type="Area2D" parent="Entities"]
+[node name="ChapelDoor" type="Area2D" parent="Entities"]
 position = Vector2(552, 254)
-script = ExtResource("5_inspect")
-interaction_id = &"inspect_carrow_chapel"
-area_size = Vector2(30, 16)
-lines = PackedStringArray("FLAVOR_CARROW_CHAPEL")
+script = ExtResource("6_door")
+interaction_id = &"door_carrow_chapel"
+area_size = Vector2(24, 14)
+prompt_key = "PROMPT_CARROW_ENTER_CHAPEL"
+target_scene_id = &"st_carrow_chapel"
+target_spawn_id = &"entrance"
+
+[node name="ChapelFront" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(552, 268)
+script = ExtResource("4_spawn")
+spawn_id = &"chapel_front"
+facing = Vector2(0, 1)
 
 [node name="SeaRock1" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(120, 380)

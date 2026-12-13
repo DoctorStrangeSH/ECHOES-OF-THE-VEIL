@@ -78,14 +78,32 @@
    "y": 248,
    "name": "Chapel",
    "depth": 40,
-   "inset": 8,
-   "inspect": {
-    "id": "inspect_carrow_chapel",
-    "lines": [
-     "FLAVOR_CARROW_CHAPEL"
-    ],
-    "width": 30
-   }
+   "inset": 8
+  },
+  {
+   "kind": "door",
+   "name": "ChapelDoor",
+   "id": "door_carrow_chapel",
+   "x": 552,
+   "y": 254,
+   "area": [
+    24,
+    14
+   ],
+   "scene": "st_carrow_chapel",
+   "spawn": "entrance",
+   "prompt": "PROMPT_CARROW_ENTER_CHAPEL"
+  },
+  {
+   "kind": "spawn",
+   "name": "ChapelFront",
+   "id": "chapel_front",
+   "x": 552,
+   "y": 268,
+   "facing": [
+    0,
+    1
+   ]
   },
   {
    "kind": "prop",

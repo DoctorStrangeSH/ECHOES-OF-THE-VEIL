@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/location.gd" id="1_loc"]
+[ext_resource type="Script" path="res://scripts/world/tile_painter.gd" id="2_paint"]
+[ext_resource type="PackedScene" path="res://scenes/props/world_prop.tscn" id="3_prop"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="4_spawn"]
+[ext_resource type="Script" path="res://scripts/interaction/inspect_interactable.gd" id="5_inspect"]
+[ext_resource type="Script" path="res://scripts/interaction/door_interactable.gd" id="6_door"]
+[ext_resource type="Script" path="res://scripts/interaction/rest_interactable.gd" id="7_rest"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc.tscn" id="8_npc"]
+[ext_resource type="Script" path="res://scripts/world/veil_shimmer.gd" id="9_shimmer"]
+[ext_resource type="Script" path="res://scripts/world/conditional_visibility.gd" id="10_cond"]
+[ext_resource type="Script" path="res://scripts/world/npc_anchor.gd" id="11_anchor"]
+[ext_resource type="PackedScene" path="res://scenes/combat/echo_enemy.tscn" id="12_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/encounter.gd" id="13_encounter"]
+[ext_resource type="PackedScene" path="res://scenes/combat/census_taker.tscn" id="14_boss"]
+[ext_resource type="Script" path="res://scripts/combat/boss_arena.gd" id="15_arena"]
+[ext_resource type="PackedScene" path="res://scenes/world/item_pickup.tscn" id="16_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/world/repair_spot.tscn" id="17_spot"]
+[ext_resource type="PackedScene" path="res://scenes/world/screen_interactable.tscn" id="18_screen"]
+[ext_resource type="PackedScene" path="res://scenes/world/junk_pile.tscn" id="19_junk"]
+
+[node name="StCarrowChapel" type="Node2D"]
+script = ExtResource("1_loc")
+location_id = &"st_carrow_chapel"
+name_key = "LOC_ST_CARROW_CHAPEL"
+outdoors = false
+music = "harbour"
+
+[node name="Ground" type="TileMapLayer" parent="."]
+script = ExtResource("2_paint")
+palette_id = "st_carrow_chapel"
+layout = "##################
+#WWWWWWWWWWWWWWWW#
+#wwwwwwwwwwwwwwww#
+#fffffffrsfffffff#
+#fffffffrsfffffff#
+#fffffffrsfffffff#
+#fffffffrsfffffff#
+#fffffffrsfffffff#
+#fffffffrsfffffff#
+#fffffffrsfffffff#
+#fffffffrsfffffff#
+#fffffffrsfffffff#
+########ff########"
+
+[node name="FloorDecor" type="Node2D" parent="."]
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="NpcAnchors" type="Node2D" parent="."]
+
+[node name="WestWindow" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(72, 47)
+texture_path = "res://assets/original/carrow-chapel.png"
+placeholder_size = Vector2i(26, 28)
+placeholder_color = Color(0.494,0.612,0.608, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(87, 0, 26, 28)
+
+[node name="EastWindow" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(216, 47)
+texture_path = "res://assets/original/carrow-chapel.png"
+placeholder_size = Vector2i(26, 28)
+placeholder_color = Color(0.494,0.612,0.608, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(87, 0, 26, 28)
+
+[node name="RollOfNames" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(144, 49)
+texture_path = "res://assets/original/carrow-chapel.png"
+placeholder_size = Vector2i(31, 30)
+placeholder_color = Color(0.435,0.396,0.369, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(50, 0, 31, 30)
+
+[node name="ReadRoll" type="Area2D" parent="Entities"]
+position = Vector2(144, 59)
+script = ExtResource("5_inspect")
+interaction_id = &"read_carrow_chapel_roll"
+area_size = Vector2(30, 16)
+prompt_key = "PROMPT_CARROW_READ_ROLL"
+dialogue_id = &"carrow_chapel_roll"
+
+[node name="VotiveTray" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(205, 84)
+texture_path = "res://assets/original/carrow-chapel.png"
+placeholder_size = Vector2i(29, 17)
+placeholder_color = Color(0.616,0.471,0.365, 1)
+collision_size = Vector2(21, 6)
+collision_offset = Vector2(0, -4)
+region = Rect2(48, 31, 29, 17)
+light_color = Color(1.00, 0.68, 0.36, 1)
+light_offset = Vector2(0, -9)
+light_radius = 28
+
+[node name="MemorialFlame" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(207, 80)
+texture_path = "res://assets/original/carrow-chapel.png"
+placeholder_size = Vector2i(7, 9)
+placeholder_color = Color(0.922,0.667,0.322, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+region = Rect2(79, 33, 7, 9)
+
+[node name="Condition" type="Node" parent="Entities/MemorialFlame"]
+script = ExtResource("10_cond")
+show_if = {"flag": "carrow.chapel_candle"}
+
+[node name="Votive" type="Area2D" parent="Entities"]
+position = Vector2(205, 96)
+script = ExtResource("5_inspect")
+interaction_id = &"use_carrow_chapel_candle"
+area_size = Vector2(30, 16)
+prompt_key = "PROMPT_CARROW_VOTIVE"
+dialogue_id = &"carrow_chapel_candle"
+
+[node name="Pew0" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(81, 122)
+texture_path = "res://assets/original/carrow-chapel.png"
+placeholder_size = Vector2i(48, 32)
+placeholder_color = Color(0.447,0.357,0.314, 1)
+collision_size = Vector2(40, 9)
+collision_offset = Vector2(0, -6)
+region = Rect2(0, 0, 48, 32)
+casts_shadow = true
+
+[node name="Pew1" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(207, 122)
+texture_path = "res://assets/original/carrow-chapel.png"
+placeholder_size = Vector2i(48, 32)
+placeholder_color = Color(0.447,0.357,0.314, 1)
+collision_size = Vector2(40, 9)
+collision_offset = Vector2(0, -6)
+region = Rect2(0, 0, 48, 32)
+casts_shadow = true
+
+[node name="Pew2" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(81, 163)
+texture_path = "res://assets/original/carrow-chapel.png"
+placeholder_size = Vector2i(48, 32)
+placeholder_color = Color(0.447,0.357,0.314, 1)
+collision_size = Vector2(40, 9)
+collision_offset = Vector2(0, -6)
+region = Rect2(0, 0, 48, 32)
+casts_shadow = true
+
+[node name="Pew3" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(207, 163)
+texture_path = "res://assets/original/carrow-chapel.png"
+placeholder_size = Vector2i(48, 32)
+placeholder_color = Color(0.447,0.357,0.314, 1)
+collision_size = Vector2(40, 9)
+collision_offset = Vector2(0, -6)
+region = Rect2(0, 0, 48, 32)
+casts_shadow = true
+
+[node name="Entrance" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(144, 186)
+script = ExtResource("4_spawn")
+spawn_id = &"entrance"
+facing = Vector2(0, -1)
+
+[node name="ShoreDoor" type="Area2D" parent="Entities"]
+position = Vector2(144, 202)
+script = ExtResource("6_door")
+interaction_id = &"door_carrow_chapel_out"
+area_size = Vector2(30, 16)
+prompt_key = "PROMPT_EXIT"
+target_scene_id = &"st_carrow"
+target_spawn_id = &"chapel_front"

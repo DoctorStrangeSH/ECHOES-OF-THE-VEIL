@@ -53,7 +53,8 @@
    ],
    "scenes": [
     "st_carrow",
-    "st_carrow_lighthouse"
+    "st_carrow_lighthouse",
+    "st_carrow_chapel"
    ],
    "known_if": {}
   },
