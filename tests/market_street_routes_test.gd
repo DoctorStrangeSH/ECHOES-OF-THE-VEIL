@@ -21,7 +21,97 @@ func entered(id: StringName) -> bool:
 	return false
 
 
+func physics_frames(count: int) -> void:
+	for i in count:
+		await get_tree().physics_frame
+
+
+func tap_interact() -> void:
+	var event := InputEventAction.new()
+	event.action = &"interact"
+	event.pressed = true
+	Input.parse_input_event(event)
+	await get_tree().process_frame
+	event = InputEventAction.new()
+	event.action = &"interact"
+	Input.parse_input_event(event)
+	await get_tree().process_frame
+
+
+func check_notice(street: Location) -> void:
+	var player := street.player
+	var sign := street.get_node("Entities/NeighbourhoodNotice") as Interactable
+	var spawn := street.get_node("SpawnPoints/CafeFront") as Node2D
+	WorldClock.from_dict({"day": 7, "minute": 14 * 60, "weather": "clear"})
+	player.place(spawn.global_position + Vector2(0, 3), Vector2.RIGHT)
+	Input.action_press(&"move_right")
+	for i in 150:
+		if player.global_position.x >= sign.global_position.x - 12:
+			break
+		await get_tree().physics_frame
+	Input.action_release(&"move_right")
+	await physics_frames(6)
+	expect(player._focused == sign and street.to_local(player.global_position).y < int(street.traffic.top),
+		"walk from the cafe to the notice without crossing traffic")
+	var before := GameState.flags.duplicate(true)
+	var money := Inventory.money
+	var pin := Journal.pinned
+	await tap_interact()
+	var read := PackedStringArray()
+	for i in 4:
+		if not DialogueService.is_active:
+			break
+		read.append(String(DialogueService._node.get("text", "")))
+		expect(DialogueService._node.get("speaker") == "GREYFORD_NOTICE_TITLE"
+			and tr(read[-1]) != read[-1], "the posted note has a translated title and text")
+		DialogueService.advance()
+	expect(read == PackedStringArray(["GREYFORD_NOTICE_BOTH", "GREYFORD_NOTICE_PORT_NOW", "GREYFORD_NOTICE_CAFE_NOW"]),
+		"dry afternoon lists both matches, available shift and open cafe")
+	expect(not DialogueService.is_active and before == GameState.flags and money == Inventory.money and pin == Journal.pinned,
+		"reading creates no task, flag, reward or lingering popup")
+
+	WorldClock.from_dict({"day": 7, "minute": 10 * 60, "weather": "clear"})
+	expect(GreyfordNotice.lines()[0] == "GREYFORD_NOTICE_KIT" and GreyfordNotice.lines()[2] == "GREYFORD_NOTICE_CAFE_LATER",
+		"dry morning advertises Kit but not an open cafe")
+	WorldClock.from_dict({"day": 7, "minute": 10 * 60, "weather": "rain"})
+	expect(GreyfordNotice.lines()[0] == "GREYFORD_NOTICE_RAIN_MORNING", "wet morning gives a later meeting, not a match")
+	WorldClock.from_dict({"day": 7, "minute": 14 * 60, "weather": "rain"})
+	expect(GreyfordNotice.lines()[0] == "GREYFORD_NOTICE_RAIN_CAFE", "rain moves rivals indoors")
+	GameState.set_flag(Livelihood.PORT_RECEIPT, {"day": 7})
+	expect(GreyfordNotice.lines()[1] == "GREYFORD_NOTICE_PORT_DONE", "no second shift after a receipt today")
+	GameState.set_flag(PostcardWalk.ALBUM, {"bakery": {}, "fountain": {}, "harbour": {}})
+	expect(GreyfordNotice.lines()[2] == "GREYFORD_NOTICE_OFFER_PRINT", "notice points album owners to Lou")
+	GameState.set_flag(PostcardWalk.EXHIBIT, "harbour")
+	GameState.set_flag(PostcardWalk.EXHIBIT_DAY, 7)
+	expect(GreyfordNotice.lines()[2] == "GREYFORD_NOTICE_PRINT_PENDING", "same-day notice does not promise a hung print")
+	WorldClock.from_dict({"day": 8, "minute": 14 * 60, "weather": "clear"})
+	expect(GreyfordNotice.lines()[2] == "GREYFORD_NOTICE_EXHIBIT" and GreyfordNotice.lines()[1] == "GREYFORD_NOTICE_PORT_NOW",
+		"next day lists the display and a new shift")
+	WorldClock.from_dict({"day": 8, "minute": 20 * 60, "weather": "clear"})
+	expect(GreyfordNotice.lines()[0] == "GREYFORD_NOTICE_EVENING_CAFE" and GreyfordNotice.lines()[1] == "GREYFORD_NOTICE_PORT_LATER",
+		"evening notes do not suggest an outdoor match or a closed shift")
+	WorldClock.from_dict({"day": 8, "minute": 23 * 60, "weather": "clear"})
+	expect(GreyfordNotice.lines()[2] == "GREYFORD_NOTICE_CAFE_LATER", "closed cafe is mentioned as opening at noon")
+
+	WorldClock.from_dict({"day": 8, "minute": 14 * 60, "weather": "rain"})
+	await physics_frames(6)
+	await tap_interact()
+	expect(DialogueService._node.get("text") == "GREYFORD_NOTICE_RAIN_CAFE",
+		"reopening the same board reads the updated weather notice")
+	var capture := OS.get_environment("ECHOES_MARKET_NOTICE_CAPTURE")
+	if not capture.is_empty() and DisplayServer.get_name() != "headless":
+		var hud := get_node("GameRoot/Hud") as Hud
+		hud._text_label.visible_ratio = 1.0
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(capture)
+	DialogueService.end()
+
+
+
 func exercise() -> void:
+	var locale := OS.get_environment("ECHOES_MARKET_LOCALE")
+	if locale in ["ru", "en"]:
+		Localization.set_locale(locale)
 	SaveService.save_dir = "user://market-fixture-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
 	for i in 60:
@@ -60,4 +150,6 @@ func exercise() -> void:
 	var use_car := entities.get_node("MyCarUse") as Interactable
 	var own_car := entities.get_node("MyCar") as WorldProp
 	expect(use_car.position.y >= road_bottom and use_car.position.distance_to(own_car.position) <= 10, "car accessible at south kerb")
+	await check_notice(street)
+	print("MARKET failures: ", failed)
 	get_tree().quit(int(failed > 0))

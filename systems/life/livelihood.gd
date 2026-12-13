@@ -190,10 +190,14 @@ func port_receipt() -> Dictionary:
 	return {}
 
 
+func port_shift_is_open() -> bool:
+	return WorldClock.minute_of_day >= PORT_OPEN and WorldClock.minute_of_day < PORT_CLOSE \
+		and port_receipt().is_empty()
+
+
 func can_work_port() -> bool:
 	return GameState.current_scene_id == &"harbour_office" and not SceneFlow.is_transitioning \
-		and WorldClock.minute_of_day >= PORT_OPEN and WorldClock.minute_of_day < PORT_CLOSE \
-		and port_receipt().is_empty()
+		and port_shift_is_open()
 
 
 ## Stable manifest for each day, not rerolled by reopening or reloading.
