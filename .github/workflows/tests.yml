@@ -38,6 +38,14 @@ jobs:
       - name: Import project
         run: ./godot --headless --path . --import || true
 
+      - name: Windows data pack on a clean profile and a previous-schema save
+        run: |
+          set -euo pipefail
+          pack_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$pack_dir"' EXIT
+          ./godot --headless --path . --export-pack "Windows x64" "$pack_dir/EchoesOfTheVeil.pck"
+          GODOT="$PWD/godot" bash tools/check_windows_package.sh "$pack_dir/EchoesOfTheVeil.pck"
+
       - name: Compile all scripts
         run: ./godot --headless --path . res://tools/check_scripts.tscn
 

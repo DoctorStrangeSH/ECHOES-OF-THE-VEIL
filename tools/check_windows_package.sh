@@ -17,7 +17,7 @@ cd "$tmp/outside"
 export XDG_DATA_HOME="$tmp/data" XDG_CACHE_HOME="$tmp/cache" XDG_CONFIG_HOME="$tmp/config"
 export APPDATA="$tmp/data" LOCALAPPDATA="$tmp/data"
 
-for mode in seed resume; do
+for mode in seed resume legacy; do
   args=("$mode")
   [[ ${2:-} != "--require-art" ]] || args+=(require-art)
   "${GODOT:-godot}" --headless --fixed-fps 60 --main-pack "$pack" --script "$probe" -- "${args[@]}" 2>&1 | tee "$tmp/$mode.log"
