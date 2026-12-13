@@ -210,6 +210,8 @@ func _fill_port() -> void:
 		_list.add_child(_label(tr("PORT_SHIFT_PAID") % int(receipt["pay"]), Desk.BRASS, 13))
 		var outcome := "PORT_SHIFT_CORRECT" if bool(receipt["correct"]) else "PORT_SHIFT_CORRECTED"
 		_list.add_child(_label(tr(outcome) % receipt["fault_mark"], Desk.IVORY, 10))
+		if Livelihood.has_crew_pass():
+			_list.add_child(_label(tr("PORT_CREW_RECEIPT"), Desk.SEA, 9))
 		return
 	if not Livelihood.can_work_port():
 		_list.add_child(_label(tr("PORT_SHIFT_CLOSED") % [

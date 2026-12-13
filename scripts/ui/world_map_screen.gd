@@ -112,10 +112,12 @@ func _refresh() -> void:
 		if r.has("departs_at"):
 			var timing := tr("TRAVEL_TIMETABLE") % [_trip_time(int(r["departs_at"])), _trip_time(int(r["arrives_at"]))]
 			var caption := _root.ticket.text if int(r.get("fare", 0)) > 0 else tr("TRAVEL_FREE_RETURN")
+			if r.get("crew_pass", false):
+				caption = tr("PORT_CREW_FARE")
 			_root.show_ticket(caption + "\n" + timing, Desk.SEA if not _root.depart.disabled else Board.RUST)
 			if not _root.depart.disabled:
 				_root.depart.text = tr("TRANSIT_BOARD_WAIT") if int(r["wait"]) > 0 else tr("TRANSIT_BOARD")
-			if int(r.get("fare", 0)) > 0 and int(r.get("return_fare", -1)) == 0:
+			if (int(r.get("fare", 0)) > 0 or r.get("crew_pass", false)) and int(r.get("return_fare", -1)) == 0:
 				_root.line(tr("TRAVEL_FREE_RETURN"), Desk.SEA, 9)
 		_root.line(tr("TRAVEL_MODE_" + mode.to_upper()), Desk.IVORY, 9)
 	_root.line(tr(String(WorldMap.cities()[selected]["desc"])), Desk.MUTED)
