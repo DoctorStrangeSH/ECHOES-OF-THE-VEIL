@@ -5,6 +5,11 @@ extends Node2D
 ## Traffic yields; touching a car never damages or displaces the player.
 
 const CARS := 26
+const CAR_SCALE := 0.84
+const DASH_STEP := 32
+const DASH_LENGTH := 12
+const CROSSING_HALF_WIDTH := 18
+const CROSSING_PAD := 6
 const SPEED := Vector2(32.0, 46.0)
 const SPAWN_DELAY := Vector2(12.0, 22.0)
 const GAP := 18.0
@@ -38,20 +43,33 @@ func setup(spec: Dictionary, map_width: float, road_surface: Node2D) -> void:
 	_timers = [_rng.randf_range(3.0, 5.0), _rng.randf_range(8.0, 11.0)]
 	var lines := Node2D.new()
 	lines.name = "RoadMarkings"
-	lines.draw.connect(_draw_markings.bind(lines, top + pitch, spec.get("crossing", -1)))
+	lines.draw.connect(_draw_markings.bind(lines, top, bottom, int(spec.get("crossing", -1))))
 	road_surface.add_child(lines)
 
 
-func _draw_markings(surface: Node2D, middle: float, crossing: int) -> void:
-	var paint := Color(0.82, 0.8, 0.69, 0.82)
-	for x in range(10, int(width) - 10, 32):
-		if crossing < 0 or x + 12 < crossing - 16 or x > crossing + 16:
-			surface.draw_rect(Rect2(x, roundf(middle) - 1.0, 12, 2), paint)
-	if crossing >= 0:
-		var y0 := float(lanes[0].y) - float(lanes[0].height) + 2.0
-		var y1 := float(lanes[1].y) - 2.0
-		for x in range(crossing - 12, crossing + 13, 6):
-			surface.draw_rect(Rect2(x, y0, 3, y1 - y0), paint)
+func _road_marks(top: float, bottom: float, crossing: int) -> Array[Rect2]:
+	var marks: Array[Rect2] = []
+	var middle := floorf((top + bottom) * 0.5)
+	if crossing < 0:
+		for x in range(10, int(width) - DASH_LENGTH, DASH_STEP):
+			marks.append(Rect2(x, middle - 1, DASH_LENGTH, 2))
+		return marks
+	# Mirror the approach lines on either side. The zebra is laid out from
+	# the actual asphalt bounds, not the car collider or a partial lane.
+	var clearance := CROSSING_HALF_WIDTH + CROSSING_PAD
+	for right in range(crossing + clearance, int(width) - DASH_LENGTH, DASH_STEP):
+		marks.append(Rect2(right, middle - 1, DASH_LENGTH, 2))
+	for left in range(crossing - clearance - DASH_LENGTH, 0, -DASH_STEP):
+		marks.append(Rect2(left, middle - 1, DASH_LENGTH, 2))
+	for center in range(crossing - 16, crossing + 17, 8):
+		marks.append(Rect2(center - 2, ceilf(top) + 2, 4, floorf(bottom) - ceilf(top) - 4))
+	return marks
+
+
+func _draw_markings(surface: Node2D, top: float, bottom: float, crossing: int) -> void:
+	var paint := Color(0.84, 0.82, 0.73, 0.78)
+	for mark in _road_marks(top, bottom, crossing):
+		surface.draw_rect(mark, paint)
 
 
 func _physics_process(delta: float) -> void:
@@ -147,10 +165,17 @@ func _spawn(lane_idx: int, x: float, blockers: Array[Rect2] = []) -> void:
 	if sprite.texture == null:
 		sprite.texture = AssetLibrary.placeholder(Vector2i(112, 64) if bus else Vector2i(72, 48), Color(0.4, 0.5, 0.7))
 	var raw := sprite.texture.get_size()
-	var factor := minf(0.62, float(lane.height) / raw.y)
-	var size := raw * factor
+	var image := sprite.texture.get_image()
+	var bounds := Rect2i(Vector2i.ZERO, Vector2i(raw))
+	if image != null and not image.is_empty():
+		if not image.is_compressed() or image.decompress() == OK:
+			var painted := image.get_used_rect()
+			if painted.has_area():
+				bounds = painted
+	var factor := minf(CAR_SCALE, (float(lane.height) - 1.0) / float(bounds.size.y))
+	var size := Vector2(bounds.size) * factor
 	sprite.centered = false
-	sprite.offset = Vector2(-raw.x / 2.0, -raw.y)
+	sprite.offset = -Vector2(float(bounds.position.x) + float(bounds.size.x) / 2.0, bounds.end.y)
 	sprite.scale = Vector2.ONE * factor
 	var body := AnimatableBody2D.new()
 	body.collision_layer = Player.LAYER_TRAFFIC

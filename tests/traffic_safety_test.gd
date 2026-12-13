@@ -23,6 +23,31 @@ func exercise() -> void:
 	traffic.set_physics_process(false)
 	expect(traffic.lanes[0].dir == 1.0 and traffic.lanes[1].dir == -1.0, "physical lanes run in opposite, left-hand directions")
 	expect(surface.has_node("RoadMarkings"), "road paint lives on ground below actors")
+	var marks := traffic._road_marks(128.0, 192.0, 320)
+	var zebra := marks.filter(func(mark: Rect2) -> bool: return mark.size.y > 2.0)
+	expect(zebra.size() == 5 and zebra[0].position.y == 130.0 and zebra[-1].end.y == 190.0,
+		"zebra spans both lanes nearly kerb to kerb")
+	expect(zebra[2].get_center().x == 320.0, "center stripe aligns with crossing coordinate")
+	expect(marks.filter(func(mark: Rect2) -> bool: return mark.size.y == 2.0 and mark.intersects(Rect2(300, 128, 40, 64))).is_empty(),
+		"center line never touches the zebra")
+	for region in ["greyford_block", "market_street"]:
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/regions/" + region + ".json"))
+		var road: Array = data.layout
+		var first := -1
+		var last := -1
+		for i in road.size():
+			var row := String(road[i])
+			if row.count("r") == row.length():
+				first = i if first < 0 else first
+				last = i
+		var spec: Dictionary = data.options.traffic
+		expect(first >= 0 and spec.top == first * 16 and spec.bottom == (last + 1) * 16,
+			region + " uses its actual asphalt tile boundaries")
+		var street_scene := (load("res://scenes/locations/" + region + ".tscn") as PackedScene).instantiate() as Location
+		expect(["top", "bottom", "crossing"].all(func(key: String) -> bool: return int(street_scene.traffic.get(key, -999)) == int(spec[key])),
+			region + " plays with the regenerated road geometry")
+		street_scene.free()
+
 	traffic._spawn(0, 320.0)
 	traffic._spawn(0, 250.0)
 	expect(traffic._vehicles.size() == 1, "rejects a second spawn inside the entry headway")
@@ -35,11 +60,18 @@ func exercise() -> void:
 	var follower: Dictionary = traffic._vehicles[1]
 	var opposing: Dictionary = traffic._vehicles[2]
 	expect(not traffic._footprint(front).intersects(traffic._footprint(opposing)), "opposite cars never share a road footprint")
-	var front_sprite := (front.node as Node2D).get_child(0) as Sprite2D
-	var opposing_sprite := (opposing.node as Node2D).get_child(0) as Sprite2D
 	var separation := float(opposing.node.position.y) - float(front.node.position.y)
-	expect(opposing_sprite.texture.get_height() * opposing_sprite.scale.y < separation
-		and front_sprite.texture.get_height() * front_sprite.scale.y < separation, "sprites fit between kerbs and center paint")
+	expect(opposing.depth / .53 < separation and front.depth / .53 < separation, "painted cars fit between kerbs and center paint")
+	var wide := Traffic.new()
+	add_child(wide)
+	wide.setup({"top": 128, "bottom": 192, "crossing": 320}, 640, surface)
+	wide.set_physics_process(false)
+	wide._rng.seed = 517
+	wide._spawn(0, 320.0)
+	var commuter: Dictionary = wide._vehicles[0]
+	var wide_sprite := (commuter.node as Node2D).get_child(0) as Sprite2D
+	expect(wide_sprite.scale.x > 0.62 and commuter.length >= 44.0, "city traffic is visibly larger and has a matching wheel box")
+	wide.queue_free()
 	var player := preload("res://scenes/player/player.tscn").instantiate() as Player
 	add_child(player)
 	player.set_physics_process(false)
