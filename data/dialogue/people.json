@@ -147,6 +147,60 @@
   ],
   "start": "hub",
   "nodes": {
+   "green_map": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_NOTE",
+    "choices": [
+     {
+      "text": "MARA_GREEN_FRIEND_PICK",
+      "if": {
+       "not_flag": "romance.mara_venn"
+      },
+      "next": "green_friend"
+     },
+     {
+      "text": "MARA_GREEN_ROMANCE_PICK",
+      "if": {
+       "flag": "romance.mara_venn"
+      },
+      "next": "green_romance"
+     },
+     {
+      "text": "MARA_GREEN_LATER",
+      "next": null
+     }
+    ]
+   },
+   "green_friend": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_FRIEND",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "mara.green_seen"
+     }
+    ]
+   },
+   "green_romance": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_ROMANCE",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "mara.green_seen"
+     }
+    ]
+   },
+   "green_friend_again": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_FRIEND_AGAIN",
+    "next": null
+   },
+   "green_romance_again": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_ROMANCE_AGAIN",
+    "next": null
+   },
    "intro1": {
     "speaker": "NPC_MARA",
     "text": "MARA_1",
@@ -177,6 +231,40 @@
     "speaker": "NPC_MARA",
     "text": "MARA_HUB",
     "choices": [
+     {
+      "text": "MARA_GREEN_MAP",
+      "if": {
+       "flag": "bond.mara_venn.3",
+       "scene": "rowan_terrace",
+       "period": "night",
+       "not_flag": "mara.green_seen"
+      },
+      "next": "green_map"
+     },
+     {
+      "text": "MARA_GREEN_REVISIT",
+      "if": {
+       "flag": "mara.green_seen",
+       "scene": "rowan_terrace",
+       "period": "night",
+       "not_flag": "romance.mara_venn"
+      },
+      "next": "green_friend_again"
+     },
+     {
+      "text": "MARA_GREEN_REVISIT",
+      "if": {
+       "flag": "mara.green_seen",
+       "scene": "rowan_terrace",
+       "period": "night",
+       "all": [
+        {
+         "flag": "romance.mara_venn"
+        }
+       ]
+      },
+      "next": "green_romance_again"
+     },
      {
       "text": "MARA_ASK_PLAZA",
       "if": {
@@ -1140,6 +1228,60 @@
   ],
   "start": "hub",
   "nodes": {
+   "quay_offer": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_OFFER",
+    "choices": [
+     {
+      "text": "JONAH_QUAY_FRIEND_ACCEPT",
+      "if": {
+       "not_flag": "romance.jonah_rook"
+      },
+      "next": "quay_friend"
+     },
+     {
+      "text": "JONAH_QUAY_ROMANCE_ACCEPT",
+      "if": {
+       "flag": "romance.jonah_rook"
+      },
+      "next": "quay_romance"
+     },
+     {
+      "text": "JONAH_QUAY_LATER",
+      "next": null
+     }
+    ]
+   },
+   "quay_friend": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_FRIEND",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "jonah.quay_listened"
+     }
+    ]
+   },
+   "quay_romance": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_ROMANCE",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "jonah.quay_listened"
+     }
+    ]
+   },
+   "quay_friend_again": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_FRIEND_AGAIN",
+    "next": null
+   },
+   "quay_romance_again": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_ROMANCE_AGAIN",
+    "next": null
+   },
    "intro1": {
     "speaker": "NPC_JONAH",
     "text": "JONAH_1",
@@ -1282,6 +1424,40 @@
     "speaker": "NPC_JONAH",
     "text": "JONAH_HUB",
     "choices": [
+     {
+      "text": "JONAH_QUAY_LISTEN",
+      "if": {
+       "flag": "bond.jonah_rook.3",
+       "scene": "greyford_harbour",
+       "period": "night",
+       "not_flag": "jonah.quay_listened"
+      },
+      "next": "quay_offer"
+     },
+     {
+      "text": "JONAH_QUAY_RETURN",
+      "if": {
+       "flag": "jonah.quay_listened",
+       "scene": "greyford_harbour",
+       "period": "night",
+       "not_flag": "romance.jonah_rook"
+      },
+      "next": "quay_friend_again"
+     },
+     {
+      "text": "JONAH_QUAY_RETURN",
+      "if": {
+       "flag": "jonah.quay_listened",
+       "scene": "greyford_harbour",
+       "period": "night",
+       "all": [
+        {
+         "flag": "romance.jonah_rook"
+        }
+       ]
+      },
+      "next": "quay_romance_again"
+     },
      {
       "text": "JONAH_ASK_TRAM",
       "next": "tram1"

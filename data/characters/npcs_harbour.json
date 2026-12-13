@@ -10,6 +10,56 @@
   "dialogue": "nell",
   "schedule": [
    {
+    "period": "evening",
+    "if": {
+     "any": [
+      {
+       "quest_stage": [
+        "case_last_broadcast",
+        "reprise"
+       ]
+      },
+      {
+       "all": [
+        {
+         "any": [
+          {
+           "quest_outcome": [
+            "case_last_broadcast",
+            "private"
+           ]
+          },
+          {
+           "quest_outcome": [
+            "case_last_broadcast",
+            "reprise"
+           ]
+          }
+         ]
+        },
+        {
+         "any": [
+          {
+           "not_flag": "air.broadcast_day"
+          },
+          {
+           "days_since_flag": [
+            "air.broadcast_day",
+            1
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "scene": "cafe",
+    "anchor": "guest_nell_recording",
+    "facing": "up",
+    "activity": "look"
+   },
+   {
     "period": [
      "morning",
      "afternoon"

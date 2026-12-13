@@ -1694,10 +1694,15 @@
      }
     ]
    },
+   "quay_invite": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_INVITE",
+    "next": "hub"
+   },
    "h3f": {
     "speaker": "NPC_JONAH",
     "text": "HEART_JONAH_3_F",
-    "next": "hub"
+    "next": "quay_invite"
    },
    "h3r": {
     "text": "HEART_JONAH_3_R",
@@ -1706,7 +1711,7 @@
    "h3r2": {
     "speaker": "NPC_JONAH",
     "text": "HEART_JONAH_3_R2",
-    "next": "hub"
+    "next": "quay_invite"
    }
   },
   "music": "jonah"
@@ -1985,10 +1990,15 @@
      }
     ]
    },
+   "green_invite": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_INVITE",
+    "next": "hub"
+   },
    "h3f": {
     "speaker": "NPC_MARA",
     "text": "HEART_MARA_3_F",
-    "next": "hub"
+    "next": "green_invite"
    },
    "h3r": {
     "text": "HEART_MARA_3_R",
@@ -1997,7 +2007,7 @@
    "h3r2": {
     "speaker": "NPC_MARA",
     "text": "HEART_MARA_3_R2",
-    "next": "hub"
+    "next": "green_invite"
    }
   },
   "entries": [

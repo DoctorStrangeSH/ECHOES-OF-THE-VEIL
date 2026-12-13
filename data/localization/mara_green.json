@@ -1,0 +1,46 @@
+{
+ "MARA_GREEN_INVITE": {
+  "en": "On nights when the archive can spare me, I go to Rowan Terrace. The grass south of the bus stop, after ten. Come by if you like. Leave the case at home.",
+  "ru": "Когда в архиве не нужна, после десяти выхожу на Роуэн-террас, на лужайку к югу от остановки. Приходи, если захочешь. А дело оставь дома."
+ },
+ "MARA_GREEN_MAP": {
+  "en": "Ask about the folded map",
+  "ru": "Спросить о сложенной карте"
+ },
+ "MARA_GREEN_REVISIT": {
+  "en": "Bring up the folded map again",
+  "ru": "Снова поговорить о карте"
+ },
+ "MARA_GREEN_NOTE": {
+  "en": "I used to mark every house I knew on this map. There’s an empty square here, though. It’s this patch of grass. I thought I’d leave one place in town without a label.",
+  "ru": "Я отмечала на этой карте все знакомые дома. А тут пустой квадрат, вот эта лужайка. Хотелось оставить в городе хоть одно место без подписи."
+ },
+ "MARA_GREEN_FRIEND_PICK": {
+  "en": "Leave it blank. We’ll know.",
+  "ru": "Пусть будет пусто. Мы и так знаем."
+ },
+ "MARA_GREEN_ROMANCE_PICK": {
+  "en": "Could it be our place?",
+  "ru": "А можно это будет наше место?"
+ },
+ "MARA_GREEN_LATER": {
+  "en": "Let’s talk another night.",
+  "ru": "Давай поговорим в другой вечер."
+ },
+ "MARA_GREEN_FRIEND": {
+  "en": "Then if the whole city needs something from me, you know where to find me. And if you need a place to sit, I’ll move my bag.",
+  "ru": "Значит, когда всему городу опять от меня что-то понадобится, ты знаешь, где меня искать. А если захочешь посидеть рядом, я подвинусь."
+ },
+ "MARA_GREEN_ROMANCE": {
+  "en": "Yes. No ink, though. I’d rather find it by the way you reach for my hand when we turn off the road.",
+  "ru": "Да. Но подписи всё равно не нужно. Мне больше нравится узнавать это место по тому, как ты берёшь меня за руку, когда мы сворачиваем с дороги."
+ },
+ "MARA_GREEN_FRIEND_AGAIN": {
+  "en": "The square’s still blank. I was saving you a spot.",
+  "ru": "Квадрат всё ещё пустой. Я берегла для тебя место."
+ },
+ "MARA_GREEN_ROMANCE_AGAIN": {
+  "en": "I nearly wrote our initials. Then I thought: anyone could read those. This is better.",
+  "ru": "Чуть не написала наши инициалы. Потом подумала: это же любой прочтёт. Так лучше."
+ }
+}

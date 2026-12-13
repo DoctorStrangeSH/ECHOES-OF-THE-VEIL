@@ -71,6 +71,8 @@ LIGHTS = [('Street_Lamp', (1.0, 0.82, 0.5), 0.85, 60), ('Light_Tower', (0.95, 0.
 
 
 def light_of(n):
+    if n.get('light') is False:
+        return None
     if 'light' in n:
         light = n['light']
         return tuple(light['color']), -light.get('height', 0), light['radius']
@@ -374,6 +376,8 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
          ('Script','res://scripts/combat/boss_arena.gd','15_arena'),('PackedScene','res://scenes/world/item_pickup.tscn','16_pickup'),
          ('PackedScene','res://scenes/world/repair_spot.tscn','17_spot'),('PackedScene','res://scenes/world/screen_interactable.tscn','18_screen'),
          ('PackedScene','res://scenes/world/junk_pile.tscn','19_junk')]
+    if any(n['kind'] == 'beacon' for n in nodes):
+        ext.append(('Script', 'res://scripts/world/lighthouse_beacon.gd', 'lighthouse_beacon'))
     if any(n['kind'] == 'plot' for n in nodes):
         ext.append(('Script', 'res://scripts/farm/farm_plot.gd', '%d_plot' % (len(ext) + 1)))
     if any(n['kind'] == 'forage' for n in nodes):
@@ -405,6 +409,7 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
             L+= [f'position = {v(n["x"],n["y"])}', f'texture_path = "{n["tex"]}"', f'placeholder_size = Vector2i({n["ph"][0]}, {n["ph"][1]})',
                  f'placeholder_color = Color.html("{n["color"]}")' if False else f'placeholder_color = Color({",".join(f"{c/255:.3f}" for c in bytes.fromhex(n["color"][1:]))}, 1)',
                  f'collision_size = {v(*n["col"])}', f'collision_offset = {v(*n["off"])}']
+            if n.get('draw_offset'): L.append(f'draw_offset = {v(*n["draw_offset"])}')
             if n.get('region'): L.append('region = Rect2(%d, %d, %d, %d)' % tuple(n['region']))
             lt = light_of(n)
             if lt:
@@ -438,6 +443,9 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
                 if n.get('locked'): L.append(f'locked_lines = {psa(n["locked"])}')
             if n.get('show_if') is not None:
                 L+=['',f'[node name="Condition" type="Node" parent="Entities/{n["name"]}"]','script = ExtResource("10_cond")',f'show_if = {_j.dumps(n["show_if"])}']
+        elif k=='beacon':
+            L+=[f'[node name="{n["name"]}" type="Node2D" parent="."]',f'position = {v(n["x"],n["y"])}',
+                'z_index = 1','script = ExtResource("lighthouse_beacon")']
         elif k=='anchor':
             L+=[f'[node name="{n["name"]}" type="Marker2D" parent="NpcAnchors"]',f'position = {v(n["x"],n["y"])}','script = ExtResource("11_anchor")',f'anchor_id = &"{n["id"]}"']
         elif k=='enemy':
@@ -578,7 +586,8 @@ def preview(out, palette, layout, nodes, clean=False):
     for n in nodes:
         if n['kind']=='prop' and not (clean and n.get('show_if')):
             im=preview_prop(n)
-            drawables.append((n['layer']!='FloorDecor', n['y'], im, n['x']-im.width//2, n['y']-im.height))
+            dx, dy = n.get('draw_offset', (0, 0))
+            drawables.append((n['layer']!='FloorDecor', n['y'], im, n['x']-im.width//2+dx, n['y']-im.height+dy))
         if n['kind']=='npc':
             im=Image.open(SRC['modern_interiors']+f'/2_Characters/Character_Generator/0_Premade_Characters/16x16/{n["premade"]}.png').convert('RGBA')
             col={0:0,1:6,2:12,3:18}[n['facing']]; fr=im.crop((col*16,32,col*16+16,64)); drawables.append((True,n['y'],fr,n['x']-8,n['y']-32))

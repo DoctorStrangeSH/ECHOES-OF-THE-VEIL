@@ -21,6 +21,58 @@
    },
    {
     "if": {
+     "quest_outcome": [
+      "case_last_broadcast",
+      "reprise"
+     ]
+    },
+    "node": "reprise_done"
+   },
+   {
+    "if": {
+     "all": [
+      {
+       "quest_stage": [
+        "case_last_broadcast",
+        "reprise"
+       ]
+      },
+      {
+       "period": "evening"
+      }
+     ]
+    },
+    "node": "reprise"
+   },
+   {
+    "if": {
+     "quest_stage": [
+      "case_last_broadcast",
+      "reprise"
+     ]
+    },
+    "node": "reprise_early"
+   },
+   {
+    "if": {
+     "quest_stage": [
+      "case_last_broadcast",
+      "permission"
+     ]
+    },
+    "node": "permission"
+   },
+   {
+    "if": {
+     "quest_stage": [
+      "case_last_broadcast",
+      "decision"
+     ]
+    },
+    "node": "decide"
+   },
+   {
+    "if": {
      "all": [
       {
        "quest_stage": [
@@ -115,7 +167,15 @@
    },
    "voice": {
     "text": "BOAT_VOICE",
-    "next": "decide"
+    "next": "decide",
+    "effects": [
+     {
+      "quest_stage": [
+       "case_last_broadcast",
+       "decision"
+      ]
+     }
+    ]
    },
    "decide": {
     "text": "BOAT_DECIDE",
@@ -125,6 +185,9 @@
       "text": "BOAT_SHARE",
       "next": "music",
       "effects": [
+       {
+        "set_day_flag": "air.broadcast_day"
+       },
        {
         "quest_complete": [
          "case_last_broadcast",
@@ -150,6 +213,9 @@
       "next": "quiet",
       "effects": [
        {
+        "set_day_flag": "air.broadcast_day"
+       },
+       {
         "quest_complete": [
          "case_last_broadcast",
          "private"
@@ -159,6 +225,18 @@
         "relationship": [
          "nell_goodwin",
          2
+        ]
+       }
+      ]
+     },
+     {
+      "text": "BOAT_NELL_FIRST",
+      "next": "permission",
+      "effects": [
+       {
+        "quest_stage": [
+         "case_last_broadcast",
+         "permission"
         ]
        }
       ]
@@ -175,6 +253,69 @@
    },
    "quiet": {
     "text": "BOAT_QUIET",
+    "next": null
+   },
+   "permission": {
+    "text": "BOAT_MEET_NELL",
+    "next": null
+   },
+   "reprise_early": {
+    "text": "BOAT_REPRISE_TONIGHT",
+    "next": null
+   },
+   "reprise": {
+    "text": "BOAT_REPRISE_OPEN",
+    "choices": [
+     {
+      "text": "BOAT_REPRISE_PLAY",
+      "next": "reprise_done",
+      "effects": [
+       {
+        "set_day_flag": "air.broadcast_day"
+       },
+       {
+        "quest_complete": [
+         "case_last_broadcast",
+         "reprise"
+        ]
+       },
+       {
+        "relationship": [
+         "martha_pell",
+         1
+        ]
+       },
+       {
+        "relationship": [
+         "lou_ferrante",
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "text": "BOAT_REPRISE_KEEP",
+      "next": "quiet",
+      "effects": [
+       {
+        "set_day_flag": "air.broadcast_day"
+       },
+       {
+        "quest_complete": [
+         "case_last_broadcast",
+         "private"
+        ]
+       }
+      ]
+     },
+     {
+      "text": "BOAT_STOP",
+      "next": null
+     }
+    ]
+   },
+   "reprise_done": {
+    "text": "BOAT_REPRISE_DONE",
     "next": null
    }
   }
@@ -236,6 +377,56 @@
    },
    "amended": {
     "text": "OFFICE_AMENDED",
+    "next": null
+   }
+  }
+ },
+ "broadcast_memento": {
+  "start": "closed",
+  "entries": [
+   {
+    "if": {
+     "quest_outcome": [
+      "case_last_broadcast",
+      "public"
+     ]
+    },
+    "node": "public"
+   },
+   {
+    "if": {
+     "quest_outcome": [
+      "case_last_broadcast",
+      "private"
+     ]
+    },
+    "node": "private"
+   },
+   {
+    "if": {
+     "quest_outcome": [
+      "case_last_broadcast",
+      "reprise"
+     ]
+    },
+    "node": "reprise"
+   }
+  ],
+  "nodes": {
+   "closed": {
+    "text": "BOAT_MEMENTO_CLOSED",
+    "next": null
+   },
+   "public": {
+    "text": "BOAT_MEMENTO_PUBLIC",
+    "next": null
+   },
+   "private": {
+    "text": "BOAT_MEMENTO_PRIVATE",
+    "next": null
+   },
+   "reprise": {
+    "text": "BOAT_MEMENTO_REPRISE",
     "next": null
    }
   }

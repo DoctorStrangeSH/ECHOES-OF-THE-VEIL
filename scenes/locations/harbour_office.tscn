@@ -151,7 +151,7 @@ script = ExtResource("5_inspect")
 interaction_id = &"inspect_ship_register"
 area_size = Vector2(22, 16)
 prompt_key = "PROMPT_READ"
-lines = PackedStringArray("OFFICE_REGISTER")
+dialogue_id = &"hester_office_register"
 
 [node name="ManifestStand" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(124, 107)

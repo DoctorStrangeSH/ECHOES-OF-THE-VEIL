@@ -371,9 +371,16 @@ flowchart LR
 flowchart LR
   case_last_broadcast_listen["listen<br/>Lou points across the street. “Martha’s…"]
   case_last_broadcast_dial["dial<br/>The set in the Mooring only answers at …"]
+  case_last_broadcast_decision["decision<br/>The recording is at the Mooring. Return…"]
+  case_last_broadcast_permission["permission<br/>Lou puts the tape under the counter. Yo…"]
+  case_last_broadcast_reprise["reprise<br/>The tape stays with Nell. Meet Lou at t…"]
   case_last_broadcast_listen --> case_last_broadcast_dial
-  case_last_broadcast_out_private(["outcome: private<br/>The speaker is silent. In the…"])
+  case_last_broadcast_dial --> case_last_broadcast_decision
+  case_last_broadcast_decision --> case_last_broadcast_permission
+  case_last_broadcast_permission --> case_last_broadcast_reprise
+  case_last_broadcast_out_private(["outcome: private<br/>The speaker stays silent. The…"])
   case_last_broadcast_out_public(["outcome: public<br/>The café sings along. Where t…"])
+  case_last_broadcast_out_reprise(["outcome: reprise<br/>The reels don’t move. Martha …"])
   case_last_broadcast_START(("start")) --> case_last_broadcast_listen
 ```
 
@@ -403,6 +410,7 @@ flowchart LR
   case_lighthouse_out_remembered(["outcome: remembered<br/>You told Hester about the Mar…"])
   case_lighthouse_out_rested(["outcome: rested<br/>You told Hester it was a faul…"])
   case_lighthouse_out_missed(["outcome: missed<br/>You never came to watch. The …"])
+  case_lighthouse_out_relieved(["outcome: relieved<br/>Hester kept the record of the…"])
   case_lighthouse_START(("start")) --> case_lighthouse_ask
 ```
 

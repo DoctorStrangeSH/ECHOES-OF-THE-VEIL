@@ -100,6 +100,38 @@ jobs:
           grep -Eq '^MILLWOOD TRAIL: [0-9]+ checks, 0 failed$' millwood-trail.log
           ! grep -E "SCRIPT ERROR|TRAIL FAIL" millwood-trail.log
 
+      - name: Bread Boat recording, consent path, and lasting outcomes
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/bread_boat_test.tscn 2>&1 | tee bread-boat.log
+          grep -Eq '^BREAD BOAT: [0-9]+ checks, 0 failed$' bread-boat.log
+          ! grep -E "SCRIPT ERROR|BOAT FAIL" bread-boat.log
+
+      - name: Last Round running club and footwork on the real map
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/club_drill_test.tscn 2>&1 | tee club-drills.log
+          grep -Eq '^CLUB DRILLS: [0-9]+ checks, 0 failed$' club-drills.log
+          ! grep -E "SCRIPT ERROR|CLUB FAIL" club-drills.log
+
+      - name: Jonah's optional harbour meeting in Russian and English
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_QUAY_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/jonah_quay_test.tscn 2>&1 | tee "jonah-quay-$lang.log"
+            grep -Eq '^JONAH QUAY: [0-9]+ checks, 0 failed$' "jonah-quay-$lang.log"
+            ! grep -E "SCRIPT ERROR|QUAY FAIL" "jonah-quay-$lang.log"
+          done
+
+      - name: Mara's Rowan meeting and the archive schedule in Russian and English
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_GREEN_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/mara_green_test.tscn 2>&1 | tee "mara-green-$lang.log"
+            grep -Eq '^MARA GREEN: [0-9]+ checks, 0 failed$' "mara-green-$lang.log"
+            ! grep -E "SCRIPT ERROR|GREEN FAIL" "mara-green-$lang.log"
+          done
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail

@@ -79,6 +79,14 @@ func _on_screen_requested(screen: String) -> void:
 		_train(30, 10, "GYM_CARDIO_DONE", &"gym.ran")
 	elif screen == "train:gym_bag":
 		_train(45, 18, "GYM_BAG_DONE", &"gym.boxed")
+	elif screen.begins_with("club:"):
+		var loc := SceneFlow.current_location as Location
+		var which := screen.trim_prefix("club:")
+		if loc != null and is_instance_valid(loc.player) and not loc.player.driving and not SceneFlow.is_transitioning and ClubDrill.available(which) and not loc.has_node("ClubDrill"):
+			var drill := ClubDrill.new()
+			drill.name = "ClubDrill"
+			loc.add_child(drill)
+			drill.start(loc, which)
 	elif screen == "cook":
 		CookMenu.instance.open()
 	elif screen == "map:travel":

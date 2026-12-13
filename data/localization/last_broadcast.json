@@ -84,8 +84,8 @@
   "ru": "«Все двенадцать дома. Нелл, родная, горбушка твоя». Мужчина начинает петь. Лу тянется к выключателю динамика."
  },
  "BOAT_DECIDE": {
-  "en": "Lou whispers, “Half the room lost someone that night. They’ve never heard this.” The tape is running.",
-  "ru": "Лу шепчет: «Половина зала в ту ночь кого-то потеряла. Они этого не слышали». Катушки магнитофона крутятся."
+  "en": "Lou rests the tape beside the radio. “Half the room lost someone that night. They’ve never heard this. Who should hear it first?”",
+  "ru": "Лу кладёт плёнку рядом с приёмником. «Половина зала в ту ночь кого-то потеряла. Они этого не слышали. Кто должен услышать её первым?»"
  },
  "BOAT_SHARE": {
   "en": "Play it for the room.",
@@ -100,8 +100,8 @@
   "ru": "В кафе подпевают. Там, где заедает плёнка, зал подхватывает мелодию."
  },
  "BOAT_QUIET": {
-  "en": "The speaker is silent. In the box marked “Nell”, twelve names in Lou’s careful hand.",
-  "ru": "Динамик молчит. На коробке с надписью «Нелл» аккуратным почерком Лу выведены двенадцать имён."
+  "en": "The speaker stays silent. The recording is for Nell alone.",
+  "ru": "Динамик молчит. Запись оставляют только для Нелл."
  },
  "BOAT_AFTER": {
   "en": "About the recording…",
@@ -174,5 +174,89 @@
  "OFFICE_AGATHA": {
   "en": "“I did. The town struck them off in ink. One line in pencil, and I know where to start looking.”",
   "ru": "«Видела. Город вычеркнул их чернилами. А теперь у меня одна карандашная строчка, и я знаю, откуда начать поиски»."
+ },
+ "BOAT_SAVED_TAPE": {
+  "en": "The recording is at the Mooring. Return to the radio when you know who should hear it.",
+  "ru": "Запись осталась в «Причале». Вернитесь к приёмнику, когда решите, кому её дать."
+ },
+ "BOAT_NELL_FIRST": {
+  "en": "Let Nell hear it first.",
+  "ru": "Сначала дать запись Нелл."
+ },
+ "BOAT_MEET_NELL": {
+  "en": "Lou puts the tape under the counter. You can find Nell at the fish stall during the day.",
+  "ru": "Лу убрал плёнку под стойку. Днём Нелл можно найти у рыбного прилавка."
+ },
+ "BOAT_ASK_PERMISSION": {
+  "en": "I found the recording. We can listen to it together.",
+  "ru": "Я нашёл запись. Можем послушать вдвоём."
+ },
+ "BOAT_NELL_HEARS": {
+  "en": "Nell takes off the headphones and rests her palm on the box. “The end piece. He always carried it in his pocket. Would you mind if I kept those words to myself?”",
+  "ru": "Нелл снимает наушники и прижимает ладонь к коробке. «Горбушка. Он всегда нёс её в кармане. Ты не против, если эти слова останутся только у меня?»"
+ },
+ "BOAT_RESPECT_NELL": {
+  "en": "Let Nell keep the whole recording.",
+  "ru": "Оставить всю запись у Нелл."
+ },
+ "BOAT_ASK_SONG": {
+  "en": "What if you keep the words, and we sing the song together?",
+  "ru": "Может, оставить слова тебе, а песню спеть вместе?"
+ },
+ "BOAT_WAIT_ON_IT": {
+  "en": "We don’t have to decide now.",
+  "ru": "Не будем решать сейчас."
+ },
+ "BOAT_NELL_CONSENT": {
+  "en": "“We can sing. I might join in if I’m up to it. Just leave the tape off, all right? The song can be ours. The voice stays his.”",
+  "ru": "«Петь можно. Я даже подхвачу, если соберусь. Только без плёнки, хорошо? Пусть песня будет нашей, а голос останется его»."
+ },
+ "BOAT_REPRISE_TONIGHT": {
+  "en": "The tape stays with Nell. Meet Lou at the radio in the Mooring after 18:00.",
+  "ru": "Плёнка остаётся у Нелл. Договоритесь с Лу у приёмника в «Причале» после 18:00."
+ },
+ "BOAT_REPRISE_OPEN": {
+  "en": "Lou leaves the speaker off. Martha starts the first verse softly, so Nell can join if she wants.",
+  "ru": "Лу оставляет динамик выключенным. Марта пробует первый куплет, тихо, чтобы Нелл могла подхватить, если захочет."
+ },
+ "BOAT_REPRISE_PLAY": {
+  "en": "Join the song. Leave the tape off.",
+  "ru": "Подхватить песню. Плёнку не включать."
+ },
+ "BOAT_REPRISE_KEEP": {
+  "en": "Thank Martha and leave the room quiet tonight.",
+  "ru": "Поблагодарить Марту и оставить этот вечер тихим."
+ },
+ "BOAT_REPRISE_DONE": {
+  "en": "The reels don’t move. Martha loses the third line, and Nell calls it out from the second table.",
+  "ru": "Катушки стоят. Марта сбивается на третьей строке, и со второго столика ей подсказывает Нелл."
+ },
+ "BOAT_NELL_REPRISE": {
+  "en": "“Funny. Dad sang the third verse differently every time. So did we tonight.”",
+  "ru": "«Смешно. У папы третий куплет каждый раз выходил разный. Сегодня у нас тоже»."
+ },
+ "BOAT_MARTHA_REPRISE": {
+  "en": "“I’ll put the dough on a little later. We’ve got a third verse to get through now.”",
+  "ru": "«На ночь тесто поставлю чуть позже. Теперь по вечерам у нас есть третий куплет»."
+ },
+ "BOAT_LOU_REPRISE": {
+  "en": "“Nothing’s tied around the dial anymore. We don’t turn it when we sing.”",
+  "ru": "«У ручки больше ничего не привязано. Мы её всё равно не крутим, когда поём»."
+ },
+ "BOAT_MEMENTO_CLOSED": {
+  "en": "The little table is bare.",
+  "ru": "На столике пусто."
+ },
+ "BOAT_MEMENTO_PUBLIC": {
+  "en": "Someone has written all twelve names beneath the song. The page is covered in different hands.",
+  "ru": "К тексту песни кто-то приписал все двенадцать имён. Лист исписан разными почерками."
+ },
+ "BOAT_MEMENTO_PRIVATE": {
+  "en": "Lou has left an envelope for Nell. Only her name is written on it.",
+  "ru": "Лу оставил на столике конверт для Нелл. На нём только её имя."
+ },
+ "BOAT_MEMENTO_REPRISE": {
+  "en": "The sheet holds only the words to the song. No names, no transcript. Nell pencilled in the third line.",
+  "ru": "На листе слова песни. Ни имён, ни расшифровки записи. Третья строка вписана Нелл карандашом."
  }
 }

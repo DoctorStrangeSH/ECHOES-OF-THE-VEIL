@@ -32,8 +32,8 @@
   "ru": "«Барлоу бегал здесь перед сменой. Инес оставалась до закрытия, учила новичков боксировать, не выбрасывая ни одного удара. Говорила: ноги идут первыми»."
  },
  "ROUND_INVITE": {
-  "en": "“I crossed both out when the roof went. Try their drills on separate days. Then tell me which should go back on the board first.”",
-  "ru": "«Я вычеркнул их, когда рухнула крыша. Попробуй обе тренировки в разные дни. Потом скажешь, какую первой вернуть на доску»."
+  "en": "“The roof came down, and I was the only one with a key. Now the dock shift wants the mornings and the youngsters want a late class. I can run one. Try both drills on different days, then tell me what you would keep alive.”",
+  "ru": "«Крыша рухнула, а ключ остался только у меня. Люди с причала просятся на утро, ребята после школы на вечер. На оба занятия меня не хватит. Попробуй обе тренировки в разные дни, потом скажешь, какую оставить»."
  },
  "ROUND_ACCEPT": {
   "en": "“I’ll try both.”",
@@ -76,12 +76,12 @@
   "ru": "Спросить, пробовал ли кто-нибудь старую тренировку."
  },
  "ROUND_AFTER_RUN": {
-  "en": "“Two dockers asked if I’d open half an hour earlier. I’ve put the kettle where they can reach it.”",
-  "ru": "«Двое с причала попросили открывать на полчаса раньше. Поставил чайник, чтобы сами могли налить»."
+  "en": "“The dockers are measuring the old loop at the north gate. Try it on a dry morning. You’ve already got the right laces.”",
+  "ru": "«Портовые отмерили старый круг у северных ворот сквера. Попробуй в сухое утро. Шнурки у тебя уже подходящие»."
  },
  "ROUND_AFTER_BOX": {
-  "en": "“The kids have stopped asking how hard Inez could hit. Now they ask how she never got hit back.”",
-  "ru": "«Мелкие больше не спрашивают, как сильно била Инес. Теперь спрашивают, почему по ней ни разу не попали»."
+  "en": "“They’re not asking how hard she could hit anymore. Come in the evening and I’ll mark Inez’s steps out for you.”",
+  "ru": "«Теперь ребята не спрашивают, как сильно она била. Приходи вечером, я размечу её шаги»."
  },
  "ITEM_ROUND_LACES": {
   "en": "Barlow’s laces",
@@ -114,5 +114,45 @@
  "ROUND_BOARD_BOX": {
   "en": "INEZ — FOOTWORK. Someone has drawn three sets of footprints, going in and out of a chalk square.",
   "ru": "«ИНЕС. РАБОТА НОГ». Кто-то нарисовал три пары следов, ведущих в меловой квадрат и обратно."
+ },
+ "CLUB_ASK_STEP": {
+  "en": "Can you show me Inez’s steps?",
+  "ru": "Показать шаги Инес?"
+ },
+ "CLUB_STEP_OFFER": {
+  "en": "“Start between the bags. Lead with your feet, not your hands. Step aside, come back, then the other way. I’ll mark the spots. No rush.”",
+  "ru": "«Встань между мешками. Веди ногами, не руками. Шаг в сторону, обратно, шаг в другую. Я отмечу, куда. Здесь спешить некуда»."
+ },
+ "CLUB_START_STEP": {
+  "en": "Practise the footwork.",
+  "ru": "Начать работу ног."
+ },
+ "CLUB_STEP_INSTRUCTIONS": {
+  "en": "Step onto each mark in order. No timer, no punches.",
+  "ru": "Иди к отметкам по очереди. Без таймера и ударов."
+ },
+ "CLUB_STEP_RESULT": {
+  "en": "Sol nods. “Now try leaving a fight just as calmly.”",
+  "ru": "Сол кивает: «Теперь попробуй так же спокойно выйти из драки»."
+ },
+ "CLUB_RUN_OFFER": {
+  "en": "“Barlow started here while the rest were trudging to work. Down the path, along the trees, then back. The clock starts when you cross the first mark.”",
+  "ru": "«Барлоу начинал здесь, пока остальные топали на смену. По дорожке вниз, вдоль деревьев и обратно. Первую отметку пересечёшь, я засеку время»."
+ },
+ "CLUB_START_RUN": {
+  "en": "Run Barlow’s loop.",
+  "ru": "Пробежать круг Барлоу."
+ },
+ "CLUB_RUN_INSTRUCTIONS": {
+  "en": "Start at the first mark, then follow the course.",
+  "ru": "Старт у первой отметки. Дальше беги по меткам."
+ },
+ "CLUB_RUN_RAIN": {
+  "en": "“No park run in this rain. The slabs are slick. Meet me by the north gate on a dry morning.”",
+  "ru": "«Сегодня не бежим в сквере: на плитах скользко. В сухое утро приходи к северным воротам»."
+ },
+ "CLUB_RUN_RESULT": {
+  "en": "Lap: %s s · best %s s",
+  "ru": "Круг за %s с · рекорд %s с"
  }
 }

@@ -1,0 +1,46 @@
+{
+ "JONAH_QUAY_INVITE": {
+  "en": "On nights I’m not travelling with you, I take my little receiver down to the harbour, past the ticket board. Come after ten if you feel like it. No errands, I promise.",
+  "ru": "Когда я не с тобой в дороге, после десяти выхожу с приёмником в гавань. Обычно стою правее табло парома. Захочешь, приходи. И нет, это не поручение."
+ },
+ "JONAH_QUAY_LISTEN": {
+  "en": "What are you listening to?",
+  "ru": "Что ты слушаешь?"
+ },
+ "JONAH_QUAY_RETURN": {
+  "en": "Stay and listen a while",
+  "ru": "Остаться и послушать"
+ },
+ "JONAH_QUAY_OFFER": {
+  "en": "The station’s gone quiet, but the boats still call in. Wait for the pause. You can hear the bell from the far pier before they answer.",
+  "ru": "Станция замолчала, а лодки ещё перекликаются. Погоди, сейчас будет пауза. Перед ответом слышно, как звенит колокол на дальнем причале."
+ },
+ "JONAH_QUAY_FRIEND_ACCEPT": {
+  "en": "I’ll keep you company.",
+  "ru": "Побуду с тобой."
+ },
+ "JONAH_QUAY_ROMANCE_ACCEPT": {
+  "en": "May I sit closer?",
+  "ru": "Можно я сяду поближе?"
+ },
+ "JONAH_QUAY_LATER": {
+  "en": "Another night.",
+  "ru": "В другой раз."
+ },
+ "JONAH_QUAY_FRIEND": {
+  "en": "Good. I used to bring a screwdriver so nobody would ask why I was here. Nice not to need an excuse with a friend.",
+  "ru": "Хорошо. Раньше я таскал отвёртку, чтобы никто не спросил, чего я тут стою. С другом приятно обойтись без предлога."
+ },
+ "JONAH_QUAY_ROMANCE": {
+  "en": "Please do. Here, you take this earbud. I spent half the walk wondering if you’d come.",
+  "ru": "Давай. Вот, возьми этот наушник. Я полдороги гадал, придёшь ли ты."
+ },
+ "JONAH_QUAY_FRIEND_AGAIN": {
+  "en": "You heard it this time, didn’t you? Wait, don’t tell me which boat. I reckon I can get it.",
+  "ru": "В этот раз хорошо слышно. Только не говори, какая лодка. Кажется, я сам угадаю."
+ },
+ "JONAH_QUAY_ROMANCE_AGAIN": {
+  "en": "I brought the splitter this time. No more choosing which of us gets the good earbud.",
+  "ru": "В этот раз я взял разветвитель. Больше не придётся решать, кому достанется наушник получше."
+ }
+}
