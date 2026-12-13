@@ -142,6 +142,9 @@ func _on_screen_requested(screen: String) -> void:
 				postcards.exhibit()
 			else:
 				postcards.take(screen.trim_prefix("photo:"))
+	elif screen == "greyford_notice":
+		if GameState.current_scene_id == &"market_street" and not SceneFlow.is_transitioning:
+			GreyfordNotice.read()
 	elif screen == "table:domino":
 		if GameState.current_scene_id == &"cafe" and not SceneFlow.is_transitioning:
 			domino.start()

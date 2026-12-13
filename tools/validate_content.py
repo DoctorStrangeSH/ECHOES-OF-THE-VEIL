@@ -641,7 +641,7 @@ def screen_ok(s):
         return s[7:] in JOBS
     if s.startswith('fish:'):
         return s[5:] in ('sea', 'harbour', 'lake', 'island')
-    if s in ('cards:millstone', 'cards:gull', 'table:domino'):
+    if s in ('cards:millstone', 'cards:gull', 'table:domino', 'greyford_notice'):
         return True
     if s in ('photo:board', 'photo:bakery', 'photo:fountain', 'photo:harbour', 'photo:exhibit'):
         return True

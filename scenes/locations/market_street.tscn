@@ -19,7 +19,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/repair_spot.tscn" id="17_spot"]
 [ext_resource type="PackedScene" path="res://scenes/world/screen_interactable.tscn" id="18_screen"]
 [ext_resource type="PackedScene" path="res://scenes/world/junk_pile.tscn" id="19_junk"]
-
 [ext_resource type="Script" path="res://scripts/life/postcard_spot.gd" id="postcard_spot"]
 
 [node name="MarketStreet" type="Node2D"]
@@ -69,6 +68,44 @@ y_sort_enabled = true
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="NpcAnchors" type="Node2D" parent="."]
+
+[node name="NeighbourhoodSign" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(289, 282)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Info_Sign_2.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.573,0.475,0.361, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="NeighbourhoodNotice" parent="Entities" instance=ExtResource("18_screen")]
+position = Vector2(289, 288)
+interaction_id = &"read_greyford_notice"
+screen = "greyford_notice"
+prompt_key = "GREYFORD_NOTICE_READ"
+
+[node name="PostcardPoster" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(228, 275)
+texture_path = "res://assets/original/greyford-photo-notice.png"
+placeholder_size = Vector2i(18, 24)
+placeholder_color = Color(0.533,0.420,0.329, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="PostcardNotice" type="Area2D" parent="Entities"]
+position = Vector2(228, 281)
+script = ExtResource("postcard_spot")
+interaction_id = &"postcard_board"
+area_size = Vector2(22, 15)
+screen = "photo:board"
+prompt_key = "PHOTO_BOARD"
+
+[node name="PostcardBakery" type="Area2D" parent="Entities"]
+position = Vector2(43, 278)
+script = ExtResource("postcard_spot")
+interaction_id = &"postcard_bakery"
+area_size = Vector2(22, 15)
+screen = "photo:bakery"
+prompt_key = "PHOTO_SHOOT"
 
 [node name="A_lou_opening" type="Marker2D" parent="NpcAnchors"]
 position = Vector2(249, 278)
@@ -629,26 +666,3 @@ dialogue_id = &"car"
 [node name="Condition" type="Node" parent="Entities/MyCarUse"]
 script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
-
-[node name="PostcardPoster" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(228, 275)
-texture_path = "res://assets/original/greyford-photo-notice.png"
-placeholder_size = Vector2i(18, 24)
-placeholder_color = Color(0.533,0.420,0.329, 1)
-collision_size = Vector2(0, 0)
-
-[node name="PostcardNotice" type="Area2D" parent="Entities"]
-position = Vector2(228, 281)
-script = ExtResource("postcard_spot")
-interaction_id = &"postcard_board"
-area_size = Vector2(22, 15)
-screen = "photo:board"
-prompt_key = "PHOTO_BOARD"
-
-[node name="PostcardBakery" type="Area2D" parent="Entities"]
-position = Vector2(43, 278)
-script = ExtResource("postcard_spot")
-interaction_id = &"postcard_bakery"
-area_size = Vector2(22, 15)
-screen = "photo:bakery"
-prompt_key = "PHOTO_SHOOT"

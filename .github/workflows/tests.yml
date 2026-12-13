@@ -378,11 +378,14 @@ jobs:
           grep -Fx "AVENUE failures: 0" avenue.log
           ! grep -E "SCRIPT ERROR|AVENUE FAIL" avenue.log
 
-      - name: Market pavement, entrances, and physical focus
+      - name: Market pavement, entrances, and live neighbourhood notices
         run: |
           set -o pipefail
-          ./godot --headless --fixed-fps 60 --path . res://tests/market_street_routes_test.tscn 2>&1 | tee market-routes.log
-          ! grep -E "SCRIPT ERROR|MARKET FAIL" market-routes.log
+          for lang in ru en; do
+            ECHOES_MARKET_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/market_street_routes_test.tscn 2>&1 | tee "market-routes-$lang.log"
+            grep -Fx "MARKET failures: 0" "market-routes-$lang.log"
+            ! grep -E "SCRIPT ERROR|MARKET FAIL" "market-routes-$lang.log"
+          done
 
       - name: Two-way street traffic, pedestrian collision and queue spacing
         run: |
