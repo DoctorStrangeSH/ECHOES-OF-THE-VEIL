@@ -1498,5 +1498,12 @@
    "placeholder": "#e2b467",
    "solid": true
   }
+ },
+ "millwood_caravan": {
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 41], [35, 41], [34, 42], [35, 42]], "placeholder": "#b39984", "grid": [2, 2]},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"},
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"},
+  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 11], [44, 11], [43, 12], [44, 12]], "placeholder": "#92796d", "grid": [2, 2]}
  }
 }

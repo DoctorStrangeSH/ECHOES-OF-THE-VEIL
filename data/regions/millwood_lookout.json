@@ -36,29 +36,29 @@
    "kind": "furn",
    "name": "StationRadio",
    "furn": "radiogram",
-   "x": 36,
-   "y": 71
+   "x": 38,
+   "y": 70
   },
   {
    "kind": "furn",
    "name": "TrailBench",
    "furn": "chair_wood_b",
-   "x": 125,
-   "y": 70
+   "x": 126,
+   "y": 102
   },
   {
    "kind": "furn",
    "name": "CoatRack",
    "furn": "coat_stand",
-   "x": 130,
-   "y": 121
+   "x": 34,
+   "y": 127
   },
   {
    "kind": "furn",
    "name": "GuideBooks",
    "furn": "bookcase_red",
-   "x": 30,
-   "y": 108
+   "x": 31,
+   "y": 104
   },
   {
    "kind": "inspect",
@@ -97,6 +97,30 @@
    "scene": "millwood",
    "spawn": "outside_millwood_lookout",
    "prompt": "PROMPT_EXIT"
+  },
+  {
+   "kind": "furn",
+   "name": "LookoutWoolRug",
+   "furn": "rug_check",
+   "x": 124,
+   "y": 121
+  },
+  {
+   "kind": "furn",
+   "name": "ReadByLamplight",
+   "furn": "lamp_small",
+   "x": 111,
+   "y": 67,
+   "depth": 0,
+   "light": {
+    "color": [
+     1,
+     0.78,
+     0.52
+    ],
+    "height": 7,
+    "radius": 47
+   }
   }
  ]
 }
