@@ -378,6 +378,8 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
          ('PackedScene','res://scenes/world/junk_pile.tscn','19_junk')]
     if any(n['kind'] == 'screen' and n.get('screen', '').startswith('photo:') for n in nodes):
         ext.append(('Script', 'res://scripts/life/postcard_spot.gd', 'postcard_spot'))
+    if any(n['kind'] == 'signal_view' for n in nodes):
+        ext.append(('Script', 'res://scripts/world/carrow_signal_view.gd', 'carrow_signal_view'))
     if any(n['kind'] == 'beacon' for n in nodes):
         ext.append(('Script', 'res://scripts/world/lighthouse_beacon.gd', 'lighthouse_beacon'))
     if any(n['kind'] == 'plot' for n in nodes):
@@ -446,6 +448,9 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
                 if n.get('locked'): L.append(f'locked_lines = {psa(n["locked"])}')
             if n.get('show_if') is not None:
                 L+=['',f'[node name="Condition" type="Node" parent="Entities/{n["name"]}"]','script = ExtResource("10_cond")',f'show_if = {_j.dumps(n["show_if"])}']
+        elif k=='signal_view':
+            L+=[f'[node name="{n["name"]}" type="Node2D" parent="FloorDecor"]',f'position = {v(n["x"],n["y"])}',
+                'script = ExtResource("carrow_signal_view")']
         elif k=='beacon':
             L+=[f'[node name="{n["name"]}" type="Node2D" parent="."]',f'position = {v(n["x"],n["y"])}',
                 'z_index = 1','script = ExtResource("lighthouse_beacon")']
