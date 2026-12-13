@@ -210,7 +210,14 @@ func exercise() -> void:
 	await open_manifest()
 	expect(not Livelihood.can_work_port() and ui._list.get_child(0).text.contains("08:00"), "the board advertises hours before opening")
 	await key(KEY_ESCAPE)
-	WorldClock.wait_until_hour(8)
+	var shift_day := WorldClock.day
+	await key(KEY_T)
+	var wait_menu := game.find_children("*", "WaitMenu", true, false).front() as WaitMenu
+	expect(wait_menu.is_open() and (wait_menu._box.get_child(1) as Button).text == tr("WAIT_PORT_OPEN"),
+		"at 07:00 the work floor offers its actual opening time instead of noon")
+	await key(KEY_ENTER)
+	expect(WorldClock.get_hour() == 8 and WorldClock.day == shift_day and Inventory.money == 1,
+		"waiting to open takes one hour, doesn't cost money, and keeps the morning")
 	var second := Livelihood.port_docket(WorldClock.day)
 	expect(first != second and Livelihood.can_work_port(), "next day offers a different manifest")
 	await open_manifest()

@@ -51,6 +51,15 @@ jobs:
           grep -Eq '^GREYFORD DAY: [0-9]+ checks, 0 failed$' greyford-day.log
           ! grep -E 'SCRIPT ERROR|DAY FAIL' greyford-day.log
 
+      - name: Fresh-budget traveler, recoverable engine job and return transport
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_TRAVELER_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/traveler_route_test.tscn 2>&1 | tee "traveler-$lang.log"
+            grep -Eq '^TRAVELER ROUTE: [0-9]+ checks, 0 failed$' "traveler-$lang.log"
+            ! grep -E "SCRIPT ERROR|TRAVEL FAIL" "traveler-$lang.log"
+          done
+
       - name: Save and open-world restore regression
         run: |
           set -o pipefail
@@ -370,6 +379,13 @@ jobs:
           ./godot --headless --fixed-fps 60 --path . res://tests/flooded_passage_route_test.tscn 2>&1 | tee flooded-passage.log
           grep -Fx "PASSAGE failures: 0" flooded-passage.log
           ! grep -E "SCRIPT ERROR|PASSAGE FAIL" flooded-passage.log
+
+      - name: Five acts as an investigator without lifestyle progression
+        run: |
+          set -o pipefail
+          ./godot --headless --path . res://tests/smoke_test.tscn -- --investigator-only 2>&1 | tee investigator.log
+          grep -Fx "INVESTIGATOR: 5 / 5 acts resumed; 0 failures" investigator.log
+          ! grep -E "SCRIPT ERROR|SMOKE FAIL" investigator.log
 
       - name: Smoke test (plays through the slice)
         run: |

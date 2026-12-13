@@ -9,7 +9,7 @@
   "NPC_NELL": {"en": "Nell Goodwin", "ru": "Нелл Гудвин"},
   "NPC_AGATHA": {"en": "Agatha Moss", "ru": "Агата Мосс"},
   "FLAVOR_HARBOUR_OFFICE": {"en": "The harbour office: a caravan with a flagpole and a barometer that has said «Change» since 1979.", "ru": "Контора гавани: фургон с флагштоком и барометром, который с 1979 года показывает «Перемены»."},
-  "FLAVOR_FERRY_BOARD": {"en": "«FERRY TO ST CARROW. Service suspended for repairs. Ask at the office.» Underneath, in chalk: «again».", "ru": "«ПАРОМ ДО СЕНТ-КЭРРОУ. Рейсы временно отменены, ремонт. Справки в конторе». Ниже мелом: «опять»."},
+  "FLAVOR_FERRY_BOARD": {"en": "«FERRY TO ST CARROW. Service suspended for repairs. Ask Agatha by the port office during the day.» Underneath, in chalk: «again».", "ru": "«ПАРОМ ДО СЕНТ-КЭРРОУ. Рейсы временно отменены, ремонт. Справки в конторе». Ниже мелом: «опять»."},
   "NELL_INTRO": {"en": "A woman in a rubber apron guts a fish in three quick strokes without looking at it, and looks at you instead.", "ru": "Женщина в резиновом фартуке тремя быстрыми движениями потрошит рыбу, не глядя на неё, и смотрит на вас."},
   "NELL_HUB": {"en": "Nell wipes her knife on her apron. \"Everything's fresh today except me. What'll you have?\"", "ru": "Нелл вытирает нож о фартук. «Всё сегодняшнее, кроме меня. Что берёте?»"},
   "NELL_ASK_FISH": {"en": "What bites round here?", "ru": "Что здесь клюёт?"},

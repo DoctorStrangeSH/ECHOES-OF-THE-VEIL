@@ -131,8 +131,14 @@ func accept(id: StringName) -> bool:
 
 
 ## A job given in person (a story effect), not picked from the board.
+func can_take(id: StringName) -> bool:
+	var def := job(id)
+	return not def.is_empty() and not active.has(id) \
+		and (not bool(def.get("once", false)) or not done_once.has(id))
+
+
 func take(id: StringName) -> void:
-	if job(id).is_empty() or active.has(id) or (bool(job(id).get("once", false)) and done_once.has(id)):
+	if not can_take(id):
 		return
 	offered.erase(id)
 	active.append(id)

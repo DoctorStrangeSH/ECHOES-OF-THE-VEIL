@@ -128,6 +128,8 @@ static func _check(key: String, arg: Variant) -> bool:
 			if arg is Array:
 				return Inventory.has(StringName(arg[0]), int(arg[1]))
 			return Inventory.has(StringName(arg))
+		"can_take_job":
+			return Livelihood.can_take(StringName(arg))
 		"repair_level_at_least":
 			return Livelihood.repair_level() >= int(arg)
 		"money_at_least":

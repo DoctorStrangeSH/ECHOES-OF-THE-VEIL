@@ -5,7 +5,7 @@ extends CanvasLayer
 ## still for real minutes is not a puzzle (playtest: a friend didn't know he
 ## had to wait for dark).
 
-const OPTIONS := [["WAIT_EVENING", 18], ["WAIT_NIGHT", 22], ["WAIT_MORNING", 7]]
+const OPTIONS := [["WAIT_MORNING", 7], ["WAIT_NOON", 12], ["WAIT_EVENING", 18], ["WAIT_NIGHT", 22]]
 const CALM_RADIUS := 220.0
 
 var _box: VBoxContainer
@@ -72,13 +72,18 @@ func open() -> void:
 	title.add_theme_color_override("font_color", UiTheme.ACCENT)
 	_box.add_child(title)
 	var options := OPTIONS.duplicate()
-	# Offer a same-day opening, never silently send the player to tomorrow noon.
-	if WorldClock.get_hour() < 12:
-		options.push_front(["WAIT_NOON", 12])
+	# At the freight desk there is a useful time between dawn and noon.
+	if GameState.current_scene_id == &"harbour_office" and not Livelihood.can_work_port():
+		options.append(["WAIT_PORT_OPEN", Livelihood.PORT_OPEN / 60])
+	options.sort_custom(func(a: Array, b: Array) -> bool:
+		return WorldClock.minutes_until(int(a[1])) < WorldClock.minutes_until(int(b[1])))
 	for o: Array in options:
 		var b := Button.new()
-		b.text = tr(o[0])
-		b.pressed.connect(_wait.bind(int(o[1])))
+		var hour := int(o[1])
+		var label := tr(o[0])
+		var next_day := WorldClock.minute_of_day + WorldClock.minutes_until(hour) >= WorldClock.MINUTES_PER_DAY
+		b.text = (tr("WAIT_TOMORROW") % label) if next_day else label
+		b.pressed.connect(_wait.bind(hour))
 		_box.add_child(b)
 	var cancel := Button.new()
 	cancel.text = tr("CC_BACK")
