@@ -145,5 +145,61 @@
     "next": null
    }
   }
+ },
+ "carrow_chapel_roll": {
+  "entries": [
+   {
+    "if": {
+     "flag": "carrow.answered"
+    },
+    "node": "after"
+   }
+  ],
+  "start": "before",
+  "nodes": {
+   "before": {
+    "text": "CARROW_CHAPEL_ROLL_BEFORE",
+    "next": null
+   },
+   "after": {
+    "text": "CARROW_CHAPEL_ROLL_AFTER",
+    "next": null
+   }
+  }
+ },
+ "carrow_chapel_candle": {
+  "entries": [
+   {
+    "if": {
+     "flag": "carrow.chapel_candle"
+    },
+    "node": "lit"
+   }
+  ],
+  "start": "unlit",
+  "nodes": {
+   "unlit": {
+    "text": "CARROW_CHAPEL_UNLIT",
+    "choices": [
+     {
+      "text": "CARROW_CHAPEL_LIGHT",
+      "next": "lit",
+      "effects": [
+       {
+        "set_flag": "carrow.chapel_candle"
+       }
+      ]
+     },
+     {
+      "text": "CARROW_CHAPEL_LEAVE",
+      "next": null
+     }
+    ]
+   },
+   "lit": {
+    "text": "CARROW_CHAPEL_LIT",
+    "next": null
+   }
+  }
  }
 }

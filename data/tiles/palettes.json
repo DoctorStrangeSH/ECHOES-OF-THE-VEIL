@@ -1233,5 +1233,70 @@
   "e": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 13]], "placeholder": "#986d61", "edging": "#e2c999"}
  },
  "millwood_lookout": {"f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 18]], "placeholder": "#776a60"}, "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"}, "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"}, "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"}},
- "millwood_tackle": {"f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 35], [47, 35], [48, 35], [46, 36], [47, 36], [48, 36]], "placeholder": "#69513a", "grid": [3, 2]}, "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"}, "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"}, "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"}}
+ "millwood_tackle": {"f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 35], [47, 35], [48, 35], [46, 36], [47, 36], [48, 36]], "placeholder": "#69513a", "grid": [3, 2]}, "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"}, "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"}, "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"}},
+ "st_carrow_chapel": {
+  "f": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     47,
+     14
+    ]
+   ],
+   "placeholder": "#a7aaab"
+  },
+  "W": {
+   "texture": "res://assets/original/carrow-chapel-floor.png",
+   "tiles": [
+    [
+     2,
+     0
+    ]
+   ],
+   "placeholder": "#777177",
+   "solid": true
+  },
+  "w": {
+   "texture": "res://assets/original/carrow-chapel-floor.png",
+   "tiles": [
+    [
+     3,
+     0
+    ]
+   ],
+   "placeholder": "#5e5c63",
+   "solid": true
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  },
+  "r": {
+   "texture": "res://assets/original/carrow-chapel-floor.png",
+   "tiles": [
+    [
+     0,
+     0
+    ]
+   ],
+   "placeholder": "#795454"
+  },
+  "s": {
+   "texture": "res://assets/original/carrow-chapel-floor.png",
+   "tiles": [
+    [
+     1,
+     0
+    ]
+   ],
+   "placeholder": "#795454"
+  }
+ }
 }

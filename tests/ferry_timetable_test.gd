@@ -5,6 +5,7 @@ const ROOT := preload("res://scenes/bootstrap/game_root.tscn")
 var checks := 0
 var failed := 0
 var game: Node
+var transcript: Array[String] = []
 
 
 func _ready() -> void:
@@ -53,6 +54,8 @@ func current_player() -> Player:
 
 
 func finish() -> void:
+	if DialogueService.line_shown.is_connected(record_line):
+		DialogueService.line_shown.disconnect(record_line)
 	print("FERRY TIMETABLE: %d checks, %d failed" % [checks, failed])
 	get_tree().quit(int(failed > 0))
 
@@ -118,6 +121,16 @@ func exercise() -> void:
 	expect(Inventory.money == 0 and WorldClock.day == original_day and WorldClock.minute_of_day == 960, "exact fare and travel time charged once")
 	pl = current_player()
 	expect(pl.global_position.distance_to(OpenWorld.region_origin(&"st_carrow") + Vector2(352, 392)) < 4.0, "arrive at the island pier: %v" % pl.global_position)
+	await chapel_loop()
+	if failed > 0:
+		finish()
+		return
+	var island := OpenWorld.region_origin(&"st_carrow")
+	await walk_down_to(island.y + 342)
+	await walk_to_x(island.x + 352)
+	await walk_down_to(island.y + 392)
+	expect(current_player().global_position.distance_to(island + Vector2(352, 392)) < 5.0, "walk back from the chapel to the pier approach")
+
 	WorldClock.wait_until_hour(21)
 	GameState.clear_flag(&"ferry.running") # Legacy island save without the repaired flag must not strand the player.
 	await key(KEY_F5)
@@ -150,3 +163,116 @@ func exercise() -> void:
 	WorldClock.advance_minutes(1)
 	expect(WorldMap.route_to("st_carrow", "ferry").get("wait", -1) == 1079, "one minute after the last boat selects the next morning")
 	finish()
+
+func chapel_loop() -> void:
+	var island := OpenWorld.region_origin(&"st_carrow")
+	Localization.set_locale(OS.get_environment("CARROW_LOCALE") if OS.has_environment("CARROW_LOCALE") else "ru")
+	DialogueService.line_shown.connect(record_line)
+	await walk_up_to(island.y + 342)
+	await walk_to_x(island.x + 552)
+	await walk_up_to(island.y + 264)
+	expect(focused(&"door_carrow_chapel"), "walk from the ferry pier to the chapel door: %v" % (current_player().global_position - island))
+	if not focused(&"door_carrow_chapel"):
+		return
+	await key(KEY_E)
+	if not await entered(&"st_carrow_chapel"):
+		expect(false, "enter the chapel through its exterior door")
+		return
+	expect(WorldMap.city_of(GameState.current_scene_id) == "st_carrow", "the chapel belongs to St Carrow on the coast map")
+	var room_origin := (SceneFlow.current_location as Node2D).global_position
+	var flame := SceneFlow.current_location.get_node("Entities/MemorialFlame") as Node2D
+	expect(not flame.visible, "fourth candle is initially unlit")
+	await walk_up_to(room_origin.y + 69)
+	expect(focused(&"read_carrow_chapel_roll"), "the centre aisle reaches the roll of names at the wall")
+	await key(KEY_E)
+	expect(DialogueService.current_id == &"carrow_chapel_roll" and not transcript.is_empty() and transcript[-1] == tr("CARROW_CHAPEL_ROLL_BEFORE"), "the original erased name predates the beacon story")
+	DialogueService.end()
+	current_player().place(room_origin + Vector2(144, 100), Vector2.RIGHT)
+	await settle()
+	await walk_to_x(room_origin.x + 204)
+	expect(focused(&"use_carrow_chapel_candle"), "the votive tray can be reached around the pews")
+	await key(KEY_E)
+	if DialogueService.current_id != &"carrow_chapel_candle":
+		expect(false, "interacting starts the candle choice")
+		return
+	DialogueService.choose(1)
+	await settle(12)
+	expect(not GameState.has_flag(&"carrow.chapel_candle") and not flame.visible, "leaving the candle unlit changes nothing")
+	await key(KEY_E)
+	expect(DialogueService.current_id == &"carrow_chapel_candle", "the candle choice can be reopened after declining")
+	DialogueService.choose(0)
+	await settle()
+	expect(GameState.has_flag(&"carrow.chapel_candle") and flame.visible, "lighting the candle updates the world immediately")
+	expect(not GameState.has_flag(&"carrow.answered") and Inventory.money == 0, "the optional candle neither changes the beacon story nor charges money")
+	DialogueService.end()
+	await key(KEY_F5)
+	var prior := SceneFlow.current_location.get_instance_id()
+	await key(KEY_F9)
+	if not await entered(&"st_carrow_chapel"):
+		expect(false, "the interior reloads from a normal save")
+		return
+	expect(SceneFlow.current_location.get_instance_id() != prior and SceneFlow.current_location.get_node("Entities/MemorialFlame").visible, "a rebuilt scene still shows the lit candle")
+	if OS.get_environment("CARROW_CHAPEL_CAPTURE") != "" and DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(OS.get_environment("CARROW_CHAPEL_CAPTURE"))
+	# Return between pews through the normal exit.
+	room_origin = (SceneFlow.current_location as Node2D).global_position
+	await walk_to_x(room_origin.x + 144)
+	await walk_down_to(room_origin.y + 198)
+	expect(focused(&"door_carrow_chapel_out"), "the centre aisle leads back to the exit")
+	if not focused(&"door_carrow_chapel_out"):
+		return
+	await key(KEY_E)
+	if not await entered(&"st_carrow"):
+		expect(false, "the chapel door leads back to the island")
+		return
+	expect(current_player().global_position.distance_to(island + Vector2(552, 268)) < 4.0, "exit returns right outside the chapel")
+	# Fixture for the already-covered lighthouse choice, not a chapel effect.
+	GameState.set_flag(&"carrow.answered")
+	await walk_up_to(island.y + 263)
+	await key(KEY_E)
+	if not await entered(&"st_carrow_chapel"):
+		expect(false, "reenter chapel after the beacon choice")
+		return
+	room_origin = (SceneFlow.current_location as Node2D).global_position
+	await walk_up_to(room_origin.y + 69)
+	await key(KEY_E)
+	expect(DialogueService.current_id == &"carrow_chapel_roll" and not transcript.is_empty() and transcript[-1] == tr("CARROW_CHAPEL_ROLL_AFTER"), "after the eighth flash, Oona's note replaces the default reading")
+	DialogueService.end()
+	await walk_down_to(room_origin.y + 200)
+	await key(KEY_E)
+	expect(await entered(&"st_carrow"), "return to St Carrow for the late ferry")
+
+
+func record_line(_speaker: String, line: String, _choices: PackedStringArray) -> void:
+	transcript.append(line)
+
+
+func focused(id: StringName) -> bool:
+	var focus = current_player()._focused
+	return is_instance_valid(focus) and focus.interaction_id == id
+
+
+func walk_to_x(target: float) -> void:
+	await walk_to_axis(target, false, &"move_left", &"move_right")
+
+
+func walk_up_to(target: float) -> void:
+	await walk_to_axis(target, true, &"move_up", &"move_down")
+
+
+func walk_down_to(target: float) -> void:
+	await walk_to_axis(target, true, &"move_up", &"move_down")
+
+
+func walk_to_axis(target: float, vertical: bool, negative: StringName, positive: StringName) -> void:
+	var axis := 1 if vertical else 0
+	var direction := negative if current_player().global_position[axis] > target else positive
+	Input.action_press(direction)
+	for i in 420:
+		var delta := target - current_player().global_position[axis]
+		if (direction == negative and delta >= -1.0) or (direction == positive and delta <= 1.0):
+			break
+		await get_tree().physics_frame
+	Input.action_release(direction)
+	await settle(8)

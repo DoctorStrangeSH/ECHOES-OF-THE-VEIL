@@ -49,6 +49,9 @@ ORIGINAL_PROPS = {
     'assets/original/mooring-counter.png': '4b15d8c6f6fe51d070c12b9b47999e6b1e9eb61d019675c830a391e412222826',
     'assets/original/mooring-window-sea.png': '0d6a465f47fee38f88ff5a1bf60504604219e206fd2d6bb57c7cd4a36ff9c305',
     'assets/original/mooring-window-town.png': '00c8f74b7b9c38cdc017c970ca4f87b3299f714916a088a689dc0d595ce614ca',
+    # Original pixel art for the chapel; no LimeZu source pixels.
+    'assets/original/carrow-chapel.png': '0438641837110360dda82c0f956674d6eacd0fa0da9d98b02a1558da504f077b',
+    'assets/original/carrow-chapel-floor.png': 'fb67606aba77597a464b9a93b6405532f6713a95fc3d366069f5c481551de407',
     'assets/original/anchor-engine.png': '331da6e2b4caa6f7e78965d1fb1548f644db80fb4ac2645d1eac204c6f238f09',
     'assets/original/seal-engine.png': '497da8c631f30c0adce5d2fd1487af56619313c653681994d36ffdfdd3d555b2',
 }

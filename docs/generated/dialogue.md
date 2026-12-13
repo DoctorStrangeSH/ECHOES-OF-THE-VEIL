@@ -3071,6 +3071,31 @@ flowchart TD
   carrow_lamp_n_again["n_again<br/>Greyford's light counts to seven. You know now …"]
 ```
 
+### carrow_chapel_roll
+
+```mermaid
+flowchart TD
+  carrow_chapel_roll_START(("start"))
+  carrow_chapel_roll_START --> carrow_chapel_roll_before
+  carrow_chapel_roll_START -->|"{flag: carrow.answered}"| carrow_chapel_roll_after
+  carrow_chapel_roll_before["before<br/>The island keeps the names of those lost at sea…"]
+  carrow_chapel_roll_after["after<br/>A fresh slip of paper is tucked against the las…"]
+```
+
+### carrow_chapel_candle
+
+```mermaid
+flowchart TD
+  carrow_chapel_candle_START(("start"))
+  carrow_chapel_candle_START --> carrow_chapel_candle_unlit
+  carrow_chapel_candle_START -->|"{flag: carrow.chapel_candle}"| carrow_chapel_candle_lit
+  carrow_chapel_candle_unlit["unlit<br/>Three small flames lean as the wind slips benea…"]
+  carrow_chapel_candle_unlit -->|"Light the fourth candle."| carrow_chapel_candle_lit
+  carrow_chapel_candle_unlit_end_1(["end"])
+  carrow_chapel_candle_unlit -->|"Leave it unlit."| carrow_chapel_candle_unlit_end_1
+  carrow_chapel_candle_lit["lit<br/>The fourth flame is small, but it holds."]
+```
+
 ## terrace.json
 
 ### ivy
