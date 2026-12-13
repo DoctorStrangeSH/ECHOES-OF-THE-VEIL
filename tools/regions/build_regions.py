@@ -71,6 +71,8 @@ LIGHTS = [('Street_Lamp', (1.0, 0.82, 0.5), 0.85, 60), ('Light_Tower', (0.95, 0.
 
 
 def light_of(n):
+    if n.get('light') is False:
+        return None
     if 'light' in n:
         light = n['light']
         return tuple(light['color']), -light.get('height', 0), light['radius']
@@ -374,6 +376,8 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
          ('Script','res://scripts/combat/boss_arena.gd','15_arena'),('PackedScene','res://scenes/world/item_pickup.tscn','16_pickup'),
          ('PackedScene','res://scenes/world/repair_spot.tscn','17_spot'),('PackedScene','res://scenes/world/screen_interactable.tscn','18_screen'),
          ('PackedScene','res://scenes/world/junk_pile.tscn','19_junk')]
+    if any(n['kind'] == 'beacon' for n in nodes):
+        ext.append(('Script', 'res://scripts/world/lighthouse_beacon.gd', 'lighthouse_beacon'))
     if any(n['kind'] == 'plot' for n in nodes):
         ext.append(('Script', 'res://scripts/farm/farm_plot.gd', '%d_plot' % (len(ext) + 1)))
     if any(n['kind'] == 'forage' for n in nodes):
@@ -439,6 +443,9 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
                 if n.get('locked'): L.append(f'locked_lines = {psa(n["locked"])}')
             if n.get('show_if') is not None:
                 L+=['',f'[node name="Condition" type="Node" parent="Entities/{n["name"]}"]','script = ExtResource("10_cond")',f'show_if = {_j.dumps(n["show_if"])}']
+        elif k=='beacon':
+            L+=[f'[node name="{n["name"]}" type="Node2D" parent="."]',f'position = {v(n["x"],n["y"])}',
+                'z_index = 1','script = ExtResource("lighthouse_beacon")']
         elif k=='anchor':
             L+=[f'[node name="{n["name"]}" type="Marker2D" parent="NpcAnchors"]',f'position = {v(n["x"],n["y"])}','script = ExtResource("11_anchor")',f'anchor_id = &"{n["id"]}"']
         elif k=='enemy':

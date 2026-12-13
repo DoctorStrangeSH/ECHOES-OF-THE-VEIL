@@ -462,6 +462,11 @@ position = Vector2(600, 292)
 script = ExtResource("11_anchor")
 anchor_id = &"office"
 
+[node name="A_hester_coffee" type="Marker2D" parent="NpcAnchors"]
+position = Vector2(493, 293)
+script = ExtResource("11_anchor")
+anchor_id = &"hester_coffee"
+
 [node name="A_ferry_pier" type="Marker2D" parent="NpcAnchors"]
 position = Vector2(336, 120)
 script = ExtResource("11_anchor")

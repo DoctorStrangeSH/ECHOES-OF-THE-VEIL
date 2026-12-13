@@ -1425,6 +1425,7 @@ flowchart TD
 flowchart TD
   hester_START(("start"))
   hester_START --> hester_hub
+  hester_START -->|"{all: [{quest_outcome: [case_lighthouse…"| hester_off_duty
   hester_START -->|"{not_flag: met.hester_ashby}"| hester_intro1
   hester_intro1["intro1<br/>Hester Ashby: A woman in an oilskin, who looks older than the…"]
   hester_intro1 --> hester_intro2
@@ -1439,9 +1440,10 @@ flowchart TD
   hester_hub -->|"What was this place?"| hester_point1
   hester_hub -->|"About the light... ⟨{quest_outcome: [case_lighthouse, remem…⟩"| hester_after
   hester_hub -->|"About the light... ⟨{quest_outcome: [case_lighthouse, reste…⟩"| hester_after_fault
+  hester_hub -->|"About the light... ⟨{quest_outcome: [case_lighthouse, relie…⟩"| hester_after_handover
   hester_hub -->|"Would you walk with me for a … ⟨{can_join: hester_ashby, not: {companio…⟩"| hester_join
-  hester_hub_end_9(["end"])
-  hester_hub -->|"Goodbye."| hester_hub_end_9
+  hester_hub_end_10(["end"])
+  hester_hub -->|"Goodbye."| hester_hub_end_10
   hester_light1["light1<br/>Hester Ashby: 'Seven sweeps, and it stops dead. Stares at not…"]
   hester_light1 --> hester_light2
   hester_light2["light2<br/>Hester Ashby: 'The council engineer says it's the relay. I sa…"]
@@ -1455,6 +1457,7 @@ flowchart TD
   hester_answer1["answer1<br/>Hester Ashby: She doesn't ask. She waits, the way the beam wa…"]
   hester_answer1 -->|"The Margaret Ellery. Seven ab…"| hester_real
   hester_answer1 -->|"It's a fault. The automation.…"| hester_fault
+  hester_answer1 -->|"Tell her about the seven and …"| hester_handover
   hester_real["real<br/>Hester Ashby: 'Seven.' She closes her eyes. 'Then it isn't br…"]
   hester_fault["fault<br/>Hester Ashby: 'A fault.' She nods slowly — the way you set do…"]
   hester_point1["point1<br/>Hester Ashby: 'There used to be a ferry from the point. Seven…"]
@@ -1464,6 +1467,11 @@ flowchart TD
   hester_after_fault["after_fault<br/>Hester Ashby: “The council replaced the relay. The light turn…"]
   hester_after_fault --> hester_hub
   hester_join["join<br/>Hester Ashby: 'Forty years I've not been further than the mar…"]
+  hester_handover["handover<br/>Hester Ashby: Hester repeats the ship’s name to get it right …"]
+  hester_after_handover["after_handover<br/>Hester Ashby: “At first I woke on the seventh turn. Now the k…"]
+  hester_after_handover --> hester_hub
+  hester_off_duty["off_duty<br/>Hester Ashby: Hester is holding a mug instead of a lamp. “I c…"]
+  hester_off_duty --> hester_hub
 ```
 
 ### lighthouse_watch
@@ -1475,6 +1483,7 @@ flowchart TD
   lighthouse_watch_START -->|"{quest_stage: [case_lighthouse, watch],…"| lighthouse_watch_count1
   lighthouse_watch_START -->|"{quest_stage: [case_lighthouse, watch]}"| lighthouse_watch_wait
   lighthouse_watch_START -->|"{flag: world.lamp_counts, period: night}"| lighthouse_watch_after_real
+  lighthouse_watch_START -->|"{all: [{quest_outcome: [case_lighthouse…"| lighthouse_watch_after_handover
   lighthouse_watch_START -->|"{flag: world.lamp_quiet, period: night}"| lighthouse_watch_after_quiet
   lighthouse_watch_idle["idle<br/>The end of the breakwater. The lighthouse sweep…"]
   lighthouse_watch_wait["wait<br/>In daylight the lamp is just glass. Hester said…"]
@@ -1483,6 +1492,7 @@ flowchart TD
   lighthouse_watch_count2["count2<br/>Seven again. And for the space of one breath, l…"]
   lighthouse_watch_after_quiet["after_quiet<br/>You wait for the pause after seven. The beam tu…"]
   lighthouse_watch_after_real["after_real<br/>Seven sweeps, a pause. Somewhere out in the dar…"]
+  lighthouse_watch_after_handover["after_handover<br/>The beam moves evenly across the water. The boo…"]
 ```
 
 ### lighthouse_door
@@ -1557,6 +1567,32 @@ flowchart TD
   camp_hester_h3c --> camp_hester_h3d
   camp_hester_h3d["h3d<br/>Hester Ashby: 'Eight out, eight back. Say it.' You say it. 'G…"]
   camp_hester_h3d --> camp_hester_hub
+```
+
+### hester_ledger
+
+```mermaid
+flowchart TD
+  hester_ledger_START(("start"))
+  hester_ledger_START --> hester_ledger_closed
+  hester_ledger_START -->|"{quest_outcome: [case_lighthouse, remem…"| hester_ledger_remembered
+  hester_ledger_START -->|"{quest_outcome: [case_lighthouse, reste…"| hester_ledger_rested
+  hester_ledger_START -->|"{quest_outcome: [case_lighthouse, relie…"| hester_ledger_relieved
+  hester_ledger_closed["closed<br/>A blank sheet in the watch ledger."]
+  hester_ledger_remembered["remembered<br/>The ledger reads “Seven sweeps, a pause. H. Ash…"]
+  hester_ledger_rested["rested<br/>A council slip reads “Relay replaced.” The line…"]
+  hester_ledger_relieved["relieved<br/>Under the copy of the Margaret Ellery entry: “N…"]
+```
+
+### hester_office_register
+
+```mermaid
+flowchart TD
+  hester_office_register_START(("start"))
+  hester_office_register_START --> hester_office_register_old
+  hester_office_register_START -->|"{quest_outcome: [case_lighthouse, relie…"| hester_office_register_delivered
+  hester_office_register_old["old<br/>Forty boat names, eleven drawers still in use. …"]
+  hester_office_register_delivered["delivered<br/>The office received Hester’s night log. The cle…"]
 ```
 
 ## market.json

@@ -3,6 +3,22 @@
   "entries": [
    {
     "if": {
+     "all": [
+      {
+       "quest_outcome": [
+        "case_lighthouse",
+        "relieved"
+       ]
+      },
+      {
+       "scene": "greyford_harbour"
+      }
+     ]
+    },
+    "node": "off_duty"
+   },
+   {
+    "if": {
      "not_flag": "met.hester_ashby"
     },
     "node": "intro1"
@@ -55,7 +71,10 @@
      {
       "text": "HESTER_ASK_REGISTER",
       "if": {
-       "quest_stage": ["case_lighthouse", "registry"],
+       "quest_stage": [
+        "case_lighthouse",
+        "registry"
+       ],
        "not_flag": "archive.key"
       },
       "next": "register_locker"
@@ -87,13 +106,33 @@
      },
      {
       "text": "HESTER_AFTER",
-      "if": {"quest_outcome": ["case_lighthouse", "remembered"]},
+      "if": {
+       "quest_outcome": [
+        "case_lighthouse",
+        "remembered"
+       ]
+      },
       "next": "after"
      },
      {
       "text": "HESTER_AFTER",
-      "if": {"quest_outcome": ["case_lighthouse", "rested"]},
+      "if": {
+       "quest_outcome": [
+        "case_lighthouse",
+        "rested"
+       ]
+      },
       "next": "after_fault"
+     },
+     {
+      "text": "HESTER_AFTER",
+      "next": "after_handover",
+      "if": {
+       "quest_outcome": [
+        "case_lighthouse",
+        "relieved"
+       ]
+      }
      },
      {
       "text": "HESTER_COMPANION_ASK",
@@ -242,6 +281,39 @@
        }
       ],
       "next": "fault"
+     },
+     {
+      "text": "HESTER_SAY_HANDOVER",
+      "next": "handover",
+      "effects": [
+       {
+        "quest_complete": [
+         "case_lighthouse",
+         "relieved"
+        ]
+       },
+       {
+        "relationship": [
+         "hester_ashby",
+         2
+        ]
+       },
+       {
+        "remember": [
+         "hester_ashby",
+         "lamp_shared_watch"
+        ]
+       },
+       {
+        "set_flag": "world.lamp_quiet"
+       },
+       {
+        "tell": [
+         "hester_ashby",
+         "margaret_ellery"
+        ]
+       }
+      ]
      }
     ]
    },
@@ -274,6 +346,21 @@
     "speaker": "NPC_HESTER",
     "text": "HESTER_JOIN",
     "next": null
+   },
+   "handover": {
+    "speaker": "NPC_HESTER",
+    "text": "HESTER_HANDOVER",
+    "next": null
+   },
+   "after_handover": {
+    "speaker": "NPC_HESTER",
+    "text": "HESTER_AFTER_HANDOVER",
+    "next": "hub"
+   },
+   "off_duty": {
+    "speaker": "NPC_HESTER",
+    "text": "HESTER_OFF_DUTY",
+    "next": "hub"
    }
   }
  },
@@ -306,7 +393,26 @@
     "node": "after_real"
    },
    {
-    "if": {"flag": "world.lamp_quiet", "period": "night"},
+    "if": {
+     "all": [
+      {
+       "quest_outcome": [
+        "case_lighthouse",
+        "relieved"
+       ]
+      },
+      {
+       "period": "night"
+      }
+     ]
+    },
+    "node": "after_handover"
+   },
+   {
+    "if": {
+     "flag": "world.lamp_quiet",
+     "period": "night"
+    },
     "node": "after_quiet"
    }
   ],
@@ -339,6 +445,10 @@
    },
    "after_real": {
     "text": "LH_WATCH_AFTER",
+    "next": null
+   },
+   "after_handover": {
+    "text": "LH_WATCH_HANDOVER",
     "next": null
    }
   }
@@ -567,5 +677,79 @@
    }
   },
   "music": "hester"
+ },
+ "hester_ledger": {
+  "start": "closed",
+  "entries": [
+   {
+    "if": {
+     "quest_outcome": [
+      "case_lighthouse",
+      "remembered"
+     ]
+    },
+    "node": "remembered"
+   },
+   {
+    "if": {
+     "quest_outcome": [
+      "case_lighthouse",
+      "rested"
+     ]
+    },
+    "node": "rested"
+   },
+   {
+    "if": {
+     "quest_outcome": [
+      "case_lighthouse",
+      "relieved"
+     ]
+    },
+    "node": "relieved"
+   }
+  ],
+  "nodes": {
+   "closed": {
+    "text": "LH_LEDGER_CLOSED",
+    "next": null
+   },
+   "remembered": {
+    "text": "LH_LEDGER_KEEP",
+    "next": null
+   },
+   "rested": {
+    "text": "LH_LEDGER_RELAY",
+    "next": null
+   },
+   "relieved": {
+    "text": "LH_LEDGER_HANDOVER",
+    "next": null
+   }
+  }
+ },
+ "hester_office_register": {
+  "start": "old",
+  "entries": [
+   {
+    "if": {
+     "quest_outcome": [
+      "case_lighthouse",
+      "relieved"
+     ]
+    },
+    "node": "delivered"
+   }
+  ],
+  "nodes": {
+   "old": {
+    "text": "OFFICE_REGISTER",
+    "next": null
+   },
+   "delivered": {
+    "text": "LH_REGISTER_HANDOVER",
+    "next": null
+   }
+  }
  }
 }

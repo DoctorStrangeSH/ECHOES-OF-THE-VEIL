@@ -36,7 +36,7 @@ def layout(generator, **kw):
     raise SystemExit(f'unknown layout generator {generator}')
 
 
-def building(tex, x, y, name=None, color='#8a7f99', depth=None, inset=0, door=None, inspect=None, show_if=None):
+def building(tex, x, y, name=None, color='#8a7f99', depth=None, inset=0, door=None, inspect=None, show_if=None, light=None):
     """A building single with full-width collision, plus an optional door or inspect at its front.
 
     door:    {"id", "scene", "spawn", "width"?, "required_flag"?, "locked"?, "spawn_id"?}
@@ -46,6 +46,8 @@ def building(tex, x, y, name=None, color='#8a7f99', depth=None, inset=0, door=No
     name = name or tex.rsplit('/', 1)[-1].replace('.png', '')
     p = {'kind': 'prop', 'name': name, 'tex': tex, 'x': x, 'y': y, 'color': color}
     p['_building'] = {'inset': inset, 'depth': depth}  # collision sized from the texture
+    if light is not None:
+        p['light'] = light
     nodes = [_cond(p, show_if)]
     if door:
         d = {'kind': 'door', 'name': name + 'Door', 'id': door['id'], 'x': door.get('x', x), 'y': y + 6,

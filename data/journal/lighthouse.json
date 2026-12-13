@@ -24,7 +24,8 @@
    "outcomes": {
     "remembered": "CASE_LH_REMEMBERED",
     "rested": "CASE_LH_RESTED",
-    "missed": "CASE_LH_MISSED"
+    "missed": "CASE_LH_MISSED",
+    "relieved": "CASE_LH_RELIEVED"
    },
    "deadlines": [
     {
@@ -61,9 +62,13 @@
       "text": "OBJ_LH_REGISTER",
       "done_if": {
        "any": [
-       {"evidence": "e_ship_register"},
-       {"evidence": "e_ship_register_lifeboat"}
-      ]
+        {
+         "evidence": "e_ship_register"
+        },
+        {
+         "evidence": "e_ship_register_lifeboat"
+        }
+       ]
       }
      }
     ]
@@ -119,7 +124,10 @@
    "source_name": "SRC_LIFEBOAT_LOG",
    "title": "EV_LIFEBOAT_REGISTER_TITLE",
    "body": "EV_LIFEBOAT_REGISTER_BODY",
-   "advance": ["case_lighthouse", "answer"]
+   "advance": [
+    "case_lighthouse",
+    "answer"
+   ]
   }
  },
  "hypotheses": {}

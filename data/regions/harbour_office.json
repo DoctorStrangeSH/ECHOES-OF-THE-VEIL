@@ -27,7 +27,7 @@
   {"kind": "furn", "furn": "coat_stand", "x": 158, "y": 134},
   {"kind": "inspect", "name": "PilotLog", "id": "inspect_pilot_log", "x": 85, "y": 93, "area": [22, 14], "prompt": "PROMPT_READ", "dialogue": "pilot_log"},
   {"kind": "inspect", "name": "Barometer", "id": "inspect_harbour_office", "x": 158, "y": 81, "area": [22, 14], "prompt": "PROMPT_READ", "lines": ["FLAVOR_HARBOUR_OFFICE", "OFFICE_WEATHER"]},
-  {"kind": "inspect", "name": "ShipRegister", "id": "inspect_ship_register", "x": 37, "y": 80, "area": [22, 14], "prompt": "PROMPT_READ", "lines": ["OFFICE_REGISTER"]},
+  {"kind": "inspect", "name": "ShipRegister", "id": "inspect_ship_register", "x": 37, "y": 80, "area": [22, 14], "prompt": "PROMPT_READ", "dialogue": "hester_office_register"},
   {"kind": "prop", "name": "ManifestStand", "tex": "res://assets/original/port-manifest.png", "x": 124, "y": 107, "col": [18, 8], "off": [0, -4], "color": "#886747"},
   {"kind": "screen", "name": "ManifestUse", "id": "use_port_manifest", "x": 124, "y": 110, "screen": "port_shift", "prompt": "PROMPT_PORT_MANIFEST"},
   {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 96, "y": 138, "facing": [0, -1]},

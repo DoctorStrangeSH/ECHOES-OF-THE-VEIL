@@ -57,6 +57,7 @@
    "x": 80,
    "y": 280,
    "name": "Lighthouse",
+   "light": false,
    "color": "#d8d0c0",
    "inset": 48,
    "depth": 36,
@@ -346,6 +347,9 @@
      "registry"
     ]
    }
-  }
+  },
+  {"kind": "beacon", "name": "LighthouseBeacon", "x": 80, "y": 119},
+  {"kind": "prop", "name": "WatchBoard", "tex": "@camp/Sign_2.png", "x": 144, "y": 273, "col": [0, 0], "off": [0, 0], "color": "#a08963", "show_if": {"quest_done": "case_lighthouse"}},
+  {"kind": "inspect", "name": "WatchLedger", "id": "inspect_lighthouse_ledger", "x": 144, "y": 279, "area": [26, 18], "prompt": "PROMPT_READ", "dialogue": "hester_ledger", "show_if": {"quest_done": "case_lighthouse"}}
  ]
 }

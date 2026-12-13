@@ -410,6 +410,7 @@ flowchart LR
   case_lighthouse_out_remembered(["outcome: remembered<br/>You told Hester about the Mar…"])
   case_lighthouse_out_rested(["outcome: rested<br/>You told Hester it was a faul…"])
   case_lighthouse_out_missed(["outcome: missed<br/>You never came to watch. The …"])
+  case_lighthouse_out_relieved(["outcome: relieved<br/>Hester kept the record of the…"])
   case_lighthouse_START(("start")) --> case_lighthouse_ask
 ```
 
