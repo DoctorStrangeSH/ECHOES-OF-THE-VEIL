@@ -12,5 +12,7 @@
  "PORT_MANIFEST": {"en": "Manifest", "ru": "По ведомости"},
  "PORT_CRATE_TAGS": {"en": "Crate tags", "ru": "Бирки на ящиках"},
  "SHOP_STACK_FULL": {"en": "Inventory limit reached", "ru": "Больше не поместится"},
- "PORT_SHIFT_HAND_IN": {"en": "Hand in the marked crate", "ru": "Сдать отметку"}
+ "PORT_SHIFT_HAND_IN": {"en": "Hand in the marked crate", "ru": "Сдать отметку"},
+ "PORT_CREW_RECEIPT": {"en": "The foreman has put your name on the crew list: one passage to St Carrow once the ferry is running.", "ru": "Старший внёс ваше имя в список команды: одна поездка до Сент-Кэрроу, когда паром снова пойдёт."},
+ "PORT_CREW_FARE": {"en": "Crew list · one outward crossing free", "ru": "По списку команды · одна бесплатная поездка туда"}
 }

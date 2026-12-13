@@ -49,6 +49,10 @@ static func routes_from(city: String) -> Array[Dictionary]:
 			rr["dest"] = other
 			if not outbound and rr.has("return_fare"):
 				rr["fare"] = rr["return_fare"]
+			if city == HOME and outbound and other == "st_carrow" \
+				and rr.get("mode") == "ferry" and Livelihood.has_crew_pass():
+				rr["fare"] = 0
+				rr["crew_pass"] = true
 			var departures: Array = r.get("departures", {}).get(city, [])
 			if not departures.is_empty():
 				var wait := WorldClock.MINUTES_PER_DAY
@@ -86,6 +90,8 @@ static func travel(to: String, mode := "coach") -> bool:
 		return false
 	var arrive: Array = cities()[to].get("arrive_" + mode, cities()[to]["arrive"])
 	_boarding = true
+	if route.get("crew_pass", false):
+		Livelihood.use_crew_pass()
 	Inventory.money -= fare
 	WorldClock.advance_minutes(int(route.get("wait", 0)) + int(route.get("minutes", 60)))
 	GameState.set_flag(StringName("travel.visited.%s" % to))

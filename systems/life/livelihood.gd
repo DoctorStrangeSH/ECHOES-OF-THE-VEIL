@@ -20,6 +20,7 @@ const PORT_SHIFT_MINUTES := 50
 const PORT_BASE_PAY := 12
 const PORT_BONUS := 4
 const PORT_RECEIPT := &"harbour.shift_receipt"
+const PORT_CREW_PASS := &"harbour.crew_pass"
 const PORT_MARKS := ["A-17", "B-24", "C-36", "D-42", "E-58", "F-63"]
 const PORT_DESTINATIONS := ["CITY_CAVENMOUTH", "CITY_ASHBRIDGE", "LOC_NORTH_QUAY"]
 
@@ -190,6 +191,15 @@ func port_receipt() -> Dictionary:
 	return {}
 
 
+func has_crew_pass() -> bool:
+	return GameState.get_flag(PORT_CREW_PASS, "") == "ready"
+
+
+func use_crew_pass() -> void:
+	if has_crew_pass():
+		GameState.set_flag(PORT_CREW_PASS, "used")
+
+
 func port_shift_is_open() -> bool:
 	return WorldClock.minute_of_day >= PORT_OPEN and WorldClock.minute_of_day < PORT_CLOSE \
 		and port_receipt().is_empty()
@@ -229,6 +239,8 @@ func finish_port_shift(mark: String, expected_day: int) -> Dictionary:
 	var receipt := {"day": expected_day, "pay": pay, "correct": correct, "fault_mark": docket["fault_mark"]}
 	# Mark before paying or moving the world clock; signals can refresh the screen.
 	GameState.set_flag(PORT_RECEIPT, receipt)
+	if correct and GameState.get_flag(PORT_CREW_PASS) == null:
+		GameState.set_flag(PORT_CREW_PASS, "ready")
 	Inventory.add_money(pay)
 	WorldClock.advance_minutes(PORT_SHIFT_MINUTES)
 	changed.emit()
