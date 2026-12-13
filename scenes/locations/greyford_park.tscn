@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/screen_interactable.tscn" id="18_screen"]
 [ext_resource type="PackedScene" path="res://scenes/world/junk_pile.tscn" id="19_junk"]
 
+[ext_resource type="Script" path="res://scripts/life/postcard_spot.gd" id="postcard_spot"]
+
 [node name="GreyfordPark" type="Node2D"]
 script = ExtResource("1_loc")
 location_id = &"greyford_park"
@@ -519,3 +521,11 @@ placeholder_color = Color(0.416,0.541,0.353, 1)
 collision_size = Vector2(44, 10)
 collision_offset = Vector2(0, -5)
 casts_shadow = true
+
+[node name="PostcardFountain" type="Area2D" parent="Entities"]
+position = Vector2(280, 357)
+script = ExtResource("postcard_spot")
+interaction_id = &"postcard_fountain"
+area_size = Vector2(18, 15)
+screen = "photo:fountain"
+prompt_key = "PHOTO_SHOOT"

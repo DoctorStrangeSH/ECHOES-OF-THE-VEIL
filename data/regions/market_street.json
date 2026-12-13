@@ -37,6 +37,9 @@
   "gggggggggggggggggggggggggggggggggggggggggggggggggg"
  ],
  "nodes": [
+  {"kind": "prop", "name": "PostcardPoster", "tex": "res://assets/original/greyford-photo-notice.png", "x": 228, "y": 275, "col": [0, 0], "color": "#886b54"},
+  {"kind": "screen", "name": "PostcardNotice", "id": "postcard_board", "x": 228, "y": 281, "area": [22, 15], "screen": "photo:board", "prompt": "PHOTO_BOARD"},
+  {"kind": "screen", "name": "PostcardBakery", "id": "postcard_bakery", "x": 43, "y": 278, "area": [22, 15], "screen": "photo:bakery", "prompt": "PHOTO_SHOOT"},
   {"template": "anchors", "points": {"lou_opening": [249, 278]}},
   {
    "kind": "prop",

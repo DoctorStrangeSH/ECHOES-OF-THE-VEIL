@@ -61,6 +61,13 @@ jobs:
             ! grep -E "SCRIPT ERROR|DOMINO FAIL" "domino-$lang.log"
           done
 
+      - name: Greyford postcard walk, exposure and saved album
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/postcard_walk_test.tscn 2>&1 | tee postcards.log
+          grep -Eq '^POSTCARD: [0-9]+ checks, 0 failed$' postcards.log
+          ! grep -E "SCRIPT ERROR|POSTCARD FAIL" postcards.log
+
       - name: Greyford day, wages or future thanks
         run: |
           set -o pipefail

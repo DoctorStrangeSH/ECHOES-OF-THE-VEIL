@@ -13,6 +13,7 @@ extends Node
 @onready var repair: RepairMinigame = $Repair
 @onready var epilogue: EpilogueScreen = $Epilogue
 var sport: SportMinigame
+var postcards: PostcardWalk
 var domino: DominoTable
 var cards: CardTable
 var city_map: MapScreen
@@ -29,6 +30,10 @@ func _ready() -> void:
 	domino = DominoTable.new()
 	domino.name = "DominoTable"
 	add_child(domino)
+	postcards = PostcardWalk.new()
+	postcards.name = "Postcards"
+	postcards.hud = hud
+	add_child(postcards)
 	city_map = MapScreen.new()
 	add_child(city_map)
 	world_map = WorldMapScreen.new()
@@ -129,6 +134,12 @@ func _on_screen_requested(screen: String) -> void:
 			var m := FootballMatch.new()
 			loc.add_child(m)
 			m.start(loc)
+	elif screen.begins_with("photo:"):
+		if not SceneFlow.is_transitioning and not get_tree().paused:
+			if screen == "photo:board" and GameState.current_scene_id == &"market_street":
+				postcards.board()
+			else:
+				postcards.take(screen.trim_prefix("photo:"))
 	elif screen == "table:domino":
 		if GameState.current_scene_id == &"cafe" and not SceneFlow.is_transitioning:
 			domino.start()

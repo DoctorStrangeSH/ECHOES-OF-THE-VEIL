@@ -40,6 +40,7 @@
   "gggggggggggggggggggggggggggggggggggggggggg"
  ],
  "nodes": [
+  {"kind": "screen", "name": "PostcardHarbour", "id": "postcard_harbour", "x": 336, "y": 48, "area": [20, 15], "screen": "photo:harbour", "prompt": "PHOTO_SHOOT"},
   {
    "kind": "prop",
    "name": "QuayCoping",

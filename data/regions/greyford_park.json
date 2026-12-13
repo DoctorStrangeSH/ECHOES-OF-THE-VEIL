@@ -41,6 +41,7 @@
   "gggggggggggggggggggggggggggggggggggggggggggg"
  ],
  "nodes": [
+  {"kind": "screen", "name": "PostcardFountain", "id": "postcard_fountain", "x": 280, "y": 357, "area": [18, 15], "screen": "photo:fountain", "prompt": "PHOTO_SHOOT"},
   {
    "kind": "prop",
    "name": "ParkPaving",
