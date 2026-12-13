@@ -483,12 +483,14 @@ flowchart TD
   camp_mara_h3c["h3c<br/>Mara Venn: 'I'm stuck on the relation field. I don't know …"]
   camp_mara_h3c -->|"'Friend. In ink.'"| camp_mara_h3f
   camp_mara_h3c -->|"'Write what you're afraid to …"| camp_mara_h3r
+  camp_mara_green_invite["green_invite<br/>Mara Venn: On nights when the archive can spare me, I go t…"]
+  camp_mara_green_invite --> camp_mara_hub
   camp_mara_h3f["h3f<br/>Mara Venn: 'Friend.' She writes it slowly, in her best han…"]
-  camp_mara_h3f --> camp_mara_hub
+  camp_mara_h3f --> camp_mara_green_invite
   camp_mara_h3r["h3r<br/>For a while she writes nothing. Then she writes…"]
   camp_mara_h3r --> camp_mara_h3r2
   camp_mara_h3r2["h3r2<br/>Mara Venn: 'Filed,' Mara says, and her voice is not steady…"]
-  camp_mara_h3r2 --> camp_mara_hub
+  camp_mara_h3r2 --> camp_mara_green_invite
 ```
 
 ### harbour_timetable
@@ -2207,6 +2209,15 @@ flowchart TD
   mara_START -->|"{hypothesis: lantern_row_fragment, not_…"| mara_decide
   mara_START -->|"{flag: rel.mara_venn.friend, quest_done…"| mara_eleventh1
   mara_START -->|"{has_item: agnes_card}"| mara_agnes_card1
+  mara_green_map["green_map<br/>Mara Venn: I used to mark every house I knew on this map. …"]
+  mara_green_map -->|"Leave it blank. We’ll know. ⟨{not_flag: romance.mara_venn}⟩"| mara_green_friend
+  mara_green_map -->|"Could it be our place? ⟨{flag: romance.mara_venn}⟩"| mara_green_romance
+  mara_green_map_end_2(["end"])
+  mara_green_map -->|"Let’s talk another night."| mara_green_map_end_2
+  mara_green_friend["green_friend<br/>Mara Venn: Then if the whole city needs something from me,…"]
+  mara_green_romance["green_romance<br/>Mara Venn: Yes. No ink, though. I’d rather find it by the …"]
+  mara_green_friend_again["green_friend_again<br/>Mara Venn: The square’s still blank. I was saving you a sp…"]
+  mara_green_romance_again["green_romance_again<br/>Mara Venn: I nearly wrote our initials. Then I thought: an…"]
   mara_intro1["intro1<br/>Mara Venn: 'You're the new tenant in the brown house on th…"]
   mara_intro1 --> mara_intro2
   mara_intro2["intro2<br/>Mara Venn: ''Redevelopment.'' She says the word the way pe…"]
@@ -2214,6 +2225,9 @@ flowchart TD
   mara_intro3["intro3<br/>Mara Venn: 'If you see anything... odd here, write it down…"]
   mara_intro3 --> mara_hub
   mara_hub["hub<br/>Mara Venn: Mara finishes her line before she looks up. 'Ye…"]
+  mara_hub -->|"Ask about the folded map ⟨{flag: bond.mara_venn.3, scene: rowan_t…⟩"| mara_green_map
+  mara_hub -->|"Bring up the folded map again ⟨{flag: mara.green_seen, scene: rowan_te…⟩"| mara_green_friend_again
+  mara_hub -->|"Bring up the folded map again ⟨{flag: mara.green_seen, scene: rowan_te…⟩"| mara_green_romance_again
   mara_hub -->|"What was here before the plaz… ⟨{evidence: e_door_observed, not_evidenc…⟩"| mara_plaza1
   mara_hub -->|"Why was the archive closed? ⟨{not_flag: mara.archive_talk}⟩"| mara_archive1
   mara_hub -->|"Show her the 1962 survey plan ⟨{evidence: e_city_map, not_flag: mara.s…⟩"| mara_map1
@@ -2226,8 +2240,8 @@ flowchart TD
   mara_hub -->|"Will you stand with me at the… ⟨{quest_stage: [case_anchor, gather], no…⟩"| mara_anchor_no
   mara_hub -->|"You still think about your gr… ⟨{quest_done: case_eleventh, flag: rel.m…⟩"| mara_ag1
   mara_hub -->|"I found Agnes's card. ⟨{quest_stage: [case_agnes, tell]}⟩"| mara_agt
-  mara_hub_end_12(["end"])
-  mara_hub -->|"Goodbye."| mara_hub_end_12
+  mara_hub_end_15(["end"])
+  mara_hub -->|"Goodbye."| mara_hub_end_15
   mara_plaza1["plaza1<br/>Mara Venn: 'Before the plaza? A car park. And before the c…"]
   mara_plaza1 --> mara_plaza2
   mara_plaza2["plaza2<br/>Mara Venn: 'The rate books list a street. Lantern Row. Nin…"]

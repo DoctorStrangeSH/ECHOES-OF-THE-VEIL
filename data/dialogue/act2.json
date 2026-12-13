@@ -1990,10 +1990,15 @@
      }
     ]
    },
+   "green_invite": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_INVITE",
+    "next": "hub"
+   },
    "h3f": {
     "speaker": "NPC_MARA",
     "text": "HEART_MARA_3_F",
-    "next": "hub"
+    "next": "green_invite"
    },
    "h3r": {
     "text": "HEART_MARA_3_R",
@@ -2002,7 +2007,7 @@
    "h3r2": {
     "speaker": "NPC_MARA",
     "text": "HEART_MARA_3_R2",
-    "next": "hub"
+    "next": "green_invite"
    }
   },
   "entries": [

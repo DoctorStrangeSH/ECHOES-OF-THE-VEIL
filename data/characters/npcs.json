@@ -62,6 +62,16 @@
     "activity": "read"
    },
    {
+    "period": "night",
+    "if": {
+     "flag": "bond.mara_venn.3"
+    },
+    "scene": "rowan_terrace",
+    "anchor": "green",
+    "facing": "up",
+    "activity": "look"
+   },
+   {
     "period": [
      "morning",
      "afternoon"

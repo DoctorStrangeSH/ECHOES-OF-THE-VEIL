@@ -147,6 +147,60 @@
   ],
   "start": "hub",
   "nodes": {
+   "green_map": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_NOTE",
+    "choices": [
+     {
+      "text": "MARA_GREEN_FRIEND_PICK",
+      "if": {
+       "not_flag": "romance.mara_venn"
+      },
+      "next": "green_friend"
+     },
+     {
+      "text": "MARA_GREEN_ROMANCE_PICK",
+      "if": {
+       "flag": "romance.mara_venn"
+      },
+      "next": "green_romance"
+     },
+     {
+      "text": "MARA_GREEN_LATER",
+      "next": null
+     }
+    ]
+   },
+   "green_friend": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_FRIEND",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "mara.green_seen"
+     }
+    ]
+   },
+   "green_romance": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_ROMANCE",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "mara.green_seen"
+     }
+    ]
+   },
+   "green_friend_again": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_FRIEND_AGAIN",
+    "next": null
+   },
+   "green_romance_again": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_ROMANCE_AGAIN",
+    "next": null
+   },
    "intro1": {
     "speaker": "NPC_MARA",
     "text": "MARA_1",
@@ -177,6 +231,40 @@
     "speaker": "NPC_MARA",
     "text": "MARA_HUB",
     "choices": [
+     {
+      "text": "MARA_GREEN_MAP",
+      "if": {
+       "flag": "bond.mara_venn.3",
+       "scene": "rowan_terrace",
+       "period": "night",
+       "not_flag": "mara.green_seen"
+      },
+      "next": "green_map"
+     },
+     {
+      "text": "MARA_GREEN_REVISIT",
+      "if": {
+       "flag": "mara.green_seen",
+       "scene": "rowan_terrace",
+       "period": "night",
+       "not_flag": "romance.mara_venn"
+      },
+      "next": "green_friend_again"
+     },
+     {
+      "text": "MARA_GREEN_REVISIT",
+      "if": {
+       "flag": "mara.green_seen",
+       "scene": "rowan_terrace",
+       "period": "night",
+       "all": [
+        {
+         "flag": "romance.mara_venn"
+        }
+       ]
+      },
+      "next": "green_romance_again"
+     },
      {
       "text": "MARA_ASK_PLAZA",
       "if": {

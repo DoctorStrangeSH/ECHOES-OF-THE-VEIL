@@ -123,6 +123,15 @@ jobs:
             ! grep -E "SCRIPT ERROR|QUAY FAIL" "jonah-quay-$lang.log"
           done
 
+      - name: Mara's Rowan meeting and the archive schedule in Russian and English
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_GREEN_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/mara_green_test.tscn 2>&1 | tee "mara-green-$lang.log"
+            grep -Eq '^MARA GREEN: [0-9]+ checks, 0 failed$' "mara-green-$lang.log"
+            ! grep -E "SCRIPT ERROR|GREEN FAIL" "mara-green-$lang.log"
+          done
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail
