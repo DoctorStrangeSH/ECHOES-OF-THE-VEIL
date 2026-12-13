@@ -1298,5 +1298,92 @@
    ],
    "placeholder": "#795454"
   }
+ },
+ "st_carrow_gallery": {
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  },
+  "f": {
+   "texture": "res://assets/original/carrow-gallery-granite.png",
+   "tiles": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "grid": [
+    4,
+    4
+   ],
+   "placeholder": "#58575e"
+  }
  }
 }

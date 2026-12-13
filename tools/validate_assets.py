@@ -52,6 +52,13 @@ ORIGINAL_PROPS = {
     # Original pixel art for the chapel; no LimeZu source pixels.
     'assets/original/carrow-chapel.png': '0438641837110360dda82c0f956674d6eacd0fa0da9d98b02a1558da504f077b',
     'assets/original/carrow-chapel-floor.png': 'fb67606aba77597a464b9a93b6405532f6713a95fc3d366069f5c481551de407',
+    # Original artwork created for the St Carrow gallery.
+    'assets/original/carrow-gallery-beam.png': 'a4322ba1a43fc8705b0cc0fd1c5f6f67b098094b52dc2279cbb1ba440e10408d',
+    'assets/original/carrow-gallery-coast.png': 'f6a2d64c10a56dbb14caf0f6d7f5e42c10840140b8b797eaa58eb1ceb446c8f7',
+    'assets/original/carrow-gallery-glint.png': 'da36c60c3cf35284f16e7d4cc02448a989cec86ed9259cedeb8daaa2c0c16638',
+    'assets/original/carrow-gallery-granite.png': '4ee0c914684d72b8e338fd1d3c46964a048ec4e4b5ac5af86399fa55aa2bf8f2',
+    'assets/original/carrow-gallery-lantern.png': '2903f9d900830f68add83db60b683c1a027dbca37933ad0bcae1c280ec6daf0d',
+    'assets/original/carrow-gallery-rail.png': '0c168a52cf27d249049af3c2c33b821db2875b53f3528ae34af679ab7322cbf8',
     'assets/original/anchor-engine.png': '331da6e2b4caa6f7e78965d1fb1548f644db80fb4ac2645d1eac204c6f238f09',
     'assets/original/seal-engine.png': '497da8c631f30c0adce5d2fd1487af56619313c653681994d36ffdfdd3d555b2',
 }

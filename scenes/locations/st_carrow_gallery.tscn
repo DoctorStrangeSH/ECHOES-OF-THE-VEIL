@@ -31,7 +31,7 @@ fixed_tint = Color(1, 1, 1, 1)
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "st_carrow_chapel"
+palette_id = "st_carrow_gallery"
 layout = "####################
 ####################
 ####################
