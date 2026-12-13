@@ -5,51 +5,30 @@
  "options": {
   "music": "hester"
  },
- "layout": {
-  "generator": "bands",
-  "width": 36,
-  "bands": [
-   [
-    "w",
-    4
-   ],
-   [
-    "o",
-    1
-   ],
-   [
-    "d",
-    13
-   ],
-   [
-    "g",
-    4
-   ]
-  ],
-  "carve": [
-   [
-    "g",
-    0,
-    12,
-    10,
-    6
-   ],
-   [
-    "s",
-    7,
-    15,
-    29,
-    2
-   ],
-   [
-    "s",
-    10,
-    5,
-    2,
-    10
-   ]
-  ]
- },
+ "layout": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "oooooooooooooooooooooooooooooooooooo",
+  "dddddddddooooooooooooooddddddddddddd",
+  "gggddddddoooooooooooooddddddddddddgg",
+  "gggggddddooooddddddddddddddddddggggg",
+  "gggggggddooooddddddddddddddddggggggg",
+  "gggggggggdoooddddddddddddddggggggggg",
+  "gggggggggdoooddddddddddddggggggggggg",
+  "ggggggggggoooddddddddddggggggggggggg",
+  "ggggggggggoooddddddddgggoooogggggggg",
+  "gggggggggoooodddddddgggooooogggggggg",
+  "ggggggggooooooddddgggggooooogggggggg",
+  "ggggggoooooooooooooooooooooooooooooo",
+  "ggggggoooooooooooooooooooooooooooooo",
+  "ggggoooooggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggg"
+ ],
  "nodes": [
   {
    "template": "building",
@@ -112,8 +91,8 @@
    "kind": "prop",
    "name": "Bench",
    "tex": "@city/Bench_2.png",
-   "x": 420,
-   "y": 226,
+   "x": 414,
+   "y": 213,
    "col": [
     44,
     10
@@ -128,8 +107,8 @@
    "kind": "prop",
    "name": "Trashbin",
    "tex": "@city/Trashbin_7.png",
-   "x": 360,
-   "y": 212,
+   "x": 375,
+   "y": 218,
    "col": [
     12,
     6
@@ -144,8 +123,8 @@
    "kind": "junk",
    "name": "JunkPoint",
    "id": "junk_point",
-   "x": 376,
-   "y": 214
+   "x": 394,
+   "y": 230
   },
   {
    "kind": "pickup",
@@ -205,12 +184,12 @@
    "name": "Gull",
    "points": [
     [
-     340,
-     140
+     358,
+     128
     ],
     [
-     470,
-     170
+     465,
+     108
     ]
    ],
    "color": "#e0e0e0"
@@ -221,16 +200,16 @@
    "name": "ShellPink",
    "points": [
     [
-     210,
-     150
+     218,
+     121
     ],
     [
-     330,
-     260
+     262,
+     149
     ],
     [
-     470,
-     110
+     434,
+     114
     ]
    ],
    "color": "#e0a0a0",
@@ -242,16 +221,16 @@
    "name": "ShellGrey",
    "points": [
     [
-     280,
-     120
+     227,
+     111
     ],
     [
-     400,
-     150
+     319,
+     121
     ],
     [
-     560,
-     180
+     452,
+     110
     ]
    ],
    "color": "#a0a0a0",
@@ -263,12 +242,12 @@
    "name": "Starfish",
    "points": [
     [
-     160,
-     200
+     154,
+     122
     ],
     [
-     450,
-     280
+     338,
+     132
     ]
    ],
    "color": "#6080c0",
@@ -350,6 +329,138 @@
   },
   {"kind": "beacon", "name": "LighthouseBeacon", "x": 80, "y": 119},
   {"kind": "prop", "name": "WatchBoard", "tex": "@camp/Sign_2.png", "x": 144, "y": 273, "col": [0, 0], "off": [0, 0], "color": "#a08963", "show_if": {"quest_done": "case_lighthouse"}},
-  {"kind": "inspect", "name": "WatchLedger", "id": "inspect_lighthouse_ledger", "x": 144, "y": 279, "area": [26, 18], "prompt": "PROMPT_READ", "dialogue": "hester_ledger", "show_if": {"quest_done": "case_lighthouse"}}
+  {"kind": "inspect", "name": "WatchLedger", "id": "inspect_lighthouse_ledger", "x": 144, "y": 279, "area": [26, 18], "prompt": "PROMPT_READ", "dialogue": "hester_ledger", "show_if": {"quest_done": "case_lighthouse"}},
+  {
+   "kind": "prop",
+   "name": "LifeboatSupplyChest",
+   "tex": "@camp/Pier_Crates_4.png",
+   "x": 332,
+   "y": 82,
+   "color": "#68685e",
+   "col": [
+    13,
+    6
+   ],
+   "off": [
+    0,
+    -3
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "LifeboatLifeBuoy",
+   "tex": "@camp/Life_Buoy_1.png",
+   "x": 350,
+   "y": 83,
+   "color": "#68685e",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "PathEntryLamp",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 541,
+   "y": 236,
+   "color": "#68685e",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "WestMeadowPine",
+   "tex": "@ftree/Tree_Pine_Dark_Green_Big_16x16.png",
+   "x": 42,
+   "y": 171,
+   "color": "#68685e",
+   "col": [
+    14,
+    8
+   ],
+   "off": [
+    0,
+    -4
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "EastMeadowPine",
+   "tex": "@ftree/Tree_Pine_Green_Big_16x16.png",
+   "x": 518,
+   "y": 181,
+   "color": "#68685e",
+   "col": [
+    14,
+    8
+   ],
+   "off": [
+    0,
+    -4
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "WestSaltGrass",
+   "tex": "@camp/Moss_2.png",
+   "x": 77,
+   "y": 118,
+   "color": "#68685e",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "EastSaltGrass",
+   "tex": "@camp/Moss_1.png",
+   "x": 552,
+   "y": 182,
+   "color": "#68685e",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "LookoutSaltGrass",
+   "tex": "@camp/Moss_2.png",
+   "x": 458,
+   "y": 219,
+   "color": "#68685e",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  }
  ]
 }

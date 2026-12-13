@@ -47,17 +47,17 @@ wwwwwwdddgggggggggggggggggggggggggggdddwwwww
 wwwwwwdddgggggggggggggggggggggggggggdddwwwww
 wwwwwwdddgggggggggggggggggggggggggggdddwwwww
 wwwwwwdddgggggggggggggggggggggggggggdddwwwww
-wwwwwwdddgoogggggggggooggggggggggooodddwwwww
-wwwwwwddddoogggggggggoogggggggggggoddddwwwww
-wwwwwwwdddoogggggggggoogggggggggggodddwwwwww
-wwwwwwwdddoogggggggggooggggggggggdodddwwwwww
-wwwwwwwwddoodggggggggoooogggggggddoddwwwwwww
+wwwwwwdddgooggggggggoooogggggggggooodddwwwww
+wwwwwwddddoogggggggggoooggggggggoooddddwwwww
+wwwwwwwdddooggggggggoooogggggggggoodddwwwwww
+wwwwwwwdddooogggggggoooogggggggggoodddwwwwww
+wwwwwwwwddoooggggggoooooogggggggoooddwwwwwww
 wwwwwwwwwdooooooooooooooooooooooooodwwwwwwww
 wwwwwwwwwwwddddddggggoogggggddddddwwwwwwwwww
-wwwwwwwwwwwwwddddddddppdddddddddwwwwwwwwwwww
-wwwwwwwwwwwwwwwddddddppdddddddwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwddddddppppppdddddddwwwwwwwwwwww
+wwwwwwwwwwwwwwwddddppppppdddddwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwppppwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwppppwwwwwwwwwwwwwwwwwwww
 wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww
 wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww
 wwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwwwwwwwwwww"
@@ -175,7 +175,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Gull1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(260, 370)
+position = Vector2(246, 362)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Seagull_Front.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.941,0.941,0.941, 1)
@@ -191,7 +191,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Gull3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(420, 360)
+position = Vector2(409, 375)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Seagull_Right.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.941,0.941,0.941, 1)
@@ -226,7 +226,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Nets" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(230, 262)
+position = Vector2(215, 272)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Clothes_3.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -234,7 +234,7 @@ collision_size = Vector2(10, 4)
 collision_offset = Vector2(0, -4)
 
 [node name="FishCrate" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(253, 282)
+position = Vector2(236, 283)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Fish_Crate_2.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
@@ -251,7 +251,7 @@ collision_size = Vector2(24, 40)
 collision_offset = Vector2(0, -24)
 
 [node name="FishBucket" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(372, 420)
+position = Vector2(373, 441)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Fish_Bucket_3.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
@@ -325,7 +325,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="CottageBench" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(106, 270)
+position = Vector2(230, 301)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_Bench_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.416,0.333,0.271, 1)
@@ -361,3 +361,65 @@ anchor_id = &"lamp_door"
 position = Vector2(330, 380)
 script = ExtResource("11_anchor")
 anchor_id = &"pier_head"
+
+[node name="LandingCrates" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(317, 389)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Crates_2.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.408,0.408,0.369, 1)
+collision_size = Vector2(11, 6)
+collision_offset = Vector2(0, -3)
+
+[node name="PierWestPost" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(324, 432)
+texture_path = "res://assets/original/millwood-jetty-post.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.408,0.408,0.369, 1)
+collision_size = Vector2(4, 4)
+collision_offset = Vector2(0, -2)
+casts_shadow = true
+
+[node name="PierEastPost" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(372, 432)
+texture_path = "res://assets/original/millwood-jetty-post.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.408,0.408,0.369, 1)
+collision_size = Vector2(4, 4)
+collision_offset = Vector2(0, -2)
+casts_shadow = true
+
+[node name="LandingLifeBuoy" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(382, 385)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Life_Buoy_1.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.408,0.408,0.369, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="LandingLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(386, 379)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.408,0.408,0.369, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(1.00, 0.82, 0.50, 1)
+light_offset = Vector2(0, -54)
+light_radius = 60
+casts_shadow = true
+
+[node name="ChapelGrasses" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(516, 204)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Moss_2.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.408,0.408,0.369, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="CottageGrasses" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(246, 220)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Moss_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.408,0.408,0.369, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
