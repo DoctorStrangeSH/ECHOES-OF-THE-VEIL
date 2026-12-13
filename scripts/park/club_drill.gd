@@ -99,8 +99,11 @@ func _draw() -> void:
 	draw_arc(p, 7.0, 0.0, TAU, 20, color, 1.0, true)
 	draw_circle(p, 2.0, color)
 	var font := UiTheme.get_theme().default_font
-	if font != null:
-		var text := "%d/%d" % [checkpoint + 1, points.size()]
-		if runner and started:
-			text += "  " + format_time(roundi(seconds * 100.0))
-		draw_string(font, p + Vector2(-9, -11), text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 8, color)
+	if font == null:
+		font = ThemeDB.fallback_font
+	var text := "%d/%d" % [checkpoint + 1, points.size()]
+	if runner and started:
+		text += "  " + format_time(roundi(seconds * 100.0))
+	var label := p + Vector2(-9, -11)
+	draw_string_outline(font, label, text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 8, 2, Color("#222639"))
+	draw_string(font, label, text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 8, color)
