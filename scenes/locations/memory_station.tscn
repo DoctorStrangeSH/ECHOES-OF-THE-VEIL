@@ -44,10 +44,10 @@ gggggggggggggggggggggg
 gggggggggggggggggggggg
 gggggggggggggggggggggg
 gggggggggggggggggggggg
+gaaaaaaggggggggaaaaaag
+gaaaaaaggggggggaaaaaag
 gggggggggggggggggggggg
-gggggggggggggggggggggg
-gggggggggggggggggggggg
-##########pp##########"
+##########gg##########"
 
 [node name="FloorDecor" type="Node2D" parent="."]
 
@@ -77,7 +77,7 @@ collision_offset = Vector2(0, 0)
 region = Rect2(201, 296, 28, 21)
 
 [node name="BenchW" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(56, 180)
+position = Vector2(56, 175)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Frontal_1.png"
 placeholder_size = Vector2i(48, 16)
 placeholder_color = Color(0.251,0.439,0.314, 1)
@@ -85,7 +85,7 @@ collision_size = Vector2(44, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="BenchE" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(296, 180)
+position = Vector2(296, 175)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Frontal_1.png"
 placeholder_size = Vector2i(48, 16)
 placeholder_color = Color(0.251,0.439,0.314, 1)
@@ -242,3 +242,27 @@ area_size = Vector2(30, 10)
 prompt_key = "PROMPT_LEAVE_MEMORY"
 target_scene_id = &"echo_ward"
 target_spawn_id = &"from_memory_station"
+
+[node name="PlatformWestLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(29, 158)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.278,0.275,0.314, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(0.78, 0.82, 1.00, 1)
+light_offset = Vector2(0, -23)
+light_radius = 45
+casts_shadow = true
+
+[node name="PlatformEastLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(323, 158)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.278,0.275,0.314, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(0.78, 0.82, 1.00, 1)
+light_offset = Vector2(0, -23)
+light_radius = 45
+casts_shadow = true

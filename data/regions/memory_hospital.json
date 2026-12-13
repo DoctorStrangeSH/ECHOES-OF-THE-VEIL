@@ -18,12 +18,22 @@
    "not_flag": "memory_hospital.entered"
   }
  },
- "layout": {
-  "generator": "room",
-  "width": 22,
-  "height": 14,
-  "door_x": 10
- },
+ "layout": [
+  "######################",
+  "#WWWWWWWWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwwwwwwwww#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ccccffffffffffffcccc#",
+  "#ccccffffffffffffcccc#",
+  "#ccccffffffffffffcccc#",
+  "#ccccffffffffffffcccc#",
+  "#ffffffffffffffffffff#",
+  "##########ff##########"
+ ],
  "nodes": [
   {
    "kind": "prop",
@@ -308,6 +318,70 @@
    "scene": "echo_ward",
    "spawn": "from_memory_hospital",
    "prompt": "PROMPT_LEAVE_MEMORY"
+  },
+  {
+   "kind": "prop",
+   "name": "WestBedCabinet",
+   "tex": "@hospital/145.png",
+   "x": 59,
+   "y": 174,
+   "col": [
+    10,
+    6
+   ],
+   "off": [
+    0,
+    -3.0
+   ],
+   "color": "#a5a9a0"
+  },
+  {
+   "kind": "prop",
+   "name": "EastBedCabinet",
+   "tex": "@hospital/148.png",
+   "x": 292,
+   "y": 174,
+   "col": [
+    10,
+    6
+   ],
+   "off": [
+    0,
+    -3.0
+   ],
+   "color": "#a5a9a0"
+  },
+  {
+   "kind": "prop",
+   "name": "WestPrivacyScreen",
+   "tex": "@hospital/185.png",
+   "x": 39,
+   "y": 139,
+   "col": [
+    24,
+    5
+   ],
+   "off": [
+    0,
+    -2.5
+   ],
+   "color": "#aaa4a0"
+  },
+  {
+   "kind": "prop",
+   "name": "EastPrivacyScreen",
+   "tex": "@hospital/185.png",
+   "x": 312,
+   "y": 139,
+   "col": [
+    24,
+    5
+   ],
+   "off": [
+    0,
+    -2.5
+   ],
+   "color": "#aaa4a0"
   }
  ]
 }
