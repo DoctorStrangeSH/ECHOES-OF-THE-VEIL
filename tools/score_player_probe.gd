@@ -1,7 +1,7 @@
 extends SceneTree
 ## Runs both against the checkout and an exported pack.
 const LENGTHS := {
-	"title": 89.637, "day": 89.302, "night": 132.414, "interior": 73.846,
+	"title": 346.199, "day": 89.302, "night": 132.414, "interior": 73.846,
 	"veil": 142.222, "combat": 69.818, "boss": 92.530, "epilogue": 123.871,
 	"farm": 72.911, "harbour": 122.553, "village": 93.659, "abbey": 96.000,
 	"tunnels": 118.154, "jonah": 99.740, "mara": 83.478, "hester": 106.667
