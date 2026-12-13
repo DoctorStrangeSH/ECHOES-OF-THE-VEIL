@@ -19,9 +19,9 @@
 Техническая проверка: `python3 tools/music/check_score.py` и
 `godot --headless --script tools/score_player_probe.gd`.
 
-## Тестовая тема меню: A Light Across Greyford
+## Предыдущий эксперимент: A Light Across Greyford
 
-Заменён только `title.ogg`. Это новое исполнение оригинального мотива, а не
+В предыдущей сборке заменялся только `title.ogg`. Это новое исполнение оригинального мотива, а не
 ремастер старого файла: сначала играет камерное пианино, затем вступают
 виолончели. В партитуре 24 такта с дышащим темпом, паузами и изменением динамики.
 Без ударных и синтезированных инструментов. Остальные 15 тем не менялись.
@@ -37,3 +37,15 @@ Cello Section, sustains (Versilian Studios,
 `tools/music/recorded_title.py` и `tools/music/recorded_title_sources.json`.
 Запустить `python3 tools/music/recorded_title.py ПАПКА_С_WAV`.
 Перед рендером скрипт сверяет размер и Git SHA каждой записи.
+
+## Текущая тестовая тема меню: Hiraeth
+
+“Hiraeth” by Scott Buckley, [official source](https://www.scottbuckley.com.au/library/hiraeth/).
+Licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+В меню используется полная композиция композитора, не короткая петля
+и не рендер MIDI. Для игры её перекодировали в Vorbis, понизили громкость
+на 2,4 дБ и добавили плавный вход на первые 250 мс. Имя автора и лицензия
+видны в главном меню; дорожки остальных сцен не менялись.
+SHA-256 скачанного авторского MP3:
+`f790c7d53b8d802981ff7cdd8c59e22cdfe103ea66aba296c6cf1a65fe7fcf01`.

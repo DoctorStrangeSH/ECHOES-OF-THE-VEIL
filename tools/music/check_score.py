@@ -13,7 +13,6 @@ import numpy as np
 
 from compose import CHARTS, OUT, make_song
 from synth import SR
-from recorded_title import TEMPI
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -24,13 +23,16 @@ def inspect(cue, path):
     (stream,) = json.loads(info)["streams"]
     assert stream["codec_name"] == "vorbis", cue
     assert (int(stream["sample_rate"]), stream["channels"]) == (SR, 2), cue
-    title = "A Light Across Greyford" if cue == "title" else CHARTS[cue].title
+    title = "Hiraeth" if cue == "title" else CHARTS[cue].title
     assert stream["tags"]["title"] == title, cue
     pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path),
                                    "-acodec", "pcm_f32le", "-f", "f32le", "-"])
     audio = np.frombuffer(pcm, dtype="<f4").reshape(-1, 2)
     assert np.isfinite(audio).all(), cue
-    seconds = sum(240/bpm for bpm in TEMPI) if cue == "title" else make_song(cue).length
+    seconds = 346.1986 if cue == "title" else make_song(cue).length
+    if cue == "title":
+        assert stream["tags"]["artist"] == "Scott Buckley"
+        assert stream["tags"]["license"].startswith("CC BY 4.0")
     expected = round(seconds * SR)
     # Decoders may omit a small Vorbis pre-roll packet.
     assert abs(len(audio) - expected) < 2048, cue
@@ -44,7 +46,8 @@ def inspect(cue, path):
     # Absolute cap and a signal-relative cap catch single seam pops.
     assert edge < .10 and edge < max(.04, float(nearby) * 2.5), (cue, edge)
     # 200 ms into the cue, a short slice should already be well off silence.
-    assert np.sqrt(np.mean(audio[: SR // 5]**2)) > .013, cue
+    intro = audio[: SR * 3] if cue == "title" else audio[: SR // 5]
+    assert np.sqrt(np.mean(intro**2)) > .013, cue
     return len(audio) / SR, 20 * np.log10(rms), 20 * np.log10(peak), edge
 
 

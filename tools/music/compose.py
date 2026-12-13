@@ -2,7 +2,7 @@
 """Echoes of the Veil · The tide remembers. Original chamber score.
 
 Render with: python3 tools/music/compose.py [harbour night ...]
-The final title cue uses recorded instruments: see recorded_title.py.
+The released menu cue is licensed separately; see docs/production/chamber-score.ru.md.
 The original synthesized title chart is retained as a development reference.
 
 Requires numpy, scipy and FFmpeg. No recordings, drums or external samples.
@@ -231,7 +231,7 @@ if __name__ == '__main__':
     synthetic=[name for name in CHARTS if name!='title']
     unknown=set(args.names)-set(synthetic)
     if 'title' in unknown:
-        parser.error('render the in-game title with recorded_title.py')
+        parser.error('the in-game title is licensed separately')
     if unknown:
         parser.error(f'unknown cue: {sorted(unknown)}')
     with ProcessPoolExecutor(max_workers=2) as pool:
