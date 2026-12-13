@@ -108,13 +108,15 @@ func sleep_until_hour(hour: int) -> void:
 	advance_minutes(amount)
 
 
+## Waiting for a time that has already arrived means the next day.
+func minutes_until(hour: int) -> int:
+	var amount := hour * 60 - minute_of_day
+	return amount + MINUTES_PER_DAY if amount <= 0 else amount
+
+
 ## Skips forward to the given hour today, or tomorrow if it has passed.
 func wait_until_hour(hour: int) -> void:
-	var target := hour * 60
-	var amount := target - minute_of_day
-	if amount <= 0:
-		amount += MINUTES_PER_DAY
-	advance_minutes(amount)
+	advance_minutes(minutes_until(hour))
 
 
 func to_dict() -> Dictionary:

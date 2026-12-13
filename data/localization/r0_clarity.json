@@ -42,6 +42,8 @@
   "WAIT_EVENING": {"en": "evening (18:00)", "ru": "вечера (18:00)"},
   "WAIT_NIGHT": {"en": "night (22:00)", "ru": "ночи (22:00)"},
   "WAIT_MORNING": {"en": "morning (7:00)", "ru": "утра (7:00)"},
+  "WAIT_TOMORROW": {"en": "%s · tomorrow", "ru": "%s · завтра"},
+  "WAIT_PORT_OPEN": {"en": "port shift (08:00)", "ru": "начала смены (08:00)"},
   "WAIT_DONE": {"en": "Time passes. It's %s.", "ru": "Время идёт. Сейчас %s."},
   "WAIT_NOT_NOW": {"en": "Not with echoes this close.", "ru": "Не сейчас, эхо слишком близко."},
   "SETTINGS_MUSIC": {"en": "Music: %d%%", "ru": "Музыка: %d%%"},

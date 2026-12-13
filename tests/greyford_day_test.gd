@@ -204,5 +204,24 @@ func exercise() -> void:
 	expect(talk(&"lou_ferrante") and not pick("DAY_ASK_NIGHT_SHIFT") and Inventory.count(&"tea_flask") == tea + 1,
 		"the reward cannot be duplicated after loading")
 	DialogueService.end()
+	# A town route with no story progress should not lose tomorrow's activities
+	# because the default time in the evening is already behind the player.
+	var story_status := Journal.case_status(&"case_door")
+	var day_before := WorldClock.day
+	WorldClock.wait_until_hour(19)
+	await press_key(KEY_T)
+	expect(wait_menu.is_open() and (wait_menu._box.get_child(1) as Button).text == tr("WAIT_NIGHT"),
+		"at 19:00 the nearest choice is tonight, not tomorrow evening")
+	expect((wait_menu._box.get_child(2) as Button).text == (tr("WAIT_TOMORROW") % tr("WAIT_MORNING")),
+		"the morning after midnight is labelled tomorrow")
+	await press_key(KEY_ENTER)
+	expect(WorldClock.get_hour() == 22 and WorldClock.day == day_before, "Enter reaches tonight without skipping a day")
+	await press_key(KEY_T)
+	expect(wait_menu.is_open() and (wait_menu._box.get_child(1) as Button).text == (tr("WAIT_TOMORROW") % tr("WAIT_MORNING")),
+		"at 22:00 tomorrow morning is first, not another full day of waiting")
+	await press_key(KEY_ENTER)
+	expect(WorldClock.get_hour() == 7 and WorldClock.day == day_before + 1 and not wait_menu.is_open(),
+		"Enter reaches tomorrow morning and only advances the date once")
+	expect(Journal.case_status(&"case_door") == story_status, "a complete optional day did not advance the main case")
 	print("GREYFORD DAY: %d checks, %d failed" % [checks, failed])
 	get_tree().quit(int(failed > 0))
