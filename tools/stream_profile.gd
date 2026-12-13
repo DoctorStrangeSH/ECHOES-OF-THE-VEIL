@@ -23,6 +23,8 @@ func run() -> void:
 			var before := count(world)
 			var tick := Time.get_ticks_usec()
 			world._stream(p, false)
+			if world._staged_location != null:
+				world._step_stream_stage()
 			var elapsed := (Time.get_ticks_usec() - tick) / 1000.0
 			times.append(elapsed)
 			over_16ms += int(elapsed > 16.7)
