@@ -101,6 +101,16 @@
     "facing": "up"
    },
    {
+    "period": "night",
+    "if": {
+     "flag": "bond.jonah_rook.3"
+    },
+    "scene": "greyford_harbour",
+    "anchor": "hester_coffee",
+    "facing": "up",
+    "activity": "look"
+   },
+   {
     "period": "morning",
     "scene": "greyford_block",
     "anchor": "harbor_rail_east",

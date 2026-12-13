@@ -424,12 +424,14 @@ flowchart TD
   camp_jonah_h3c["h3c<br/>Jonah Rook: 'So I'd like there to be one that just opens. F…"]
   camp_jonah_h3c -->|"'Then I'll knock anyway. Out …"| camp_jonah_h3f
   camp_jonah_h3c -->|"'And if I wanted to stay long…"| camp_jonah_h3r
+  camp_jonah_quay_invite["quay_invite<br/>Jonah Rook: On nights I’m not travelling with you, I take m…"]
+  camp_jonah_quay_invite --> camp_jonah_hub
   camp_jonah_h3f["h3f<br/>Jonah Rook: He laughs, properly, for the first time since y…"]
-  camp_jonah_h3f --> camp_jonah_hub
+  camp_jonah_h3f --> camp_jonah_quay_invite
   camp_jonah_h3r["h3r<br/>For a moment he looks at you the way he looks a…"]
   camp_jonah_h3r --> camp_jonah_h3r2
   camp_jonah_h3r2["h3r2<br/>Jonah Rook: 'I'd like that,' he says. 'I'd like that a grea…"]
-  camp_jonah_h3r2 --> camp_jonah_hub
+  camp_jonah_h3r2 --> camp_jonah_quay_invite
 ```
 
 ### camp_mara
@@ -2329,6 +2331,15 @@ flowchart TD
   jonah_START -->|"{quest_done: case_bell, not_flag: jonah…"| jonah_bell_after
   jonah_START -->|"{repair_level_at_least: 3, flag: rel.jo…"| jonah_stall1
   jonah_START -->|"{has_item: letter_jonah}"| jonah_dead_letter1
+  jonah_quay_offer["quay_offer<br/>Jonah Rook: The station’s gone quiet, but the boats still c…"]
+  jonah_quay_offer -->|"I’ll keep you company. ⟨{not_flag: romance.jonah_rook}⟩"| jonah_quay_friend
+  jonah_quay_offer -->|"May I sit closer? ⟨{flag: romance.jonah_rook}⟩"| jonah_quay_romance
+  jonah_quay_offer_end_2(["end"])
+  jonah_quay_offer -->|"Another night."| jonah_quay_offer_end_2
+  jonah_quay_friend["quay_friend<br/>Jonah Rook: Good. I used to bring a screwdriver so nobody w…"]
+  jonah_quay_romance["quay_romance<br/>Jonah Rook: Please do. Here, you take this earbud. I spent …"]
+  jonah_quay_friend_again["quay_friend_again<br/>Jonah Rook: You heard it this time, didn’t you? Wait, don’t…"]
+  jonah_quay_romance_again["quay_romance_again<br/>Jonah Rook: I brought the splitter this time. No more choos…"]
   jonah_intro1["intro1<br/>Jonah Rook: A tall man in an oily apron wipes his hands on …"]
   jonah_intro1 --> jonah_intro2
   jonah_intro2["intro2<br/>Jonah Rook: 'New in town? Then you're just who I need. I've…"]
@@ -2350,9 +2361,12 @@ flowchart TD
   jonah_reward2 --> jonah_reward3
   jonah_reward3["reward3<br/>Jonah Rook: 'Here. This was lining the box — an old map, I'…"]
   jonah_hub["hub<br/>Jonah Rook: 'Something to mend? Or just come in to warm up …"]
+  jonah_hub -->|"What are you listening to? ⟨{flag: bond.jonah_rook.3, scene: greyfo…⟩"| jonah_quay_offer
+  jonah_hub -->|"Stay and listen a while ⟨{flag: jonah.quay_listened, scene: grey…⟩"| jonah_quay_friend_again
+  jonah_hub -->|"Stay and listen a while ⟨{flag: jonah.quay_listened, scene: grey…⟩"| jonah_quay_romance_again
   jonah_hub -->|"What's this 'tram inspection'?"| jonah_tram1
-  jonah_hub_end_1(["end"])
-  jonah_hub -->|"Let's trade."| jonah_hub_end_1
+  jonah_hub_end_4(["end"])
+  jonah_hub -->|"Let's trade."| jonah_hub_end_4
   jonah_hub -->|"Got any work?"| jonah_jobs1
   jonah_hub -->|"Could you spare some scrap to… ⟨{flag: jobs.intro, not_flag: jobs.scrap…⟩"| jonah_jobs_gift
   jonah_hub -->|"About the radio... ⟨{not_quest_started: case_radio}⟩"| jonah_offer
@@ -2367,8 +2381,8 @@ flowchart TD
   jonah_hub -->|"Will you stand with me at the… ⟨{quest_stage: [case_anchor, gather], no…⟩"| jonah_anchor_no
   jonah_hub -->|"Could Rosalind ever come up t… ⟨{flag: rosalind.reunited, all: [{flag: …⟩"| jonah_rr1
   jonah_hub -->|"Do you know anyone selling a … ⟨{all: [{not_flag: car.owned}, {relation…⟩"| jonah_car1
-  jonah_hub_end_16(["end"])
-  jonah_hub -->|"Goodbye."| jonah_hub_end_16
+  jonah_hub_end_19(["end"])
+  jonah_hub -->|"Goodbye."| jonah_hub_end_19
   jonah_tram1["tram1<br/>Jonah Rook: 'They closed the line in eighty-nine. Took up t…"]
   jonah_tram1 --> jonah_tram2
   jonah_tram2["tram2<br/>Jonah Rook: 'So I go and check. Every time.' He smiles with…"]

@@ -114,6 +114,15 @@ jobs:
           grep -Eq '^CLUB DRILLS: [0-9]+ checks, 0 failed$' club-drills.log
           ! grep -E "SCRIPT ERROR|CLUB FAIL" club-drills.log
 
+      - name: Jonah's optional harbour meeting in Russian and English
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_QUAY_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/jonah_quay_test.tscn 2>&1 | tee "jonah-quay-$lang.log"
+            grep -Eq '^JONAH QUAY: [0-9]+ checks, 0 failed$' "jonah-quay-$lang.log"
+            ! grep -E "SCRIPT ERROR|QUAY FAIL" "jonah-quay-$lang.log"
+          done
+
       - name: Act I alternate leads and deadlines
         run: |
           set -o pipefail
