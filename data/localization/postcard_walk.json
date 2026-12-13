@@ -15,5 +15,14 @@
   "PHOTO_DARK": {"ru":"Для этой плёнки уже темно. Возвращайтесь до темноты.","en":"It’s too dark for this film. Come back in daylight or at dusk."},
   "PHOTO_SHAKEN": {"ru":"Кадр смазался. Остановитесь и попробуйте снова.","en":"The shot blurred. Stand still and try again."},
   "PHOTO_SAVED": {"ru":"Снимок добавлен к фотопрогулке.","en":"Print added to the photo walk."},
-  "PHOTO_DONE": {"ru":"Все три кадра готовы. Альбом можно листать у афиши «Причала».","en":"All three prints are ready. Review them at the Mooring notice."}
+  "PHOTO_DONE": {"ru":"Все три кадра готовы. У афиши есть альбом, а в «Причале» Лу ждёт снимок для стены.","en":"All three prints are ready. The notice has your album; Lou has a space on the café wall."},
+  "PHOTO_EXHIBIT_OFFER": {"ru":"Предложить снимок для стены","en":"Offer a print for the wall"},
+  "PHOTO_EXHIBIT_STATUS": {"ru":"Узнать, когда повесят снимок","en":"Ask when the print goes up"},
+  "PHOTO_EXHIBIT_VIEW": {"ru":"Рассмотреть снимок на стене","en":"Look at the photo on the wall"},
+  "PHOTO_EXHIBIT_INVITE": {"ru":"На стене как раз место для одного снимка. Какой Грейфорд останется у нас в «Причале»?","en":"I have room for one print. Which bit of Greyford should stay here at the Mooring?"},
+  "PHOTO_EXHIBIT_LATER": {"ru":"Решу позже","en":"I'll decide later"},
+  "PHOTO_EXHIBIT_PENDING": {"ru":"Оставьте отпечаток у меня. Завтра он будет на стене.","en":"Leave the print with me. It'll be up tomorrow."},
+  "PHOTO_BAKERY_COMMENT": {"ru":"Марта узнала свою витрину сразу. Говорит, теперь у неё есть снимок первого хлеба за день: обычно к обеду от него ничего не остаётся.","en":"Marta recognised her window right away. She says she finally has a picture of the first loaf of the day. There's usually none left by lunch."},
+  "PHOTO_FOUNTAIN_COMMENT": {"ru":"Кит узнал скамейку у фонтана. Сказал, что там придумал свой первый бросок. По его версии, попал с первого раза.","en":"Kit recognised the bench by the fountain. Says he dreamed up his first shot there. According to him, it went in on the first try."},
+  "PHOTO_HARBOUR_COMMENT": {"ru":"Утром один из портовых остановился у рамки. Сказал, что с причала никогда не замечает, какая тихая гавань, пока не уйдёт последняя лодка.","en":"One of the dockers stopped by the frame this morning. Said he never notices how quiet the harbour gets until the last boat has gone."}
 }

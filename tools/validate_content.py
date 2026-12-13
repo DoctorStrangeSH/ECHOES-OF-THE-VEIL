@@ -643,7 +643,7 @@ def screen_ok(s):
         return s[5:] in ('sea', 'harbour', 'lake', 'island')
     if s in ('cards:millstone', 'cards:gull', 'table:domino'):
         return True
-    if s in ('photo:board', 'photo:bakery', 'photo:fountain', 'photo:harbour'):
+    if s in ('photo:board', 'photo:bakery', 'photo:fountain', 'photo:harbour', 'photo:exhibit'):
         return True
     return s in ('jobs', 'port_shift', 'workbench', 'business', 'epilogue', 'expeditions', 'sport:basketball', 'sport:hoops_challenge', 'sport:football', 'match:football', 'map:travel', 'train:gym', 'train:gym_cardio', 'train:gym_bag', 'club:runner', 'club:boxer', 'world:travel', 'world:drive', 'map:drive', 'world:ferry', 'world:air', 'world:plane', 'cook', 'drive')
 
