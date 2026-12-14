@@ -30,7 +30,15 @@ func exercise() -> void:
 	expect(zebra[2].get_center().x == 320.0, "center stripe aligns with crossing coordinate")
 	expect(marks.filter(func(mark: Rect2) -> bool: return mark.size.y == 2.0 and mark.intersects(Rect2(300, 128, 40, 64))).is_empty(),
 		"center line never touches the zebra")
-	for region in ["greyford_block", "market_street", "cavenmouth"]:
+	var approaches := traffic._road_marks(128.0, 192.0, 320, 32, 32)
+	expect(approaches.filter(func(mark: Rect2) -> bool: return mark.size.y > 2.0) == zebra,
+		"edge treatment never moves the crossing")
+	expect(approaches.all(func(mark: Rect2) -> bool: return mark.position.x >= 32 and mark.end.x <= 608),
+		"center paint leaves the intended unmarked road transition")
+	var seam := traffic._road_marks(128.0, 176.0, -1, 0, 32)
+	expect(seam[0].position.x == 10 and seam[-1].end.x <= 608,
+		"unmarked east transition does not shorten paint at the other end")
+	for region in ["greyford_block", "greyford_harbour", "market_street", "cavenmouth"]:
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/regions/" + region + ".json"))
 		var road: Array = data.layout
 		var first := -1
@@ -46,6 +54,8 @@ func exercise() -> void:
 		var street_scene := (load("res://scenes/locations/" + region + ".tscn") as PackedScene).instantiate() as Location
 		expect(["top", "bottom", "crossing"].all(func(key: String) -> bool: return int(street_scene.traffic.get(key, -999)) == int(spec[key])),
 			region + " plays with the regenerated road geometry")
+		for key in ["paint_lead_in", "paint_lead_out"]:
+			expect(int(street_scene.traffic.get(key, 0)) == int(spec.get(key, 0)), region + " plays with the authored seam clearance")
 		street_scene.free()
 
 	traffic._spawn(0, 320.0)

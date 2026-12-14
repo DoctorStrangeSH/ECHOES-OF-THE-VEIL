@@ -45,17 +45,21 @@ func setup(spec: Dictionary, map_width: float, road_surface: Node2D) -> void:
 	_timers = [_rng.randf_range(3.0, 5.0), _rng.randf_range(8.0, 11.0)]
 	var lines := Node2D.new()
 	lines.name = "RoadMarkings"
-	lines.draw.connect(_draw_markings.bind(lines, top, bottom, int(spec.get("crossing", -1))))
+	# Leave a short unpainted transition only where the adjoining road widens.
+	# Movement, traffic and collision still use the original full road.
+	var lead_in := int(spec.get("paint_lead_in", 0))
+	var lead_out := int(spec.get("paint_lead_out", 0))
+	lines.draw.connect(_draw_markings.bind(lines, top, bottom, int(spec.get("crossing", -1)), lead_in, lead_out))
 	road_surface.add_child(lines)
 
 
-func _road_marks(top: float, bottom: float, crossing: int) -> Array[Rect2]:
+func _road_marks(top: float, bottom: float, crossing: int, lead_in := 0, lead_out := 0) -> Array[Rect2]:
 	var marks: Array[Rect2] = []
 	var middle := floorf((top + bottom) * 0.5)
 	if crossing < 0:
 		for x in range(10, int(width) - DASH_LENGTH, DASH_STEP):
 			marks.append(Rect2(x, middle - 1, DASH_LENGTH, 2))
-		return marks
+		return _clip_center_marks(marks, lead_in, lead_out)
 	# Mirror the approach lines on either side. The zebra is laid out from
 	# the actual asphalt bounds, not the car collider or a partial lane.
 	var clearance := CROSSING_HALF_WIDTH + CROSSING_PAD
@@ -65,12 +69,17 @@ func _road_marks(top: float, bottom: float, crossing: int) -> Array[Rect2]:
 		marks.append(Rect2(left, middle - 1, DASH_LENGTH, 2))
 	for center in range(crossing - 16, crossing + 17, 8):
 		marks.append(Rect2(center - 2, ceilf(top) + 2, 4, floorf(bottom) - ceilf(top) - 4))
-	return marks
+	return _clip_center_marks(marks, lead_in, lead_out)
 
 
-func _draw_markings(surface: Node2D, top: float, bottom: float, crossing: int) -> void:
+func _clip_center_marks(marks: Array[Rect2], lead_in: int, lead_out: int) -> Array[Rect2]:
+	return marks.filter(func(mark: Rect2) -> bool:
+		return mark.size.y > 2.0 or (mark.position.x >= lead_in and mark.end.x <= width - lead_out))
+
+
+func _draw_markings(surface: Node2D, top: float, bottom: float, crossing: int, lead_in: int, lead_out: int) -> void:
 	var paint := Color(0.84, 0.82, 0.73, 0.78)
-	for mark in _road_marks(top, bottom, crossing):
+	for mark in _road_marks(top, bottom, crossing, lead_in, lead_out):
 		surface.draw_rect(mark, paint)
 
 

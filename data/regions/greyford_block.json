@@ -7,7 +7,7 @@
   "enter_condition": {
    "not_flag": "intro.done"
   },
-  "traffic": {"top": 288, "bottom": 352, "crossing": 328}
+  "traffic": {"top": 288, "bottom": 352, "crossing": 328, "paint_lead_in": 32}
  },
  "layout": [
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",

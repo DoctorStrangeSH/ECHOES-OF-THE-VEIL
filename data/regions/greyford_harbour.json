@@ -5,7 +5,7 @@
  "options": {
   "outdoors": true,
   "music": "harbour",
-  "traffic": {"top": 304, "bottom": 352, "crossing": -1}
+  "traffic": {"top": 304, "bottom": 352, "crossing": -1, "paint_lead_out": 32}
  },
  "layout": [
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
