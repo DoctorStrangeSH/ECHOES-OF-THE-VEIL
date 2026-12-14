@@ -4,7 +4,11 @@
  "palette": "greyford_exterior",
  "options": {
   "outdoors": true,
-  "traffic": {"top": 320, "bottom": 368, "crossing": 200}
+  "traffic": {
+   "top": 320,
+   "bottom": 368,
+   "crossing": 200
+  }
  },
  "layout": [
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
@@ -60,21 +64,54 @@
    }
   },
   {
-   "template": "townhouse",
+   "kind": "prop",
+   "name": "MuseumFacade",
+   "tex": "res://assets/original/ashbridge-museum-facade.png",
    "x": 200,
    "y": 288,
-   "ground": "Ground_Floor_Condo_1",
-   "middle": "Middle_Floor_9",
-   "roof": "Roof_7",
-   "name": "Museum",
-   "floors": 2,
-   "door": {
-    "id": "door_ash_museum",
-    "scene": "ashbridge_museum",
-    "spawn": "entrance",
-    "spawn_id": "museum_front",
-    "prompt": "PROMPT_ENTER_MUSEUM"
+   "col": [
+    106,
+    121
+   ],
+   "off": [
+    0,
+    -60.5
+   ],
+   "color": "#ae9f83",
+   "light": {
+    "color": [
+     1,
+     0.8,
+     0.58
+    ],
+    "height": 9,
+    "radius": 56
    }
+  },
+  {
+   "kind": "door",
+   "name": "MuseumDoor",
+   "id": "door_ash_museum",
+   "x": 200,
+   "y": 294,
+   "area": [
+    24,
+    10
+   ],
+   "scene": "ashbridge_museum",
+   "spawn": "entrance",
+   "prompt": "PROMPT_ENTER_MUSEUM"
+  },
+  {
+   "kind": "spawn",
+   "name": "MuseumFront",
+   "id": "museum_front",
+   "x": 200,
+   "y": 306,
+   "facing": [
+    0,
+    1
+   ]
   },
   {
    "template": "townhouse",
@@ -94,20 +131,66 @@
    }
   },
   {
-   "template": "townhouse",
+   "kind": "prop",
+   "name": "BooksGround",
+   "tex": "res://assets/original/ashbridge-bookshop.png",
    "x": 456,
    "y": 288,
-   "ground": "Ground_Floor_Shop_7",
-   "middle": "Middle_Floor_13",
-   "roof": "Roof_6",
-   "name": "Books",
-   "floors": 1,
-   "inspect": {
-    "id": "inspect_ash_books",
-    "lines": [
-     "FLAVOR_ASH_BOOKS"
-    ]
-   }
+   "col": [
+    112,
+    40
+   ],
+   "off": [
+    0,
+    -20.0
+   ],
+   "color": "#8a6a5a"
+  },
+  {
+   "kind": "prop",
+   "name": "BooksMiddle",
+   "tex": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Middle_Floor_13.png",
+   "x": 456,
+   "y": 240,
+   "col": [
+    112,
+    64
+   ],
+   "off": [
+    0,
+    -32.0
+   ],
+   "color": "#8a6a5a"
+  },
+  {
+   "kind": "prop",
+   "name": "BooksRoof",
+   "tex": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Roof_6.png",
+   "x": 456,
+   "y": 176,
+   "col": [
+    112,
+    96
+   ],
+   "off": [
+    0,
+    -48.0
+   ],
+   "color": "#504040"
+  },
+  {
+   "kind": "inspect",
+   "name": "BooksLook",
+   "id": "inspect_ash_books",
+   "x": 456,
+   "y": 294,
+   "area": [
+    60,
+    10
+   ],
+   "lines": [
+    "FLAVOR_ASH_BOOKS"
+   ]
   },
   {
    "template": "townhouse",
@@ -123,7 +206,8 @@
     "lines": [
      "FLAVOR_ASH_CAFE"
     ]
-   }
+   },
+   "ground_overlap": 25
   },
   {
    "template": "townhouse",
@@ -139,7 +223,8 @@
     "lines": [
      "FLAVOR_ASH_SHOP"
     ]
-   }
+   },
+   "ground_overlap": 24
   },
   {
    "kind": "prop",
@@ -491,9 +576,42 @@
    ],
    "color": "#a07040"
   },
-  {"kind": "prop", "name": "PassengerSign", "tex": "res://assets/original/passenger-sign.png", "x": 570, "y": 395, "col": [10, 4], "off": [0, -2], "color": "#94745a"},
-  {"kind": "screen", "name": "PassengerBoard", "id": "use_passenger_board", "x": 570, "y": 400, "screen": "world:plane", "prompt": "PROMPT_PASSENGER"},
-  {"kind": "spawn", "name": "PassengerArrive", "id": "passenger_gate", "x": 570, "y": 416, "facing": [0, -1]},
+  {
+   "kind": "prop",
+   "name": "PassengerSign",
+   "tex": "res://assets/original/passenger-sign.png",
+   "x": 570,
+   "y": 395,
+   "col": [
+    10,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ],
+   "color": "#94745a"
+  },
+  {
+   "kind": "screen",
+   "name": "PassengerBoard",
+   "id": "use_passenger_board",
+   "x": 570,
+   "y": 400,
+   "screen": "world:plane",
+   "prompt": "PROMPT_PASSENGER"
+  },
+  {
+   "kind": "spawn",
+   "name": "PassengerArrive",
+   "id": "passenger_gate",
+   "x": 570,
+   "y": 416,
+   "facing": [
+    0,
+    -1
+   ]
+  },
   {
    "kind": "screen",
    "name": "AirDesk",
