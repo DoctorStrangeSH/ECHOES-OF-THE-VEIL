@@ -14,12 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Fast content checks first: they need only Python, no Godot.
+      # Fast content checks first, before installing Godot.
       - name: Validate content (dialogue, quests, scenes, strings, economy)
         run: python3 tools/validate_content.py
 
       - name: Coastal sand follows the streamed shoreline
-        run: python3 tools/world/build_world.py --check-beach
+        run: |
+          python3 -m venv "$RUNNER_TEMP/shoreline-venv"
+          "$RUNNER_TEMP/shoreline-venv/bin/python" -m pip install Pillow==12.2.0
+          "$RUNNER_TEMP/shoreline-venv/bin/python" tools/world/build_world.py --check-beach
 
       - name: Asset license guard
         run: python3 tools/validate_assets.py
