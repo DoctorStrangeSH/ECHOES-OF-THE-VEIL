@@ -1,15 +1,15 @@
 {
  "id": "flooded_underpass",
  "name_key": "LOC_FLOODED_UNDERPASS",
- "palette": "underpass",
+ "palette": "flooded_passage",
  "options": {
   "outdoors": false,
   "combat_enabled": true,
   "fixed_tint": {
    "color": [
-    0.7,
-    0.8,
-    0.95,
+    0.76,
+    0.85,
+    0.96,
     1.0
    ]
   },
@@ -98,6 +98,27 @@
     6,
     1,
     2
+   ],
+   [
+    "m",
+    0,
+    1,
+    30,
+    1
+   ],
+   [
+    "i",
+    8,
+    7,
+    2,
+    1
+   ],
+   [
+    "i",
+    19,
+    7,
+    2,
+    1
    ]
   ]
  },
@@ -186,7 +207,7 @@
    "template": "row",
    "prop": {
     "tex": "@subway/Big_Pillar.png",
-    "color": "#708090",
+    "color": "#596a6c",
     "col": [
      14,
      10
@@ -310,9 +331,99 @@
    "locked": [
     "UNDERPASS_ARCHIVE_CLOSED"
    ]
+  },
+  {
+   "kind": "prop",
+   "name": "QuayStair",
+   "x": 64,
+   "y": 223,
+   "tex": "res://assets/original/underpass-quay-stair.png",
+   "color": "#536361",
+   "layer": "FloorDecor",
+   "ground_veneer": true,
+   "col": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "StairLamp",
+   "tex": "res://assets/original/underpass-steel-lamp.png",
+   "x": 46,
+   "y": 207,
+   "color": "#ad8b59",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ],
+   "light": {
+    "color": [
+     0.96,
+     0.79,
+     0.55
+    ],
+    "radius": 50,
+    "height": 15
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "SluiceLamp",
+   "tex": "res://assets/original/underpass-steel-lamp.png",
+   "x": 242,
+   "y": 165,
+   "color": "#ad8b59",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ],
+   "light": {
+    "color": [
+     0.83,
+     0.81,
+     0.65
+    ],
+    "radius": 43,
+    "height": 15
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "ArchiveThreshold",
+   "tex": "res://assets/original/underpass-archive-threshold.png",
+   "x": 469,
+   "y": 134,
+   "color": "#455957",
+   "layer": "FloorDecor",
+   "col": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "ArchiveLamp",
+   "tex": "res://assets/original/underpass-steel-lamp.png",
+   "x": 461,
+   "y": 97,
+   "color": "#ad8b59",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.8,
+     0.52
+    ],
+    "radius": 52,
+    "height": 16
+   }
   }
- ],
- "scatter": {
-  "kit": "archive"
- }
+ ]
 }

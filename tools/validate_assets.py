@@ -20,6 +20,14 @@ os.chdir(ROOT)
 ART = 'assets/limezu'
 errors, notes = [], []
 ORIGINAL_PROPS = {
+    'assets/original/dry-archive-index-cabinets.png': 'eee138ffc4552867a7f465f8a865bf95a957354fce6d7cad3453765b316d6429',
+    'assets/original/underpass-quay-stair.png': 'b9057ed21655649f6799d6293b23a672457378fab34fbb4d4cc724579fa93c92',
+    'assets/original/underpass-stone-iron.png': 'aae0c7d93562da1a13a70dc32704650c023bebe27538abfe715d52d87a9ecdab',
+    'assets/original/underpass-steel-lamp.png': '4311889256d647c0fdd67a4ab5a5920339f9fbec07b9ca718888ccf55df2eac0',
+    'assets/original/underpass-archive-threshold.png': '93d8544702723a3a193ec49118f24f4e84ed2c1ccfeeda7a564142e07ebbdaeb',
+    'assets/original/dry-archive-shelves.png': '1bba549c35299c13b3bd7db038c1d12f08655b05388b5af4746977a8e156e5ae',
+    'assets/original/dry-archive-resonator.png': '9cba0049335f0702f5d8b6d26fac9f87081874af23e16470b17a9afcdf84dcb1',
+    'assets/original/dry-archive-record-table.png': 'aef3c9411d310a4ace09ade32e6a811675950bb60a15915e02e8f6ad1364a57a',
     'assets/original/ashbridge-stone-floor.png': 'beab59d033b08d2dbb0c03dc44ad5fde3a8d5a8b7d1cc49da687b3c6f9a754df',
     'assets/original/ashbridge-bookshop.png': '743ba3788cd4559b68d72b269190fe525b7b7f5337273538d49189716c2b03df',
     'assets/original/ashbridge-census-display.png': '448168042e10975b7a2bc093c48c3c4bfa14655e067f331dcd56531283fbc278',
