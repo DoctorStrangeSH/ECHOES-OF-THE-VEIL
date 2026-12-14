@@ -18,6 +18,9 @@ jobs:
       - name: Validate content (dialogue, quests, scenes, strings, economy)
         run: python3 tools/validate_content.py
 
+      - name: Coastal sand follows the streamed shoreline
+        run: python3 tools/world/build_world.py --check-beach
+
       - name: Asset license guard
         run: python3 tools/validate_assets.py
 

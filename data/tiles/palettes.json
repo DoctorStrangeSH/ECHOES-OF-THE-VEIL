@@ -1229,6 +1229,7 @@
    "opaque": true,
    "placeholder": "#a08a5a"
   },
+  "a": {"texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_16x16.png", "tiles": [[9, 7], [10, 7], [11, 7], [12, 7]], "placeholder": "#e2b467"},
   "p": {
    "texture": "modern_farm/16x16/1_Terrains_16x16.png",
    "tiles": [
