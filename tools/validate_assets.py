@@ -20,6 +20,16 @@ os.chdir(ROOT)
 ART = 'assets/limezu'
 errors, notes = [], []
 ORIGINAL_PROPS = {
+    'assets/original/rook-repair-toolkit.png': 'dd55bdbcce036682dde6d9f29fcc7a012f8594bb4290a7ec0bd7d49522cd69c5',
+    'assets/original/rook-stamped-crate.png': '3211101d16917e8317c0ffd1bdf703ea9ae077b1c0d95781de6bdfeae667e5b8',
+    'assets/original/rook-repair-bench.png': 'd3d9e6032af8ac6fd02c28d85ff7bd9307141100b8a9179f110345c15af84ad8',
+    'assets/original/rook-radio-console.png': '2df86399b6ac7dcb895c5c17f95f6780fd3fa15871dc637597c599c1bda30be0',
+    'assets/original/rook-parts-rack.png': 'b66f78423e018ff7e95b0685ad676f13e6de397428d2ed24180d1167f90a1b28',
+    'assets/original/rook-open-ledger.png': '020b3418186b4952db9f4ac6ba63cccee8739da2a1e762c0630a96a0b031ddb9',
+    'assets/original/rook-hardware-stand.png': 'dc69b8b390e263e046be224e62764337d1db04ae5d945cabe437f8ffc1fc84d7',
+    'assets/original/rook-checkout.png': 'acdd6980985be457ccd6814dfb202b04d59bcf6cbe0dd2c3520600049dbebf30',
+    'assets/original/greyford-landlord-desk.png': '0eaee2ed74b52fd1626deac5b80db71699e3fe67b77553a02917235d18d82a3d',
+    'assets/original/greyford-enamel-stove.png': 'c24778b27bb93d9d4d263adc45a378dab03a5527499bce530994ebc524b1b862',
     'assets/original/dry-archive-index-cabinets.png': 'eee138ffc4552867a7f465f8a865bf95a957354fce6d7cad3453765b316d6429',
     'assets/original/underpass-quay-stair.png': 'b9057ed21655649f6799d6293b23a672457378fab34fbb4d4cc724579fa93c92',
     'assets/original/underpass-stone-iron.png': 'aae0c7d93562da1a13a70dc32704650c023bebe27538abfe715d52d87a9ecdab',

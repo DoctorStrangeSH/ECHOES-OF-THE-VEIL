@@ -32,17 +32,17 @@ enter_condition = {"not_flag": "storeroom.entered"}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "echo_corridor"
+palette_id = "rook_stockroom"
 layout = "################
 #WWWWWWWWWWWWWW#
 #wwwwwwwwwwwwww#
+#tttttttttttttt#
+#tttttttttttttt#
+#tttttttttttttt#
 #ffffffffffffff#
-#ffffffffffffff#
-#ffffffffffffff#
-#ffffffffffffff#
-#ffffffffffffff#
-#ffffffffffffff#
-#ffffffffffffff#
+#tttttffffttttt#
+#tttttffffttttt#
+#tttttffffttttt#
 #######ff#######"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -56,38 +56,42 @@ y_sort_enabled = true
 
 [node name="Rack1" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(40, 64)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_64.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/rook-parts-rack.png"
+placeholder_size = Vector2i(34, 36)
 placeholder_color = Color(0.541,0.416,0.251, 1)
 collision_size = Vector2(28, 10)
 collision_offset = Vector2(0, -5)
+region = Rect2(0, 0, 34, 36)
 casts_shadow = true
 
 [node name="Rack2" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(88, 64)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_64.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/rook-parts-rack.png"
+placeholder_size = Vector2i(34, 36)
 placeholder_color = Color(0.541,0.416,0.251, 1)
 collision_size = Vector2(28, 10)
 collision_offset = Vector2(0, -5)
+region = Rect2(34, 0, 34, 36)
 casts_shadow = true
 
 [node name="Rack3" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(168, 64)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_64.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/rook-parts-rack.png"
+placeholder_size = Vector2i(34, 36)
 placeholder_color = Color(0.541,0.416,0.251, 1)
 collision_size = Vector2(28, 10)
 collision_offset = Vector2(0, -5)
+region = Rect2(68, 0, 34, 36)
 casts_shadow = true
 
 [node name="Rack4" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(216, 64)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_64.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/rook-parts-rack.png"
+placeholder_size = Vector2i(34, 36)
 placeholder_color = Color(0.541,0.416,0.251, 1)
 collision_size = Vector2(28, 10)
 collision_offset = Vector2(0, -5)
+region = Rect2(102, 0, 34, 36)
 casts_shadow = true
 
 [node name="Boxes1" parent="Entities" instance=ExtResource("3_prop")]
@@ -125,11 +129,11 @@ casts_shadow = true
 
 [node name="StencilCrate" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(176, 136)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_43.png"
-placeholder_size = Vector2i(32, 16)
+texture_path = "res://assets/original/rook-stamped-crate.png"
+placeholder_size = Vector2i(32, 22)
 placeholder_color = Color(0.627,0.478,0.251, 1)
-collision_size = Vector2(20, 10)
-collision_offset = Vector2(-4, -5)
+collision_size = Vector2(28, 10)
+collision_offset = Vector2(0, -5)
 
 [node name="StencilLook" type="Area2D" parent="Entities"]
 position = Vector2(176, 146)
@@ -144,11 +148,12 @@ show_if = {"flag": "storeroom.cleared"}
 
 [node name="Ledger" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(72, 144)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_44.png"
-placeholder_size = Vector2i(32, 16)
+texture_path = "res://assets/original/rook-open-ledger.png"
+placeholder_size = Vector2i(32, 25)
 placeholder_color = Color(0.627,0.478,0.251, 1)
-collision_size = Vector2(20, 10)
-collision_offset = Vector2(-4, -6)
+collision_size = Vector2(28, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
 
 [node name="LedgerLook" type="Area2D" parent="Entities"]
 position = Vector2(72, 154)
@@ -246,19 +251,13 @@ collision_size = Vector2(10, 4)
 collision_offset = Vector2(0, -6)
 casts_shadow = true
 
-[node name="Dress128_41" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(128, 41)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_428.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
+[node name="RookStorageLamp" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(131, 58)
+texture_path = "res://assets/original/underpass-steel-lamp.png"
+placeholder_size = Vector2i(16, 23)
+placeholder_color = Color(0.737,0.596,0.404, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
-
-[node name="DressPlant0" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(26, 158)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_13.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
+light_color = Color(0.99, 0.81, 0.56, 1)
+light_offset = Vector2(0, -15)
+light_radius = 37
