@@ -351,7 +351,14 @@ func _snap_whole(loc: Node, tag: String) -> void:
 	var view := get_viewport().get_visible_rect().size
 	var zoom := minf(view.x / rect.size.x, view.y / rect.size.y)
 	var saved := [cam.zoom, cam.limit_left, cam.limit_top, cam.limit_right, cam.limit_bottom, cam.position_smoothing_enabled, cam.global_position, cam.offset]
+	var viewport := get_viewport()
+	var snap_transforms := viewport.snap_2d_transforms_to_pixel
 	var layers := _ui_layers(true)
+	# At non-integer overview zoom, separately rounding the transforms of
+	# the district and neighboring filler leaves a dark one-pixel gap.
+	# Keep vertex snapping, and keep both normal settings for gameplay.
+	if not is_equal_approx(zoom, roundf(zoom)):
+		viewport.snap_2d_transforms_to_pixel = false
 	cam.limit_left = -100000
 	cam.limit_top = -100000
 	cam.limit_right = 100000
@@ -362,6 +369,7 @@ func _snap_whole(loc: Node, tag: String) -> void:
 	cam.offset = Vector2.ZERO
 	await _frames(3)
 	await _snap(tag)
+	viewport.snap_2d_transforms_to_pixel = snap_transforms
 	cam.zoom = saved[0]
 	cam.limit_left = saved[1]
 	cam.limit_top = saved[2]

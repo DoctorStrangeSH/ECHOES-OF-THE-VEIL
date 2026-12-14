@@ -16,9 +16,9 @@ The result is cut into chunks (scenes/world/filler/filler_<cx>_<cy>.tscn),
 each a Location in chunk mode with one cell of context around it so terrain
 edges join across chunk borders. Needs the art pack (sprite sizes).
 
-Usage: python3 tools/world/build_world.py [--check]
+Usage: python3 tools/world/build_world.py [--check | --check-beach]
 """
-import json, os, random, sys
+import json, os, random, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -32,6 +32,13 @@ PALETTE = 'open_world'
 H_BLEED = 64
 V_BLEED = 5
 LAND = 'g'
+# 'd' is a local brush: coastal regions use beach sand, Millwood uses
+# its dirt trail. Keep the two materials distinct in the streamed filler.
+BEACH_REGIONS = frozenset({'cavenmouth', 'greyford_harbour', 'lighthouse_point', 'st_carrow'})
+
+
+def edge_brush(region, ch):
+    return 'a' if ch == 'd' and region in BEACH_REGIONS else ch
 
 TREES = ['@ftree/Tree_Oak_Green_Big_16x16.png', '@ftree/Tree_Oak_Green_Medium_16x16.png', '@ftree/Tree_Birch_Green_Big_16x16.png',
          '@ftree/Tree_Pine_Green_Big_16x16.png', '@ftree/Tree_Pine_Dark_Green_Big_16x16.png', '@ftree/Tree_Oak_Blue_Green_Big_16x16.png',
@@ -90,10 +97,10 @@ def build_grid(regions):
         east = [r[-1] for r in rows]
         for y in range(h):
             for d in range(1, reach(west, y) + 1):
-                if not carry(x0 - d, y0 + y, rows[y][0], d, True):
+                if not carry(x0 - d, y0 + y, edge_brush(rid, rows[y][0]), d, True):
                     break
             for d in range(1, reach(east, y) + 1):
-                if not carry(x0 + w - 1 + d, y0 + y, rows[y][-1], d, True):
+                if not carry(x0 + w - 1 + d, y0 + y, edge_brush(rid, rows[y][-1]), d, True):
                     break
         def lane(row, x):
             """Paths and lanes carry on; a road or pavement running all along
@@ -113,19 +120,19 @@ def build_grid(regions):
                 ch = rows[0][x]
                 if not lane(rows[0], x):
                     break
-                if not carry(x0 + x, y0 - d, ch, d + (0 if ch == 'w' else 2), False):
+                if not carry(x0 + x, y0 - d, edge_brush(rid, ch), d + (0 if ch == 'w' else 2), False):
                     break
             for d in range(1, V_BLEED + 1):
                 ch = rows[-1][x]
                 if not lane(rows[-1], x):
                     break
-                if not carry(x0 + x, y0 + h - 1 + d, ch, d + (0 if ch == 'w' else 2), False):
+                if not carry(x0 + x, y0 + h - 1 + d, edge_brush(rid, ch), d + (0 if ch == 'w' else 2), False):
                     break
     for y in range(H):
         for x in range(W):
             if owner[y][x] is not None:
                 grid[y][x] = ' '
-            elif grid[y][x] is None or grid[y][x] not in 'gsrodpwb':
+            elif grid[y][x] is None or grid[y][x] not in 'gsrodpwba':
                 grid[y][x] = LAND
     return grid, owner
 
@@ -246,7 +253,7 @@ def preview(grid, owner, nodes, regions, out):
     from PIL import Image
     W, H = SPEC['size']
     col = {'g': (86, 150, 80), 's': (200, 196, 186), 'r': (90, 90, 96), 'o': (150, 120, 90), 'd': (170, 140, 100),
-           'p': (140, 100, 70), 'w': (60, 110, 170), 'b': (120, 90, 70)}
+           'p': (140, 100, 70), 'w': (60, 110, 170), 'a': (226, 180, 103), 'b': (120, 90, 70)}
     im = Image.new('RGB', (W, H))
     px = im.load()
     for y in range(H):
@@ -265,7 +272,39 @@ def preview(grid, owner, nodes, regions, out):
     im.save(out)
 
 
+def check_beach(terrain):
+    """Check sand across all committed filler borders without needing prop art."""
+    width, height = SPEC['size']
+    cw, ch = SPEC['chunk']
+    with open(os.path.join(ROOT, 'data', 'world', 'filler_index.json')) as handle:
+        index = json.load(handle)['chunks']
+    expected = {(x, y) for y, row in enumerate(terrain) for x, c in enumerate(row) if c == 'a'}
+    found = set()
+    for chunk in index:
+        name = chunk['id']
+        with open(os.path.join(OUT_DIR, name + '.tscn')) as handle:
+            match = re.search(r'layout = "([^"]+)"', handle.read())
+        if match is None:
+            raise SystemExit(f'{name}: missing terrain layout')
+        x0, y0 = chunk['pos']
+        for yy, row in enumerate(match[1].splitlines()):
+            for xx, c in enumerate(row):
+                cell = (x0 + xx, y0 + yy)
+                beach = cell in expected
+                if beach != (c == 'a'):
+                    raise SystemExit(f'{name}: coastal sand differs at {cell}')
+                if beach and 0 < xx <= cw and 0 < yy <= ch and cell[0] < width and cell[1] < height:
+                    found.add(cell)
+    if not expected or found != expected:
+        raise SystemExit('Coastal sand coverage differs from generated shoreline')
+    print(f'coastal sand: {len(found)} generated cells verified, including adjacent context')
+
+
 def main():
+    if '--check-beach' in sys.argv:
+        grid, _ = build_grid(region_rects())
+        check_beach(grid)
+        return
     check = '--check' in sys.argv
     if not os.path.isdir(os.path.join(ROOT, 'assets', 'limezu', 'modern_farm')):
         print('build_world: art pack not present, skipped')
