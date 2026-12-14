@@ -20,6 +20,8 @@ os.chdir(ROOT)
 ART = 'assets/limezu'
 errors, notes = [], []
 ORIGINAL_PROPS = {
+    'assets/original/salt-cache-open.png': '79a9ac46872a707ef4583eafb95199f3b146e35e39010d897b91e0fea53161c4',
+    'assets/original/salt-cache-crack.png': 'a754281f355aafaf11ad519e5d79b9762d44de254dc4e444e2718fbb18741146',
     'assets/original/rook-repair-toolkit.png': 'dd55bdbcce036682dde6d9f29fcc7a012f8594bb4290a7ec0bd7d49522cd69c5',
     'assets/original/rook-stamped-crate.png': '3211101d16917e8317c0ffd1bdf703ea9ae077b1c0d95781de6bdfeae667e5b8',
     'assets/original/rook-repair-bench.png': 'd3d9e6032af8ac6fd02c28d85ff7bd9307141100b8a9179f110345c15af84ad8',

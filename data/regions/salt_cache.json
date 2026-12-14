@@ -18,29 +18,31 @@
   "############",
   "#WWWWWWWWWW#",
   "#wwwwwwwwww#",
-  "#ffffffffff#",
-  "#ffffffffff#",
-  "#ffffffffff#",
-  "#ffffffffff#",
-  "#ffffffffff#",
-  "#####ff#####"
+  "#dddrrrrfff#",
+  "#dddrrrrfff#",
+  "#dddrrrrfff#",
+  "#ffffrrffff#",
+  "#ffffrrffff#",
+  "#####rr#####"
  ],
  "nodes": [
+  {"kind": "prop", "name": "CacheLamp", "tex": "res://assets/original/underpass-steel-lamp.png", "x": 67, "y": 52, "color": "#726b66", "col": [0, 0], "off": [0, 0], "light": {"color": [0.98, 0.78, 0.58], "height": 9, "radius": 27}},
   {
    "kind": "prop",
    "name": "Chest",
-   "tex": "@hal/95.png",
+   "tex": "res://assets/original/rook-stamped-crate.png",
    "x": 96,
    "y": 72,
    "color": "#7a7068",
    "col": [
-    28,
+    17,
     10
    ],
    "off": [
-    0,
-    -5
-   ]
+    6.5,
+    -15
+   ],
+   "keep_col": true
   },
   {
    "kind": "pickup",
@@ -68,7 +70,7 @@
   {
    "kind": "prop",
    "name": "Barrel",
-   "tex": "@camp/Pier_Barrel_1.png",
+   "tex": "res://assets/original/rook-open-ledger.png",
    "x": 40,
    "y": 72,
    "color": "#7a7068",
@@ -79,7 +81,8 @@
    "off": [
     0,
     -4
-   ]
+   ],
+   "keep_col": true
   },
   {
    "kind": "prop",

@@ -37,6 +37,14 @@ func quiet_fixture(loc: Location) -> void:
 			child.process_mode = Node.PROCESS_MODE_DISABLED
 
 
+func finish_lines() -> void:
+	for i in 12:
+		await get_tree().process_frame
+		if not DialogueService.is_active:
+			return
+		DialogueService.advance()
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://salt-room-fixture-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -90,5 +98,55 @@ func exercise() -> void:
 	(tally.get_node("Entities/ToHub") as DoorInteractable).interact(hero)
 	expect(await entered(&"salt_stair"), "return through the same tally door")
 	expect(GameState.has_flag(&"salt.key_taken") and not GameState.has_flag(&"salt.gate_open"), "key alone does not bypass the two-lock gate")
+	# Walk from the landing to the real Gallery door, then verify the visible
+	# change at the crack follows the original perception dialogue.
+	hub = SceneFlow.current_location
+	hero = hub.player
+	quiet_fixture(hub)
+	await walk(hero, &"move_up", 1, 128, -1)
+	if hero.position.y < 118.0:
+		await walk(hero, &"move_down", 1, 128, 1)
+	expect(await walk(hero, &"move_left", 0, 20, -1), "on foot to the west gallery door")
+	(hub.get_node("Entities/ToGallery") as DoorInteractable).interact(hero)
+	if not await entered(&"salt_gallery"):
+		get_tree().quit(1)
+		return
+	var gallery := SceneFlow.current_location as Location
+	quiet_fixture(gallery)
+	hero = gallery.player
+	var closed := gallery.get_node("Entities/CacheCrackFace") as WorldProp
+	var opened := gallery.get_node("Entities/CacheClearFace") as WorldProp
+	var inspect := gallery.get_node("Entities/Crack") as InspectInteractable
+	var cache_door := gallery.get_node("Entities/ToCache") as DoorInteractable
+	expect(closed.visible and not opened.visible and not cache_door.visible, "wall crack is visible, the entrance is not exposed early")
+	expect(closed.prop_texture() != null and opened.prop_texture() != null, "both stone threshold textures load")
+	expect(await walk(hero, &"move_left", 0, 306, -1), "walk along the gallery's east-west stone aisle")
+	expect(await walk(hero, &"move_up", 1, 66, -1), "approach the marked wall without a new collision")
+	Progression.stats["perception"] = 1
+	inspect.interact(hero)
+	await finish_lines()
+	expect(not GameState.has_flag(&"salt.cache_open") and closed.visible, "low perception still leaves the cache locked")
+	Progression.stats["perception"] = 3
+	inspect.interact(hero)
+	await finish_lines()
+	expect(GameState.has_flag(&"salt.cache_open") and not closed.visible and opened.visible and cache_door.visible, "existing discovery opens the same door and its matching art")
+	cache_door.interact(hero)
+	if not await entered(&"salt_cache"):
+		get_tree().quit(1)
+		return
+	var cache := SceneFlow.current_location as Location
+	hero = cache.player
+	var charm := cache.get_node("Entities/Charm") as Interactable
+	expect(await walk(hero, &"move_up", 1, 94, -1), "reach the original charm from the entrance")
+	charm.interact(hero)
+	expect(GameState.has_flag(&"salt.charm_taken") and Inventory.has(&"salt_charm"), "charm reward preserved")
+	expect(await walk(hero, &"move_down", 1, 130, 1), "return from the stash to the same exit")
+	(cache.get_node("Entities/Exit") as DoorInteractable).interact(hero)
+	expect(await entered(&"salt_gallery"), "secret exit returns to the gallery")
+	if SceneFlow.current_location.location_id == &"salt_gallery":
+		gallery = SceneFlow.current_location
+		expect(gallery.player.position.distance_to(Vector2(304, 80)) < 12.0, "return lands at the original wall")
+		expect(gallery.get_node("Entities/CacheClearFace").visible, "revealed masonry persists on reentry")
+
 	print("SALT ROOM failures: ", failed)
 	get_tree().quit(int(failed > 0))
