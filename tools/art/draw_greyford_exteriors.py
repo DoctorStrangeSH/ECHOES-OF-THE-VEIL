@@ -133,9 +133,8 @@ def park_paving():
     im = Image.new("RGBA", (w, h))
     d = ImageDraw.Draw(im)
     rng = Random(1962)
-    # A patch can sit against unpainted grass because the flat green shares
-    # its exact midtone. The path is not a sharp white halo on the grass side.
-    lawn = "#479757"
+    # The seam on the grass side is transparent except for
+    # a dark border and sparse grass pixels; terrain detail shows through.
     path_colours = ["#c9bfb0", "#cec3b3", "#cfc5b7", "#d0c7ba", "#c7bca9"]
     court_colours = ["#b59579", "#b99b80", "#c2a386", "#bc9a7f"]
     for y, row in enumerate(rows):
@@ -158,7 +157,6 @@ def park_paving():
             if not any(k in "sb" for k in around):
                 continue
             x0, y0 = x * CELL, y * CELL
-            d.rectangle((x0, y0, x0 + 15, y0 + 15), fill=lawn)
             n = y > 0 and rows[y-1][x] in "sb"
             s = y+1 < len(rows) and rows[y+1][x] in "sb"
             west = x > 0 and row[x-1] in "sb"

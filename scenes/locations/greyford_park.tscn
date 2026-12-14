@@ -19,7 +19,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/repair_spot.tscn" id="17_spot"]
 [ext_resource type="PackedScene" path="res://scenes/world/screen_interactable.tscn" id="18_screen"]
 [ext_resource type="PackedScene" path="res://scenes/world/junk_pile.tscn" id="19_junk"]
-
 [ext_resource type="Script" path="res://scripts/life/postcard_spot.gd" id="postcard_spot"]
 
 [node name="GreyfordPark" type="Node2D"]
@@ -34,29 +33,29 @@ palette_id = "greyford_exterior"
 layout = "ggggggggggggggggsssggggggggggggggggggggggggg
 ggggggggggggggggsssggggggggggggggggggggggggg
 ggggggggggggggggsssggggggggggggggggggggggggg
+ggggggggggggggggsssssggggggggggggggggggggggg
+ggggggggggggggggsssssggggggggggggggggggggggg
+ggggggggggggggggsssssggggggggggggggggggggggg
 ggggggggggggggggsssggggggggggggggggggggggggg
-ggggggggggggggggsssggggggggggggggggggggggggg
-ggggggggggggggggsssggggggggggggggggggggggggg
-ggggggggggggggggsssggggggggggggggggggggggggg
-ggggggggggggggggsssggggggggggggggggggggggggg
-ggggggggggggggggsssggggggggggggggggggggggggg
-ggggggggggggggggsssggggggggggggggggggggggggg
-ggggggggggggggggsssggggggggggggggggggggggggg
-ggggggggggggggggsssggggggggggggggggggggggggg
-ggggggggggggggggsssggggggggggggggggggggggggg
-sssssssssssssssssssssssssssssssssssssssssssg
-sssssssssssssssssssssssssssssssssssssssssssg
-sssssssssssssssssssssssssssssssssssssssssggg
+ggggggggggggggggssssssgggggggggggggggggggggg
+ggggggggggggggggssssssgggggggggggggggggggggg
+ggggggggggggggggssssssgggggggggggggggggggggg
+ggggggggggggggggsssssssbbbbbbbbggggggggggggg
+ggggggggggggggggsssssssbbbbbbbbsgggggggggggg
+gggggsssssssggggssssssssssssssssgggggggggggg
+ggggsssssssssssssssssssssssssssssssssssssggg
+ggggsssssssssssssssssssssssssssssssssssssggg
+ggggggggssgggggsssssgggggggggggggsssssssssgg
 ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
-ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
-ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
-ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
-ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
-ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
-ggggggggssgggbbbbbbbbbgggggggggggggggggggggg
-ggggggggssgggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggg
+ggggggggssggbbbbbbbbbbbggggggggggggggggggggg
+ggggggggssggbbbbbbbbbbbggggggggggggggggggggg
+ggggggggssggbbbbbbbbbbbggggggggggggggggggggg
+ggggggggssggbbbbbbbbbbbggggggggggggggggggggg
+ggggggggssggbbbbbbbbbbbggggggggggggggggggggg
+gggggggssssgbbbbbbbbbbbggggggggggggggggggggg
+gggggggssssgggbbssbbbggggggggggggggggggggggg
+gggggggsssssssssssgggggggggggggggggggggggggg
+gggggggggsssssssssgggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggg
@@ -73,6 +72,14 @@ y_sort_enabled = true
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="NpcAnchors" type="Node2D" parent="."]
+
+[node name="PostcardFountain" type="Area2D" parent="Entities"]
+position = Vector2(280, 357)
+script = ExtResource("postcard_spot")
+interaction_id = &"postcard_fountain"
+area_size = Vector2(18, 15)
+screen = "photo:fountain"
+prompt_key = "PHOTO_SHOOT"
 
 [node name="ParkPaving" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(352, 528)
@@ -110,24 +117,24 @@ casts_shadow = true
 
 [node name="CoffeeKiosk" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(376, 204)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Kiosk_Coffee_Cup_Example.png"
-placeholder_size = Vector2i(96, 144)
+texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Market_Stand_Yellow_Example_16x16.png"
+placeholder_size = Vector2i(80, 80)
 placeholder_color = Color(0.627,0.439,0.314, 1)
-collision_size = Vector2(92, 8)
-collision_offset = Vector2(0, -4)
+collision_size = Vector2(58, 9)
+collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="IceCreamKiosk" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(476, 204)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Kiosk_Icecream_Example.png"
-placeholder_size = Vector2i(112, 192)
+position = Vector2(469, 204)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Candies_Cart_1.png"
+placeholder_size = Vector2i(48, 48)
 placeholder_color = Color(0.878,0.627,0.753, 1)
-collision_size = Vector2(108, 8)
-collision_offset = Vector2(0, -4)
+collision_size = Vector2(40, 8)
+collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="BenchN1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(72, 218)
+position = Vector2(108, 209)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -136,7 +143,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="BenchN2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(168, 218)
+position = Vector2(170, 209)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -145,7 +152,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="BenchP1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(240, 380)
+position = Vector2(238, 370)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -154,7 +161,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="BenchP2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(320, 380)
+position = Vector2(322, 370)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -163,7 +170,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Lamp1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(232, 260)
+position = Vector2(231, 281)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -175,7 +182,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(344, 260)
+position = Vector2(329, 281)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -187,7 +194,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(120, 256)
+position = Vector2(118, 238)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -199,7 +206,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(480, 256)
+position = Vector2(485, 237)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -211,7 +218,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="InfoSign" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(224, 208)
+position = Vector2(216, 218)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Info_Sign_2.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -220,7 +227,7 @@ collision_offset = Vector2(0, -2)
 casts_shadow = true
 
 [node name="Bin1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(208, 208)
+position = Vector2(196, 218)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Trashbin_7.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -274,7 +281,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Tree6" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(400, 152)
+position = Vector2(395, 133)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Tree_11.png"
 placeholder_size = Vector2i(48, 64)
 placeholder_color = Color(0.247,0.498,0.247, 1)
@@ -301,7 +308,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Tree9" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(380, 190)
+position = Vector2(365, 130)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Tree_11.png"
 placeholder_size = Vector2i(48, 64)
 placeholder_color = Color(0.247,0.498,0.247, 1)
@@ -310,7 +317,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Tree10" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(470, 190)
+position = Vector2(512, 195)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Tree_7.png"
 placeholder_size = Vector2i(32, 64)
 placeholder_color = Color(0.247,0.498,0.247, 1)
@@ -380,7 +387,7 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="Flowers3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(200, 380)
+position = Vector2(202, 365)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -388,7 +395,7 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="Flowers4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(360, 380)
+position = Vector2(358, 365)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.416,0.541,0.353, 1)
@@ -420,13 +427,15 @@ position = Vector2(376, 212)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_park_coffee"
 area_size = Vector2(40, 16)
+interaction_priority = 8
 lines = PackedStringArray("FLAVOR_PARK_COFFEE")
 
 [node name="IceCreamLook" type="Area2D" parent="Entities"]
-position = Vector2(476, 212)
+position = Vector2(469, 212)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_park_icecream"
 area_size = Vector2(40, 16)
+interaction_priority = 8
 lines = PackedStringArray("FLAVOR_PARK_ICECREAM")
 
 [node name="FountainLook" type="Area2D" parent="Entities"]
@@ -521,11 +530,3 @@ placeholder_color = Color(0.416,0.541,0.353, 1)
 collision_size = Vector2(44, 10)
 collision_offset = Vector2(0, -5)
 casts_shadow = true
-
-[node name="PostcardFountain" type="Area2D" parent="Entities"]
-position = Vector2(280, 357)
-script = ExtResource("postcard_spot")
-interaction_id = &"postcard_fountain"
-area_size = Vector2(18, 15)
-screen = "photo:fountain"
-prompt_key = "PHOTO_SHOOT"

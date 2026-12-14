@@ -39,14 +39,14 @@ layout = "###########################
 #rrrrrrrrfeeeeeeefbbbbbbbb#
 #rrrrrrrrfeeeeeeefbbbbbbbb#
 #rrrrrrrrfeeeeeeefbbbbbbbb#
-#fffffffffffffffffbbbbbbbb#
+#fffffffffeeeeeeefbbbbbbbb#
 #fffffffffffffffffffffffff#
 #JWWWWWWWHfffffffJWWWWWWWH#
 #jwwwwwwwhfffffffjwwwwwwwh#
-#llllllllffffffffmmmmmmmmm#
-#llllllllffffffffmmmmmmmmm#
-#llllllllffffffffmmmmmmmmm#
-#llllllllffffffffmmmmmmmmm#
+#llllllllflffffffmmmmmmmmm#
+#llllllllflllffffmmmmmmmmm#
+#llllllllflllffffmmmmmmmmm#
+#llllllllfffcccffmmmmmmmmm#
 ##ffffffffffcccffffffffff##
 ###########################"
 
@@ -247,7 +247,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="NoticePanel" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(118, 214)
+position = Vector2(117, 214)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_33.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -255,7 +255,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="PhotoPanel" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(152, 216)
+position = Vector2(153, 216)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_427.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -263,7 +263,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="ChangingLockers" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(65, 233)
+position = Vector2(66, 231)
 texture_path = "res://assets/original/okafor-lockers.png"
 placeholder_size = Vector2i(66, 42)
 placeholder_color = Color(0.471,0.533,0.506, 1)
@@ -272,7 +272,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="ChangingBench" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(65, 262)
+position = Vector2(66, 266)
 texture_path = "res://assets/original/okafor-bench.png"
 placeholder_size = Vector2i(58, 24)
 placeholder_color = Color(0.471,0.533,0.506, 1)
@@ -287,6 +287,9 @@ placeholder_size = Vector2i(40, 30)
 placeholder_color = Color(0.541,0.498,0.600, 1)
 collision_size = Vector2(35, 9)
 collision_offset = Vector2(0, -8)
+light_color = Color(1.00, 0.83, 0.61, 1)
+light_offset = Vector2(0, -9)
+light_radius = 42
 casts_shadow = true
 
 [node name="StretchMatA" parent="FloorDecor" instance=ExtResource("3_prop")]
@@ -298,7 +301,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="StretchMatB" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(340, 264)
+position = Vector2(339, 264)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_199.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.498,0.600, 1)
@@ -306,7 +309,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="StretchMatC" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(375, 264)
+position = Vector2(373, 264)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/8_Gym_Singles_Shadowless/Gym_Singles_Shadowless_200.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.498,0.600, 1)
