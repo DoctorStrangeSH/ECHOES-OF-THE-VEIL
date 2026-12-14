@@ -193,10 +193,16 @@ func _physics_process(delta: float) -> void:
 			_face(input)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
-	if _knockback.length_squared() > 1.0:
+	# Knockback is a transient velocity, not acceleration. Feeding the combined
+	# value back into steering stacks the same impulse on every physics tick.
+	var locomotion := velocity
+	var pushed := _knockback.length_squared() > 1.0
+	if pushed:
 		velocity += _knockback
 		_knockback = _knockback.move_toward(Vector2.ZERO, 900.0 * delta)
 	move_and_slide()
+	if pushed:
+		velocity = locomotion
 	_update_swim_state()
 	if swimming:
 		_swim_phase = fmod(_swim_phase + delta * (5.0 if input != Vector2.ZERO else 2.5), TAU)
