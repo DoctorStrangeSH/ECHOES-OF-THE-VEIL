@@ -185,7 +185,7 @@
     0
    ],
    "color": "#a090c0",
-   "light": {"color": [0.56, 0.63, 1.0], "radius": 34},
+   "light": {"color": [0.63, 0.78, 1.0], "height": 9, "radius": 34},
    "children": [
     "Shimmer"
    ],
