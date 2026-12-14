@@ -4,7 +4,11 @@
  "palette": "greyford_exterior",
  "options": {
   "outdoors": true,
-  "traffic": {"top": 304, "bottom": 368, "crossing": -1}
+  "traffic": {
+   "top": 304,
+   "bottom": 368,
+   "crossing": -1
+  }
  },
  "layout": [
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
@@ -23,17 +27,17 @@
   "gggggggggggggggggggooooooggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggooooooggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggooooooggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggooooooggggggggggggggggggggggggggggggggggg",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ggooooggooooggoooogoooooogooooggggggggooooogggggggoooogggggg",
+  "ssoooossssssssoooossssssssoooossssssssooooosssssssooooosssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+  "sssssssssssooossssssssssssssssssssoooooooossssssssssssssssss",
+  "ssssssssssooooosssssssssssssssssssooooooooosssssssssssssssss",
+  "gggggggggggggggggggggggggoooooggggggoooooogggggggggggggggggg",
+  "gggggggggggggggggggggggggooooogggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
@@ -439,7 +443,7 @@
    "name": "Phone",
    "tex": "@city/Phone_Booth_1.png",
    "x": 200,
-   "y": 392,
+   "y": 395,
    "color": "#a03030",
    "col": [
     18,
@@ -490,8 +494,8 @@
    "kind": "prop",
    "name": "Bench1",
    "tex": "@city/Bench_2.png",
-   "x": 640,
-   "y": 392,
+   "x": 633,
+   "y": 409,
    "color": "#8a8a8a",
    "col": [
     44,
@@ -506,8 +510,8 @@
    "kind": "prop",
    "name": "Bin1",
    "tex": "@city/Trashbin_7.png",
-   "x": 700,
-   "y": 392,
+   "x": 667,
+   "y": 402,
    "color": "#8a8a8a",
    "col": [
     12,
@@ -586,8 +590,8 @@
    "kind": "prop",
    "name": "Bush5",
    "tex": "@garden/Bush_7.png",
-   "x": 440,
-   "y": 470,
+   "x": 426,
+   "y": 469,
    "color": "#3f7f3f",
    "col": [
     14,
@@ -618,8 +622,8 @@
    "kind": "prop",
    "name": "Birdhouse",
    "tex": "@garden/Blue_Big_Bird_House.png",
-   "x": 740,
-   "y": 430,
+   "x": 741,
+   "y": 420,
    "color": "#8a8a8a",
    "col": [
     8,
@@ -836,8 +840,8 @@
    "kind": "prop",
    "name": "Bench2",
    "tex": "@city/Bench_2.png",
-   "x": 440,
-   "y": 456,
+   "x": 441,
+   "y": 429,
    "col": [
     44,
     10
@@ -852,8 +856,8 @@
    "kind": "prop",
    "name": "Cart",
    "tex": "@garden/Big_Wood_Cart_Full_2.png",
-   "x": 800,
-   "y": 470,
+   "x": 839,
+   "y": 468,
    "col": [
     30,
     10
@@ -863,6 +867,31 @@
     -5
    ],
    "color": "#806040"
+  },
+  {
+   "kind": "prop",
+   "name": "BusWaitingLamp",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 600,
+   "y": 389,
+   "color": "#696353",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ],
+   "light": {
+    "color": [
+     1,
+     0.74,
+     0.45
+    ],
+    "height": 12,
+    "radius": 76
+   }
   }
  ]
 }
