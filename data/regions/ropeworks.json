@@ -4,39 +4,43 @@
  "palette": "greyford_exterior",
  "options": {
   "outdoors": true,
-  "traffic": {"top": 304, "bottom": 368, "crossing": -1}
+  "traffic": {
+   "top": 304,
+   "bottom": 368,
+   "crossing": -1
+  }
  },
  "layout": [
   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+  "oggggggggggggggggggggggggggggggggggggggggggggggggggggggo",
+  "oggggggggggggggggggggggggggggggggggggggggggggggggggggggo",
+  "oggggggggggggggggggggggggggggggggggggggggggggggggggggggo",
+  "oggggggggggggggggggggggggggggggggggggggggggggggggggggggo",
+  "oggggggggggggggggggggggggggggggggggggggggggggggggggggggo",
+  "oggggggggggggggggggggggggggggggggggggggggggggggggggggggo",
+  "oggggooooooooooooooooooooooooooooooooooooooooooooooooooo",
+  "oggggoooooooooooooooooooooooooooogggoooooooooooooooooooo",
+  "oggggoooooooooooooooooooooooooooogggoooooooooooooooooooo",
+  "oggggoooooooooooooooooooooooooooogggoooooooooooooooooooo",
+  "oggggoooooooooooooooooooooooooooogggoooooooooooooooooooo",
+  "oggggoooooooooooosssssooooooooooogggoooooooooooooooooooo",
+  "oggggoooooooooooosssssoooooooooooobbbbbbbbbboooooossssoo",
+  "oggggoooooooobbbosssssoooooooooooobbbbbbbbbboooooossssoo",
+  "oggggoooooooobbbosssssoooooooooooobbbbbbbbbboooooossssoo",
+  "ooooooooooooobbbosssssoooooooooooobbbbbbbbbboooooossssoo",
+  "osssssssssssssssssssssssssssssssssssssssssssssssssssssso",
   "ssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "ssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-  "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+  "oooooosssoooooooooooooooooossssssssssssssssooooooooooooo",
+  "ogggggsssggggggggggggggggggssssssssssssssssggggggggggggo",
+  "ogggbbbbbbbbbbbbbbbbbgggggggggggggggggggggggbbbbbbbbbbbo",
+  "oggbbbbbbbbbbbbbbbbbbgggggggggggggggggggggggbbbbbbbbbbbo",
+  "oggbbbbbbbbbbbbbbbbbbgggggggggggggggggggggggbbbbbbbbbbbo",
+  "ooobbbbbbbbbbbbbbbbbboooggggggggggggggggggggbbbbbbbbbbbo"
  ],
  "nodes": [
   {
@@ -166,28 +170,29 @@
   {
    "kind": "prop",
    "name": "Board",
-   "tex": "@farm/Sign_1_16x16.png",
+   "tex": "res://assets/original/ropeworks-notice-board.png",
    "x": 740,
-   "y": 230,
+   "y": 232,
    "color": "#a07040",
    "col": [
-    6,
-    4
+    26,
+    6
    ],
    "off": [
     0,
-    -2
-   ]
+    -3
+   ],
+   "keep_col": true
   },
   {
    "kind": "prop",
    "name": "Plaque",
-   "tex": "@grave/Small_Grey_Tombstone_2.png",
+   "tex": "res://assets/original/ropeworks-brass-plate.png",
    "x": 770,
    "y": 236,
    "color": "#8a8a8a",
    "col": [
-    8,
+    6,
     4
    ],
    "off": [
@@ -196,7 +201,8 @@
    ],
    "show_if": {
     "flag": "ropeworks.plaque"
-   }
+   },
+   "keep_col": true
   },
   {
    "kind": "prop",
@@ -266,8 +272,8 @@
    "kind": "prop",
    "name": "Stack5",
    "tex": "@work/Light_Tower_1.png",
-   "x": 700,
-   "y": 450,
+   "x": 724,
+   "y": 445,
    "color": "#8a8a8a",
    "col": [
     24,
@@ -292,7 +298,22 @@
    "off": [
     0,
     -2
-   ]
+   ],
+   "light": {
+    "radius": 74,
+    "height": 38,
+    "color": [
+     1,
+     0.72,
+     0.44
+    ],
+    "show_if": {
+     "period": [
+      "evening",
+      "night"
+     ]
+    }
+   }
   },
   {
    "kind": "prop",
@@ -308,7 +329,22 @@
    "off": [
     0,
     -2
-   ]
+   ],
+   "light": {
+    "radius": 74,
+    "height": 38,
+    "color": [
+     1,
+     0.72,
+     0.44
+    ],
+    "show_if": {
+     "period": [
+      "evening",
+      "night"
+     ]
+    }
+   }
   },
   {
    "kind": "prop",
@@ -324,7 +360,22 @@
    "off": [
     0,
     -2
-   ]
+   ],
+   "light": {
+    "radius": 74,
+    "height": 38,
+    "color": [
+     1,
+     0.72,
+     0.44
+    ],
+    "show_if": {
+     "period": [
+      "evening",
+      "night"
+     ]
+    }
+   }
   },
   {
    "kind": "prop",
@@ -424,8 +475,8 @@
    "kind": "prop",
    "name": "Toolbox",
    "tex": "@work/Tool_Box_1.png",
-   "x": 420,
-   "y": 440,
+   "x": 320,
+   "y": 462,
    "color": "#8a8a8a",
    "col": [
     12,
@@ -472,8 +523,8 @@
    "kind": "prop",
    "name": "Barrels",
    "tex": "@camp/Pier_Barrel_1.png",
-   "x": 760,
-   "y": 440,
+   "x": 778,
+   "y": 445,
    "color": "#8a8a8a",
    "col": [
     12,
@@ -525,7 +576,7 @@
    "name": "Bench",
    "tex": "@city/Bench_2.png",
    "x": 520,
-   "y": 376,
+   "y": 384,
    "color": "#8a8a8a",
    "col": [
     44,
@@ -552,6 +603,22 @@
      240
     ]
    }
+  },
+  {
+   "kind": "prop",
+   "name": "ShedEntry",
+   "tex": "res://assets/original/ropeworks-shed-threshold.png",
+   "x": 312,
+   "y": 211,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#71685e"
   }
  ]
 }

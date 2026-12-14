@@ -6,19 +6,24 @@
   "outdoors": false,
   "music": "tunnels"
  },
- "layout": {
-  "generator": "room",
-  "width": 42,
-  "height": 9,
-  "door_x": 20
- },
+ "layout": [
+  "##########################################",
+  "#WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#",
+  "#dddddddddddddddddddddddddddddddddddddddd#",
+  "#dddddddddddddddddddddddddddddddddddddddd#",
+  "#ffffffffffffffffffffffffffffffffffrrrrrf#",
+  "#ffrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrff#",
+  "#ffrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrff#",
+  "####################rr####################"
+ ],
  "nodes": [
   {
    "kind": "prop",
    "name": "Rack1",
    "tex": "@fishing/67.png",
    "x": 80,
-   "y": 72,
+   "y": 66,
    "col": [
     28,
     8
@@ -34,7 +39,7 @@
    "name": "Rack2",
    "tex": "@fishing/15.png",
    "x": 170,
-   "y": 72,
+   "y": 68,
    "col": [
     28,
     8
@@ -50,7 +55,7 @@
    "name": "Rack3",
    "tex": "@fishing/67.png",
    "x": 260,
-   "y": 72,
+   "y": 66,
    "col": [
     28,
     8
@@ -66,7 +71,7 @@
    "name": "Rack4",
    "tex": "@fishing/15.png",
    "x": 350,
-   "y": 72,
+   "y": 68,
    "col": [
     28,
     8
@@ -82,7 +87,7 @@
    "name": "Rack5",
    "tex": "@fishing/67.png",
    "x": 440,
-   "y": 72,
+   "y": 66,
    "col": [
     28,
     8
@@ -98,7 +103,7 @@
    "name": "Rack6",
    "tex": "@fishing/15.png",
    "x": 530,
-   "y": 72,
+   "y": 68,
    "col": [
     28,
     8
@@ -114,7 +119,7 @@
    "name": "Crates",
    "tex": "@hal/92.png",
    "x": 40,
-   "y": 120,
+   "y": 107,
    "col": [
     28,
     12
@@ -130,7 +135,7 @@
    "name": "Crates2",
    "tex": "@hal/94.png",
    "x": 600,
-   "y": 120,
+   "y": 108,
    "col": [
     28,
     12
@@ -200,9 +205,101 @@
    "scene": "ropeworks",
    "spawn": "from_shed",
    "prompt": "PROMPT_EXIT"
+  },
+  {
+   "kind": "prop",
+   "name": "WorkingHempLine",
+   "tex": "res://assets/original/ropewalk-hemp-line.png",
+   "x": 336,
+   "y": 104,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0.0
+   ],
+   "layer": "FloorDecor",
+   "color": "#ad8452"
+  },
+  {
+   "kind": "prop",
+   "name": "RopeLamp111",
+   "tex": "res://assets/original/ropeworks-work-lamp.png",
+   "x": 111,
+   "y": 64,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0.0
+   ],
+   "layer": "FloorDecor",
+   "color": "#bc835b",
+   "light": {
+    "radius": 52,
+    "height": 9,
+    "color": [
+     1,
+     0.72,
+     0.44
+    ]
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "RopeLamp333",
+   "tex": "res://assets/original/ropeworks-work-lamp.png",
+   "x": 333,
+   "y": 64,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0.0
+   ],
+   "layer": "FloorDecor",
+   "color": "#bc835b",
+   "light": {
+    "radius": 52,
+    "height": 9,
+    "color": [
+     1,
+     0.72,
+     0.44
+    ]
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "RopeLamp556",
+   "tex": "res://assets/original/ropeworks-work-lamp.png",
+   "x": 556,
+   "y": 64,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0.0
+   ],
+   "layer": "FloorDecor",
+   "color": "#bc835b",
+   "light": {
+    "radius": 52,
+    "height": 9,
+    "color": [
+     1,
+     0.72,
+     0.44
+    ]
+   }
   }
- ],
- "dress": {
-  "theme": "bare"
- }
+ ]
 }

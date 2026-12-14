@@ -31,35 +31,35 @@ traffic = {"top": 304, "bottom": 368, "crossing": -1}
 script = ExtResource("2_paint")
 palette_id = "greyford_exterior"
 layout = "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+oggggggggggggggggggggggggggggggggggggggggggggggggggggggo
+oggggggggggggggggggggggggggggggggggggggggggggggggggggggo
+oggggggggggggggggggggggggggggggggggggggggggggggggggggggo
+oggggggggggggggggggggggggggggggggggggggggggggggggggggggo
+oggggggggggggggggggggggggggggggggggggggggggggggggggggggo
+oggggggggggggggggggggggggggggggggggggggggggggggggggggggo
+oggggooooooooooooooooooooooooooooooooooooooooooooooooooo
+oggggoooooooooooooooooooooooooooogggoooooooooooooooooooo
+oggggoooooooooooooooooooooooooooogggoooooooooooooooooooo
+oggggoooooooooooooooooooooooooooogggoooooooooooooooooooo
+oggggoooooooooooooooooooooooooooogggoooooooooooooooooooo
+oggggoooooooooooosssssooooooooooogggoooooooooooooooooooo
+oggggoooooooooooosssssoooooooooooobbbbbbbbbboooooossssoo
+oggggoooooooobbbosssssoooooooooooobbbbbbbbbboooooossssoo
+oggggoooooooobbbosssssoooooooooooobbbbbbbbbboooooossssoo
+ooooooooooooobbbosssssoooooooooooobbbbbbbbbboooooossssoo
+osssssssssssssssssssssssssssssssssssssssssssssssssssssso
 ssssssssssssssssssssssssssssssssssssssssssssssssssssssss
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 ssssssssssssssssssssssssssssssssssssssssssssssssssssssss
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+oooooosssoooooooooooooooooossssssssssssssssooooooooooooo
+ogggggsssggggggggggggggggggssssssssssssssssggggggggggggo
+ogggbbbbbbbbbbbbbbbbbgggggggggggggggggggggggbbbbbbbbbbbo
+oggbbbbbbbbbbbbbbbbbbgggggggggggggggggggggggbbbbbbbbbbbo
+oggbbbbbbbbbbbbbbbbbbgggggggggggggggggggggggbbbbbbbbbbbo
+ooobbbbbbbbbbbbbbbbbboooggggggggggggggggggggbbbbbbbbbbbo"
 
 [node name="FloorDecor" type="Node2D" parent="."]
 
@@ -189,20 +189,22 @@ area_size = Vector2(24, 16)
 dialogue_id = &"rw_board"
 
 [node name="Board" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(740, 230)
-texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Sign_1_16x16.png"
-placeholder_size = Vector2i(16, 16)
+position = Vector2(740, 232)
+texture_path = "res://assets/original/ropeworks-notice-board.png"
+placeholder_size = Vector2i(31, 36)
 placeholder_color = Color(0.627,0.439,0.251, 1)
-collision_size = Vector2(14, 4)
-collision_offset = Vector2(0, -2)
+collision_size = Vector2(26, 6)
+collision_offset = Vector2(0, -3)
+casts_shadow = true
 
 [node name="Plaque" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(770, 236)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Small_Grey_Tombstone_2.png"
-placeholder_size = Vector2i(16, 16)
+texture_path = "res://assets/original/ropeworks-brass-plate.png"
+placeholder_size = Vector2i(17, 28)
 placeholder_color = Color(0.541,0.541,0.541, 1)
-collision_size = Vector2(14, 4)
+collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
+casts_shadow = true
 
 [node name="Condition" type="Node" parent="Entities/Plaque"]
 script = ExtResource("10_cond")
@@ -245,7 +247,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Stack5" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(700, 450)
+position = Vector2(724, 445)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Light_Tower_1.png"
 placeholder_size = Vector2i(64, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -263,9 +265,10 @@ placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.439,0.439,0.439, 1)
 collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
-light_color = Color(1.00, 0.82, 0.50, 1)
-light_offset = Vector2(0, -54)
-light_radius = 60
+light_color = Color(1.00, 0.72, 0.44, 1)
+light_offset = Vector2(0, -38)
+light_radius = 74
+light_show_if = {"period": ["evening", "night"]}
 casts_shadow = true
 
 [node name="Lamp2" parent="Entities" instance=ExtResource("3_prop")]
@@ -275,9 +278,10 @@ placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.439,0.439,0.439, 1)
 collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
-light_color = Color(1.00, 0.82, 0.50, 1)
-light_offset = Vector2(0, -54)
-light_radius = 60
+light_color = Color(1.00, 0.72, 0.44, 1)
+light_offset = Vector2(0, -38)
+light_radius = 74
+light_show_if = {"period": ["evening", "night"]}
 casts_shadow = true
 
 [node name="Lamp3" parent="Entities" instance=ExtResource("3_prop")]
@@ -287,9 +291,10 @@ placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.439,0.439,0.439, 1)
 collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
-light_color = Color(1.00, 0.82, 0.50, 1)
-light_offset = Vector2(0, -54)
-light_radius = 60
+light_color = Color(1.00, 0.72, 0.44, 1)
+light_offset = Vector2(0, -38)
+light_radius = 74
+light_show_if = {"period": ["evening", "night"]}
 casts_shadow = true
 
 [node name="OldMill" parent="Entities" instance=ExtResource("3_prop")]
@@ -342,7 +347,7 @@ collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
 
 [node name="Toolbox" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(420, 440)
+position = Vector2(320, 462)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Tool_Box_1.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -369,7 +374,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Barrels" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(760, 440)
+position = Vector2(778, 445)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_1.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -398,7 +403,7 @@ spawn_id = &"bus_stop"
 facing = Vector2(0, -1)
 
 [node name="Bench" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(520, 376)
+position = Vector2(520, 384)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -420,3 +425,11 @@ anchor_id = &"gate_bench"
 position = Vector2(830, 240)
 script = ExtResource("11_anchor")
 anchor_id = &"office_door"
+
+[node name="ShedEntry" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(312, 211)
+texture_path = "res://assets/original/ropeworks-shed-threshold.png"
+placeholder_size = Vector2i(30, 33)
+placeholder_color = Color(0.443,0.408,0.369, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)

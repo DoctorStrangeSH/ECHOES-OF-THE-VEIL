@@ -20,6 +20,12 @@ os.chdir(ROOT)
 ART = 'assets/limezu'
 errors, notes = [], []
 ORIGINAL_PROPS = {
+    'assets/original/ropeworks-shed-threshold.png': '6f4fec7a43c6dd40285cbc2be8c358f5ef3a77754d1b0bb2e02bde2ac3bfdb4a',
+    'assets/original/ropewalk-hemp-line.png': '10e6da8e43ca4773107f5bbc5932a1d3d36436051258598477f881dce82fe49b',
+    'assets/original/ropeworks-brass-plate.png': '23ab096f3a5be270723d3e7d921ec48b67ec5224b3280434ed719391b15c0708',
+    'assets/original/ropeworks-notice-board.png': '5e4ac3347c86c5767ceaa1b99ade9617c002715e9d50670c816a25d0e8cd688e',
+    'assets/original/ropeworks-time-cards.png': '4b579661ad0e44708f334c774e00271379834777d5aeb1016440d5afaa113da8',
+    'assets/original/ropeworks-work-lamp.png': '71d20c64d6aac1c20f5d94286a2ff686e8c64e6a6b44b9e14236353fcb9e4b49',
     'assets/original/millstone-bar.png': 'b9c746d282b62bcf63ea6c554b92969a0e14ccafa0e5f03c9067e5cf735c947e',
     'assets/original/millstone-split-stone.png': '180df4bc4f07d55f29208c2976043905f571e4f4bdda9d9554309dadf7e71de0',
     'assets/original/greyford-photo-notice.png': '634623b5a7df206ebc5b706139c2a8aab339f880638191ab05a3cf8e0a11de9b',
