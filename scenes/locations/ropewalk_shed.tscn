@@ -33,12 +33,12 @@ palette_id = "salt_tunnels"
 layout = "##########################################
 #WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#
-#ffffffffffffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffffffffffffff#
-####################ff####################"
+#dddddddddddddddddddddddddddddddddddddddd#
+#dddddddddddddddddddddddddddddddddddddddd#
+#ffffffffffffffffffffffffffffffffffrrrrrf#
+#ffrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrff#
+#ffrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrff#
+####################rr####################"
 
 [node name="FloorDecor" type="Node2D" parent="."]
 
@@ -50,7 +50,7 @@ y_sort_enabled = true
 [node name="NpcAnchors" type="Node2D" parent="."]
 
 [node name="Rack1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(80, 72)
+position = Vector2(80, 66)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/9_Fishing_Singles_Shadowless/Fishing_Singles_Shadowless_67.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.376,0.251, 1)
@@ -59,7 +59,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Rack2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(170, 72)
+position = Vector2(170, 68)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/9_Fishing_Singles_Shadowless/Fishing_Singles_Shadowless_15.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.376,0.251, 1)
@@ -68,7 +68,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Rack3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(260, 72)
+position = Vector2(260, 66)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/9_Fishing_Singles_Shadowless/Fishing_Singles_Shadowless_67.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.376,0.251, 1)
@@ -77,7 +77,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Rack4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(350, 72)
+position = Vector2(350, 68)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/9_Fishing_Singles_Shadowless/Fishing_Singles_Shadowless_15.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.376,0.251, 1)
@@ -86,7 +86,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Rack5" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(440, 72)
+position = Vector2(440, 66)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/9_Fishing_Singles_Shadowless/Fishing_Singles_Shadowless_67.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.376,0.251, 1)
@@ -95,7 +95,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Rack6" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(530, 72)
+position = Vector2(530, 68)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/9_Fishing_Singles_Shadowless/Fishing_Singles_Shadowless_15.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.376,0.251, 1)
@@ -104,7 +104,7 @@ collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Crates" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(40, 120)
+position = Vector2(40, 107)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/11_Halloween_Singles_Shadowless/Halloween_Singles_Shadowless_92.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.376,0.251, 1)
@@ -113,7 +113,7 @@ collision_offset = Vector2(0, -6)
 casts_shadow = true
 
 [node name="Crates2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(600, 120)
+position = Vector2(600, 108)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/11_Halloween_Singles_Shadowless/Halloween_Singles_Shadowless_94.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.502,0.376,0.251, 1)
@@ -158,92 +158,43 @@ prompt_key = "PROMPT_EXIT"
 target_scene_id = &"ropeworks"
 target_spawn_id = &"from_shed"
 
-[node name="Dress45_41" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(45, 41)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_428.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
+[node name="WorkingHempLine" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(336, 104)
+texture_path = "res://assets/original/ropewalk-hemp-line.png"
+placeholder_size = Vector2i(624, 32)
+placeholder_color = Color(0.678,0.518,0.322, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
-[node name="Dress125_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(125, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_41.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
+[node name="RopeLamp111" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(111, 64)
+texture_path = "res://assets/original/ropeworks-work-lamp.png"
+placeholder_size = Vector2i(11, 19)
+placeholder_color = Color(0.737,0.514,0.357, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
+light_color = Color(1.00, 0.72, 0.44, 1)
+light_offset = Vector2(0, -9)
+light_radius = 52
 
-[node name="Dress219_41" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(219, 41)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_428.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
+[node name="RopeLamp333" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(333, 64)
+texture_path = "res://assets/original/ropeworks-work-lamp.png"
+placeholder_size = Vector2i(11, 19)
+placeholder_color = Color(0.737,0.514,0.357, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
+light_color = Color(1.00, 0.72, 0.44, 1)
+light_offset = Vector2(0, -9)
+light_radius = 52
 
-[node name="Dress305_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(305, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_43.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
+[node name="RopeLamp556" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(556, 64)
+texture_path = "res://assets/original/ropeworks-work-lamp.png"
+placeholder_size = Vector2i(11, 19)
+placeholder_color = Color(0.737,0.514,0.357, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
-
-[node name="Dress399_41" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(399, 41)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_428.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress485_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(485, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_45.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress566_41" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(566, 41)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_428.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress600_45" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(600, 45)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_41.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Dress633_41" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(633, 41)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_428.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.478,0.416,0.353, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="DressPlant0" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(26, 126)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_18.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
-
-[node name="DressPlant1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(646, 126)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_13.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
+light_color = Color(1.00, 0.72, 0.44, 1)
+light_offset = Vector2(0, -9)
+light_radius = 52

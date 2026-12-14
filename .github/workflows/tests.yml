@@ -349,6 +349,13 @@ jobs:
           grep -Fx "MILLSTONE: 0 failed" millstone.log
           ! grep -E "SCRIPT ERROR|MILLSTONE FAIL" millstone.log
 
+      - name: Ropeworks paths, repair gauge and saved report
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ropeworks_route_test.tscn 2>&1 | tee ropeworks.log
+          grep -Fx "ROPE ROUTE: 0 failed" ropeworks.log
+          ! grep -E "SCRIPT ERROR|ROPE ROUTE FAIL" ropeworks.log
+
       - name: Greyford title and save choice
         run: |
           set -o pipefail
