@@ -106,6 +106,13 @@ func exercise() -> void:
 		var sea := east.prop_texture()
 		expect(town != null and sea != null and town.get_image().get_data() != sea.get_image().get_data(),
 			"town and sea views contain different rendered pixels")
+		if town != null and sea != null:
+			for img in [town.get_image(), sea.get_image()]:
+				var bounds: Rect2i = img.get_used_rect()
+				var wall_y: int = int(west.position.y) - img.get_height()
+				expect(wall_y + bounds.position.y >= 16 and wall_y + bounds.end.y <= 55,
+					"the casing starts below the wall crown and only the sill reaches the baseboard")
+
 	var counter := room.get_node_or_null("Entities/ServingCounter") as WorldProp
 	var back_bar := room.get_node_or_null("FloorDecor/CoffeeBackBar") as WorldProp
 	expect(counter != null and counter.region == Rect2() and counter.placeholder_size == Vector2i(100, 40)

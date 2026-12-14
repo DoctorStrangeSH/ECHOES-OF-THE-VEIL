@@ -45,8 +45,9 @@ ORIGINAL_PROPS = {
     'assets/original/mooring-chair-east.png': '94c8b8aecf1a0951edca070ba0a753bff2438938bcc9e2a4186d87ed1466cdcf',
     'assets/original/mooring-chair-west.png': '26fe1ce81a5532fd949d19ea4c0b4a345f2a336a7b2681401dade70a9840ac72',
     'assets/original/mooring-counter.png': '4b15d8c6f6fe51d070c12b9b47999e6b1e9eb61d019675c830a391e412222826',
-    'assets/original/mooring-window-sea.png': '0d6a465f47fee38f88ff5a1bf60504604219e206fd2d6bb57c7cd4a36ff9c305',
-    'assets/original/mooring-window-town.png': '00c8f74b7b9c38cdc017c970ca4f87b3299f714916a088a689dc0d595ce614ca',
+    'assets/original/mooring-storefront.png': 'ef9f0f812f2ad4485239be4e1c66fc52092b6ea2086afcae3fe64712e96fdee1',
+    'assets/original/mooring-window-sea.png': 'd42f1360526c362c940eb05727b3b7984563a016fb8fe1272a48dba5d7771d9a',
+    'assets/original/mooring-window-town.png': '4c719e5bd698f2ba5cbdfc6f5963c20215ad92ecfdb734b240d192aa9b259b7c',
     # Original pixel art for the chapel; no LimeZu source pixels.
     'assets/original/carrow-chapel.png': '0438641837110360dda82c0f956674d6eacd0fa0da9d98b02a1558da504f077b',
     'assets/original/carrow-chapel-floor.png': 'fb67606aba77597a464b9a93b6405532f6713a95fc3d366069f5c481551de407',

@@ -108,6 +108,66 @@ func check_notice(street: Location) -> void:
 
 
 
+func walk_to(player: Player, action: StringName, axis: int, target: float) -> void:
+	var positive := player.global_position[axis] < target
+	Input.action_press(action)
+	for i in 180:
+		if (player.global_position[axis] >= target) if positive else (player.global_position[axis] <= target):
+			break
+		await get_tree().physics_frame
+	Input.action_release(action)
+	await physics_frames(6)
+
+
+func morning_shop_route() -> void:
+	# Start at the bakery frontage; from here both doors, including the returns
+	# to the street, must work by ordinary movement and the interact key.
+	WorldClock.from_dict({"day": 7, "minute": 13 * 60, "weather": "clear"})
+	SceneFlow.travel(&"market_street", &"bakery_front")
+	if not await entered(&"market_street"):
+		expect(false, "arrive at Pell's bakery frontage")
+		return
+	var current := SceneFlow.current_location as Location
+	var pl := current.player
+	await walk_to(pl, &"move_up", 1, current.to_global(Vector2(108, 267)).y)
+	expect(pl._focused == current.get_node("Entities/BakeryDoor"), "frontage focuses the bakery door from the pavement")
+	await tap_interact()
+	if not await entered(&"bakery"):
+		expect(false, "the bakery opens from the street")
+		return
+	current = SceneFlow.current_location as Location
+	pl = current.player
+	await walk_to(pl, &"move_down", 1, current.to_global(Vector2(136, 203)).y)
+	await tap_interact()
+	if not await entered(&"market_street"):
+		expect(false, "the bakery exit returns to its facade")
+		return
+	current = SceneFlow.current_location as Location
+	pl = current.player
+	var front := current.get_node("Entities/CafeGround") as WorldProp
+	var entry := current.get_node("Entities/CafeDoor") as DoorInteractable
+	expect(front.texture_path.ends_with("mooring-storefront.png") and front.region == Rect2()
+		and front.position.x == entry.position.x,
+		"The Mooring storefront has an uncropped, centered entrance over the real door")
+
+	var start_y := current.to_local(pl.global_position).y
+	await walk_to(pl, &"move_right", 0, current.to_global(Vector2(200, 274)).x)
+	expect(absf(current.to_local(pl.global_position).y - start_y) < 1 and current.to_local(pl.global_position).y < int(current.traffic.top),
+		"both storefronts are connected by one continuous north pavement")
+	await walk_to(pl, &"move_up", 1, current.to_global(Vector2(200, 267)).y)
+	expect(pl._focused == current.get_node("Entities/CafeDoor"), "approaching from the bakery focuses The Mooring's door")
+	await tap_interact()
+	if not await entered(&"cafe"):
+		expect(false, "the cafe opens from the street")
+		return
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cafe"), "save and resume inside The Mooring after the market walk")
+	current = SceneFlow.current_location as Location
+	pl = current.player
+	await walk_to(pl, &"move_down", 1, current.to_global(Vector2(160, 221)).y)
+	await tap_interact()
+	expect(await entered(&"market_street") and GameState.current_spawn_id == &"cafe_front", "the cafe exit returns to the right shopfront")
+
+
 func exercise() -> void:
 	var locale := OS.get_environment("ECHOES_MARKET_LOCALE")
 	if locale in ["ru", "en"]:
@@ -152,5 +212,6 @@ func exercise() -> void:
 	var own_car := entities.get_node("MyCar") as WorldProp
 	expect(use_car.position.y >= road_bottom and use_car.position.distance_to(own_car.position) <= 10, "car accessible at south kerb")
 	await check_notice(street)
+	await morning_shop_route()
 	print("MARKET failures: ", failed)
 	get_tree().quit(int(failed > 0))
