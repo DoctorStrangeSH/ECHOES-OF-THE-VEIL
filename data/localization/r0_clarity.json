@@ -71,7 +71,7 @@
   "SETTINGS_WINDOW_FULLSCREEN": {"en": "full screen", "ru": "полный экран"},
   "SETTINGS_WINDOW_BORDERLESS": {"en": "borderless window", "ru": "окно без рамки"},
   "SETTINGS_RESOLUTION": {"en": "Window size: %s", "ru": "Размер окна: %s"},
-  "SETTINGS_RESOLUTION_DESC": {"en": "Sizes that fit your screen. Full screen always uses the screen's own resolution.", "ru": "Размеры, которые помещаются на ваш экран. В полноэкранном режиме игра всегда использует родное разрешение экрана."},
+  "SETTINGS_RESOLUTION_DESC": {"en": "Shows the actual game area. In windowed mode the frame and taskbar stay outside it.", "ru": "Показывает фактический размер игры. В оконном режиме рамка и панель задач остаются снаружи."},
   "SETTINGS_WINDOW_DESC": {"en": "Window, full screen, or a borderless window the size of the screen (switches fastest).", "ru": "Окно, полный экран или окно без рамки во весь экран (быстрее всего переключается)."},
   "SETTINGS_TEXT_SPEED": {"en": "Text speed: %s", "ru": "Скорость текста: %s"},
   "SETTINGS_TEXT_SLOW": {"en": "slow", "ru": "медленно"},
