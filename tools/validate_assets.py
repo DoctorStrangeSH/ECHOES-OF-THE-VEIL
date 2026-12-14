@@ -95,6 +95,9 @@ ORIGINAL_PROPS = {
     # Original tunnel-water raster assets.
     'assets/original/flood-surface.png': '5e8aa8c031f9faf20b3c4f2a71e20df713cc5db830b31e9b6bf0f5c6aacadf76',
     'assets/original/flooded-underpass-drains.png': '69d7cad9455087f7a60fbd523cda6f338930e321b684e916a85ac5b939b2b99c',
+    'assets/original/anchor-recess-lamp.png': '88426ef82bfad175fcf9ca8dc912a1dde69e0694dc580091b6705df819aa0a7b',
+    'assets/original/anchor-engine-plinth.png': '98240166022e5b1ce905c3362545b3e7bddf95b6298a2baecc5ced3a6421e4a8',
+    'assets/original/anchor-hall-stone.png': 'a57acf2fa15f7ee7cc65a0bd0d18e054a0e450bc102422a77146a219dd56aab1',
     'assets/original/anchor-engine.png': '331da6e2b4caa6f7e78965d1fb1548f644db80fb4ac2645d1eac204c6f238f09',
     'assets/original/seal-engine.png': '497da8c631f30c0adce5d2fd1487af56619313c653681994d36ffdfdd3d555b2',
 }

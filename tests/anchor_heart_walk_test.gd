@@ -66,6 +66,15 @@ func threshold_light(frame: Node) -> PointLight2D:
 
 
 
+# Optional native viewport evidence, disabled for headless and CI runs.
+func capture(state: String) -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--capture-anchor=") and DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			var path := arg.trim_prefix("--capture-anchor=").path_join(state + ".png")
+			expect(get_viewport().get_texture().get_image().save_png(path) == OK, "saved " + state + " viewport")
+
+
 func toward_heart(player: Player) -> void:
 	await walk(player, &"move_left", 0, 181, -1)
 	await walk(player, &"move_up", 1, 111, -1)
@@ -104,6 +113,9 @@ func exercise() -> void:
 	expect(engine_art != null and engine_art.get_size() == Vector2(56, 42), "the authored Anchor sprite loads at its native size")
 	# Suppress attacks to isolate navigation; the real Health.died signal still fires.
 	boss.set_physics_process(false)
+	var bed := loc.get_node("FloorDecor/AnchorBed") as WorldProp
+	expect(bed.prop_texture() != null and bed.collision_size == Vector2.ZERO, "the native raster plinth is flat decoration, not a new obstacle")
+	await capture("before-victory")
 	await toward_heart(player)
 	expect(player.position.y <= 90 and GameState.has_flag(&"boss.director.engaged") and gate.visible, "walking into the hall starts the encounter and raises the gate")
 	expect(not heart.enabled and not focused(player, &"inspect_anchor_heart"), "the Heart cannot be used before victory")
@@ -116,6 +128,7 @@ func exercise() -> void:
 	expect(GameState.has_flag(&"boss.director.defeated") and not gate.visible and gate.collision_layer == 0, "the defeat event removes the return gate and its collision")
 	expect(focused(player, &"inspect_anchor_heart") and heart.prompt_key == "PROMPT_EXAMINE_ANCHOR_HEART", "victory activates the named prompt without moving")
 	expect(light != null and light.is_visible_in_tree(), "victory lights the Heart")
+	await capture("after-victory")
 	await interact()
 	expect(DialogueService.current_id == &"anchor_heart", "the interact action opens the original finale dialogue")
 	for i in 10:

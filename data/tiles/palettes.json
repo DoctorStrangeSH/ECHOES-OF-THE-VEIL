@@ -670,6 +670,15 @@
   "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 38]], "solid": true, "placeholder": "#4f7a62"},
   "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#1c1b24"}
  },
+ "anchor_hall": {
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#1c1b24"},
+  "W": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[4, 0], [4, 1]], "solid": true, "placeholder": "#46495b"},
+  "w": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[5, 0], [5, 1]], "solid": true, "placeholder": "#3d424f"},
+  "f": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[0, 0], [0, 1]], "placeholder": "#4f4f5d"},
+  "s": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[1, 0], [1, 1]], "placeholder": "#3c424f"},
+  "c": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[2, 0], [2, 1]], "placeholder": "#585965"},
+  "r": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[3, 0], [3, 1]], "placeholder": "#414252"}
+ },
  "memory_hospital": {
   "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[47, 16]], "placeholder": "#9ba39d"},
   "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[47, 12]], "placeholder": "#83938e"},
