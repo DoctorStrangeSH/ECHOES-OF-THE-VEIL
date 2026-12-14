@@ -9,7 +9,7 @@
   "use": {
    "heal": 3
   },
-  "icon": "raven_icons/raven_16x16.png#13,25"
+  "icon": "res://assets/original/greyford-item-icons.png#8,4"
  },
  "veg_soup": {
   "category": "consumable",
@@ -28,7 +28,7 @@
     "desc": "MEAL_VEG_SOUP"
    }
   },
-  "icon": "raven_icons/raven_16x16.png#0,29"
+  "icon": "res://assets/original/greyford-item-icons.png#0,5"
  },
  "mushroom_omelette": {
   "category": "consumable",
@@ -47,7 +47,7 @@
     "desc": "MEAL_MUSHROOM_OMELETTE"
    }
   },
-  "icon": "raven_icons/raven_16x16.png#2,33"
+  "icon": "res://assets/original/greyford-item-icons.png#1,5"
  },
  "berry_crumble": {
   "category": "consumable",
@@ -66,7 +66,7 @@
     "desc": "MEAL_BERRY_CRUMBLE"
    }
   },
-  "icon": "raven_icons/raven_16x16.png#9,32"
+  "icon": "res://assets/original/greyford-item-icons.png#2,5"
  },
  "fish_pie": {
   "category": "consumable",
@@ -85,7 +85,7 @@
     "desc": "MEAL_FISH_PIE"
    }
   },
-  "icon": "raven_icons/raven_16x16.png#13,32"
+  "icon": "res://assets/original/greyford-item-icons.png#3,5"
  },
  "crab_stew": {
   "category": "consumable",
@@ -104,7 +104,7 @@
     "desc": "MEAL_CRAB_STEW"
    }
   },
-  "icon": "raven_icons/raven_16x16.png#5,29"
+  "icon": "res://assets/original/greyford-item-icons.png#4,5"
  },
  "strawberry_tea": {
   "category": "consumable",
@@ -123,7 +123,7 @@
     "desc": "MEAL_STRAWBERRY_TEA"
    }
   },
-  "icon": "raven_icons/raven_16x16.png#1,33"
+  "icon": "res://assets/original/greyford-item-icons.png#1,4"
  },
  "pumpkin_pie": {
   "category": "consumable",
@@ -142,6 +142,6 @@
     "desc": "MEAL_PUMPKIN_PIE"
    }
   },
-  "icon": "raven_icons/raven_16x16.png#4,33"
+  "icon": "res://assets/original/greyford-item-icons.png#5,5"
  }
 }

@@ -7,15 +7,15 @@ var _tween: Tween
 
 
 func show_attack(icon: String, style: String, facing: Vector2, duration: float, finisher: bool) -> void:
-	if style == "fists" or icon == "" or icon.contains("#"):
+	if style == "fists" or icon == "":
 		visible = false
 		return
-	var tex := AssetLibrary.load_texture(icon)
+	var tex := AssetLibrary.load_item_icon(icon)
 	if tex == null:
 		visible = false
 		return
 	texture = tex
-	# Arsenal icons are 32 px; in the hand they read at character scale.
+	# Normalize both a standalone sprite and a 16 px atlas cell to hand scale.
 	var k := 16.0 / float(maxi(tex.get_width(), 1))
 	scale = Vector2(k, k)
 	offset = Vector2(tex.get_width() * 0.25, -tex.get_height() * 0.25)

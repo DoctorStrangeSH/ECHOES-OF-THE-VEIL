@@ -363,6 +363,37 @@ func test_creator_style_parsing() -> void:
 
 # --- M3: inventory, progression, combat ------------------------------------------
 
+func test_inventory_and_combat_share_original_item_icons() -> void:
+	var prefix := "res://assets/original/greyford-item-icons.png"
+	var seen := {}
+	for id: StringName in Inventory.item_defs:
+		var descriptor := String(Inventory.def(id).get("icon", ""))
+		check(not descriptor.begins_with("raven_icons/") and not descriptor.begins_with("rpg_arsenal/")
+			and not descriptor.begins_with("shields_24/"), "%s has no retired reference" % id)
+		if not descriptor.begins_with(prefix + "#"):
+			continue
+		var icon := Inventory.icon_of(id) as AtlasTexture
+		check(icon != null and icon.region.size == Vector2(16, 16), "%s resolves a full PNG cell" % id)
+		if icon != null:
+			var ink := icon.atlas.get_image().get_region(Rect2i(icon.region)).get_used_rect()
+			check(ink.has_area() and Rect2i(1, 1, 14, 14).encloses(ink), "%s has ink and a clear border" % id)
+		seen[descriptor] = true
+	check(seen.size() == 85, "all 85 revised items have their own cell")
+	for descriptor in ["#0", "#-1,0", "#999,0", "#0,no", "#0,0#1,1"]:
+		check(AssetLibrary.load_item_icon(prefix + descriptor) == null, "reject malformed cell " + descriptor)
+	var swing := WeaponSwing.new()
+	add_child(swing)
+	for id in [&"wrench", &"lantern_blade", &"coral_trident", &"tide_staff", &"veil_sling"]:
+		var item := Inventory.def(id)
+		swing.show_attack(item.icon, item.weapon.style, Vector2.RIGHT, 0.3, false)
+		check(swing.visible and swing.texture is AtlasTexture and swing.scale == Vector2.ONE,
+			"%s shows its own atlas icon during attacks" % id)
+	swing.show_attack(Inventory.def(&"fists").icon, "fists", Vector2.RIGHT, 0.3, false)
+	check(not swing.visible, "fists still have no weapon overlay")
+	swing.queue_free()
+	await get_tree().process_frame
+
+
 func test_inventory_items_and_equipment() -> void:
 	GameState.reset_for_new_game()
 	check(Inventory.equipped["weapon"] == Inventory.DEFAULT_WEAPON, "fists by default")
@@ -1947,7 +1978,7 @@ func test_talents_and_weapons() -> void:
 	var styles := {}
 	for id: String in ["rusted_sabre", "census_knife", "keeper_sword", "lantern_blade", "hatchet", "dockers_axe", "quay_trident", "coral_trident", "signal_wand", "tide_staff", "pocket_sling", "veil_sling"]:
 		var def := Inventory.def(StringName(id))
-		check(def.get("category", "") == "weapon" and String(def.get("icon", "")).begins_with("rpg_arsenal/"), "weapon %s is defined with an icon" % id)
+		check(def.get("category", "") == "weapon" and Inventory.icon_of(StringName(id)) is AtlasTexture, "weapon %s is defined with an icon" % id)
 		styles[String(def.get("weapon", {}).get("style", ""))] = true
 	check(styles.size() == 5, "five fighting styles")
 	Inventory.add(&"pocket_sling", 1, false)

@@ -5,7 +5,7 @@
   "desc": "ITEM_RUSTED_SABRE_DESC",
   "color": "#c0c0d0",
   "value": 14,
-  "icon": "rpg_arsenal/swords/rpg_icons25.png",
+  "icon": "res://assets/original/greyford-item-icons.png#3,7",
   "rarity": "common",
   "weapon": {
    "combo": [
@@ -25,7 +25,7 @@
   "desc": "ITEM_CENSUS_KNIFE_DESC",
   "color": "#c0c0d0",
   "value": 16,
-  "icon": "rpg_arsenal/swords/rpg_icons45.png",
+  "icon": "res://assets/original/greyford-item-icons.png#4,7",
   "rarity": "uncommon",
   "weapon": {
    "combo": [
@@ -46,7 +46,7 @@
   "desc": "ITEM_KEEPER_SWORD_DESC",
   "color": "#c0c0d0",
   "value": 30,
-  "icon": "rpg_arsenal/swords/rpg_icons32.png",
+  "icon": "res://assets/original/greyford-item-icons.png#5,7",
   "rarity": "rare",
   "weapon": {
    "combo": [
@@ -66,7 +66,7 @@
   "desc": "ITEM_LANTERN_BLADE_DESC",
   "color": "#c0c0d0",
   "value": 0,
-  "icon": "rpg_arsenal/swords/rpg_icons49.png",
+  "icon": "res://assets/original/greyford-item-icons.png#6,7",
   "rarity": "epic",
   "weapon": {
    "combo": [
@@ -89,7 +89,7 @@
   "desc": "ITEM_HATCHET_DESC",
   "color": "#c0c0d0",
   "value": 18,
-  "icon": "rpg_arsenal/axes/rpg_icons89.png",
+  "icon": "res://assets/original/greyford-item-icons.png#7,7",
   "rarity": "common",
   "weapon": {
    "combo": [
@@ -108,7 +108,7 @@
   "desc": "ITEM_DOCKERS_AXE_DESC",
   "color": "#c0c0d0",
   "value": 34,
-  "icon": "rpg_arsenal/axes/rpg_icons96.png",
+  "icon": "res://assets/original/greyford-item-icons.png#8,7",
   "rarity": "rare",
   "weapon": {
    "combo": [
@@ -127,7 +127,7 @@
   "desc": "ITEM_QUAY_TRIDENT_DESC",
   "color": "#c0c0d0",
   "value": 22,
-  "icon": "rpg_arsenal/tridents/rpg_icons117.png",
+  "icon": "res://assets/original/greyford-item-icons.png#9,7",
   "rarity": "uncommon",
   "weapon": {
    "combo": [
@@ -147,7 +147,7 @@
   "desc": "ITEM_CORAL_TRIDENT_DESC",
   "color": "#c0c0d0",
   "value": 0,
-  "icon": "rpg_arsenal/tridents/rpg_icons125.png",
+  "icon": "res://assets/original/greyford-item-icons.png#0,8",
   "rarity": "epic",
   "weapon": {
    "combo": [
@@ -167,7 +167,7 @@
   "desc": "ITEM_SIGNAL_WAND_DESC",
   "color": "#c0c0d0",
   "value": 0,
-  "icon": "rpg_arsenal/staffs/rpg_icons69.png",
+  "icon": "res://assets/original/greyford-item-icons.png#1,8",
   "rarity": "uncommon",
   "weapon": {
    "combo": [
@@ -190,7 +190,7 @@
   "desc": "ITEM_TIDE_STAFF_DESC",
   "color": "#c0c0d0",
   "value": 36,
-  "icon": "rpg_arsenal/staffs/rpg_icons85.png",
+  "icon": "res://assets/original/greyford-item-icons.png#2,8",
   "rarity": "rare",
   "weapon": {
    "combo": [
@@ -213,7 +213,7 @@
   "desc": "ITEM_POCKET_SLING_DESC",
   "color": "#c0c0d0",
   "value": 18,
-  "icon": "rpg_arsenal/slingshots/rpg_icons141.png",
+  "icon": "res://assets/original/greyford-item-icons.png#3,8",
   "rarity": "common",
   "weapon": {
    "combo": [
@@ -234,7 +234,7 @@
   "desc": "ITEM_VEIL_SLING_DESC",
   "color": "#c0c0d0",
   "value": 32,
-  "icon": "rpg_arsenal/slingshots/rpg_icons148.png",
+  "icon": "res://assets/original/greyford-item-icons.png#4,8",
   "rarity": "rare",
   "weapon": {
    "combo": [

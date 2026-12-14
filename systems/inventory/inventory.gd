@@ -142,19 +142,7 @@ func move(id: StringName, before: StringName = &"") -> void:
 ## The item's picture: a single file, or a cell of an icon sheet written as
 ## "sheet.png#col,row" (16x16 cells). Null when there is none.
 func icon_of(id: StringName) -> Texture2D:
-	var path := String(def(id).get("icon", ""))
-	if path.is_empty():
-		return null
-	if not path.contains("#"):
-		return AssetLibrary.load_texture(path)
-	var sheet := AssetLibrary.load_texture(path.get_slice("#", 0))
-	if sheet == null:
-		return null
-	var cell := path.get_slice("#", 1).split(",")
-	var a := AtlasTexture.new()
-	a.atlas = sheet
-	a.region = Rect2(int(cell[0]) * 16, int(cell[1]) * 16, 16, 16)
-	return a
+	return AssetLibrary.load_item_icon(String(def(id).get("icon", "")))
 
 
 func can_equip(id: StringName) -> bool:

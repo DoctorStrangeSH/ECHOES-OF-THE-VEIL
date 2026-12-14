@@ -8,7 +8,7 @@
   "mods": {
    "speed_mult": 1.06
   },
-  "icon": "raven_icons/raven_16x16.png#5,21"
+  "icon": "res://assets/original/greyford-item-icons.png#6,1"
  },
  "last_round_wraps": {
   "category": "trinket",
@@ -19,6 +19,6 @@
   "mods": {
    "dodge_cooldown_mult": 0.88
   },
-  "icon": "raven_icons/raven_16x16.png#11,12"
+  "icon": "res://assets/original/greyford-item-icons.png#7,1"
  }
 }
