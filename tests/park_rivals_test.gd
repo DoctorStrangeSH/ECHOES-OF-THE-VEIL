@@ -45,6 +45,24 @@ func press(action: StringName) -> void:
 	await frames(2)
 
 
+func walk_axis(park: Location, axis: int, target: float) -> bool:
+	var pl := park.player
+	var start := park.entities.to_local(pl.global_position)[axis]
+	var positive := start < target
+	var actions := [&"move_left", &"move_right"] if axis == 0 else [&"move_up", &"move_down"]
+	var action: StringName = actions[int(positive)]
+	Input.action_press(action)
+	for i in 300:
+		var at := park.entities.to_local(pl.global_position)[axis]
+		if (at >= target) if positive else (at <= target):
+			break
+		await get_tree().physics_frame
+	Input.action_release(action)
+	for i in 5:
+		await get_tree().physics_frame
+	return absf(park.entities.to_local(pl.global_position)[axis] - target) < 6.0
+
+
 func choose(key: String) -> bool:
 	for i in 8:
 		if not DialogueService.is_active:
@@ -93,6 +111,25 @@ func exercise() -> void:
 	(park.get_node("Entities/MatchBoardLook") as InspectInteractable).interact(park.player)
 	expect(DialogueService._node.get("text") == "PARK_BOARD_CLEAR", "the board gives the dry-weather timetable")
 	DialogueService.end()
+
+	var came_down := await walk_axis(park, 1, 232)
+	var reached_coffee := await walk_axis(park, 0, 376)
+	reached_coffee = await walk_axis(park, 1, 221) and reached_coffee
+	var focus := park.player._focused
+	expect(came_down and reached_coffee and is_instance_valid(focus)
+		and focus.interaction_id == &"inspect_park_coffee", "the paved entrance leads to a reachable coffee counter")
+	var returned_to_lane := await walk_axis(park, 1, 236)
+	var reached_cart := await walk_axis(park, 0, 469)
+	reached_cart = await walk_axis(park, 1, 221) and reached_cart
+	focus = park.player._focused
+	expect(returned_to_lane and reached_cart and is_instance_valid(focus)
+		and focus.interaction_id == &"inspect_park_icecream", "the ice-cream cart has its own reachable queue")
+	# Stay on the central promenade; the curb, seats and planted edge must
+	# not block a visitor walking from the carts to the sports court.
+	var court_route := await walk_axis(park, 1, 237)
+	court_route = await walk_axis(park, 0, 136) and court_route
+	court_route = await walk_axis(park, 1, 419) and court_route
+	expect(court_route, "walked from the kiosk row to the basketball entrance without teleporting")
 
 	var sport := root_scene.get("sport") as SportMinigame
 	expect(talk(&"kid_hoops", "PARK_KIT_CHALLENGE"), "Kit invites the player to a head-to-head round")

@@ -29,7 +29,7 @@ ORIGINAL_PROPS = {
     'assets/original/millwood-lake-bank.png': 'd7623f87c3a4629b6a68e9be1c8656334f87b50fc766c399753b9c5e5d92e616',
     'assets/original/greyford-football-pitch.png': '8626a2e2e63d1738bee73314ae9cd349c59f4a78f891a29d7d61ff2d925cd727',
     'assets/original/greyford-basketball-court.png': '680e63fb25995a15b193806c86960096e753d4773e8ffbca58a043d177717e4e',
-    'assets/original/greyford-park-paving.png': '78ed8b9208af390912d8525ace48413c73635ff032929f0af05de345b4162a87',
+    'assets/original/greyford-park-paving.png': '11915643d891d9c02b73998982797b346bf41d0a35852d1f6a49b56a5349654a',
     'assets/original/greyford-quay-coping.png': '6510009e93fc75991122e3894f0036d84516e4f581ffe0c2f4d837befdf4e12c',
     'assets/original/greyford-tidal-water.png': 'faa5edd0466a3839591e43e166e54d691ac09f38a6ba08c9f091dc0509e231a0',
     'assets/original/veil-oak-door.png': '299ad811d19cb92bccbeffaa621e53fa51caf8a9067c59d661fdb56c3176e91f',
