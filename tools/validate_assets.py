@@ -20,6 +20,11 @@ os.chdir(ROOT)
 ART = 'assets/limezu'
 errors, notes = [], []
 ORIGINAL_PROPS = {
+    'assets/original/ashbridge-stone-floor.png': 'beab59d033b08d2dbb0c03dc44ad5fde3a8d5a8b7d1cc49da687b3c6f9a754df',
+    'assets/original/ashbridge-bookshop.png': '743ba3788cd4559b68d72b269190fe525b7b7f5337273538d49189716c2b03df',
+    'assets/original/ashbridge-census-display.png': '448168042e10975b7a2bc093c48c3c4bfa14655e067f331dcd56531283fbc278',
+    'assets/original/ashbridge-museum-facade.png': '4442914f48012f7197dff0db19ca3a5d87f879338e6123c8c4414beb64ebe1f6',
+    'assets/original/ashbridge-town-model.png': '67524dfc2960f4973b778884e19c466fa69bf38e56120f0311edebb25246d3f3',
     'assets/original/ropeworks-shed-threshold.png': '6f4fec7a43c6dd40285cbc2be8c358f5ef3a77754d1b0bb2e02bde2ac3bfdb4a',
     'assets/original/ropewalk-hemp-line.png': '10e6da8e43ca4773107f5bbc5932a1d3d36436051258598477f881dce82fe49b',
     'assets/original/ropeworks-brass-plate.png': '23ab096f3a5be270723d3e7d921ec48b67ec5224b3280434ed719391b15c0708',

@@ -6,7 +6,12 @@
    "to": "mill_hill"
   }
  ],
- "ashbridge": [],
+ "ashbridge": [
+  {
+   "node": "MuseumDoor",
+   "to": "ashbridge_museum"
+  }
+ ],
  "ashbridge_museum": [
   {
    "node": "ExitDoor",

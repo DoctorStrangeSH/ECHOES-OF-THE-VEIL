@@ -271,14 +271,30 @@
  "ropeworks_office": {"f":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[34,41],[35,41],[34,42],[35,42]],"placeholder":"#b39984","grid":[2,2]},"W":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[12,11]],"solid":true,"placeholder":"#9a6a3c"},"w":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[12,12]],"solid":true,"placeholder":"#7c522c"},"#":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[12,0]],"solid":true,"placeholder":"#23222c"},"c":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[46,35],[47,35],[48,35],[46,36],[47,36],[48,36]],"placeholder":"#69513a","grid":[3,2]},"t":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[43,13]],"placeholder":"#986d61","edging":"#e2c999"}},
  "ashbridge_museum": {
   "f": {
-   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "texture": "res://assets/original/ashbridge-stone-floor.png",
    "tiles": [
     [
-     47,
-     14
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
     ]
    ],
-   "placeholder": "#a7aaab"
+   "placeholder": "#91938a",
+   "grid": [
+    2,
+    2
+   ]
   },
   "W": {
    "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
@@ -312,6 +328,16 @@
    ],
    "solid": true,
    "placeholder": "#23222c"
+  },
+  "c": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     47,
+     12
+    ]
+   ],
+   "placeholder": "#778884"
   }
  },
  "gym": {

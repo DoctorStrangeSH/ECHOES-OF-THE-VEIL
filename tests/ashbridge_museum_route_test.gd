@@ -1,5 +1,5 @@
 extends Node
-## Visit the museum through its door and read each exhibit.
+## Walk from the passenger shelter to the museum; inspect all three real displays.
 const ROOT := preload("res://scenes/bootstrap/game_root.tscn")
 var failed := 0
 
@@ -22,12 +22,12 @@ func entered(id: StringName) -> bool:
 
 
 func walk_axis(pl: Player, axis: int, target: float) -> void:
-	var positive := pl.position[axis] < target
+	var positive := pl.global_position[axis] < target
 	var actions := [&"move_left", &"move_right"] if axis == 0 else [&"move_up", &"move_down"]
 	var action: StringName = actions[int(positive)]
 	Input.action_press(action)
-	for i in 260:
-		if (pl.position[axis] >= target) if positive else (pl.position[axis] <= target):
+	for i in 400:
+		if (pl.global_position[axis] >= target) if positive else (pl.global_position[axis] <= target):
 			break
 		await get_tree().physics_frame
 	Input.action_release(action)
@@ -76,7 +76,7 @@ func exercise() -> void:
 		return
 	DialogueService.end()
 	WorldClock.wait_until_hour(10)
-	SceneFlow.travel(&"ashbridge", &"museum_front")
+	SceneFlow.travel(&"ashbridge", &"passenger_gate")
 	if not await entered(&"ashbridge"):
 		get_tree().quit(1)
 		return
@@ -85,7 +85,20 @@ func exercise() -> void:
 	var pl := street.player
 	for i in 240:
 		await get_tree().process_frame
-	await walk_axis(pl, 1, street.global_position.y + 301)
+	var facade := street.get_node("Entities/MuseumFacade") as WorldProp
+	var entry := street.get_node("Entities/MuseumDoor") as DoorInteractable
+	expect(facade.position.x == entry.position.x and entry.position.y == facade.position.y + 6.0 and
+		facade.texture_path == "res://assets/original/ashbridge-museum-facade.png",
+		"the central doorway in the full museum sprite matches the real entrance")
+	for shop in ["Cafe", "Shop2"]:
+		var shop_ground := street.get_node("Entities/" + shop + "Ground") as WorldProp
+		var upper := street.get_node("Entities/" + shop + "Middle") as WorldProp
+		expect(upper.position.y > shop_ground.position.y - float(shop_ground.placeholder_size.y) + 18.0 and
+			upper.position.y < shop_ground.position.y - 40.0, shop + " upper wall joins the storefront behind its sign")
+	await walk_axis(pl, 1, street.global_position.y + 432)
+	await walk_axis(pl, 0, street.global_position.x + 200)
+	await walk_axis(pl, 1, street.global_position.y + 302)
+	pl._face(Vector2.UP)
 	expect(await focus(pl, &"door_ash_museum"), "the museum entrance is reachable from its facade")
 	await use_key()
 	if not await entered(&"ashbridge_museum"):
@@ -99,6 +112,8 @@ func exercise() -> void:
 		if exhibit != null:
 			renders.append(exhibit.texture_path)
 	expect((room.ground as TilePainter).palette_id == "ashbridge_museum" and renders.size() == 3 and renders[0] != renders[1] and renders[1] != renders[2], "three distinct exhibits and the museum floor")
+	expect(renders.size() == 3 and renders[1].ends_with("ashbridge-census-display.png") and
+		renders[2].ends_with("ashbridge-town-model.png"), "census and town model use complete native PNGs")
 	var census := room.get_node("Entities/CaseB") as InspectInteractable
 	expect(census.prompt_key == "PROMPT_MUSEUM_CENSUS", "the census is identified by year before interaction")
 	await walk_axis(pl, 0, 56)
