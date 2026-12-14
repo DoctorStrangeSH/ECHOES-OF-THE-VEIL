@@ -56,6 +56,7 @@ jobs:
           pack_dir="$(mktemp -d)"
           trap 'rm -rf -- "$pack_dir"' EXIT
           ./godot --headless --path . --export-pack "Windows x64" "$pack_dir/EchoesOfTheVeil.pck"
+          python3 tools/audit_windows_pack.py "$pack_dir/EchoesOfTheVeil.pck"
           GODOT="$PWD/godot" bash tools/check_windows_package.sh "$pack_dir/EchoesOfTheVeil.pck"
           ./godot --headless --fixed-fps 60 --main-pack "$pack_dir/EchoesOfTheVeil.pck" --script "$PWD/tools/score_player_probe.gd"
 
