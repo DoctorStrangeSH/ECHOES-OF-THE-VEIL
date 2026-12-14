@@ -6,12 +6,9 @@
   "outdoors": true,
   "music": "village",
   "traffic": {
-   "lanes": [
-    {
-     "y": 340,
-     "dir": -1
-    }
-   ]
+   "top": 304,
+   "bottom": 352,
+   "crossing": -1
   }
  },
  "layout": [
@@ -31,26 +28,26 @@
   "ggggggggggggggggggggggddgggggggggggggggggggggggggg",
   "ggggggggggggggggggggggddgggggggggggggggggggggggggg",
   "ggggggggggggggggggggggddgggggggggggggggggggggggggg",
-  "ggggggggggggggggggggggddgggggggggggggggggggggggggg",
-  "ggggggggggggggggggggggddgggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggddgbbbgggggggggggggggggggggg",
+  "ggssssssssgggggggggggsssssbbgggggggggsssssgggggggg",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg",
-  "ggggggggggggggggggggggggddgggggggggggggggggggggggg"
+  "ggggggggggggggggggggggggoogggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggoogggggggggggggggggggggggg",
+  "ggggggggggggggggggggoooooooooogggggggggggggggggggg",
+  "gggggggggggggggggggooooooooooooggggggggggggggggggg",
+  "gggggggggggggggggggooooooooooooggggggggggggggggggg",
+  "gggggggggggggggggggoooooooooooosssssssgggggggggggg",
+  "ggggggggggggggggggggoooooooooossssssssgggggggggggg",
+  "ggggggggggggggggggggooooooooooggggggssgggggggggggg",
+  "ggggggggggggggggggggggggssggggggggggssgggggggggggg",
+  "ggggggggggoossssssssssssssggggggggggssgggggggggggg",
+  "ggggggggggssssssssssssssssggggggggggssgggggggoooog",
+  "ggggggggggssggggggggggggssgggggggbbbbbbbbggggoooog",
+  "ggggggggggggggggggggggggddgggggggbbbbbbbbggggggggg"
  ],
  "nodes": [
   {
@@ -172,8 +169,8 @@
    "kind": "prop",
    "name": "Bench1",
    "tex": "@city/Bench_2.png",
-   "x": 320,
-   "y": 424,
+   "x": 314,
+   "y": 441,
    "color": "#8a6a4a",
    "col": [
     44,
@@ -188,8 +185,8 @@
    "kind": "prop",
    "name": "Bench2",
    "tex": "@city/Bench_2.png",
-   "x": 470,
-   "y": 424,
+   "x": 425,
+   "y": 441,
    "color": "#8a6a4a",
    "col": [
     44,
@@ -204,8 +201,8 @@
    "kind": "prop",
    "name": "Bench3",
    "tex": "@city/Bench_2.png",
-   "x": 320,
-   "y": 534,
+   "x": 313,
+   "y": 487,
    "color": "#8a6a4a",
    "col": [
     44,
@@ -220,8 +217,8 @@
    "kind": "prop",
    "name": "Bench4",
    "tex": "@city/Bench_2.png",
-   "x": 428,
-   "y": 534,
+   "x": 425,
+   "y": 484,
    "color": "#8a6a4a",
    "col": [
     44,
@@ -366,8 +363,8 @@
    "kind": "prop",
    "name": "Flowers3",
    "tex": "@farm/Grass_Tufts_Flowers_3.png",
-   "x": 380,
-   "y": 394,
+   "x": 359,
+   "y": 393,
    "col": [
     0,
     0
@@ -417,8 +414,8 @@
    "kind": "prop",
    "name": "Flowers6",
    "tex": "@farm/Grass_Tufts_Flowers_6.png",
-   "x": 110,
-   "y": 364,
+   "x": 113,
+   "y": 376,
    "col": [
     0,
     0
@@ -451,8 +448,8 @@
    "kind": "prop",
    "name": "Flowers8",
    "tex": "@farm/Grass_Tufts_Flowers_8.png",
-   "x": 250,
-   "y": 304,
+   "x": 253,
+   "y": 279,
    "col": [
     0,
     0
@@ -589,6 +586,68 @@
      620,
      304
     ]
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "MillstoneDoorLamp",
+   "tex": "@camp/Lantern_1.png",
+   "x": 336,
+   "y": 298,
+   "color": "#a07556",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ],
+   "light": {
+    "color": [
+     1,
+     0.72,
+     0.44
+    ],
+    "radius": 48,
+    "height": 13,
+    "show_if": {
+     "period": [
+      "evening",
+      "night"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "VillageWellLamp",
+   "tex": "@camp/Lantern_1.png",
+   "x": 459,
+   "y": 466,
+   "color": "#a07556",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ],
+   "light": {
+    "color": [
+     1,
+     0.72,
+     0.44
+    ],
+    "radius": 48,
+    "height": 11,
+    "show_if": {
+     "period": [
+      "evening",
+      "night"
+     ]
+    }
    }
   }
  ]

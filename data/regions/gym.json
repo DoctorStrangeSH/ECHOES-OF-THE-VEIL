@@ -1,130 +1,73 @@
 {
  "id": "gym",
  "name_key": "LOC_GYM",
- "palette": "echo_corridor",
- "options": {
-  "outdoors": false,
-  "in_place": true
- },
- "layout": {
-  "generator": "room",
-  "width": 8,
-  "height": 12,
-  "door_x": 5
- },
- "nodes": [
-  {
-   "kind": "furn",
-   "furn": "dumbbell_rack",
-   "x": 32,
-   "y": 72
-  },
-  {
-   "kind": "furn",
-   "furn": "treadmill",
-   "x": 64,
-   "y": 72
-  },
-  {
-   "kind": "furn",
-   "furn": "treadmill",
-   "x": 96,
-   "y": 72
-  },
-  {
-   "kind": "furn",
-   "furn": "bench_press",
-   "x": 32,
-   "y": 124
-  },
-  {
-   "kind": "furn",
-   "furn": "weight_machine",
-   "x": 96,
-   "y": 124
-  },
-  {
-   "kind": "furn",
-   "furn": "gym_mat",
-   "x": 56,
-   "y": 150
-  },
-  {
-   "kind": "furn",
-   "furn": "punching_bag",
-   "x": 24,
-   "y": 164
-  },
-  {
-   "kind": "furn",
-   "furn": "punching_bag_b",
-   "x": 44,
-   "y": 164
-  },
-  {
-   "kind": "inspect",
-   "name": "TreadmillLook",
-   "id": "inspect_gym_treadmill",
-   "x": 80,
-   "y": 80,
-   "area": [
-    40,
-    10
-   ],
-   "lines": [
-    "FLAVOR_GYM_TREADMILL"
-   ]
-  },
-  {
-   "kind": "inspect",
-   "name": "BagLook",
-   "id": "inspect_gym_bag",
-   "x": 34,
-   "y": 170,
-   "area": [
-    40,
-    10
-   ],
-   "lines": [
-    "FLAVOR_GYM_BAG"
-   ]
-  },
-  {
-   "template": "anchors",
-   "points": {
-    "coach": [
-     64,
-     104
-    ]
-   }
-  },
-  {
-   "kind": "spawn",
-   "name": "Entrance",
-   "id": "entrance",
-   "x": 96,
-   "y": 164,
-   "facing": [
-    0,
-    -1
-   ]
-  },
-  {
-   "kind": "door",
-   "name": "ExitDoor",
-   "id": "door_gym_exit",
-   "x": 96,
-   "y": 186,
-   "area": [
-    30,
-    10
-   ],
-   "scene": "market_street",
-   "spawn": "gym_front",
-   "prompt": "PROMPT_EXIT"
-  }
+ "palette": "gym",
+ "options": {"outdoors": false, "layout_version": 4},
+ "layout": [
+  "###########################",
+  "#JWWWWWWWWWWWWWWWWWWWWWWWH#",
+  "#jwwwwwwwwwwwwwwwwwwwwwwwh#",
+  "#rrrrrrrrfeeeeeeefbbbbbbbb#",
+  "#rrrrrrrrfeeeeeeefbbbbbbbb#",
+  "#rrrrrrrrfeeeeeeefbbbbbbbb#",
+  "#rrrrrrrrfeeeeeeefbbbbbbbb#",
+  "#rrrrrrrrfeeeeeeefbbbbbbbb#",
+  "#rrrrrrrrfeeeeeeefbbbbbbbb#",
+  "#fffffffffeeeeeeefbbbbbbbb#",
+  "#fffffffffffffffffffffffff#",
+  "#JWWWWWWWHfffffffJWWWWWWWH#",
+  "#jwwwwwwwhfffffffjwwwwwwwh#",
+  "#llllllllflffffffmmmmmmmmm#",
+  "#llllllllflllffffmmmmmmmmm#",
+  "#llllllllflllffffmmmmmmmmm#",
+  "#llllllllfffcccffmmmmmmmmm#",
+  "##ffffffffffcccffffffffff##",
+  "###########################"
  ],
- "dress": {
-  "theme": "shop"
- }
+ "nodes": [
+  {"kind": "furn", "name": "CardioWindow", "furn": "window_wide", "x": 62, "y": 61},
+  {"kind": "furn", "name": "LightWindow", "furn": "window", "x": 114, "y": 61},
+  {"kind": "furn", "name": "BoxingWindowWest", "furn": "window_wide", "x": 301, "y": 62},
+  {"kind": "furn", "name": "BoxingWindowEast", "furn": "window", "x": 396, "y": 62},
+  {"kind": "furn", "name": "StrengthMirrorWest", "furn": "gym_full_mirror", "x": 175, "y": 50},
+  {"kind": "furn", "name": "StrengthMirrorMiddle", "furn": "gym_full_mirror", "x": 207, "y": 50},
+  {"kind": "furn", "name": "StrengthMirrorEast", "furn": "gym_full_mirror", "x": 239, "y": 50},
+  {"kind": "furn", "name": "FreeTreadmill", "furn": "treadmill", "x": 48, "y": 100},
+  {"kind": "furn", "name": "NpcTreadmill", "furn": "treadmill", "x": 85, "y": 100},
+  {"kind": "furn", "name": "Cycle", "furn": "exercise_bike", "x": 122, "y": 100},
+  {"kind": "furn", "name": "StrengthRack", "furn": "gym_loaded_rack", "x": 174, "y": 82},
+  {"kind": "furn", "name": "StrengthPlates", "furn": "gym_weight_plates", "x": 211, "y": 83},
+  {"kind": "furn", "name": "KettlebellRack", "furn": "gym_small_weights", "x": 244, "y": 79},
+  {"kind": "furn", "name": "StrengthBench", "furn": "bench_press", "x": 174, "y": 124},
+  {"kind": "furn", "name": "StrengthLegPress", "furn": "leg_press", "x": 214, "y": 124},
+  {"kind": "furn", "name": "StrengthCable", "furn": "cable_machine", "x": 249, "y": 124},
+  {"kind": "furn", "name": "LooseKettlebell", "furn": "gym_kettlebell", "x": 256, "y": 140},
+  {"kind": "prop", "name": "SharedBagMount", "tex": "res://assets/original/okafor-bag-rail.png", "x": 337, "y": 75, "col": [0, 0], "layer": "FloorDecor", "color": "#788881"},
+  {"kind": "furn", "name": "FreeBag", "furn": "punching_bag", "x": 311, "y": 116},
+  {"kind": "furn", "name": "NpcHeavyBag", "furn": "punching_bag_b", "x": 363, "y": 116},
+  {"kind": "furn", "name": "WestBagFooting", "furn": "gym_rubber_mat", "x": 311, "y": 124},
+  {"kind": "furn", "name": "EastBagFooting", "furn": "gym_rubber_mat", "x": 363, "y": 124},
+  {"kind": "furn", "name": "NoticePanel", "furn": "gym_noticeboard", "x": 117, "y": 214},
+  {"kind": "furn", "name": "PhotoPanel", "furn": "gym_team_photo", "x": 153, "y": 216},
+  {"kind": "prop", "name": "ChangingLockers", "tex": "res://assets/original/okafor-lockers.png", "x": 66, "y": 231, "col": [58, 9], "off": [0, -5], "layer": "Entities", "color": "#788881"},
+  {"kind": "prop", "name": "ChangingBench", "tex": "res://assets/original/okafor-bench.png", "x": 66, "y": 266, "col": [50, 9], "off": [0, -5], "layer": "Entities", "color": "#788881"},
+  {"kind": "prop", "name": "Reception", "x": 167, "y": 246, "tex": "res://assets/original/okafor-reception.png", "col": [35, 9], "off": [0, -8], "light": {"color": [1.0, 0.83, 0.61], "height": 9, "radius": 42}},
+  {"kind": "furn", "name": "StretchMatA", "furn": "gym_stretch_mat", "x": 305, "y": 264},
+  {"kind": "prop", "name": "StretchMatB", "x": 339, "y": 264, "tex": "@gym/199.png", "col": [0, 0], "layer": "FloorDecor"},
+  {"kind": "prop", "name": "StretchMatC", "x": 373, "y": 264, "tex": "@gym/200.png", "col": [0, 0], "layer": "FloorDecor"},
+  {"kind": "furn", "name": "StudioBall", "furn": "gym_ball", "x": 399, "y": 227},
+  {"kind": "inspect", "name": "TreadmillLook", "id": "inspect_gym_treadmill", "x": 48, "y": 106, "area": [24, 12], "dialogue": "gym_cardio", "prompt": "GYM_PROMPT_CARDIO", "priority": 10},
+  {"kind": "inspect", "name": "BagLook", "id": "inspect_gym_bag", "x": 311, "y": 123, "area": [24, 12], "dialogue": "gym_bag", "prompt": "GYM_PROMPT_BAG", "priority": 10},
+  {"kind": "inspect", "name": "SecondTreadmillLook", "id": "inspect_gym_treadmill_2", "x": 85, "y": 106, "area": [24, 12], "dialogue": "gym_cardio", "prompt": "GYM_PROMPT_CARDIO", "priority": 10, "show_if": {"not": {"period": ["morning", "afternoon"]}}},
+  {"kind": "inspect", "name": "BikeLook", "id": "inspect_gym_bike", "x": 122, "y": 109, "area": [24, 12], "dialogue": "gym_bike", "prompt": "GYM_PROMPT_BIKE", "priority": 10},
+  {"kind": "inspect", "name": "SecondBagLook", "id": "inspect_gym_bag_2", "x": 363, "y": 123, "area": [24, 12], "dialogue": "gym_bag", "prompt": "GYM_PROMPT_BAG", "priority": 10, "show_if": {"not": {"period": ["afternoon", "evening"]}}},
+  {"kind": "inspect", "name": "NoticeLook", "id": "inspect_gym_notice", "x": 118, "y": 222, "area": [24, 12], "dialogue": "gym_notice", "prompt": "GYM_PROMPT_NOTICE"},
+  {"kind": "inspect", "name": "WeightsLook", "id": "inspect_gym_weights", "x": 174, "y": 132, "area": [24, 12], "lines": ["GYM_WEIGHTS"]},
+  {"kind": "inspect", "name": "KettlebellLook", "id": "inspect_gym_kettlebell", "x": 256, "y": 147, "area": [24, 12], "lines": ["GYM_KETTLEBELL"]},
+  {"kind": "inspect", "name": "PhotoLook", "id": "inspect_gym_photo", "x": 152, "y": 226, "area": [24, 12], "lines": ["GYM_PHOTO_LOOK"]},
+  {"kind": "inspect", "name": "StretchLook", "id": "inspect_gym_stretch", "x": 340, "y": 271, "area": [26, 12], "lines": ["GYM_STRETCH"]},
+  {"template": "anchors", "points": {"coach": [167, 226], "coach_strength": [224, 151], "coach_ring": [392, 137], "gym_run_belt": [85, 89], "gym_box_station": [349, 113]}},
+  {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 216, "y": 270, "facing": [0, -1]},
+  {"kind": "door", "name": "ExitDoor", "id": "door_gym_exit", "x": 216, "y": 280, "area": [31, 10], "scene": "market_street", "spawn": "gym_front", "prompt": "PROMPT_EXIT"}
+ ]
 }

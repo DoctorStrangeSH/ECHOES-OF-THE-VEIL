@@ -14,6 +14,7 @@ extends CharacterBody2D
 const LAYER_WORLD := 1 << 0
 const LAYER_PLAYER := 1 << 1
 const LAYER_NPC := 1 << 3
+const LAYER_TRAFFIC := 1 << 7
 const BASE_MAX_HEALTH := 5
 const COURIER_SPRINT_BONUS := 1.12
 
@@ -32,6 +33,7 @@ const COUNTER_TIME := 1.5
 
 ## Behind the wheel of your own car in the open world (see Driving).
 const DRIVE_SPEED := 210.0
+const SWIM_SPEED := 42.0
 const CAR_ART := "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_%s_3.png"
 
 @export var walk_speed: float = 72.0
@@ -52,6 +54,9 @@ var hitbox: Hitbox
 var _focused: Interactable = null
 var _focus_mark: FocusMark = null
 var driving := false
+var swimming := false
+var _swim_ripple: Node2D
+var _swim_phase := 0.0
 ## While in a room shown in place, only that room's things can be used.
 var focus_root: Node = null
 var _car: Sprite2D
@@ -87,12 +92,16 @@ var _look_offset := Vector2.ZERO
 
 func _ready() -> void:
 	add_child(ContactShadow.new(), false, Node.INTERNAL_MODE_FRONT)
+	_swim_ripple = Node2D.new()
+	_swim_ripple.name = "SwimSurface"
+	_swim_ripple.draw.connect(_draw_swim_surface)
+	add_child(_swim_ripple)
 	_swing = WeaponSwing.new()
 	_swing.visible = false
 	add_child(_swing)
 	add_to_group(&"player")
 	collision_layer = LAYER_PLAYER
-	collision_mask = LAYER_WORLD | LAYER_NPC
+	collision_mask = LAYER_WORLD | LAYER_NPC | LAYER_TRAFFIC
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	sensor.collision_layer = 0
 	sensor.collision_mask = Interactable.LAYER_INTERACTABLE
@@ -154,6 +163,7 @@ func _emit_health() -> void:
 # --- Frame ---------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	_update_swim_state()
 	var input := Vector2.ZERO
 	if not _is_blocked():
 		input = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
@@ -161,6 +171,8 @@ func _physics_process(delta: float) -> void:
 	var speed := (sprint_speed if Input.is_action_pressed(&"sprint") else walk_speed) * Inventory.stat("speed_mult")
 	if driving:
 		speed = DRIVE_SPEED
+	elif swimming:
+		speed = SWIM_SPEED
 	if _action_anim_time > 0.0:
 		_action_anim_time -= delta
 		speed *= 0.35  # committed to the swing
@@ -185,8 +197,13 @@ func _physics_process(delta: float) -> void:
 		velocity += _knockback
 		_knockback = _knockback.move_toward(Vector2.ZERO, 900.0 * delta)
 	move_and_slide()
+	_update_swim_state()
+	if swimming:
+		_swim_phase = fmod(_swim_phase + delta * (5.0 if input != Vector2.ZERO else 2.5), TAU)
+		sprite.position.y = 5.0 + roundf(sin(_swim_phase))
+		_swim_ripple.queue_redraw()
 	if _action_anim_time <= 0.0:
-		sprite.play(&"walk" if velocity.length() > 8.0 else &"idle", _dir)
+		sprite.play(&"walk" if not swimming and velocity.length() > 8.0 else &"idle", _dir)
 	_update_blink()
 	_update_focus()
 	_update_shake(delta)
@@ -195,8 +212,37 @@ func _physics_process(delta: float) -> void:
 		_update_charge()
 
 
+func _update_swim_state() -> void:
+	var loc := SceneFlow.current_location as Location
+	var ground := loc.ground as TilePainter if is_instance_valid(loc) else null
+	# Collision is at the feet, not the sprite origin. Using its centre avoids
+	# flicker at the shore edge and also restores the same mode after loading.
+	var wet := not driving and is_instance_valid(ground) and ground.is_swimmable_at(global_position + Vector2(0, -3))
+	if swimming == wet:
+		return
+	swimming = wet
+	if not swimming:
+		sprite.position.y = 0.0
+		_swim_ripple.queue_redraw()
+
+
+func _draw_swim_surface() -> void:
+	if not swimming:
+		return
+	var edge := Vector2(0, -1)
+	# A dark surface band hides the submerged legs; offset, broken ripples
+	# grow behind the swimmer instead of replacing their gear with an icon.
+	_swim_ripple.draw_colored_polygon(PackedVector2Array([
+		edge + Vector2(-9, 0), edge + Vector2(-6, -2), edge + Vector2(6, -2),
+		edge + Vector2(9, 0), edge + Vector2(6, 3), edge + Vector2(-6, 3)]), Color("397e9ee8"))
+	var wake := -facing * (3.0 + (sin(_swim_phase) + 1.0) * 2.0)
+	var ripple := Color("acd9e5bd")
+	_swim_ripple.draw_line(edge + wake + Vector2(-8, 2), edge + wake + Vector2(-3, 3), ripple)
+	_swim_ripple.draw_line(edge + wake + Vector2(3, 3), edge + wake + Vector2(9, 1), ripple)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_blocked():
+	if _is_blocked() or swimming:
 		return
 	if driving:
 		if event.is_action_pressed(&"interact"):
@@ -231,30 +277,64 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Gets into your own car: you see the car instead of yourself, it is much
 ## faster than walking, and the interact key gets you out where you are,
 ## leaving the car parked there for next time.
-func start_driving() -> void:
-	if driving:
+func start_driving(direction := "") -> void:
+	if driving or swimming:
 		return
 	driving = true
+	collision_mask |= TilePainter.LAYER_FOOT_ONLY_WATER
 	_car = Sprite2D.new()
 	_car.centered = false
 	add_child(_car)
-	_steer_car(Vector2(facing.x if absf(facing.x) > 0.1 else -1.0, 0.0))
+	var heading: Vector2 = {"Left": Vector2.LEFT, "Right": Vector2.RIGHT,
+		"Up": Vector2.UP, "Down": Vector2.DOWN}.get(direction, Vector2.LEFT if facing.x <= 0.0 else Vector2.RIGHT)
+	_steer_car(heading)
 	sprite.visible = false
 	_focused = null
-	EventHub.interaction_focus_changed.emit("")
-	EventHub.toast_requested.emit(tr("TOAST_DRIVING"))
+	if is_instance_valid(_focus_mark):
+		_focus_mark.hide()
+	EventHub.interaction_focus_changed.emit(tr("PROMPT_CAR_PARK"))
 
 
-func stop_driving() -> void:
+static func parked_car_size(direction: String) -> Vector2:
+	return Vector2(40, 12) if direction in ["Left", "Right"] else Vector2(24, 20)
+
+
+func _car_exit_offset() -> Vector2:
+	# Leave from a free side instead of spawning inside the parked collider.
+	# Prefer the visible near side for horizontal sprites, and the doors for vertical ones.
+	var side := parked_car_size(_car_dir) * 0.5
+	var south := Vector2(0, side.y + 4)
+	var north := Vector2(0, -side.y - 6)
+	var east := Vector2(side.x + 7, 0)
+	var west := Vector2(-side.x - 7, 0)
+	var candidates := [south, north, east, west] if _car_dir in ["Left", "Right"] else [east, west, south, north]
+	for offset: Vector2 in candidates:
+		if not test_move(global_transform, offset):
+			return offset
+	return Vector2.ZERO
+
+
+func stop_driving(for_transition := false) -> void:
 	if not driving:
 		return
+	var offset := _car_exit_offset()
+	if offset == Vector2.ZERO and not for_transition:
+		EventHub.toast_requested.emit(tr("TOAST_CAR_NO_EXIT"))
+		return
+	var car_at := global_position
 	driving = false
+	collision_mask &= ~TilePainter.LAYER_FOOT_ONLY_WATER
 	velocity = Vector2.ZERO
 	sprite.visible = true
 	if _car != null:
+		_car.hide()
 		_car.queue_free()
 		_car = null
-	EventHub.car_parked.emit(global_position + Vector2(0, 2), _car_dir)
+	if offset != Vector2.ZERO:
+		global_position += offset
+		_face(-offset)
+	EventHub.interaction_focus_changed.emit("")
+	EventHub.car_parked.emit(car_at, _car_dir)
 
 
 func _steer_car(input: Vector2) -> void:
@@ -271,7 +351,7 @@ func _steer_car(input: Vector2) -> void:
 		tex = AssetLibrary.placeholder(Vector2i(48, 32) if d in ["Left", "Right"] else Vector2i(32, 48), Color(0.3, 0.6, 0.5))
 	_car.texture = tex
 	var sz := tex.get_size()
-	_car.offset = Vector2(-sz.x / 2.0, -sz.y + 4.0)
+	_car.offset = Vector2(-sz.x / 2.0, -sz.y)
 
 
 # --- Mouse -----------------------------------------------------------------------
@@ -358,6 +438,9 @@ func _dodge() -> void:
 	_dodge_time = DODGE_TIME
 	_dodge_ready_at = now + DODGE_COOLDOWN * Inventory.stat("dodge_cooldown_mult")
 	_action_anim_time = 0.0
+	_hold_start = -1.0
+	if _charge > 0.0:
+		_set_charge(0.0)
 	_knockback = Vector2.ZERO
 	health.grant_invulnerability(DODGE_IFRAMES)
 	Sfx.play(&"dodge")
@@ -471,7 +554,7 @@ func _is_blocked() -> bool:
 
 func _update_focus() -> void:
 	var best: Interactable = null
-	if not _is_blocked() and not driving:
+	if not _is_blocked() and not driving and not swimming:
 		var best_score := -INF
 		for area in sensor.get_overlapping_areas():
 			if focus_root != null and is_instance_valid(focus_root) and not focus_root.is_ancestor_of(area):
@@ -509,7 +592,9 @@ func _place_focus_mark() -> void:
 func _update_charge() -> void:
 	if _hold_start < 0.0:
 		return
-	if Input.is_action_pressed(&"attack") and not _is_blocked() and _dodge_time <= 0.0:
+	# Interruptions cancel a charge; only an actual release while free can fire it.
+	var interrupted := _is_blocked() or _dodge_time > 0.0
+	if Input.is_action_pressed(&"attack") and not interrupted:
 		var t := _now() - _hold_start
 		if t > CHARGE_START:
 			var was := _charge
@@ -521,7 +606,7 @@ func _update_charge() -> void:
 	var full := _charge >= 1.0
 	_hold_start = -1.0
 	_set_charge(0.0)
-	if full and not _is_blocked():
+	if full and not interrupted:
 		_heavy()
 
 
@@ -631,6 +716,9 @@ func _on_health_changed(_h: int, _m: int) -> void:
 
 
 func _update_blink() -> void:
+	if driving:
+		sprite.hide()
+		return
 	if health != null and health.is_invulnerable() and not health.is_dead() and _dodge_time <= 0.0:
 		sprite.visible = int(Time.get_ticks_msec() / 80) % 2 == 0
 	else:
@@ -692,5 +780,5 @@ func enter_room_layer(room: Node) -> void:
 
 func leave_room_layer() -> void:
 	focus_root = null
-	collision_mask = LAYER_WORLD | LAYER_NPC
+	collision_mask = LAYER_WORLD | LAYER_NPC | LAYER_TRAFFIC
 	z_index = 0

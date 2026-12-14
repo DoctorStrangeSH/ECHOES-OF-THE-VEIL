@@ -7,37 +7,37 @@
   "music": "village"
  },
  "layout": [
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwgggggggg",
-  "ggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwggggggg",
-  "ggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwgggggg",
-  "gggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwggggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg",
-  "ggggggggggggddgggggggggggggggwwwwwwwwwppwwwwwwwwwwwggggg",
-  "ggggggggggggddggggggggggggggggwwwwwwwwppwwwwwwwwwwgggggg",
-  "ggggggggggggddggggggggggggggggggggggggppgggggggggggggggg",
-  "ggggggggggggddgggggggggggggggggggggggggggggggggggggggggg",
-  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggggggppppppgggggggggggg",
+  "gggggggggggggggggggggggggggdddddddddddppppppdddddddggggg",
+  "gggggggggggggggggggggggggggdgggwwwwwwwwwwwwwwwwwggdggggg",
+  "gggggggggggggggggggggggggggdggwwwwwwwwwwwwwwwwwwwgdggggg",
+  "ggggggggggggggggggggggggggddggwwwwwwwwwwwwwwwwwwwwdddggg",
+  "ggggggggggggggggggggggggggdggwwwwwwwwwwwwwwwwwwwwwwgdggg",
+  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggggddddgggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggddddddddgggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggdddddddddggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggdddddddddggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "gggggggggddddddddgggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg",
+  "ggggggggggddddddggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdgwwwwuuuuuuppwwwwwwwwwwwwdggg",
+  "ggggggggggggddggggggggggggdggwwwuuuuuuppwwwwwwwwwwwgdggg",
+  "ggggggggggggddggggggggggggdgggwwuuuuuuppwwwwwwwwwwggdggg",
+  "ggggggggggggddgggggggdddggdgggggggggggppggggddddggggdggg",
+  "ooggggggggggddggggggddddggdggggggggggpppgggddddddgggdgoo",
+  "oooddddddddddddddddddddddddddddddddddpppdddddddddddddooo",
+  "oooddddddddddddddddddddddddddddgdddddddddddddddddddddooo",
+  "ooggggggggggggggggggggggggggggggggdggddddddddddddddddgoo",
+  "ggggggggggggggggggggggggggggggggggdgddddgggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggddddddddggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggdddddddddggggggggggggggg",
+  "gggggggggggggggggggggggggggggggddddddddddggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggddddddddgggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggdddddgggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
@@ -46,20 +46,31 @@
  ],
  "nodes": [
   {
+   "kind": "prop",
+   "name": "MillwoodLakeBank",
+   "tex": "res://assets/original/millwood-lake-bank.png",
+   "x": 448,
+   "y": 576,
+   "color": "#ffffff",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor",
+   "ground_veneer": true
+  },
+  {
    "template": "building",
    "tex": "@camp/Mobile_House_Medium_1.png",
    "x": 208,
    "y": 160,
    "name": "Caravan",
    "depth": 40,
-   "inset": 10,
-   "inspect": {
-    "id": "inspect_caravan",
-    "lines": [
-     "FLAVOR_CARAVAN"
-    ],
-    "width": 40
-   }
+   "inset": 10
   },
   {
    "kind": "prop",
@@ -97,8 +108,8 @@
    "kind": "prop",
    "name": "AdaLantern",
    "tex": "@camp/Lantern_1.png",
-   "x": 282,
-   "y": 162,
+   "x": 257,
+   "y": 173,
    "color": "#6a7a5a",
    "col": [
     6,
@@ -107,14 +118,23 @@
    "off": [
     0,
     -2
-   ]
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.7,
+     0.42
+    ],
+    "height": 12,
+    "radius": 58
+   }
   },
   {
    "kind": "prop",
    "name": "AdaStump",
    "tex": "@camp/Stump_1.png",
-   "x": 150,
-   "y": 206,
+   "x": 154,
+   "y": 204,
    "color": "#6a7a5a",
    "col": [
     24,
@@ -129,8 +149,8 @@
    "kind": "prop",
    "name": "AdaClothes",
    "tex": "@camp/Pier_Clothes_2.png",
-   "x": 120,
-   "y": 150,
+   "x": 145,
+   "y": 160,
    "color": "#6a7a5a",
    "col": [
     6,
@@ -161,7 +181,7 @@
   {
    "kind": "prop",
    "name": "Buoy1",
-   "tex": "@camp/Buoy_1.png",
+   "tex": "res://assets/original/millwood-buoy-red.png",
    "x": 560,
    "y": 150,
    "color": "#6a7a5a",
@@ -178,7 +198,7 @@
   {
    "kind": "prop",
    "name": "Buoy2",
-   "tex": "@camp/Buoy_3.png",
+   "tex": "res://assets/original/millwood-buoy-green.png",
    "x": 700,
    "y": 120,
    "color": "#6a7a5a",
@@ -229,7 +249,7 @@
   {
    "kind": "prop",
    "name": "PierPost1",
-   "tex": "@camp/Pier_Pole_1.png",
+   "tex": "res://assets/original/millwood-jetty-post.png",
    "x": 604,
    "y": 226,
    "color": "#6a7a5a",
@@ -245,7 +265,7 @@
   {
    "kind": "prop",
    "name": "PierPost2",
-   "tex": "@camp/Pier_Pole_1.png",
+   "tex": "res://assets/original/millwood-jetty-post.png",
    "x": 644,
    "y": 226,
    "color": "#6a7a5a",
@@ -262,8 +282,8 @@
    "kind": "prop",
    "name": "PierBarrel",
    "tex": "@camp/Pier_Barrel_1.png",
-   "x": 646,
-   "y": 300,
+   "x": 657,
+   "y": 350,
    "color": "#6a7a5a",
    "col": [
     10,
@@ -373,14 +393,29 @@
    "off": [
     0,
     -3
-   ]
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.54,
+     0.26
+    ],
+    "height": 7,
+    "radius": 82,
+    "show_if": {
+     "period": [
+      "evening",
+      "night"
+     ]
+    }
+   }
   },
   {
    "kind": "prop",
    "name": "CampLog",
    "tex": "@camp/Cut_Wood_Bench_1.png",
-   "x": 632,
-   "y": 446,
+   "x": 627,
+   "y": 436,
    "color": "#6a7a5a",
    "col": [
     26,
@@ -395,13 +430,14 @@
    "kind": "rest",
    "name": "CampRest",
    "id": "rest_millwood_camp",
-   "x": 600,
-   "y": 452,
+   "x": 596,
+   "y": 454,
    "area": [
     30,
     14
    ],
-   "prompt": "PROMPT_REST_FIRE"
+   "prompt": "PROMPT_REST_FIRE",
+   "dialogue": "millwood_camp"
   },
   {
    "template": "sign",
@@ -530,7 +566,7 @@
    "template": "fixture",
    "tex": "@camp/Rock_5.png",
    "x": 776,
-   "y": 392,
+   "y": 411,
    "name": "Memorial",
    "col": [
     12,
@@ -1266,8 +1302,8 @@
    "kind": "prop",
    "name": "FishBucket",
    "tex": "@camp/Fish_Bucket_1.png",
-   "x": 648,
-   "y": 306,
+   "x": 640,
+   "y": 342,
    "col": [
     10,
     6
@@ -1311,6 +1347,327 @@
    "y": 206,
    "screen": "cook",
    "prompt": "PROMPT_COOK_FIRE"
+  },
+  {
+   "template": "sign",
+   "tex": "@camp/Sign_2.png",
+   "x": 407,
+   "y": 338,
+   "id": "read_millwood_trail",
+   "name": "LakeTrailSign",
+   "lines": [
+    "MILLWOOD_BRANCH_SIGN"
+   ]
+  },
+  {
+   "template": "sign",
+   "tex": "@camp/Sign_2.png",
+   "x": 652,
+   "y": 27,
+   "id": "read_millwood_overlook",
+   "name": "LakeOverlookSign",
+   "lines": [
+    "MILLWOOD_OVERLOOK_SIGN"
+   ]
+  },
+  {
+   "template": "sign",
+   "tex": "@camp/Sign_2.png",
+   "x": 860,
+   "y": 374,
+   "id": "read_millwood_east",
+   "name": "LakeEastSign",
+   "lines": [
+    "MILLWOOD_EAST_SIGN"
+   ]
+  },
+  {
+   "template": "sign",
+   "tex": "@camp/Sign_2.png",
+   "x": 517,
+   "y": 333,
+   "id": "read_millwood_bathing",
+   "name": "BathingSign",
+   "lines": [
+    "MILLWOOD_BATHING_SIGN"
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoy1",
+   "tex": "res://assets/original/millwood-buoy-red.png",
+   "x": 516,
+   "y": 272,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoy2",
+   "tex": "res://assets/original/millwood-buoy-red.png",
+   "x": 546,
+   "y": 272,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoy3",
+   "tex": "res://assets/original/millwood-buoy-red.png",
+   "x": 576,
+   "y": 272,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoy4",
+   "tex": "res://assets/original/millwood-buoy-red.png",
+   "x": 602,
+   "y": 272,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "BathingBuoyWest",
+   "tex": "res://assets/original/millwood-buoy-red.png",
+   "x": 510,
+   "y": 306,
+   "color": "#c26949",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "template": "building",
+   "name": "LookoutShelter",
+   "tex": "@camp/Mobile_House_Small_3.png",
+   "x": 354,
+   "y": 306,
+   "depth": 38,
+   "inset": 7
+  },
+  {
+   "template": "building",
+   "name": "TackleShed",
+   "tex": "@city/Junk_Shack_1.png",
+   "x": 735,
+   "y": 346,
+   "depth": 50,
+   "inset": 8
+  },
+  {
+   "kind": "door",
+   "name": "CaravanEntrance",
+   "id": "enter_millwood_caravan",
+   "x": 183,
+   "y": 163,
+   "area": [
+    26,
+    14
+   ],
+   "scene": "millwood_caravan",
+   "spawn": "from_trail",
+   "prompt": "MILLWOOD_ENTER_CARAVAN"
+  },
+  {
+   "kind": "spawn",
+   "name": "CaravanOutside",
+   "id": "outside_millwood_caravan",
+   "x": 183,
+   "y": 181,
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "LookoutEntrance",
+   "id": "enter_millwood_lookout",
+   "x": 352,
+   "y": 312,
+   "area": [
+    26,
+    14
+   ],
+   "scene": "millwood_lookout",
+   "spawn": "from_trail",
+   "prompt": "MILLWOOD_ENTER_LOOKOUT"
+  },
+  {
+   "kind": "spawn",
+   "name": "LookoutOutside",
+   "id": "outside_millwood_lookout",
+   "x": 352,
+   "y": 332,
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "TackleEntrance",
+   "id": "enter_millwood_tackle",
+   "x": 759,
+   "y": 350,
+   "area": [
+    26,
+    14
+   ],
+   "scene": "millwood_tackle",
+   "spawn": "from_trail",
+   "prompt": "MILLWOOD_ENTER_TACKLE"
+  },
+  {
+   "kind": "spawn",
+   "name": "TackleOutside",
+   "id": "outside_millwood_tackle",
+   "x": 759,
+   "y": 364,
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "NorthLookoutBench",
+   "tex": "@camp/Cut_Wood_Bench_1.png",
+   "x": 622,
+   "y": 16,
+   "color": "#696353",
+   "col": [
+    25,
+    6
+   ],
+   "off": [
+    0,
+    -3
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "LookoutPathLantern",
+   "tex": "@camp/Lantern_1.png",
+   "x": 370,
+   "y": 328,
+   "color": "#696353",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ],
+   "light": {
+    "color": [
+     1,
+     0.71,
+     0.42
+    ],
+    "height": 8,
+    "radius": 56
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "TackleAwningCrates",
+   "tex": "@camp/Pier_Crates_2.png",
+   "x": 680,
+   "y": 346,
+   "color": "#696353",
+   "col": [
+    14,
+    7
+   ],
+   "off": [
+    0,
+    -3
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "TacklePathLantern",
+   "tex": "@camp/Lantern_1.png",
+   "x": 776,
+   "y": 350,
+   "color": "#696353",
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2
+   ],
+   "light": {
+    "color": [
+     1,
+     0.71,
+     0.42
+    ],
+    "height": 8,
+    "radius": 55
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "JettyLifeRing",
+   "tex": "@camp/Life_Buoy_1.png",
+   "x": 604,
+   "y": 332,
+   "color": "#696353",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
   }
  ]
 }

@@ -10,6 +10,19 @@
   ],
   "schedule": [
    {
+    "period": "morning",
+    "if": {
+     "quest_outcome": [
+      "case_lighthouse",
+      "relieved"
+     ]
+    },
+    "scene": "greyford_harbour",
+    "anchor": "hester_coffee",
+    "facing": "left",
+    "activity": "look"
+   },
+   {
     "period": [
      "morning",
      "afternoon"

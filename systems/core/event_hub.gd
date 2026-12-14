@@ -9,6 +9,8 @@ signal message_requested(lines: PackedStringArray, speaker: String)
 signal message_finished
 ## Short non-blocking notification (e.g. "Game saved").
 signal toast_requested(text: String)
+## Current place name, which supersedes any previous location immediately.
+signal location_name_requested(text: String)
 ## The player used an interactable with a stable ID.
 signal interaction_performed(interaction_id: StringName)
 ## A world/story flag changed.

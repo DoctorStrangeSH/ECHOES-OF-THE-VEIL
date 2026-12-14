@@ -160,6 +160,9 @@ func set_case_stage(id: StringName, stage: StringName) -> void:
 	var allowed: Array = case_defs[id].get("transitions", {}).get(String(case_stage(id)), [])
 	if not allowed.is_empty() and not allowed.has(String(stage)):
 		push_warning("Journal: %s moves %s -> %s outside its declared graph" % [id, case_stage(id), stage])
+	# A dialogue can meet its final objective and advance in the same frame.
+	# Settle earned rewards before the deferred objective check loses this stage.
+	_award_objectives(id, true)
 	cases[id]["stage"] = stage
 	cases[id]["stage_day"] = WorldClock.day
 	case_changed.emit(id)
@@ -270,14 +273,18 @@ func _check_objectives() -> void:
 	for id: StringName in cases.keys():
 		if case_status(id) != STATUS_ACTIVE:
 			continue
-		for o in objectives_for(id):
-			var flag := StringName("obj.%s.%s" % [id, o["id"]])
-			if not o["done"] or GameState.has_flag(flag):
-				continue
-			GameState.set_flag(flag)
-			var key := "JOURNAL_BONUS_DONE" if o["optional"] else "JOURNAL_OBJECTIVE_DONE"
-			EventHub.toast_requested.emit(tr(key) % tr(o["text"]))
-			StoryRules.apply(o["reward"])
+		_award_objectives(id)
+
+
+func _award_objectives(id: StringName, rewarding_only: bool = false) -> void:
+	for o in objectives_for(id):
+		var flag := StringName("obj.%s.%s" % [id, o["id"]])
+		if not o["done"] or GameState.has_flag(flag) or (rewarding_only and (o["reward"] as Array).is_empty()):
+			continue
+		GameState.set_flag(flag)
+		var key := "JOURNAL_BONUS_DONE" if o["optional"] else "JOURNAL_OBJECTIVE_DONE"
+		EventHub.toast_requested.emit(tr(key) % tr(o["text"]))
+		StoryRules.apply(o["reward"])
 
 
 ## Problems in the case graphs (unknown stages, unreachable stages). For tests.

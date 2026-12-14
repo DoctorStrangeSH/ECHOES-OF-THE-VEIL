@@ -14,15 +14,17 @@ flowchart TD
   theo_START -->|"{has_item: letter_theo}"| theo_dead_letter1
   theo_intro1["intro1<br/>Theo Marsh: An old man in a knitted cardigan is working a t…"]
   theo_intro1 --> theo_intro2
-  theo_intro2["intro2<br/>Theo Marsh: 'Theo Marsh. The yellow house, ground floor. My…"]
+  theo_intro2["intro2<br/>Theo Marsh: 'The yellow house. I used to put the kettle on …"]
   theo_intro2 --> theo_hub
   theo_hub["hub<br/>Theo Marsh: 'The kettle's on.' He sighs. 'It's just a long …"]
   theo_hub -->|"How many rooms now? ⟨{quest_stage: [case_larger_house, measu…⟩"| theo_rooms
   theo_hub -->|"What's behind the newest door? ⟨{quest_stage: [case_larger_house, room]}⟩"| theo_newroom
   theo_hub -->|"I've been in the newest room. ⟨{quest_stage: [case_larger_house, tell]}⟩"| theo_tell1
   theo_hub -->|"How is the flat? ⟨{quest_done: case_larger_house}⟩"| theo_after
-  theo_hub_end_4(["end"])
-  theo_hub -->|"Goodbye."| theo_hub_end_4
+  theo_hub -->|"Did anything stay behind when… ⟨{quest_stage: [case_two_maps, incidents…⟩"| theo_closed_room_rubbing
+  theo_hub -->|"Was there a map in the room? ⟨{quest_stage: [case_two_maps, map], all…⟩"| theo_closed_room_map
+  theo_hub_end_6(["end"])
+  theo_hub -->|"Goodbye."| theo_hub_end_6
   theo_rooms["rooms<br/>Theo Marsh: 'Four, while my wife was alive. Then five.' The…"]
   theo_rooms --> theo_hub
   theo_newroom["newroom<br/>Theo Marsh: 'I don't go in there.' He answers too quickly. …"]
@@ -39,6 +41,10 @@ flowchart TD
   theo_dead_letter2["dead_letter2<br/>Theo Marsh: Ellie. «Wait by the door, I won't be long.» I w…"]
   theo_dead_letter2 --> theo_dead_letter3
   theo_dead_letter3["dead_letter3<br/>Theo Marsh: Theo folds the letter carefully. 'I'll keep it …"]
+  theo_closed_room_rubbing["closed_room_rubbing<br/>Theo Marsh: 'This was on the floor on my side. I rubbed pen…"]
+  theo_closed_room_rubbing --> theo_hub
+  theo_closed_room_map["closed_room_map<br/>Theo Marsh: 'When the door was gone, this was still under t…"]
+  theo_closed_room_map --> theo_hub
 ```
 
 ### theo_corridor
@@ -348,7 +354,7 @@ flowchart TD
   rosalind_choice -->|"He's right here. Jonah? ⟨{companion: jonah_rook}⟩"| rosalind_reunite1
   rosalind_choice -->|"I'll bring him to you. ⟨{quest_stage: [case_misplaced, rosalind…⟩"| rosalind_bring
   rosalind_choice -->|"Maybe you're both right. You …"| rosalind_apart
-  rosalind_bring["bring<br/>Rosalind Rook: 'I'll be here.' She tucks the ticket into her m…"]
+  rosalind_bring["bring<br/>Rosalind Rook: She rubs her hands through her mittens. 'He use…"]
   rosalind_wait["wait<br/>Rosalind Rook: 'Is he coming?'"]
   rosalind_wait_end_0(["end"])
   rosalind_wait -->|"Soon."| rosalind_wait_end_0
@@ -418,12 +424,14 @@ flowchart TD
   camp_jonah_h3c["h3c<br/>Jonah Rook: 'So I'd like there to be one that just opens. F…"]
   camp_jonah_h3c -->|"'Then I'll knock anyway. Out …"| camp_jonah_h3f
   camp_jonah_h3c -->|"'And if I wanted to stay long…"| camp_jonah_h3r
+  camp_jonah_quay_invite["quay_invite<br/>Jonah Rook: On nights I’m not travelling with you, I take m…"]
+  camp_jonah_quay_invite --> camp_jonah_hub
   camp_jonah_h3f["h3f<br/>Jonah Rook: He laughs, properly, for the first time since y…"]
-  camp_jonah_h3f --> camp_jonah_hub
+  camp_jonah_h3f --> camp_jonah_quay_invite
   camp_jonah_h3r["h3r<br/>For a moment he looks at you the way he looks a…"]
   camp_jonah_h3r --> camp_jonah_h3r2
   camp_jonah_h3r2["h3r2<br/>Jonah Rook: 'I'd like that,' he says. 'I'd like that a grea…"]
-  camp_jonah_h3r2 --> camp_jonah_hub
+  camp_jonah_h3r2 --> camp_jonah_quay_invite
 ```
 
 ### camp_mara
@@ -475,12 +483,14 @@ flowchart TD
   camp_mara_h3c["h3c<br/>Mara Venn: 'I'm stuck on the relation field. I don't know …"]
   camp_mara_h3c -->|"'Friend. In ink.'"| camp_mara_h3f
   camp_mara_h3c -->|"'Write what you're afraid to …"| camp_mara_h3r
+  camp_mara_green_invite["green_invite<br/>Mara Venn: On nights when the archive can spare me, I go t…"]
+  camp_mara_green_invite --> camp_mara_hub
   camp_mara_h3f["h3f<br/>Mara Venn: 'Friend.' She writes it slowly, in her best han…"]
-  camp_mara_h3f --> camp_mara_hub
+  camp_mara_h3f --> camp_mara_green_invite
   camp_mara_h3r["h3r<br/>For a while she writes nothing. Then she writes…"]
   camp_mara_h3r --> camp_mara_h3r2
   camp_mara_h3r2["h3r2<br/>Mara Venn: 'Filed,' Mara says, and her voice is not steady…"]
-  camp_mara_h3r2 --> camp_mara_hub
+  camp_mara_h3r2 --> camp_mara_green_invite
 ```
 
 ### harbour_timetable
@@ -671,9 +681,13 @@ flowchart TD
   recon_memory_hospital_START --> recon_memory_hospital_wait
   recon_memory_hospital_START -->|"{flag: site.hospital.done}"| recon_memory_hospital_after
   recon_memory_hospital_START -->|"{judged: [e_t_nurse_log, e_t_admissions…"| recon_memory_hospital_r1
-  recon_memory_hospital_wait["wait<br/>The night won't come together yet. Judge every …"]
+  recon_memory_hospital_START -->|"{count_at_least: [[{judged: [e_t_nurse_…"| recon_memory_hospital_wait_two
+  recon_memory_hospital_START -->|"{count_at_least: [[{judged: [e_t_nurse_…"| recon_memory_hospital_wait_one
+  recon_memory_hospital_wait["wait<br/>The night won't come together yet. You haven't …"]
   recon_memory_hospital_after["after<br/>The records room, as you put it back together: …"]
   recon_memory_hospital_r1["r1<br/>You lay the three accounts side by side and let…"]
+  recon_memory_hospital_wait_one["wait_one<br/>You've judged one of the three accounts. Two ar…"]
+  recon_memory_hospital_wait_two["wait_two<br/>You've judged two of the three accounts. One is…"]
 ```
 
 ### t_child_diary
@@ -725,7 +739,7 @@ flowchart TD
   t_neighbour_START(("start"))
   t_neighbour_START --> t_neighbour_1
   t_neighbour_START -->|"{flag: site.home.done}"| t_neighbour_done
-  t_neighbour_1["1<br/>The neighbour is happy to talk. 'Emigrated, the…"]
+  t_neighbour_1["1<br/>A voice from the empty chair: 'Emigrated, the w…"]
   t_neighbour_1 --> t_neighbour_judge
   t_neighbour_judge["judge<br/>How do you judge this account?"]
   t_neighbour_judge_end_0(["end"])
@@ -736,7 +750,7 @@ flowchart TD
   t_neighbour_judge -->|"Unreliable — the witness can'…"| t_neighbour_judge_end_2
   t_neighbour_judge_end_3(["end"])
   t_neighbour_judge -->|"Decide later."| t_neighbour_judge_end_3
-  t_neighbour_done["done<br/>The neighbour is happy to talk. 'Emigrated, the…"]
+  t_neighbour_done["done<br/>A voice from the empty chair: 'Emigrated, the w…"]
 ```
 
 ### recon_memory_home
@@ -747,9 +761,13 @@ flowchart TD
   recon_memory_home_START --> recon_memory_home_wait
   recon_memory_home_START -->|"{flag: site.home.done}"| recon_memory_home_after
   recon_memory_home_START -->|"{judged: [e_t_child_diary, e_t_eviction…"| recon_memory_home_r1
-  recon_memory_home_wait["wait<br/>The night won't come together yet. Judge every …"]
+  recon_memory_home_START -->|"{count_at_least: [[{judged: [e_t_child_…"| recon_memory_home_wait_two
+  recon_memory_home_START -->|"{count_at_least: [[{judged: [e_t_child_…"| recon_memory_home_wait_one
+  recon_memory_home_wait["wait<br/>The night won't come together yet. You haven't …"]
   recon_memory_home_after["after<br/>The kitchen as you put it back together. Seven …"]
   recon_memory_home_r1["r1<br/>You lay the three accounts side by side and let…"]
+  recon_memory_home_wait_one["wait_one<br/>You've judged one of the three accounts. Two ar…"]
+  recon_memory_home_wait_two["wait_two<br/>You've judged two of the three accounts. One is…"]
 ```
 
 ### t_station_log
@@ -801,7 +819,7 @@ flowchart TD
   t_porter_START(("start"))
   t_porter_START --> t_porter_1
   t_porter_START -->|"{flag: site.station.done}"| t_porter_done
-  t_porter_1["1<br/>The porter is certain. 'The 11:52 never ran. Th…"]
+  t_porter_1["1<br/>A voice rises from the abandoned case: 'The 11:…"]
   t_porter_1 --> t_porter_judge
   t_porter_judge["judge<br/>How do you judge this account?"]
   t_porter_judge_end_0(["end"])
@@ -812,7 +830,7 @@ flowchart TD
   t_porter_judge -->|"Unreliable — the witness can'…"| t_porter_judge_end_2
   t_porter_judge_end_3(["end"])
   t_porter_judge -->|"Decide later."| t_porter_judge_end_3
-  t_porter_done["done<br/>The porter is certain. 'The 11:52 never ran. Th…"]
+  t_porter_done["done<br/>A voice rises from the abandoned case: 'The 11:…"]
 ```
 
 ### recon_memory_station
@@ -823,9 +841,13 @@ flowchart TD
   recon_memory_station_START --> recon_memory_station_wait
   recon_memory_station_START -->|"{flag: site.station.done}"| recon_memory_station_after
   recon_memory_station_START -->|"{judged: [e_t_station_log, e_t_letter, …"| recon_memory_station_r1
-  recon_memory_station_wait["wait<br/>The night won't come together yet. Judge every …"]
+  recon_memory_station_START -->|"{count_at_least: [[{judged: [e_t_statio…"| recon_memory_station_wait_two
+  recon_memory_station_START -->|"{count_at_least: [[{judged: [e_t_statio…"| recon_memory_station_wait_one
+  recon_memory_station_wait["wait<br/>The night won't come together yet. You haven't …"]
   recon_memory_station_after["after<br/>The platform as you put it back together. The c…"]
   recon_memory_station_r1["r1<br/>You lay the three accounts side by side and let…"]
+  recon_memory_station_wait_one["wait_one<br/>You've judged one of the three accounts. Two ar…"]
+  recon_memory_station_wait_two["wait_two<br/>You've judged two of the three accounts. One is…"]
 ```
 
 ## act5.json
@@ -924,10 +946,10 @@ flowchart TD
   mus_census_START(("start"))
   mus_census_START --> mus_census_plain
   mus_census_START -->|"{all: [{not: {not_quest_started: case_e…"| mus_census_agnes1
-  mus_census_plain["plain<br/>«The Census of 1962: An Age of Order». Under gl…"]
-  mus_census_agnes1["agnes1<br/>«The Census of 1962: An Age of Order». Under gl…"]
+  mus_census_plain["plain<br/>«The Census of 1962: An Age of Order». A row of…"]
+  mus_census_agnes1["agnes1<br/>«The Census of 1962: An Age of Order». The thir…"]
   mus_census_agnes1 --> mus_census_agnes2
-  mus_census_agnes2["agnes2<br/>Mara's grandmother, under glass, in a museum, a…"]
+  mus_census_agnes2["agnes2<br/>Mara's grandmother, reduced to a specimen card …"]
 ```
 
 ## car.json
@@ -1019,7 +1041,7 @@ flowchart TD
   cav_sacks_START(("start"))
   cav_sacks_START --> cav_sacks_plain
   cav_sacks_START -->|"{quest_done: case_dead_letters}"| cav_sacks_after
-  cav_sacks_plain["plain<br/>Grey mail sacks, stencilled «GREYFORD: RETURNED…"]
+  cav_sacks_plain["plain<br/>Canvas mail sacks, stencilled «GREYFORD: RETURN…"]
   cav_sacks_after["after<br/>The sacks of returned mail. One of them sits a …"]
 ```
 
@@ -1238,8 +1260,15 @@ flowchart TD
   nell_hub -->|"What bites round here?"| nell_fish
   nell_hub -->|"You look like you haven't sle… ⟨{not_quest_started: case_salt_tunnels}⟩"| nell_k1
   nell_hub -->|"About the knocking under the … ⟨{quest_active: case_salt_tunnels}⟩"| nell_k_again
-  nell_hub_end_4(["end"])
-  nell_hub -->|"'I'll be off.'"| nell_hub_end_4
+  nell_hub -->|"How did the bread boat answer? ⟨{quest_stage: [case_last_broadcast, lis…⟩"| nell_air_lead
+  nell_hub -->|"What came after the bell? ⟨{quest_stage: [case_last_broadcast, dia…⟩"| nell_air_recall
+  nell_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| nell_air_public
+  nell_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| nell_air_private
+  nell_hub -->|"I found the recording. We can… ⟨{quest_stage: [case_last_broadcast, per…⟩"| nell_air_permission
+  nell_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, r…⟩"| nell_air_reprise
+  nell_hub -->|"About the recording… ⟨{quest_stage: [case_last_broadcast, rep…⟩"| nell_air_song_consent
+  nell_hub_end_11(["end"])
+  nell_hub -->|"'I'll be off.'"| nell_hub_end_11
   nell_fish["fish<br/>Nell Goodwin: 'Mackerel by day, cod when it feels like it, co…"]
   nell_fish --> nell_hub
   nell_k1["k1<br/>Nell Goodwin: 'Haven't. Three nights now. Three knocks under …"]
@@ -1256,6 +1285,22 @@ flowchart TD
   nell_salt_done --> nell_salt_done2
   nell_salt_done2["salt_done2<br/>Under the mackerel, folded small, are forty pou…"]
   nell_salt_done2 --> nell_hub
+  nell_air_lead["air_lead<br/>Nell Goodwin: “Dad answered with two quick taps of a spoon. I…"]
+  nell_air_lead --> nell_hub
+  nell_air_recall["air_recall<br/>Nell Goodwin: “Dad answered with two quick taps of a spoon. I…"]
+  nell_air_recall --> nell_hub
+  nell_air_public["air_public<br/>Nell Goodwin: “Everyone on the quay calls me ‘sweetheart’ now…"]
+  nell_air_public --> nell_hub
+  nell_air_private["air_private<br/>Nell Goodwin: “Thank you. I thought I’d forgotten his laugh. …"]
+  nell_air_private --> nell_hub
+  nell_air_permission["air_permission<br/>Nell Goodwin: Nell takes off the headphones and rests her pal…"]
+  nell_air_permission -->|"Let Nell keep the whole recor…"| nell_air_private
+  nell_air_permission -->|"What if you keep the words, a…"| nell_air_song_consent
+  nell_air_permission -->|"We don’t have to decide now."| nell_hub
+  nell_air_song_consent["air_song_consent<br/>Nell Goodwin: “We can sing. I might join in if I’m up to it. …"]
+  nell_air_song_consent --> nell_hub
+  nell_air_reprise["air_reprise<br/>Nell Goodwin: “Funny. Dad sang the third verse differently ev…"]
+  nell_air_reprise --> nell_hub
 ```
 
 ### agatha
@@ -1271,11 +1316,12 @@ flowchart TD
   agatha_i2 --> agatha_hub
   agatha_hub["hub<br/>Agatha Moss: Agatha taps the barometer. It still says «Chang…"]
   agatha_hub -->|"When will the ferry run?"| agatha_ferry
-  agatha_hub -->|"I could look at the engine. ⟨{all: [{not_flag: ferry.running}, {not_…⟩"| agatha_fix
+  agatha_hub -->|"I could look at the engine. ⟨{not_flag: ferry.running, can_take_job:…⟩"| agatha_fix
   agatha_hub -->|"How's the ferry? ⟨{flag: ferry.running}⟩"| agatha_running
   agatha_hub -->|"Tell me about the harbour."| agatha_harbour
-  agatha_hub_end_4(["end"])
-  agatha_hub -->|"'I'll be off.'"| agatha_hub_end_4
+  agatha_hub -->|"Did you see the note in the l… ⟨{flag: air.correction}⟩"| agatha_log
+  agatha_hub_end_5(["end"])
+  agatha_hub -->|"'I'll be off.'"| agatha_hub_end_5
   agatha_ferry["ferry<br/>Agatha Moss: 'St Carrow's an island two hours out. Fishermen…"]
   agatha_ferry --> agatha_hub
   agatha_harbour["harbour<br/>Agatha Moss: 'Forty boats here when I was a girl. Eleven now…"]
@@ -1284,6 +1330,95 @@ flowchart TD
   agatha_fix --> agatha_hub
   agatha_running["running<br/>Agatha Moss: 'Running, thanks to you. Tickets at the board b…"]
   agatha_running --> agatha_hub
+  agatha_log["log<br/>Agatha Moss: “I did. The town struck them off in ink. One li…"]
+  agatha_log --> agatha_hub
+```
+
+## last_broadcast.json
+
+### last_broadcast
+
+```mermaid
+flowchart TD
+  last_broadcast_START(("start"))
+  last_broadcast_START --> last_broadcast_intro
+  last_broadcast_START -->|"{quest_outcome: [case_last_broadcast, p…"| last_broadcast_quiet
+  last_broadcast_START -->|"{quest_outcome: [case_last_broadcast, p…"| last_broadcast_music
+  last_broadcast_START -->|"{quest_outcome: [case_last_broadcast, r…"| last_broadcast_reprise_done
+  last_broadcast_START -->|"{all: [{quest_stage: [case_last_broadca…"| last_broadcast_reprise
+  last_broadcast_START -->|"{quest_stage: [case_last_broadcast, rep…"| last_broadcast_reprise_early
+  last_broadcast_START -->|"{quest_stage: [case_last_broadcast, per…"| last_broadcast_permission
+  last_broadcast_START -->|"{quest_stage: [case_last_broadcast, dec…"| last_broadcast_decide
+  last_broadcast_START -->|"{all: [{quest_stage: [case_last_broadca…"| last_broadcast_tune
+  last_broadcast_START -->|"{quest_stage: [case_last_broadcast, dia…"| last_broadcast_early
+  last_broadcast_START -->|"{quest_stage: [case_last_broadcast, lis…"| last_broadcast_listen
+  last_broadcast_intro["intro<br/>The radio is old enough to have opinions about …"]
+  last_broadcast_intro --> last_broadcast_signal
+  last_broadcast_signal["signal<br/>The needle twitches. “November, sixty-two. Brea…"]
+  last_broadcast_signal -->|"Ask Lou who remembers the boa…"| last_broadcast_listen
+  last_broadcast_signal_end_1(["end"])
+  last_broadcast_signal -->|"Let go of the dial."| last_broadcast_signal_end_1
+  last_broadcast_listen["listen<br/>Lou points across the street. “Martha’s mum pac…"]
+  last_broadcast_early["early<br/>The set in the Mooring only answers at dusk. Th…"]
+  last_broadcast_tune["tune<br/>There are three scratches on the dial. How did …"]
+  last_broadcast_tune -->|"Two short, one long."| last_broadcast_wrong
+  last_broadcast_tune -->|"One long, two short."| last_broadcast_voice
+  last_broadcast_tune -->|"Two long, two short."| last_broadcast_wrong
+  last_broadcast_tune_end_3(["end"])
+  last_broadcast_tune -->|"Let go of the dial."| last_broadcast_tune_end_3
+  last_broadcast_wrong["wrong<br/>A teaspoon rattles in an empty cup. The needle …"]
+  last_broadcast_wrong --> last_broadcast_tune
+  last_broadcast_voice["voice<br/>“All twelve home. Nell, sweetheart, the end pie…"]
+  last_broadcast_voice --> last_broadcast_decide
+  last_broadcast_decide["decide<br/>Lou rests the tape beside the radio. “Half the …"]
+  last_broadcast_decide -->|"Play it for the room."| last_broadcast_music
+  last_broadcast_decide -->|"Save the tape for Nell."| last_broadcast_quiet
+  last_broadcast_decide -->|"Let Nell hear it first."| last_broadcast_permission
+  last_broadcast_decide_end_3(["end"])
+  last_broadcast_decide -->|"Let go of the dial."| last_broadcast_decide_end_3
+  last_broadcast_music["music<br/>The café sings along. Where the tape skips, the…"]
+  last_broadcast_quiet["quiet<br/>The speaker stays silent. The recording is for …"]
+  last_broadcast_permission["permission<br/>Lou puts the tape under the counter. You can fi…"]
+  last_broadcast_reprise_early["reprise_early<br/>The tape stays with Nell. Meet Lou at the radio…"]
+  last_broadcast_reprise["reprise<br/>Lou leaves the speaker off. Martha starts the f…"]
+  last_broadcast_reprise -->|"Join the song. Leave the tape…"| last_broadcast_reprise_done
+  last_broadcast_reprise -->|"Thank Martha and leave the ro…"| last_broadcast_quiet
+  last_broadcast_reprise_end_2(["end"])
+  last_broadcast_reprise -->|"Let go of the dial."| last_broadcast_reprise_end_2
+  last_broadcast_reprise_done["reprise_done<br/>The reels don’t move. Martha loses the third li…"]
+```
+
+### pilot_log
+
+```mermaid
+flowchart TD
+  pilot_log_START(("start"))
+  pilot_log_START --> pilot_log_old
+  pilot_log_START -->|"{flag: air.correction}"| pilot_log_amended
+  pilot_log_START -->|"{quest_done: case_last_broadcast}"| pilot_log_offer
+  pilot_log_START -->|"{quest_active: case_last_broadcast}"| pilot_log_open
+  pilot_log_old["old<br/>November 1962. Bread boat, twelve aboard. The r…"]
+  pilot_log_open["open<br/>Dispatch book, November 1962. “At dusk, call fr…"]
+  pilot_log_offer["offer<br/>A blank line beside the twelve names. Agatha ha…"]
+  pilot_log_offer -->|"Add a note: “Heard by radio: …"| pilot_log_amended
+  pilot_log_offer_end_1(["end"])
+  pilot_log_offer -->|"Leave the entry as it is."| pilot_log_offer_end_1
+  pilot_log_amended["amended<br/>Beneath the official blank, a line in your own …"]
+```
+
+### broadcast_memento
+
+```mermaid
+flowchart TD
+  broadcast_memento_START(("start"))
+  broadcast_memento_START --> broadcast_memento_closed
+  broadcast_memento_START -->|"{quest_outcome: [case_last_broadcast, p…"| broadcast_memento_public
+  broadcast_memento_START -->|"{quest_outcome: [case_last_broadcast, p…"| broadcast_memento_private
+  broadcast_memento_START -->|"{quest_outcome: [case_last_broadcast, r…"| broadcast_memento_reprise
+  broadcast_memento_closed["closed<br/>The little table is bare."]
+  broadcast_memento_public["public<br/>Someone has written all twelve names beneath th…"]
+  broadcast_memento_private["private<br/>Lou has left an envelope for Nell. Only her nam…"]
+  broadcast_memento_reprise["reprise<br/>The sheet holds only the words to the song. No …"]
 ```
 
 ## lighthouse.json
@@ -1294,6 +1429,7 @@ flowchart TD
 flowchart TD
   hester_START(("start"))
   hester_START --> hester_hub
+  hester_START -->|"{all: [{quest_outcome: [case_lighthouse…"| hester_off_duty
   hester_START -->|"{not_flag: met.hester_ashby}"| hester_intro1
   hester_intro1["intro1<br/>Hester Ashby: A woman in an oilskin, who looks older than the…"]
   hester_intro1 --> hester_intro2
@@ -1302,13 +1438,16 @@ flowchart TD
   hester_hub["hub<br/>Hester Ashby: Hester doesn't take her eyes off the water. 'Mi…"]
   hester_hub -->|"What does the light count? ⟨{quest_stage: [case_lighthouse, ask]}⟩"| hester_light1
   hester_hub -->|"Where should I watch from? ⟨{quest_stage: [case_lighthouse, watch]}⟩"| hester_watch
+  hester_hub -->|"Seven of what? ⟨{quest_stage: [case_lighthouse, registr…⟩"| hester_register_locker
   hester_hub -->|"Seven of what? ⟨{quest_stage: [case_lighthouse, registr…⟩"| hester_register
   hester_hub -->|"I found what the light is cou… ⟨{quest_stage: [case_lighthouse, answer]}⟩"| hester_answer1
   hester_hub -->|"What was this place?"| hester_point1
-  hester_hub -->|"About the light... ⟨{quest_done: case_lighthouse}⟩"| hester_after
+  hester_hub -->|"About the light... ⟨{quest_outcome: [case_lighthouse, remem…⟩"| hester_after
+  hester_hub -->|"About the light... ⟨{quest_outcome: [case_lighthouse, reste…⟩"| hester_after_fault
+  hester_hub -->|"About the light... ⟨{quest_outcome: [case_lighthouse, relie…⟩"| hester_after_handover
   hester_hub -->|"Would you walk with me for a … ⟨{can_join: hester_ashby, not: {companio…⟩"| hester_join
-  hester_hub_end_7(["end"])
-  hester_hub -->|"Goodbye."| hester_hub_end_7
+  hester_hub_end_10(["end"])
+  hester_hub -->|"Goodbye."| hester_hub_end_10
   hester_light1["light1<br/>Hester Ashby: 'Seven sweeps, and it stops dead. Stares at not…"]
   hester_light1 --> hester_light2
   hester_light2["light2<br/>Hester Ashby: 'The council engineer says it's the relay. I sa…"]
@@ -1317,16 +1456,26 @@ flowchart TD
   hester_watch --> hester_hub
   hester_register["register<br/>Hester Ashby: 'The light counts ships coming home. Every one …"]
   hester_register --> hester_hub
+  hester_register_locker["register_locker<br/>Hester Ashby: “The port registers went to the town archive. I…"]
+  hester_register_locker --> hester_hub
   hester_answer1["answer1<br/>Hester Ashby: She doesn't ask. She waits, the way the beam wa…"]
-  hester_answer1 -->|"The Margaret Ellery. Seven cr…"| hester_real
+  hester_answer1 -->|"The Margaret Ellery. Seven ab…"| hester_real
   hester_answer1 -->|"It's a fault. The automation.…"| hester_fault
+  hester_answer1 -->|"Tell her about the seven and …"| hester_handover
   hester_real["real<br/>Hester Ashby: 'Seven.' She closes her eyes. 'Then it isn't br…"]
   hester_fault["fault<br/>Hester Ashby: 'A fault.' She nods slowly — the way you set do…"]
   hester_point1["point1<br/>Hester Ashby: 'There used to be a ferry from the point. Seven…"]
   hester_point1 --> hester_hub
   hester_after["after<br/>Hester Ashby: 'It still counts. Some nights I count along wit…"]
   hester_after --> hester_hub
+  hester_after_fault["after_fault<br/>Hester Ashby: “The council replaced the relay. The light turn…"]
+  hester_after_fault --> hester_hub
   hester_join["join<br/>Hester Ashby: 'Forty years I've not been further than the mar…"]
+  hester_handover["handover<br/>Hester Ashby: Hester repeats the ship’s name to get it right …"]
+  hester_after_handover["after_handover<br/>Hester Ashby: “At first I woke on the seventh turn. Now the k…"]
+  hester_after_handover --> hester_hub
+  hester_off_duty["off_duty<br/>Hester Ashby: Hester is holding a mug instead of a lamp. “I c…"]
+  hester_off_duty --> hester_hub
 ```
 
 ### lighthouse_watch
@@ -1338,12 +1487,16 @@ flowchart TD
   lighthouse_watch_START -->|"{quest_stage: [case_lighthouse, watch],…"| lighthouse_watch_count1
   lighthouse_watch_START -->|"{quest_stage: [case_lighthouse, watch]}"| lighthouse_watch_wait
   lighthouse_watch_START -->|"{flag: world.lamp_counts, period: night}"| lighthouse_watch_after_real
+  lighthouse_watch_START -->|"{all: [{quest_outcome: [case_lighthouse…"| lighthouse_watch_after_handover
+  lighthouse_watch_START -->|"{flag: world.lamp_quiet, period: night}"| lighthouse_watch_after_quiet
   lighthouse_watch_idle["idle<br/>The end of the breakwater. The lighthouse sweep…"]
   lighthouse_watch_wait["wait<br/>In daylight the lamp is just glass. Hester said…"]
   lighthouse_watch_count1["count1<br/>You count. One sweep of the beam, two... seven.…"]
   lighthouse_watch_count1 --> lighthouse_watch_count2
   lighthouse_watch_count2["count2<br/>Seven again. And for the space of one breath, l…"]
+  lighthouse_watch_after_quiet["after_quiet<br/>You wait for the pause after seven. The beam tu…"]
   lighthouse_watch_after_real["after_real<br/>Seven sweeps, a pause. Somewhere out in the dar…"]
+  lighthouse_watch_after_handover["after_handover<br/>The beam moves evenly across the water. The boo…"]
 ```
 
 ### lighthouse_door
@@ -1420,6 +1573,32 @@ flowchart TD
   camp_hester_h3d --> camp_hester_hub
 ```
 
+### hester_ledger
+
+```mermaid
+flowchart TD
+  hester_ledger_START(("start"))
+  hester_ledger_START --> hester_ledger_closed
+  hester_ledger_START -->|"{quest_outcome: [case_lighthouse, remem…"| hester_ledger_remembered
+  hester_ledger_START -->|"{quest_outcome: [case_lighthouse, reste…"| hester_ledger_rested
+  hester_ledger_START -->|"{quest_outcome: [case_lighthouse, relie…"| hester_ledger_relieved
+  hester_ledger_closed["closed<br/>A blank sheet in the watch ledger."]
+  hester_ledger_remembered["remembered<br/>The ledger reads “Seven sweeps, a pause. H. Ash…"]
+  hester_ledger_rested["rested<br/>A council slip reads “Relay replaced.” The line…"]
+  hester_ledger_relieved["relieved<br/>Under the copy of the Margaret Ellery entry: “N…"]
+```
+
+### hester_office_register
+
+```mermaid
+flowchart TD
+  hester_office_register_START(("start"))
+  hester_office_register_START --> hester_office_register_old
+  hester_office_register_START -->|"{quest_outcome: [case_lighthouse, relie…"| hester_office_register_delivered
+  hester_office_register_old["old<br/>Forty boat names, eleven drawers still in use. …"]
+  hester_office_register_delivered["delivered<br/>The office received Hester’s night log. The cle…"]
+```
+
 ## market.json
 
 ### martha
@@ -1436,12 +1615,19 @@ flowchart TD
   martha_hub["hub<br/>Martha Pell: Martha wipes her hands on an apron that has giv…"]
   martha_hub_end_0(["end"])
   martha_hub -->|"'What have you got today?'"| martha_hub_end_0
+  martha_hub -->|"Anything I can do nearby? ⟨{period: morning, not_flag: neighbour.p…⟩"| martha_neighbour_parcel
+  martha_hub -->|"Did the rolls go over well? ⟨{flag: neighbour.parcel_shared, days_si…⟩"| martha_neighbour_news
   martha_hub -->|"'What's new?' ⟨{not_flag: martha.talk1}⟩"| martha_talk1
   martha_hub -->|"'What's new?' ⟨{not_flag: martha.talk2, flag: martha.t…⟩"| martha_talk2
   martha_hub -->|"'What's new?' ⟨{not_flag: martha.talk3, flag: martha.t…⟩"| martha_talk3
   martha_hub -->|"What's this farm for sale? ⟨{not_quest_started: case_brook_farm}⟩"| martha_farm1
-  martha_hub_end_5(["end"])
-  martha_hub -->|"'I'll be off.'"| martha_hub_end_5
+  martha_hub -->|"How did the bakery call the b… ⟨{quest_stage: [case_last_broadcast, lis…⟩"| martha_air_lead
+  martha_hub -->|"The bakery signal again? ⟨{quest_stage: [case_last_broadcast, dia…⟩"| martha_air_recall
+  martha_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| martha_air_public
+  martha_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| martha_air_private
+  martha_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, r…⟩"| martha_air_reprise
+  martha_hub_end_12(["end"])
+  martha_hub -->|"'I'll be off.'"| martha_hub_end_12
   martha_talk1["talk1<br/>Martha Pell: 'Every eleventh of November I leave a loaf on t…"]
   martha_talk1 --> martha_hub
   martha_talk2["talk2<br/>Martha Pell: 'My mother kept the shop in sixty-two. Men with…"]
@@ -1452,6 +1638,22 @@ flowchart TD
   martha_farm1 --> martha_farm2
   martha_farm2["farm2<br/>Martha Pell: 'Margaret died last autumn. Since then Hugh har…"]
   martha_farm2 --> martha_hub
+  martha_air_lead["air_lead<br/>Martha Pell: “Mum held the bell down until the dough sank un…"]
+  martha_air_lead --> martha_hub
+  martha_air_recall["air_recall<br/>Martha Pell: “Mum held the bell down until the dough sank un…"]
+  martha_air_recall --> martha_hub
+  martha_air_public["air_public<br/>Martha Pell: “Someone sang Mum’s part. For a second I though…"]
+  martha_air_public --> martha_hub
+  martha_air_private["air_private<br/>Martha Pell: “Tell Nell I’ll keep the end piece warm.”"]
+  martha_air_private --> martha_hub
+  martha_neighbour_parcel["neighbour_parcel<br/>Martha Pell: I promised Lou a basket of rolls for the Moorin…"]
+  martha_neighbour_parcel -->|"I’ll take it to Lou."| martha_neighbour_accepted
+  martha_neighbour_parcel -->|"Not this morning."| martha_hub
+  martha_neighbour_accepted["neighbour_accepted<br/>Martha Pell: Here. If you have other plans today, leave it w…"]
+  martha_neighbour_news["neighbour_news<br/>Martha Pell: Lou brought back an empty basket. Someone tucke…"]
+  martha_neighbour_news --> martha_hub
+  martha_air_reprise["air_reprise<br/>Martha Pell: “I’ll put the dough on a little later. We’ve go…"]
+  martha_air_reprise --> martha_hub
 ```
 
 ### lou
@@ -1460,25 +1662,49 @@ flowchart TD
 flowchart TD
   lou_START(("start"))
   lou_START --> lou_hub
+  lou_START -->|"{scene: market_street}"| lou_neighbour_opening
   lou_START -->|"{not_flag: met.lou}"| lou_intro1
   lou_intro1["intro1<br/>Lou Ferrante: Lou Ferrante polishes a glass that is already c…"]
   lou_intro1 --> lou_intro2
   lou_intro2["intro2<br/>Lou Ferrante: 'Welcome to the Mooring. The ice cream is Itali…"]
   lou_intro2 --> lou_hub
-  lou_hub["hub<br/>Lou Ferrante: The radio behind the counter hums something tha…"]
+  lou_hub["hub<br/>Lou Ferrante: What’s on your mind?"]
   lou_hub_end_0(["end"])
-  lou_hub -->|"'What have you got today?'"| lou_hub_end_0
+  lou_hub -->|"'What have you got today?' ⟨{scene: cafe}⟩"| lou_hub_end_0
+  lou_hub -->|"I brought the rolls from Mart… ⟨{flag: neighbour.parcel_taken, not_flag…⟩"| lou_neighbour_delivery
+  lou_hub -->|"Did anyone stop for tea? ⟨{flag: neighbour.parcel_shared, not_fla…⟩"| lou_neighbour_thanks
   lou_hub -->|"'What's new?' ⟨{not_flag: lou.talk1}⟩"| lou_talk1
   lou_hub -->|"'What's new?' ⟨{not_flag: lou.talk2, flag: lou.talk1}⟩"| lou_talk2
   lou_hub -->|"'What's new?' ⟨{not_flag: lou.talk3, flag: lou.talk2}⟩"| lou_talk3
-  lou_hub_end_4(["end"])
-  lou_hub -->|"'I'll be off.'"| lou_hub_end_4
+  lou_hub -->|"Why is the dial tied down? ⟨{not_quest_started: case_last_broadcast…⟩"| lou_air_offer
+  lou_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| lou_air_public
+  lou_hub -->|"About the recording… ⟨{quest_outcome: [case_last_broadcast, p…⟩"| lou_air_private
+  lou_hub -->|"About the recording… ⟨{all: [{quest_outcome: [case_last_broad…⟩"| lou_air_reprise
+  lou_hub_end_10(["end"])
+  lou_hub -->|"'I'll be off.'"| lou_hub_end_10
   lou_talk1["talk1<br/>Lou Ferrante: 'At closing time that radio plays songs from 19…"]
   lou_talk1 --> lou_hub
   lou_talk2["talk2<br/>Lou Ferrante: 'A regular of mine orders two cocoas every Thur…"]
   lou_talk2 --> lou_hub
   lou_talk3["talk3<br/>Lou Ferrante: 'Dev, the keeper in the gardens? My nephew. If …"]
   lou_talk3 --> lou_hub
+  lou_air_offer["air_offer<br/>Lou Ferrante: “Last time I turned it, somebody asked if the b…"]
+  lou_air_offer --> lou_hub
+  lou_air_public["air_public<br/>Lou Ferrante: “We do the last verse ourselves now. There’s al…"]
+  lou_air_public --> lou_hub
+  lou_air_private["air_private<br/>Lou Ferrante: “I put headphones by the counter. She can liste…"]
+  lou_air_private --> lou_hub
+  lou_neighbour_opening["neighbour_opening<br/>Lou Ferrante: The kettle’s on. Give me until noon and you can…"]
+  lou_neighbour_opening --> lou_hub
+  lou_neighbour_delivery["neighbour_delivery<br/>Lou Ferrante: There they are. Three pounds for carrying them,…"]
+  lou_neighbour_delivery -->|"I could use the £3."| lou_neighbour_wage
+  lou_neighbour_delivery -->|"Put the kettle on for them."| lou_neighbour_shared
+  lou_neighbour_delivery -->|"I haven’t decided yet."| lou_hub
+  lou_neighbour_wage["neighbour_wage<br/>Lou Ferrante: Here you go. Give Martha my thanks when you see…"]
+  lou_neighbour_shared["neighbour_shared<br/>Lou Ferrante: I’ll leave a pot and the rolls by the door afte…"]
+  lou_neighbour_thanks["neighbour_thanks<br/>Lou Ferrante: The last crew came off the quay soaked through.…"]
+  lou_air_reprise["air_reprise<br/>Lou Ferrante: “Nothing’s tied around the dial anymore. We don…"]
+  lou_air_reprise --> lou_hub
 ```
 
 ### sol
@@ -1492,19 +1718,127 @@ flowchart TD
   sol_intro1 --> sol_intro2
   sol_intro2["intro2<br/>Sol Okafor: 'First rule here: nobody is behind. Second rule…"]
   sol_intro2 --> sol_hub
-  sol_hub["hub<br/>Sol Okafor: Sol wipes down a bench that nobody has used yet…"]
+  sol_hub["hub<br/>Sol Okafor: Sol glances over the gym. “The gear is for ever…"]
   sol_hub_end_0(["end"])
-  sol_hub -->|"'Put me through an hour.'"| sol_hub_end_0
+  sol_hub -->|"'Train with Sol · 60 min / 25…"| sol_hub_end_0
   sol_hub -->|"(Strength 4) Lift the old ket… ⟨{stat_at_least: [strength, 4], not_flag…⟩"| sol_lift
   sol_hub -->|"(Perception 3) Ask about the … ⟨{stat_at_least: [perception, 3], not_fl…⟩"| sol_photo1
-  sol_hub_end_3(["end"])
-  sol_hub -->|"'I'll be off.'"| sol_hub_end_3
+  sol_hub -->|"Why are the names crossed out? ⟨{flag: gym.saw_notice, not_flag: gym.as…⟩"| sol_notice
+  sol_hub -->|"Ask Sol about the two crossed… ⟨{not_quest_started: case_last_round}⟩"| sol_round_intro
+  sol_hub -->|"Tell Sol how both drills went. ⟨{quest_stage: [case_last_round, return]}⟩"| sol_round_choice
+  sol_hub -->|"Ask whether anyone tried the … ⟨{quest_outcome: [case_last_round, runne…⟩"| sol_round_after_run
+  sol_hub -->|"Ask whether anyone tried the … ⟨{quest_outcome: [case_last_round, boxer…⟩"| sol_round_after_box
+  sol_hub -->|"Can you show me Inez’s steps? ⟨{all: [{quest_outcome: [case_last_round…⟩"| sol_club_step
+  sol_hub_end_9(["end"])
+  sol_hub -->|"'I'll be off.'"| sol_hub_end_9
   sol_lift["lift<br/>Sol Okafor: The kettlebell leaves the floor with a sound li…"]
   sol_lift --> sol_hub
   sol_photo1["photo1<br/>Sol Okafor: Behind the counter, half hidden by a calendar, …"]
   sol_photo1 --> sol_photo2
   sol_photo2["photo2<br/>Sol Okafor: 'Annie. My grandmother. That sign is her name, …"]
   sol_photo2 --> sol_hub
+  sol_notice["notice<br/>Sol Okafor: “Their families asked me to. The city put them …"]
+  sol_notice --> sol_hub
+  sol_round_intro["round_intro<br/>Sol Okafor: “Barlow used to run here before work. Inez woul…"]
+  sol_round_intro --> sol_round_invite
+  sol_round_invite["round_invite<br/>Sol Okafor: “The roof came down, and I was the only one wit…"]
+  sol_round_invite -->|"“I’ll try both.”"| sol_round_start
+  sol_round_invite -->|"“Not yet.”"| sol_hub
+  sol_round_start["round_start<br/>Sol Okafor: “The bike counts if the belt’s occupied. The ol…"]
+  sol_round_choice["round_choice<br/>Sol Okafor: Sol takes the chalk. “Only one line left today.…"]
+  sol_round_choice -->|"Barlow’s running drill. Take …"| sol_round_runner
+  sol_round_choice -->|"Inez’s footwork drill. Take t…"| sol_round_boxer
+  sol_round_choice -->|"“Not yet.”"| sol_hub
+  sol_round_runner["round_runner<br/>Sol Okafor: Sol writes BARLOW at the top. “He kept these in…"]
+  sol_round_boxer["round_boxer<br/>Sol Okafor: Sol writes INEZ at the top. “She taught me to s…"]
+  sol_round_after_run["round_after_run<br/>Sol Okafor: “The dockers are measuring the old loop at the …"]
+  sol_round_after_run --> sol_hub
+  sol_round_after_box["round_after_box<br/>Sol Okafor: “They’re not asking how hard she could hit anym…"]
+  sol_round_after_box --> sol_hub
+  sol_club_step["club_step<br/>Sol Okafor: “Start between the bags. Lead with your feet, n…"]
+  sol_club_step_end_0(["end"])
+  sol_club_step -->|"Practise the footwork."| sol_club_step_end_0
+  sol_club_step -->|"“Not yet.”"| sol_hub
+```
+
+### gym_cardio
+
+```mermaid
+flowchart TD
+  gym_cardio_START(("start"))
+  gym_cardio_START --> gym_cardio_station
+  gym_cardio_station["station<br/>The right belt is worn smooth down the middle. …"]
+  gym_cardio_station_end_0(["end"])
+  gym_cardio_station -->|"Run · 30 min / 10 XP"| gym_cardio_station_end_0
+  gym_cardio_station_end_1(["end"])
+  gym_cardio_station -->|"'I'll be off.'"| gym_cardio_station_end_1
+```
+
+### gym_bag
+
+```mermaid
+flowchart TD
+  gym_bag_START(("start"))
+  gym_bag_START --> gym_bag_station
+  gym_bag_station["station<br/>The punching bag has been patched with tape so …"]
+  gym_bag_station_end_0(["end"])
+  gym_bag_station -->|"Work the bag · 45 min / 18 XP"| gym_bag_station_end_0
+  gym_bag_station_end_1(["end"])
+  gym_bag_station -->|"'I'll be off.'"| gym_bag_station_end_1
+```
+
+### gym_notice
+
+```mermaid
+flowchart TD
+  gym_notice_START(("start"))
+  gym_notice_START --> gym_notice_board
+  gym_notice_START -->|"{quest_outcome: [case_last_round, runne…"| gym_notice_runner
+  gym_notice_START -->|"{quest_outcome: [case_last_round, boxer…"| gym_notice_boxer
+  gym_notice_board["board<br/>06:00–22:00. Beneath the hours, someone pencill…"]
+  gym_notice_runner["runner<br/>BARLOW — MORNING RUN is written in fresh chalk …"]
+  gym_notice_boxer["boxer<br/>INEZ — FOOTWORK. Someone has drawn three sets o…"]
+```
+
+### gym_bike
+
+```mermaid
+flowchart TD
+  gym_bike_START(("start"))
+  gym_bike_START --> gym_bike_station
+  gym_bike_station["station<br/>The chain clicks, once per turn. The odometer s…"]
+  gym_bike_station_end_0(["end"])
+  gym_bike_station -->|"Cycle · 30 min / 10 XP"| gym_bike_station_end_0
+  gym_bike_station_end_1(["end"])
+  gym_bike_station -->|"'I'll be off.'"| gym_bike_station_end_1
+```
+
+### gym_runner
+
+```mermaid
+flowchart TD
+  gym_runner_START(("start"))
+  gym_runner_START --> gym_runner_say
+  gym_runner_START -->|"{scene: greyford_park}"| gym_runner_barlow_hub
+  gym_runner_START -->|"{scene: gym, weather: rain, period: mor…"| gym_runner_barlow_rain
+  gym_runner_START -->|"{scene: cafe}"| gym_runner_neighbour_after_run
+  gym_runner_say["say<br/>Nell Ward: I run before my shift. The treadmill on the lef…"]
+  gym_runner_neighbour_after_run["neighbour_after_run<br/>Nell Ward: At the gym I count minutes. Here I watch the bo…"]
+  gym_runner_barlow_hub["barlow_hub<br/>Nell Ward: “Barlow started here while the rest were trudgi…"]
+  gym_runner_barlow_hub_end_0(["end"])
+  gym_runner_barlow_hub -->|"Run Barlow’s loop."| gym_runner_barlow_hub_end_0
+  gym_runner_barlow_hub_end_1(["end"])
+  gym_runner_barlow_hub -->|"“Not yet.”"| gym_runner_barlow_hub_end_1
+  gym_runner_barlow_rain["barlow_rain<br/>Nell Ward: “No park run in this rain. The slabs are slick.…"]
+```
+
+### gym_boxer
+
+```mermaid
+flowchart TD
+  gym_boxer_START(("start"))
+  gym_boxer_START --> gym_boxer_say
+  gym_boxer_say["say<br/>Rory Bell: Give me one more round on the blue bag. The red…"]
 ```
 
 ## mill_hill.json
@@ -1723,6 +2057,62 @@ flowchart TD
   ford_chapel_reg2["reg2<br/>You pick it up, and the bell overhead rings onc…"]
 ```
 
+## millwood_trail.json
+
+### millwood_camp
+
+```mermaid
+flowchart TD
+  millwood_camp_START(("start"))
+  millwood_camp_START --> millwood_camp_camp
+  millwood_camp_camp["camp<br/>Dry wood under the canvas. The cart track is th…"]
+  millwood_camp_camp -->|"Warm up for 20 min · restore … ⟨{period: [morning, afternoon], any: [{n…⟩"| millwood_camp_warmed
+  millwood_camp_camp -->|"Wait until evening (save) ⟨{period: [morning, afternoon]}⟩"| millwood_camp_camp
+  millwood_camp_camp -->|"Sleep here until morning ⟨{period: [evening, night]}⟩"| millwood_camp_morning
+  millwood_camp_camp_end_3(["end"])
+  millwood_camp_camp -->|"Rest a moment (save)"| millwood_camp_camp_end_3
+  millwood_camp_camp_end_4(["end"])
+  millwood_camp_camp -->|"Not now"| millwood_camp_camp_end_4
+  millwood_camp_warmed["warmed<br/>Your hands are warm again. Better leave the res…"]
+  millwood_camp_morning["morning<br/>The lake is pale with early light. You pack you…"]
+```
+
+### millwood_lookout_log
+
+```mermaid
+flowchart TD
+  millwood_lookout_log_START(("start"))
+  millwood_lookout_log_START --> millwood_lookout_log_log
+  millwood_lookout_log_log["log<br/>The ranger’s field notes lie open on the desk."]
+  millwood_lookout_log_log -->|"Check the trail"| millwood_lookout_log_route
+  millwood_lookout_log_log -->|"Check what’s biting"| millwood_lookout_log_fish
+  millwood_lookout_log_log -->|"Wait here until 18:00 ⟨{period: [morning, afternoon]}⟩"| millwood_lookout_log_evening
+  millwood_lookout_log_log_end_3(["end"])
+  millwood_lookout_log_log -->|"Not now"| millwood_lookout_log_log_end_3
+  millwood_lookout_log_route["route<br/>Take the north trail for the view, not for spee…"]
+  millwood_lookout_log_route --> millwood_lookout_log_log
+  millwood_lookout_log_fish["fish<br/>Perch bite at any hour. Carp come up to the pie…"]
+  millwood_lookout_log_fish --> millwood_lookout_log_log
+  millwood_lookout_log_evening["evening<br/>Six o’clock. There’s still light on the path do…"]
+```
+
+## mooring_photo_exhibit.json
+
+### mooring_photo_exhibit
+
+```mermaid
+flowchart TD
+  mooring_photo_exhibit_START(("start"))
+  mooring_photo_exhibit_START --> mooring_photo_exhibit_offer
+  mooring_photo_exhibit_offer["offer<br/>Lou Ferrante: I have room for one print. Which bit of Greyfor…"]
+  mooring_photo_exhibit_offer -->|"Marta’s window"| mooring_photo_exhibit_promised
+  mooring_photo_exhibit_offer -->|"The park fountain"| mooring_photo_exhibit_promised
+  mooring_photo_exhibit_offer -->|"The quiet harbour"| mooring_photo_exhibit_promised
+  mooring_photo_exhibit_offer_end_3(["end"])
+  mooring_photo_exhibit_offer -->|"I'll decide later"| mooring_photo_exhibit_offer_end_3
+  mooring_photo_exhibit_promised["promised<br/>Lou Ferrante: Leave the print with me. It'll be up tomorrow."]
+```
+
 ## park.json
 
 ### kid_hoops
@@ -1731,16 +2121,36 @@ flowchart TD
 flowchart TD
   kid_hoops_START(("start"))
   kid_hoops_START --> kid_hoops_hub
-  kid_hoops_START -->|"{not_flag: met.kid_hoops}"| kid_hoops_intro1
+  kid_hoops_START -->|"{scene: cafe, weather: rain}"| kid_hoops_rain
+  kid_hoops_START -->|"{scene: cafe}"| kid_hoops_cafe
+  kid_hoops_START -->|"{not_flag: met.kid_hoops, scene: greyfo…"| kid_hoops_intro1
   kid_hoops_intro1["intro1<br/>Kit: 'You any good? Five shots. Most people get two,…"]
   kid_hoops_intro1 --> kid_hoops_intro2
   kid_hoops_intro2["intro2<br/>Kit: 'Watch the arc, not the hoop. My gran said that…"]
   kid_hoops_intro2 --> kid_hoops_hub
   kid_hoops_hub["hub<br/>Kit: 'Wind's picking up. Convenient.'"]
   kid_hoops_hub_end_0(["end"])
-  kid_hoops_hub -->|"'Let's play.'"| kid_hoops_hub_end_0
-  kid_hoops_hub_end_1(["end"])
-  kid_hoops_hub -->|"'Later.'"| kid_hoops_hub_end_1
+  kid_hoops_hub -->|"“Five shots each?” ⟨{scene: greyford_park, not: {weather: r…⟩"| kid_hoops_hub_end_0
+  kid_hoops_hub -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, win]}⟩"| kid_hoops_win
+  kid_hoops_hub -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, draw]}⟩"| kid_hoops_draw
+  kid_hoops_hub -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, loss]}⟩"| kid_hoops_loss
+  kid_hoops_hub_end_4(["end"])
+  kid_hoops_hub -->|"'Later.'"| kid_hoops_hub_end_4
+  kid_hoops_rain["rain<br/>Kit: “I tried one shot before noon. The ball didn’t …"]
+  kid_hoops_rain -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, win]}⟩"| kid_hoops_win
+  kid_hoops_rain -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, draw]}⟩"| kid_hoops_draw
+  kid_hoops_rain -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, loss]}⟩"| kid_hoops_loss
+  kid_hoops_rain_end_3(["end"])
+  kid_hoops_rain -->|"'Later.'"| kid_hoops_rain_end_3
+  kid_hoops_cafe["cafe<br/>Kit: Kit has drawn a hoop on the corner of a napkin.…"]
+  kid_hoops_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, win]}⟩"| kid_hoops_win
+  kid_hoops_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, draw]}⟩"| kid_hoops_draw
+  kid_hoops_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.kit.result, loss]}⟩"| kid_hoops_loss
+  kid_hoops_cafe_end_3(["end"])
+  kid_hoops_cafe -->|"'Later.'"| kid_hoops_cafe_end_3
+  kid_hoops_win["win<br/>Kit: “Fine. That last one was good. Next time I’m ta…"]
+  kid_hoops_draw["draw<br/>Kit: “A draw means I can say I never lost. Please do…"]
+  kid_hoops_loss["loss<br/>Kit: “You got closer each time. Five more on the nex…"]
 ```
 
 ### park_keeper
@@ -1749,18 +2159,49 @@ flowchart TD
 flowchart TD
   park_keeper_START(("start"))
   park_keeper_START --> park_keeper_hub
-  park_keeper_START -->|"{not_flag: met.park_keeper}"| park_keeper_intro1
+  park_keeper_START -->|"{scene: cafe, weather: rain}"| park_keeper_rain
+  park_keeper_START -->|"{scene: cafe}"| park_keeper_cafe
+  park_keeper_START -->|"{not_flag: met.park_keeper, scene: grey…"| park_keeper_intro1
   park_keeper_intro1["intro1<br/>Dev: 'Penalties? I'll go in goal. I always guess. So…"]
   park_keeper_intro1 --> park_keeper_intro2
   park_keeper_intro2["intro2<br/>Dev: 'Don't blast it. The last one who blasted it is…"]
   park_keeper_intro2 --> park_keeper_hub
   park_keeper_hub["hub<br/>Dev: 'Left, right, or the middle. I've narrowed it d…"]
   park_keeper_hub_end_0(["end"])
-  park_keeper_hub -->|"'Fancy a proper match?' ⟨{period: [morning, afternoon, evening]}⟩"| park_keeper_hub_end_0
+  park_keeper_hub -->|"'Fancy a proper match?' ⟨{scene: greyford_park, not: {weather: r…⟩"| park_keeper_hub_end_0
   park_keeper_hub_end_1(["end"])
-  park_keeper_hub -->|"'Just penalties.'"| park_keeper_hub_end_1
-  park_keeper_hub_end_2(["end"])
-  park_keeper_hub -->|"'Later.'"| park_keeper_hub_end_2
+  park_keeper_hub -->|"'Just penalties.' ⟨{scene: greyford_park, not: {weather: r…⟩"| park_keeper_hub_end_1
+  park_keeper_hub -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, win]}⟩"| park_keeper_win
+  park_keeper_hub -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, draw]}⟩"| park_keeper_draw
+  park_keeper_hub -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, loss]}⟩"| park_keeper_loss
+  park_keeper_hub_end_5(["end"])
+  park_keeper_hub -->|"'Later.'"| park_keeper_hub_end_5
+  park_keeper_rain["rain<br/>Dev: Dev hangs his wet keeper’s gloves over the back…"]
+  park_keeper_rain -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, win]}⟩"| park_keeper_win
+  park_keeper_rain -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, draw]}⟩"| park_keeper_draw
+  park_keeper_rain -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, loss]}⟩"| park_keeper_loss
+  park_keeper_rain_end_3(["end"])
+  park_keeper_rain -->|"'Later.'"| park_keeper_rain_end_3
+  park_keeper_cafe["cafe<br/>Dev: “I’m keeping goal for a mug of cocoa now. If I …"]
+  park_keeper_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, win]}⟩"| park_keeper_win
+  park_keeper_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, draw]}⟩"| park_keeper_draw
+  park_keeper_cafe -->|"Talk about our last game. ⟨{flag_equals: [park.dev.result, loss]}⟩"| park_keeper_loss
+  park_keeper_cafe_end_3(["end"])
+  park_keeper_cafe -->|"'Later.'"| park_keeper_cafe_end_3
+  park_keeper_win["win<br/>Dev: “You got through us fair and square. You’re not…"]
+  park_keeper_draw["draw<br/>Dev: “That was some save at the end. Doesn’t matter …"]
+  park_keeper_loss["loss<br/>Dev: “We won the scoreline. You won the last five mi…"]
+```
+
+### park_notice
+
+```mermaid
+flowchart TD
+  park_notice_START(("start"))
+  park_notice_START --> park_notice_clear
+  park_notice_START -->|"{weather: rain}"| park_notice_rain
+  park_notice_clear["clear<br/>QUAY GARDENS. Five shots with Kit before six; f…"]
+  park_notice_rain["rain<br/>COURTS CLOSED. Meet Kit and Dev at the Mooring …"]
 ```
 
 ## people.json
@@ -1775,9 +2216,9 @@ flowchart TD
   mara_START -->|"{quest_stage: [case_kindness, truth], f…"| mara_kn_stay1
   mara_START -->|"{quest_stage: [case_kindness, truth], f…"| mara_kn_leave1
   mara_START -->|"{flag: mara.lied, knows: [mara_venn, ag…"| mara_lie_found
-  mara_START -->|"{quest_stage: [case_eleventh, start]}"| mara_arch_in1
-  mara_START -->|"{quest_stage: [case_eleventh, search]}"| mara_arch_wait
-  mara_START -->|"{quest_stage: [case_eleventh, choice]}"| mara_file_ask
+  mara_START -->|"{quest_stage: [case_eleventh, start], s…"| mara_arch_in1
+  mara_START -->|"{quest_stage: [case_eleventh, search], …"| mara_arch_wait
+  mara_START -->|"{quest_stage: [case_eleventh, choice], …"| mara_file_ask
   mara_START -->|"{not_flag: met.mara_venn}"| mara_intro1
   mara_START -->|"{knows: [mara_venn, reported_door], not…"| mara_reported
   mara_START -->|"{flag: door.vanished, not_flag: mara.he…"| mara_echo_shared
@@ -1785,6 +2226,15 @@ flowchart TD
   mara_START -->|"{hypothesis: lantern_row_fragment, not_…"| mara_decide
   mara_START -->|"{flag: rel.mara_venn.friend, quest_done…"| mara_eleventh1
   mara_START -->|"{has_item: agnes_card}"| mara_agnes_card1
+  mara_green_map["green_map<br/>Mara Venn: I used to mark every house I knew on this map. …"]
+  mara_green_map -->|"Leave it blank. We’ll know. ⟨{not_flag: romance.mara_venn}⟩"| mara_green_friend
+  mara_green_map -->|"Could it be our place? ⟨{flag: romance.mara_venn}⟩"| mara_green_romance
+  mara_green_map_end_2(["end"])
+  mara_green_map -->|"Let’s talk another night."| mara_green_map_end_2
+  mara_green_friend["green_friend<br/>Mara Venn: Then if the whole city needs something from me,…"]
+  mara_green_romance["green_romance<br/>Mara Venn: Yes. No ink, though. I’d rather find it by the …"]
+  mara_green_friend_again["green_friend_again<br/>Mara Venn: The square’s still blank. I was saving you a sp…"]
+  mara_green_romance_again["green_romance_again<br/>Mara Venn: I nearly wrote our initials. Then I thought: an…"]
   mara_intro1["intro1<br/>Mara Venn: 'You're the new tenant in the brown house on th…"]
   mara_intro1 --> mara_intro2
   mara_intro2["intro2<br/>Mara Venn: ''Redevelopment.'' She says the word the way pe…"]
@@ -1792,6 +2242,9 @@ flowchart TD
   mara_intro3["intro3<br/>Mara Venn: 'If you see anything... odd here, write it down…"]
   mara_intro3 --> mara_hub
   mara_hub["hub<br/>Mara Venn: Mara finishes her line before she looks up. 'Ye…"]
+  mara_hub -->|"Ask about the folded map ⟨{flag: bond.mara_venn.3, scene: rowan_t…⟩"| mara_green_map
+  mara_hub -->|"Bring up the folded map again ⟨{flag: mara.green_seen, scene: rowan_te…⟩"| mara_green_friend_again
+  mara_hub -->|"Bring up the folded map again ⟨{flag: mara.green_seen, scene: rowan_te…⟩"| mara_green_romance_again
   mara_hub -->|"What was here before the plaz… ⟨{evidence: e_door_observed, not_evidenc…⟩"| mara_plaza1
   mara_hub -->|"Why was the archive closed? ⟨{not_flag: mara.archive_talk}⟩"| mara_archive1
   mara_hub -->|"Show her the 1962 survey plan ⟨{evidence: e_city_map, not_flag: mara.s…⟩"| mara_map1
@@ -1804,8 +2257,8 @@ flowchart TD
   mara_hub -->|"Will you stand with me at the… ⟨{quest_stage: [case_anchor, gather], no…⟩"| mara_anchor_no
   mara_hub -->|"You still think about your gr… ⟨{quest_done: case_eleventh, flag: rel.m…⟩"| mara_ag1
   mara_hub -->|"I found Agnes's card. ⟨{quest_stage: [case_agnes, tell]}⟩"| mara_agt
-  mara_hub_end_12(["end"])
-  mara_hub -->|"Goodbye."| mara_hub_end_12
+  mara_hub_end_15(["end"])
+  mara_hub -->|"Goodbye."| mara_hub_end_15
   mara_plaza1["plaza1<br/>Mara Venn: 'Before the plaza? A car park. And before the c…"]
   mara_plaza1 --> mara_plaza2
   mara_plaza2["plaza2<br/>Mara Venn: 'The rate books list a street. Lantern Row. Nin…"]
@@ -1842,9 +2295,12 @@ flowchart TD
   mara_arch_wait["arch_wait<br/>Mara Venn: 'Back wall. Drawer L.' She doesn't look up from…"]
   mara_arch_wait --> mara_hub
   mara_file_ask["file_ask<br/>Mara Venn: 'Well?' Her voice is very even. 'Did you find h…"]
-  mara_file_ask -->|"Give her the file"| mara_show1
-  mara_file_ask -->|"'Let's read it together — the…"| mara_seal1
+  mara_file_ask -->|"Give Mara the Census page ⟨{has_item: ledger_page, flag: rosalind.…⟩"| mara_page1
+  mara_file_ask -->|"Give Mara the file to publish"| mara_show1
+  mara_file_ask -->|"'Read it together and lock it…"| mara_seal1
   mara_file_ask -->|"'The drawer was empty.'"| mara_lie1
+  mara_file_ask_end_4(["end"])
+  mara_file_ask -->|"Come back later"| mara_file_ask_end_4
   mara_show1["show1<br/>Mara Venn: She reads. Then reads again. 'Grandma signed th…"]
   mara_show1 --> mara_show2
   mara_show2["show2<br/>Mara Venn: 'I've hidden one page of hers for twelve years.…"]
@@ -1906,6 +2362,15 @@ flowchart TD
   jonah_START -->|"{quest_done: case_bell, not_flag: jonah…"| jonah_bell_after
   jonah_START -->|"{repair_level_at_least: 3, flag: rel.jo…"| jonah_stall1
   jonah_START -->|"{has_item: letter_jonah}"| jonah_dead_letter1
+  jonah_quay_offer["quay_offer<br/>Jonah Rook: The station’s gone quiet, but the boats still c…"]
+  jonah_quay_offer -->|"I’ll keep you company. ⟨{not_flag: romance.jonah_rook}⟩"| jonah_quay_friend
+  jonah_quay_offer -->|"May I sit closer? ⟨{flag: romance.jonah_rook}⟩"| jonah_quay_romance
+  jonah_quay_offer_end_2(["end"])
+  jonah_quay_offer -->|"Another night."| jonah_quay_offer_end_2
+  jonah_quay_friend["quay_friend<br/>Jonah Rook: Good. I used to bring a screwdriver so nobody w…"]
+  jonah_quay_romance["quay_romance<br/>Jonah Rook: Please do. Here, you take this earbud. I spent …"]
+  jonah_quay_friend_again["quay_friend_again<br/>Jonah Rook: You heard it this time, didn’t you? Wait, don’t…"]
+  jonah_quay_romance_again["quay_romance_again<br/>Jonah Rook: I brought the splitter this time. No more choos…"]
   jonah_intro1["intro1<br/>Jonah Rook: A tall man in an oily apron wipes his hands on …"]
   jonah_intro1 --> jonah_intro2
   jonah_intro2["intro2<br/>Jonah Rook: 'New in town? Then you're just who I need. I've…"]
@@ -1927,13 +2392,17 @@ flowchart TD
   jonah_reward2 --> jonah_reward3
   jonah_reward3["reward3<br/>Jonah Rook: 'Here. This was lining the box — an old map, I'…"]
   jonah_hub["hub<br/>Jonah Rook: 'Something to mend? Or just come in to warm up …"]
+  jonah_hub -->|"What are you listening to? ⟨{flag: bond.jonah_rook.3, scene: greyfo…⟩"| jonah_quay_offer
+  jonah_hub -->|"Stay and listen a while ⟨{flag: jonah.quay_listened, scene: grey…⟩"| jonah_quay_friend_again
+  jonah_hub -->|"Stay and listen a while ⟨{flag: jonah.quay_listened, scene: grey…⟩"| jonah_quay_romance_again
   jonah_hub -->|"What's this 'tram inspection'?"| jonah_tram1
-  jonah_hub_end_1(["end"])
-  jonah_hub -->|"Let's trade."| jonah_hub_end_1
+  jonah_hub_end_4(["end"])
+  jonah_hub -->|"Let's trade."| jonah_hub_end_4
   jonah_hub -->|"Got any work?"| jonah_jobs1
   jonah_hub -->|"Could you spare some scrap to… ⟨{flag: jobs.intro, not_flag: jobs.scrap…⟩"| jonah_jobs_gift
   jonah_hub -->|"About the radio... ⟨{not_quest_started: case_radio}⟩"| jonah_offer
-  jonah_hub -->|"About Rosalind... ⟨{quest_active: case_rosalind}⟩"| jonah_sister_remind
+  jonah_hub -->|"About my trip to Lantern Row ⟨{quest_active: case_rosalind, has_item:…⟩"| jonah_page1
+  jonah_hub -->|"About Rosalind... ⟨{quest_active: case_rosalind, not: {has…⟩"| jonah_sister_remind
   jonah_hub -->|"Remind me what the bell needs? ⟨{quest_stage: [case_bell, parts]}⟩"| jonah_parts_hint
   jonah_hub -->|"Heard about the Margaret Elle… ⟨{knows: [jonah_rook, margaret_ellery]}⟩"| jonah_ship
   jonah_hub -->|"Anything strange happen to yo… ⟨{quest_active: case_two_maps, not_quest…⟩"| jonah_strange1
@@ -1943,8 +2412,8 @@ flowchart TD
   jonah_hub -->|"Will you stand with me at the… ⟨{quest_stage: [case_anchor, gather], no…⟩"| jonah_anchor_no
   jonah_hub -->|"Could Rosalind ever come up t… ⟨{flag: rosalind.reunited, all: [{flag: …⟩"| jonah_rr1
   jonah_hub -->|"Do you know anyone selling a … ⟨{all: [{not_flag: car.owned}, {relation…⟩"| jonah_car1
-  jonah_hub_end_15(["end"])
-  jonah_hub -->|"Goodbye."| jonah_hub_end_15
+  jonah_hub_end_19(["end"])
+  jonah_hub -->|"Goodbye."| jonah_hub_end_19
   jonah_tram1["tram1<br/>Jonah Rook: 'They closed the line in eighty-nine. Took up t…"]
   jonah_tram1 --> jonah_tram2
   jonah_tram2["tram2<br/>Jonah Rook: 'So I go and check. Every time.' He smiles with…"]
@@ -1953,7 +2422,7 @@ flowchart TD
   jonah_sister1 --> jonah_sister2
   jonah_sister2["sister2<br/>Jonah Rook: 'I had a sister. Rosalind. Older than me. In '8…"]
   jonah_sister2 --> jonah_sister3
-  jonah_sister3["sister3<br/>Jonah Rook: 'When it rains, or after dark, the tram bell ri…"]
+  jonah_sister3["sister3<br/>Jonah Rook: 'The harbour bell rings in the rain. I've heard…"]
   jonah_sister3 --> jonah_sister4
   jonah_sister4["sister4<br/>Jonah Rook: 'And take this. You'll want something better th…"]
   jonah_sister_remind["sister_remind<br/>Jonah Rook: 'Evenings, nights, rain. The stop by the harbou…"]
@@ -1987,7 +2456,7 @@ flowchart TD
   jonah_ship --> jonah_hub
   jonah_strange1["strange1<br/>Jonah Rook: Jonah stops hammering. 'Funny you should ask. M…"]
   jonah_strange1 --> jonah_strange2
-  jonah_strange2["strange2<br/>Jonah Rook: 'Thirty years that was Dad's storeroom. And at …"]
+  jonah_strange2["strange2<br/>Jonah Rook: 'Last night I heard a crate scrape across the f…"]
   jonah_strange2 --> jonah_hub
   jonah_sr1["sr1<br/>Jonah Rook: You tell him about the crates. ROOK & DAUGHTER.…"]
   jonah_sr1 --> jonah_sr2
@@ -2249,8 +2718,9 @@ flowchart TD
   pike_hub -->|"Hand Agnes Venn's file to Civ… ⟨{has_item: agnes_file}⟩"| pike_file1
   pike_hub -->|"Has the council heard about t… ⟨{flag: ward.open, not_flag: pike.ward_t…⟩"| pike_ward_pike
   pike_hub -->|"Did the council keep anything… ⟨{quest_stage: [case_rook_and_rook, stam…⟩"| pike_stamp1
-  pike_hub_end_6(["end"])
-  pike_hub -->|"Goodbye."| pike_hub_end_6
+  pike_hub -->|"Who signed off on the wall at… ⟨{quest_stage: [case_two_maps, incidents…⟩"| pike_sealed_store_permit
+  pike_hub_end_7(["end"])
+  pike_hub -->|"Goodbye."| pike_hub_end_7
   pike_confirm["confirm<br/>If you report it, Civic Renewal will take the d…"]
   pike_confirm -->|"Report it"| pike_report1
   pike_confirm -->|"Never mind"| pike_hub
@@ -2280,6 +2750,8 @@ flowchart TD
   pike_stamp1 -->|"Not now."| pike_hub
   pike_stamp_ok["stamp_ok<br/>Warden Dana Pike: She hands the stamp over in a paper bag with a …"]
   pike_stamp_ok --> pike_hub
+  pike_sealed_store_permit["sealed_store_permit<br/>Warden Dana Pike: 'The brickwork is staying. But look at the old …"]
+  pike_sealed_store_permit --> pike_hub
 ```
 
 ### echo_woman
@@ -2599,6 +3071,31 @@ flowchart TD
   carrow_lamp_n_again["n_again<br/>Greyford's light counts to seven. You know now …"]
 ```
 
+### carrow_chapel_roll
+
+```mermaid
+flowchart TD
+  carrow_chapel_roll_START(("start"))
+  carrow_chapel_roll_START --> carrow_chapel_roll_before
+  carrow_chapel_roll_START -->|"{flag: carrow.answered}"| carrow_chapel_roll_after
+  carrow_chapel_roll_before["before<br/>The island keeps the names of those lost at sea…"]
+  carrow_chapel_roll_after["after<br/>A fresh slip of paper is tucked against the las…"]
+```
+
+### carrow_chapel_candle
+
+```mermaid
+flowchart TD
+  carrow_chapel_candle_START(("start"))
+  carrow_chapel_candle_START --> carrow_chapel_candle_unlit
+  carrow_chapel_candle_START -->|"{flag: carrow.chapel_candle}"| carrow_chapel_candle_lit
+  carrow_chapel_candle_unlit["unlit<br/>Three small flames lean as the wind slips benea…"]
+  carrow_chapel_candle_unlit -->|"Light the fourth candle."| carrow_chapel_candle_lit
+  carrow_chapel_candle_unlit_end_1(["end"])
+  carrow_chapel_candle_unlit -->|"Leave it unlit."| carrow_chapel_candle_unlit_end_1
+  carrow_chapel_candle_lit["lit<br/>The fourth flame is small, but it holds."]
+```
+
 ## terrace.json
 
 ### ivy
@@ -2786,12 +3283,14 @@ flowchart TD
   rest_START --> rest_ask
   rest_ask["ask<br/>The bed creaks the way it creaked for every ten…"]
   rest_ask -->|"Rest a moment (save)"| rest_saved
+  rest_ask_end_1(["end"])
+  rest_ask -->|"Nap for 30 minutes · restore … ⟨{scene: rented_room, flag: home.good_be…⟩"| rest_ask_end_1
   rest_ask -->|"Wait until evening (save) ⟨{period: [morning, afternoon]}⟩"| rest_waited
   rest_ask -->|"Sleep until morning (save) ⟨{period: [evening, night], not_flag: ni…⟩"| rest_n1
   rest_ask -->|"Sleep until morning (save) ⟨{period: [evening, night], not_flag: ni…⟩"| rest_n1_shut
   rest_ask -->|"Sleep until morning (save) ⟨{period: [evening, night], flag: night.…⟩"| rest_slept
-  rest_ask_end_5(["end"])
-  rest_ask -->|"Not now"| rest_ask_end_5
+  rest_ask_end_6(["end"])
+  rest_ask -->|"Not now"| rest_ask_end_6
   rest_saved["saved<br/>You sit on the edge of the bed for a while. The…"]
   rest_waited["waited<br/>You doze off to the radiator's knocking. When y…"]
   rest_slept["slept<br/>You sleep badly. All night a tram bell rings so…"]
@@ -2930,8 +3429,11 @@ flowchart TD
 ```mermaid
 flowchart TD
   ghost_tram_START(("start"))
-  ghost_tram_START --> ghost_tram_1
+  ghost_tram_START --> ghost_tram_dry
   ghost_tram_START -->|"{evidence: e_tram_stop}"| ghost_tram_again
+  ghost_tram_START -->|"{weather: rain}"| ghost_tram_1
+  ghost_tram_dry["dry<br/>A bell rings over the water. A tram coasts out …"]
+  ghost_tram_dry --> ghost_tram_2
   ghost_tram_1["1<br/>A bell rings out over the water. A tram that is…"]
   ghost_tram_1 --> ghost_tram_2
   ghost_tram_2["2<br/>The sign reads LANTERN ROW. Under it someone ha…"]

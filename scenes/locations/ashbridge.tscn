@@ -25,7 +25,7 @@ script = ExtResource("1_loc")
 location_id = &"ashbridge"
 name_key = "LOC_ASHBRIDGE"
 outdoors = true
-traffic = {"lanes": [{"y": 354, "dir": -1}]}
+traffic = {"top": 320, "bottom": 368, "crossing": 200}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
@@ -48,15 +48,15 @@ ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssssssssssssss
+sssssssssbbbbbbbssssssssssssssssssssssssssssssssss
+sssssssssbbbbbbbssssssssssssssssssssssssssssssssss
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssoooooooooooooooooooooossssssssssssss
-ssssssssssssssoooooooooooooooooooooossssssssssssss
-ssgggggggggsssoooooooooooooooooooooossssggggggggss
+sssssssssssbbbsssssssssssssssssssbbbbbbbssssssssss
+sssssssssssbbbooooooooooooooooooobbbbbbbssssssssss
+sssssssssssbbbooooooooooooooooooobbbbbbbssssssssss
+ssgggggggggbbboooooooooooooooooooooossssggggggggss
 ssgggggggggsssoooooooooooooooooooooossssggggggggss
 ssgggggggggsssoooooooooooooooooooooossssggggggggss
 ssgggggggggsssoooooooooooooooooooooossssggggggggss
@@ -117,40 +117,16 @@ interaction_id = &"inspect_ash_hotel"
 area_size = Vector2(60, 16)
 lines = PackedStringArray("FLAVOR_ASH_HOTEL")
 
-[node name="MuseumGround" parent="Entities" instance=ExtResource("3_prop")]
+[node name="MuseumFacade" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(200, 288)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Ground_Floor_Condo_1.png"
-placeholder_size = Vector2i(112, 48)
-placeholder_color = Color(0.541,0.416,0.353, 1)
-collision_size = Vector2(112, 40)
-collision_offset = Vector2(0, -20)
-casts_shadow = true
-
-[node name="MuseumMiddle" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(200, 240)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Middle_Floor_9.png"
-placeholder_size = Vector2i(112, 64)
-placeholder_color = Color(0.541,0.416,0.353, 1)
-collision_size = Vector2(112, 64)
-collision_offset = Vector2(0, -32)
-casts_shadow = true
-
-[node name="MuseumRoof" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(200, 112)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Roof_7.png"
-placeholder_size = Vector2i(112, 112)
-placeholder_color = Color(0.314,0.251,0.251, 1)
-collision_size = Vector2(112, 112)
-collision_offset = Vector2(0, -56)
-casts_shadow = true
-
-[node name="MuseumMiddle2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(200, 176)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Middle_Floor_9.png"
-placeholder_size = Vector2i(112, 64)
-placeholder_color = Color(0.541,0.416,0.353, 1)
-collision_size = Vector2(112, 64)
-collision_offset = Vector2(0, -32)
+texture_path = "res://assets/original/ashbridge-museum-facade.png"
+placeholder_size = Vector2i(112, 176)
+placeholder_color = Color(0.682,0.624,0.514, 1)
+collision_size = Vector2(106, 121)
+collision_offset = Vector2(0, -60.5)
+light_color = Color(1.00, 0.80, 0.58, 1)
+light_offset = Vector2(0, -9)
+light_radius = 56
 casts_shadow = true
 
 [node name="MuseumDoor" type="Area2D" parent="Entities"]
@@ -213,7 +189,7 @@ lines = PackedStringArray("FLAVOR_ASH_BUREAU")
 
 [node name="BooksGround" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(456, 288)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Ground_Floor_Shop_7.png"
+texture_path = "res://assets/original/ashbridge-bookshop.png"
 placeholder_size = Vector2i(112, 48)
 placeholder_color = Color(0.541,0.416,0.353, 1)
 collision_size = Vector2(112, 40)
@@ -255,7 +231,7 @@ collision_offset = Vector2(0, -36)
 casts_shadow = true
 
 [node name="CafeMiddle" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(584, 208)
+position = Vector2(584, 233)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Middle_Floor_1.png"
 placeholder_size = Vector2i(112, 64)
 placeholder_color = Color(0.541,0.416,0.353, 1)
@@ -264,7 +240,7 @@ collision_offset = Vector2(0, -32)
 casts_shadow = true
 
 [node name="CafeRoof" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(584, 144)
+position = Vector2(584, 169)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Roof_2.png"
 placeholder_size = Vector2i(112, 96)
 placeholder_color = Color(0.314,0.251,0.251, 1)
@@ -289,7 +265,7 @@ collision_offset = Vector2(0, -36)
 casts_shadow = true
 
 [node name="Shop2Middle" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(712, 208)
+position = Vector2(712, 232)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Middle_Floor_7.png"
 placeholder_size = Vector2i(112, 64)
 placeholder_color = Color(0.541,0.416,0.353, 1)
@@ -298,7 +274,7 @@ collision_offset = Vector2(0, -32)
 casts_shadow = true
 
 [node name="Shop2Roof" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(712, 144)
+position = Vector2(712, 168)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Roof_4.png"
 placeholder_size = Vector2i(112, 96)
 placeholder_color = Color(0.314,0.251,0.251, 1)
@@ -525,6 +501,27 @@ placeholder_color = Color(0.627,0.439,0.251, 1)
 collision_size = Vector2(14, 4)
 collision_offset = Vector2(0, -2)
 
+[node name="PassengerSign" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(570, 395)
+texture_path = "res://assets/original/passenger-sign.png"
+placeholder_size = Vector2i(24, 28)
+placeholder_color = Color(0.580,0.455,0.353, 1)
+collision_size = Vector2(10, 4)
+collision_offset = Vector2(0, -2)
+casts_shadow = true
+
+[node name="PassengerBoard" parent="Entities" instance=ExtResource("18_screen")]
+position = Vector2(570, 400)
+interaction_id = &"use_passenger_board"
+screen = "world:plane"
+prompt_key = "PROMPT_PASSENGER"
+
+[node name="PassengerArrive" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(570, 416)
+script = ExtResource("4_spawn")
+spawn_id = &"passenger_gate"
+facing = Vector2(0, -1)
+
 [node name="AirDesk" parent="Entities" instance=ExtResource("18_screen")]
 position = Vector2(432, 400)
 interaction_id = &"use_ash_air"
@@ -546,3 +543,36 @@ anchor_id = &"plaza"
 position = Vector2(120, 122)
 script = ExtResource("11_anchor")
 anchor_id = &"museum_desk"
+
+[node name="PassengerShelter" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(607, 393)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Stop_1.png"
+placeholder_size = Vector2i(80, 48)
+placeholder_color = Color(0.498,0.439,0.376, 1)
+collision_size = Vector2(52, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="PassengerLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(644, 418)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.278,0.275,0.314, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(1.00, 0.82, 0.50, 1)
+light_offset = Vector2(0, -54)
+light_radius = 60
+casts_shadow = true
+
+[node name="MuseumCrossingLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(238, 388)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
+placeholder_size = Vector2i(16, 64)
+placeholder_color = Color(0.278,0.275,0.314, 1)
+collision_size = Vector2(6, 4)
+collision_offset = Vector2(0, -2)
+light_color = Color(1.00, 0.82, 0.50, 1)
+light_offset = Vector2(0, -54)
+light_radius = 60
+casts_shadow = true

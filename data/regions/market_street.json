@@ -4,14 +4,7 @@
  "palette": "greyford_exterior",
  "options": {
   "outdoors": true,
-  "traffic": {
-   "lanes": [
-    {
-     "y": 334,
-     "dir": -1
-    }
-   ]
-  }
+  "traffic": {"top": 304, "bottom": 368, "crossing": 216}
  },
  "layout": [
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
@@ -29,21 +22,27 @@
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
+  "sbbbbbbssssssssssssssssbbbbbbbsssssssssssssbbbbbbs",
+  "sbbbbbbssssssssssssssssbbbbbbbsssssssssssssbbbbbbs",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "sssssssssssssssssooooossssssssooooosssssssssssssss",
+  "sssssssssssssssssooooossssssssooooosssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "gggggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggssssggggggggggggssssggggggggggggssssggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggggg"
  ],
  "nodes": [
+  {"kind": "prop", "name": "NeighbourhoodSign", "tex": "@city/Info_Sign_2.png", "x": 289, "y": 282, "col": [0, 0], "color": "#92795c"},
+  {"kind": "screen", "name": "NeighbourhoodNotice", "id": "read_greyford_notice", "x": 289, "y": 288, "screen": "greyford_notice", "prompt": "GREYFORD_NOTICE_READ"},
+  {"kind": "prop", "name": "PostcardPoster", "tex": "res://assets/original/greyford-photo-notice.png", "x": 228, "y": 275, "col": [0, 0], "color": "#886b54"},
+  {"kind": "screen", "name": "PostcardNotice", "id": "postcard_board", "x": 228, "y": 281, "area": [22, 15], "screen": "photo:board", "prompt": "PHOTO_BOARD"},
+  {"kind": "screen", "name": "PostcardBakery", "id": "postcard_bakery", "x": 43, "y": 278, "area": [22, 15], "screen": "photo:bakery", "prompt": "PHOTO_SHOOT"},
+  {"template": "anchors", "points": {"lou_opening": [249, 278]}},
   {
    "kind": "prop",
    "name": "BakeryGround",
@@ -95,7 +94,7 @@
   {
    "kind": "prop",
    "name": "CafeGround",
-   "tex": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Ground_Floor_Ice_Cream_Shop_1.png",
+   "tex": "res://assets/original/mooring-storefront.png",
    "x": 200,
    "y": 256,
    "col": [
@@ -449,7 +448,7 @@
    "name": "Bench0",
    "tex": "@city/Bench_2.png",
    "x": 80,
-   "y": 404,
+   "y": 424,
    "col": [
     44,
     10
@@ -465,7 +464,7 @@
    "name": "Bench1",
    "tex": "@city/Bench_2.png",
    "x": 336,
-   "y": 404,
+   "y": 424,
    "col": [
     44,
     10
@@ -481,7 +480,7 @@
    "name": "Bench2",
    "tex": "@city/Bench_2.png",
    "x": 592,
-   "y": 404,
+   "y": 424,
    "col": [
     44,
     10
@@ -625,7 +624,7 @@
    "name": "ParkedCar",
    "tex": "@vehicle/Car_Left_1.png",
    "x": 520,
-   "y": 346,
+   "y": 394,
    "col": [
     60,
     24
@@ -677,6 +676,7 @@
     ]
    }
   },
+  {"kind": "inspect", "name": "CafeHours", "id": "inspect_cafe_hours", "x": 200, "y": 262, "area": [24, 10], "lines": ["DAY_CAFE_HOURS"], "prompt": "DAY_CAFE_HOURS_PROMPT", "show_if": {"period": ["morning", "night"]}},
   {
    "kind": "inspect",
    "name": "MusicLook",
@@ -779,7 +779,7 @@
    "kind": "prop",
    "name": "BusStopSign",
    "tex": "@vehicle/Bus_Stop_Sign_1.png",
-   "x": 600,
+   "x": 682,
    "y": 298,
    "col": [
     6,
@@ -795,8 +795,8 @@
    "kind": "screen",
    "name": "BusStopUse",
    "id": "use_bus_stop",
-   "x": 600,
-   "y": 306,
+   "x": 682,
+   "y": 294,
    "screen": "map:travel",
    "prompt": "PROMPT_BUS"
   },
@@ -804,11 +804,11 @@
    "kind": "spawn",
    "name": "BusStopSpawn",
    "id": "bus_stop",
-   "x": 600,
-   "y": 314,
+   "x": 666,
+   "y": 298,
    "facing": [
-    0,
-    1
+    1,
+    0
    ]
   },
   {
@@ -860,8 +860,8 @@
   {
    "template": "sign",
    "tex": "@farm/Sign_2_16x16.png",
-   "x": 627,
-   "y": 300,
+   "x": 486,
+   "y": 288,
    "id": "read_farm_notice",
    "name": "FarmNotice",
    "dialogue": "farm_notice",
@@ -907,8 +907,8 @@
    "kind": "prop",
    "name": "MyCar",
    "tex": "@vehicle/Car_Left_3.png",
-   "x": 300,
-   "y": 346,
+   "x": 312,
+   "y": 394,
    "col": [
     56,
     20
@@ -927,8 +927,8 @@
    "kind": "inspect",
    "name": "MyCarUse",
    "id": "use_my_car",
-   "x": 300,
-   "y": 352,
+   "x": 312,
+   "y": 402,
    "area": [
     60,
     12

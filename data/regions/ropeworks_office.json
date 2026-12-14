@@ -1,21 +1,26 @@
 {
  "id": "ropeworks_office",
  "name_key": "LOC_RW_OFFICE",
- "palette": "rented_room",
+ "palette": "ropeworks_office",
  "options": {
   "outdoors": false
  },
- "layout": {
-  "generator": "room",
-  "width": 14,
-  "height": 9,
-  "door_x": 6
- },
+ "layout": [
+  "##############",
+  "#WWWWWWWWWWWW#",
+  "#wwwwwwwwwwww#",
+  "#ffffffffffff#",
+  "#ffffffffffff#",
+  "#fffffffccccf#",
+  "#fffffffccccf#",
+  "#ffffftfccccf#",
+  "######tt######"
+ ],
  "nodes": [
   {
    "kind": "furn",
    "furn": "window",
-   "x": 72,
+   "x": 96,
    "y": 62
   },
   {
@@ -27,32 +32,29 @@
   {
    "kind": "furn",
    "furn": "filing_cabinet",
-   "x": 64,
+   "x": 65,
    "y": 64
   },
   {
    "kind": "furn",
    "furn": "reading_desk",
-   "x": 136,
-   "y": 100
+   "x": 158,
+   "y": 96,
+   "light": {
+    "radius": 47,
+    "height": 20,
+    "color": [
+     1,
+     0.72,
+     0.44
+    ]
+   }
   },
   {
    "kind": "furn",
    "furn": "chair_wood",
-   "x": 136,
-   "y": 118
-  },
-  {
-   "kind": "furn",
-   "furn": "coat_stand",
-   "x": 176,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "world_map",
-   "x": 120,
-   "y": 62
+   "x": 158,
+   "y": 113
   },
   {
    "kind": "inspect",
@@ -72,7 +74,7 @@
    "name": "ClockRack",
    "id": "inspect_rw_clock",
    "x": 176,
-   "y": 120,
+   "y": 76,
    "area": [
     20,
     12
@@ -105,9 +107,23 @@
    "scene": "ropeworks",
    "spawn": "from_office",
    "prompt": "PROMPT_EXIT"
+  },
+  {
+   "kind": "prop",
+   "name": "TimeCards",
+   "tex": "res://assets/original/ropeworks-time-cards.png",
+   "x": 181,
+   "y": 65,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0.0
+   ],
+   "layer": "FloorDecor",
+   "color": "#aa865c"
   }
- ],
- "dress": {
-  "theme": "office"
- }
+ ]
 }

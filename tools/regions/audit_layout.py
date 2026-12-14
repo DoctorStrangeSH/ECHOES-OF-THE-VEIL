@@ -10,11 +10,50 @@
     python3 tools/regions/audit_layout.py [ids...]   # needs the art submodule
 """
 import json, os, sys
-from PIL import Image
+from PIL import Image, ImageChops
 sys.path.insert(0, os.path.dirname(__file__))
 import build_regions as br  # noqa: E402
 
 PAL = json.load(open('data/tiles/palettes.json'))
+
+
+# Nearby props that should remain visually distinct even where their
+# colliders do not touch. Props intentionally placed on desks are excluded.
+CLEARANCE_PAIRS = {
+    'millwood': [('PierBarrel', 'FishBucket')],
+    'st_carrow': [('Tree3', 'CottageBench')],
+    'mill_hill': [('Shop', 'Bench2')],
+    'theo_flat': [('InnerDoor2', 'GrandfatherClock_184_103')],
+    'keepers_rooms': [('Lamp1', 'WorldMap_136_44')],
+    'rook_storeroom': [('Boxes1', 'BookcaseJars_40_150')],
+}
+GROUND_SUPPORT = {'millwood': {'PierBarrel', 'FishBucket'}, 'st_carrow': {'CottageBench'}}
+
+
+def opaque_sprite(n):
+    im = Image.open(br.local(n['tex'])).convert('RGBA')
+    if n.get('region'):
+        x, y, w, h = n['region']
+        im = im.crop((x, y, x + w, y + h))
+    alpha = im.getchannel('A').point(lambda a: 255 if a > 200 else 0)
+    if n.get('flip'):
+        alpha = alpha.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    ox, oy = n.get('draw_offset', (0, 0))
+    left = round(n['x'] - im.width // 2 + ox)
+    top = round(n['y'] - im.height + oy)
+    return alpha, (left, top, left + im.width, top + im.height)
+
+
+def opaque_overlap(a, b):
+    ia, ra = opaque_sprite(a)
+    ib, rb = opaque_sprite(b)
+    x, y = max(ra[0], rb[0]), max(ra[1], rb[1])
+    right, bottom = min(ra[2], rb[2]), min(ra[3], rb[3])
+    if right <= x or bottom <= y:
+        return 0
+    patch_a = ia.crop((x - ra[0], y - ra[1], right - ra[0], bottom - ra[1]))
+    patch_b = ib.crop((x - rb[0], y - rb[1], right - rb[0], bottom - rb[1]))
+    return ImageChops.darker(patch_a, patch_b).histogram()[255]
 
 
 def boxes(nodes):
@@ -78,6 +117,22 @@ def audit(rid):
             for p, r in bs:
                 if r[0] < n['x'] < r[2] and r[1] < n['y'] < r[3] and not p.get('show_if'):
                     issues.append(f"spawn {n.get('id')} is inside {p['name']}")
+    props = {n['name']: n for n in nodes if n['kind'] == 'prop'}
+    for first, second in CLEARANCE_PAIRS.get(rid, ()):
+        if first not in props or second not in props:
+            issues.append(f'visual clearance pair is missing: {first}, {second}')
+        else:
+            pixels = opaque_overlap(props[first], props[second])
+            if pixels > 5:
+                issues.append(f'{first} and {second}: {pixels} opaque pixels overlap')
+    for name in GROUND_SUPPORT.get(rid, ()):
+        if name not in props:
+            issues.append(f'grounded prop is missing: {name}')
+            continue
+        p = props[name]
+        y = p['y'] + p['off'][1] + p['col'][1] / 2 - 1
+        if tile(p['x'] + p['off'][0], y) in solid | {'w', 'W', '#', 'u'}:
+            issues.append(f'{name}: its foot is off the path or dry ground')
     return issues
 
 
@@ -88,12 +143,15 @@ def main():
         try:
             iss = audit(rid)
         except SystemExit as e:
-            print(rid, 'ERROR', e); continue
+            print(rid, 'ERROR', e)
+            total += 1
+            continue
         for i in iss:
             print(f'{rid}: {i}')
         total += len(iss)
     print('layout issues:', total)
+    return int(total > 0)
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

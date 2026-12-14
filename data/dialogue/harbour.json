@@ -64,6 +64,76 @@
       "next": "k_again"
      },
      {
+      "text": "BOAT_ASK_NELL",
+      "next": "air_lead",
+      "if": {
+       "quest_stage": [
+        "case_last_broadcast",
+        "listen"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_RECALL_NELL",
+      "next": "air_recall",
+      "if": {
+       "quest_stage": [
+        "case_last_broadcast",
+        "dial"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_public",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "public"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_private",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "private"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_ASK_PERMISSION",
+      "next": "air_permission",
+      "if": {
+       "quest_stage": [
+        "case_last_broadcast",
+        "permission"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_reprise",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "reprise"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_song_consent",
+      "if": {
+       "quest_stage": [
+        "case_last_broadcast",
+        "reprise"
+       ]
+      }
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -128,6 +198,107 @@
       ]
      }
     ]
+   },
+   "air_lead": {
+    "text": "BOAT_LEAD_NELL",
+    "next": "hub",
+    "speaker": "NPC_NELL",
+    "effects": [
+     {
+      "set_flag": "air.nell"
+     },
+     {
+      "first_match": [
+       {
+        "if": {
+         "flag": "air.martha"
+        },
+        "do": [
+         {
+          "quest_stage": [
+           "case_last_broadcast",
+           "dial"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "air_recall": {
+    "text": "BOAT_LEAD_NELL",
+    "next": "hub",
+    "speaker": "NPC_NELL"
+   },
+   "air_public": {
+    "text": "BOAT_NELL_PUBLIC",
+    "next": "hub",
+    "speaker": "NPC_NELL"
+   },
+   "air_private": {
+    "text": "BOAT_NELL_PRIVATE",
+    "next": "hub",
+    "speaker": "NPC_NELL"
+   },
+   "air_permission": {
+    "text": "BOAT_NELL_HEARS",
+    "speaker": "NPC_NELL",
+    "choices": [
+     {
+      "text": "BOAT_RESPECT_NELL",
+      "next": "air_private",
+      "effects": [
+       {
+        "set_day_flag": "air.broadcast_day"
+       },
+       {
+        "quest_complete": [
+         "case_last_broadcast",
+         "private"
+        ]
+       },
+       {
+        "relationship": [
+         "nell_goodwin",
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "text": "BOAT_ASK_SONG",
+      "next": "air_song_consent",
+      "effects": [
+       {
+        "quest_stage": [
+         "case_last_broadcast",
+         "reprise"
+        ]
+       },
+       {
+        "relationship": [
+         "nell_goodwin",
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "text": "BOAT_WAIT_ON_IT",
+      "next": "hub"
+     }
+    ]
+   },
+   "air_song_consent": {
+    "text": "BOAT_NELL_CONSENT",
+    "speaker": "NPC_NELL",
+    "next": "hub"
+   },
+   "air_reprise": {
+    "text": "BOAT_NELL_REPRISE",
+    "speaker": "NPC_NELL",
+    "next": "hub"
    }
   }
  },
@@ -167,20 +338,11 @@
      {
       "text": "AGATHA_OFFER_FIX",
       "if": {
-       "all": [
-        {
-         "not_flag": "ferry.running"
-        },
-        {
-         "not_flag": "ferry.fix_offered"
-        }
-       ]
+       "not_flag": "ferry.running",
+       "can_take_job": "ferry_engine"
       },
       "next": "fix",
       "effects": [
-       {
-        "set_flag": "ferry.fix_offered"
-       },
        {
         "accept_job": "ferry_engine"
        }
@@ -196,6 +358,13 @@
      {
       "text": "AGATHA_ASK_HARBOUR",
       "next": "harbour"
+     },
+     {
+      "text": "OFFICE_ASK",
+      "next": "log",
+      "if": {
+       "flag": "air.correction"
+      }
      },
      {
       "text": "MARKET_BYE",
@@ -221,6 +390,11 @@
    "running": {
     "speaker": "NPC_AGATHA",
     "text": "AGATHA_RUNNING",
+    "next": "hub"
+   },
+   "log": {
+    "speaker": "NPC_AGATHA",
+    "text": "OFFICE_AGATHA",
     "next": "hub"
    }
   }

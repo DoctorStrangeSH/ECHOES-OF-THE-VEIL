@@ -36,7 +36,7 @@ def layout(generator, **kw):
     raise SystemExit(f'unknown layout generator {generator}')
 
 
-def building(tex, x, y, name=None, color='#8a7f99', depth=None, inset=0, door=None, inspect=None, show_if=None):
+def building(tex, x, y, name=None, color='#8a7f99', depth=None, inset=0, door=None, inspect=None, show_if=None, light=None):
     """A building single with full-width collision, plus an optional door or inspect at its front.
 
     door:    {"id", "scene", "spawn", "width"?, "required_flag"?, "locked"?, "spawn_id"?}
@@ -46,6 +46,8 @@ def building(tex, x, y, name=None, color='#8a7f99', depth=None, inset=0, door=No
     name = name or tex.rsplit('/', 1)[-1].replace('.png', '')
     p = {'kind': 'prop', 'name': name, 'tex': tex, 'x': x, 'y': y, 'color': color}
     p['_building'] = {'inset': inset, 'depth': depth}  # collision sized from the texture
+    if light is not None:
+        p['light'] = light
     nodes = [_cond(p, show_if)]
     if door:
         d = {'kind': 'door', 'name': name + 'Door', 'id': door['id'], 'x': door.get('x', x), 'y': y + 6,
@@ -159,20 +161,24 @@ def field(x, y, cols, rows, name, prefix):
 MODULAR = 'modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_'
 
 
-def townhouse(x, y, ground, middle, roof, name, door=None, inspect=None, color='#8a6a5a', floors=1):
+def townhouse(x, y, ground, middle, roof, name, door=None, inspect=None, color='#8a6a5a', floors=1, ground_overlap=0):
     """A town building from the modular pack: a ground floor (base at y), one
-    middle floor and a roof stacked on it. door / inspect as for `building`."""
+    middle floor and a roof stacked on it. door / inspect as for `building`.
+
+    ground_overlap joins the upper wall with a ground sprite whose tall
+    shop sign is above the wall itself (rather than floating above the sign)."""
     import os
     from PIL import Image
     art = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'limezu')
     def h(part):
         return Image.open(os.path.join(art, MODULAR + part + '.png')).size[1]
     hg, hm, hr = h(ground), h(middle), h(roof)
+    upper_y = y - hg + ground_overlap
     out = [{'kind': 'prop', 'name': name + 'Ground', 'tex': MODULAR + ground + '.png', 'x': x, 'y': y, 'col': [112, hg - 8], 'off': [0, -(hg - 8) / 2], 'color': color},
-           {'kind': 'prop', 'name': name + 'Middle', 'tex': MODULAR + middle + '.png', 'x': x, 'y': y - hg, 'col': [112, hm], 'off': [0, -hm / 2], 'color': color},
-           {'kind': 'prop', 'name': name + 'Roof', 'tex': MODULAR + roof + '.png', 'x': x, 'y': y - hg - hm * floors, 'col': [112, hr], 'off': [0, -hr / 2], 'color': '#504040'}]
+           {'kind': 'prop', 'name': name + 'Middle', 'tex': MODULAR + middle + '.png', 'x': x, 'y': upper_y, 'col': [112, hm], 'off': [0, -hm / 2], 'color': color},
+           {'kind': 'prop', 'name': name + 'Roof', 'tex': MODULAR + roof + '.png', 'x': x, 'y': upper_y - hm * floors, 'col': [112, hr], 'off': [0, -hr / 2], 'color': '#504040'}]
     for f in range(1, floors):
-        out.append({'kind': 'prop', 'name': name + 'Middle%d' % (f + 1), 'tex': MODULAR + middle + '.png', 'x': x, 'y': y - hg - hm * f, 'col': [112, hm], 'off': [0, -hm / 2], 'color': color})
+        out.append({'kind': 'prop', 'name': name + 'Middle%d' % (f + 1), 'tex': MODULAR + middle + '.png', 'x': x, 'y': upper_y - hm * f, 'col': [112, hm], 'off': [0, -hm / 2], 'color': color})
     if door:
         out.append({'kind': 'door', 'name': name + 'Door', 'id': door['id'], 'x': door.get('x', x), 'y': y + 6, 'area': [door.get('width', 24), 10],
                     'scene': door['scene'], 'spawn': door['spawn'], 'prompt': door.get('prompt', 'PROMPT_ENTER_SHOP')})

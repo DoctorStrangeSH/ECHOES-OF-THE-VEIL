@@ -7,13 +7,20 @@ extends CanvasLayer
 ##   "business"   the repair stall: open/close, prices, stock, upgrades
 ## Pauses the game while open.
 
+const Desk := preload("res://scripts/ui/field_ui.gd")
+
 var mode := ""
 var _sell := false
+var _port_selection := ""
+var _port_day := 0
 var _dim: ColorRect
 var _title: Label
 var _summary: Label
 var _list: VBoxContainer
 var _hint: Label
+var _close_button: Button
+var _port_submit: Button
+var _panel: PanelContainer
 
 
 func _ready() -> void:
@@ -32,6 +39,8 @@ func is_open() -> bool:
 func open(screen: String) -> void:
 	mode = screen
 	_sell = false
+	_port_selection = ""
+	_port_day = WorldClock.day
 	get_tree().paused = true
 	_dim.visible = true
 	Sfx.play(&"ui_open")
@@ -58,12 +67,32 @@ func _refresh() -> void:
 	for c in _list.get_children():
 		_list.remove_child(c)
 		c.queue_free()
+	if mode == "port_shift":
+		_panel.add_theme_stylebox_override("panel", Desk.desk_style(Desk.DESK))
+		_title.add_theme_color_override("font_color", Desk.BRASS)
+		_summary.add_theme_color_override("font_color", Desk.MUTED)
+		_hint.add_theme_color_override("font_color", Desk.MUTED)
+		Desk.desk_button(_close_button, true)
+		_close_button.text = tr("MENU_CLOSE")
+	else:
+		_panel.remove_theme_stylebox_override("panel")
+		_title.add_theme_color_override("font_color", UiTheme.ACCENT)
+		_summary.add_theme_color_override("font_color", UiTheme.INK_DIM)
+		_hint.add_theme_color_override("font_color", UiTheme.INK_DIM)
+		for state in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+			_close_button.remove_theme_stylebox_override(state)
+		for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_disabled_color"]:
+			_close_button.remove_theme_color_override(state)
+		_close_button.text = "×"
+	_port_submit.hide()
 	_hint.text = tr("WORK_HINT")
 	_summary.text = tr("WORK_SUMMARY") % [Inventory.money, Inventory.count(&"scrap"), Inventory.count(&"repair_kit"), Livelihood.repair_level()]
 	if mode.begins_with("shop:"):
 		_fill_shop(StringName(mode.trim_prefix("shop:")))
 	elif mode == "jobs":
 		_fill_jobs()
+	elif mode == "port_shift":
+		_fill_port()
 	elif mode == "workbench":
 		_fill_workbench()
 	elif mode == "business":
@@ -75,8 +104,12 @@ func _refresh() -> void:
 
 func _focus_first() -> void:
 	var first := _first_button(_list)
+	if not is_open():
+		return
 	if first != null and first.is_inside_tree() and not first.is_queued_for_deletion():
 		first.grab_focus()
+	else:
+		_close_button.grab_focus()
 
 
 # --- Shop ------------------------------------------------------------------------
@@ -101,6 +134,14 @@ func _fill_shop(shop: StringName) -> void:
 		if not any:
 			_list.add_child(_label(tr("SHOP_NOTHING_TO_SELL"), UiTheme.INK_DIM))
 		return
+	if shop == &"halloway" and Livelihood.rent_debt > 0:
+		var amount := Livelihood.rent_installment()
+		_list.add_child(_label(tr("SHOP_RENT_BALANCE") % Livelihood.rent_debt, UiTheme.ACCENT))
+		var pay := _button(tr("SHOP_PAY_RENT") % amount, func() -> void: Livelihood.pay_rent())
+		pay.name = "PayRent"
+		pay.disabled = Inventory.money < amount
+		_list.add_child(pay)
+		_list.add_child(_label(tr("SHOP_RENT_OPTIONAL"), UiTheme.INK_DIM, 8))
 	var entries: Array = def.get("buy", [])
 	for i in entries.size():
 		var e: Dictionary = entries[i]
@@ -108,18 +149,23 @@ func _fill_shop(shop: StringName) -> void:
 		var name_key := ""
 		var desc := ""
 		var owned := false
+		var full := false
 		if e.has("upgrade"):
 			var u: Dictionary = Livelihood.upgrade_defs.get(StringName(e["upgrade"]), {})
 			name_key = u.get("name", "")
 			desc = tr(u.get("desc", ""))
 			owned = Livelihood.has_home_upgrade(StringName(e["upgrade"]))
 		else:
-			var d := Inventory.def(StringName(e["item"]))
+			var item := StringName(e["item"])
+			var d := Inventory.def(item)
 			name_key = d.get("name", "")
 			desc = tr(d.get("desc", ""))
-		var text := "%s — £%d" % [tr(name_key), price] if not owned else "%s — %s" % [tr(name_key), tr("SHOP_OWNED")]
+			full = Inventory.count(item) >= Inventory.stack_limit(item)
+			owned = full and Inventory.stack_limit(item) == 1
+		var badge := tr("SHOP_OWNED") if owned else tr("SHOP_STACK_FULL")
+		var text := "%s — %s" % [tr(name_key), badge] if owned or full else "%s — £%d" % [tr(name_key), price]
 		var b := _button(text, func() -> void: Economy.buy(shop, i))
-		b.disabled = owned or Inventory.money < price
+		b.disabled = owned or full or Inventory.money < price
 		_list.add_child(b)
 		_list.add_child(_label(desc, UiTheme.INK_DIM, 8))
 
@@ -161,6 +207,67 @@ func _job_line(id: StringName, is_active: bool) -> Control:
 	return box
 
 
+# --- Harbour freight -------------------------------------------------------------
+
+func _fill_port() -> void:
+	_title.text = tr("PORT_SHIFT_TITLE")
+	_summary.text = tr("PORT_SHIFT_SUMMARY") % [Inventory.money, Livelihood.PORT_SHIFT_MINUTES]
+	_hint.text = tr("PORT_SHIFT_BACK")
+	var receipt := Livelihood.port_receipt()
+	if not receipt.is_empty():
+		_list.add_child(_label(tr("PORT_SHIFT_PAID") % int(receipt["pay"]), Desk.BRASS, 13))
+		var outcome := "PORT_SHIFT_CORRECT" if bool(receipt["correct"]) else "PORT_SHIFT_CORRECTED"
+		_list.add_child(_label(tr(outcome) % receipt["fault_mark"], Desk.IVORY, 10))
+		if Livelihood.has_crew_pass():
+			_list.add_child(_label(tr("PORT_CREW_RECEIPT"), Desk.SEA, 9))
+		return
+	if not Livelihood.can_work_port():
+		_list.add_child(_label(tr("PORT_SHIFT_CLOSED") % [
+			WorldClock.clock_text(Livelihood.PORT_OPEN), WorldClock.clock_text(Livelihood.PORT_CLOSE)
+		], Desk.IVORY, 11))
+		return
+	_list.add_child(_label(tr("PORT_SHIFT_TASK"), Desk.IVORY, 10))
+	_list.add_child(_label(tr("PORT_SHIFT_PAY") % [Livelihood.PORT_BASE_PAY, Livelihood.PORT_BONUS], Desk.SEA, 9))
+	var docket := Livelihood.port_docket(_port_day)
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 6)
+	_list.add_child(columns)
+	var manifest := Desk.section(columns, tr("PORT_MANIFEST"))
+	var tags := Desk.section(columns, tr("PORT_CRATE_TAGS"))
+	for row: Dictionary in docket["manifest"]:
+		manifest.add_child(_label(_port_row(row), Desk.IVORY, 10))
+	for row: Dictionary in docket["tags"]:
+		var mark := String(row["mark"])
+		var b := _button(_port_row(row), _mark_crate.bind(mark), mark == _port_selection)
+		b.name = "Crate_" + mark
+		Desk.desk_button(b, true)
+		b.add_theme_font_size_override("font_size", 9)
+		tags.add_child(b)
+	_port_submit.text = tr("PORT_SHIFT_HAND_IN")
+	_port_submit.disabled = _port_selection.is_empty()
+	_port_submit.show()
+
+
+func _port_row(row: Dictionary) -> String:
+	return "%s   %s" % [row["mark"], tr(String(row["route"]))]
+
+
+func _mark_crate(mark: String) -> void:
+	_port_selection = mark
+	_refresh()
+	# Keep keyboard focus near the follow-up action, not at the top of the list.
+	if _port_submit.visible:
+		_port_submit.grab_focus.call_deferred()
+
+
+func _finish_port() -> void:
+	var receipt := Livelihood.finish_port_shift(_port_selection, _port_day)
+	if not receipt.is_empty():
+		Sfx.play(&"coin")
+	_port_selection = ""
+	_refresh()
+
+
 # --- Workbench -------------------------------------------------------------------
 
 func _fill_workbench() -> void:
@@ -173,6 +280,8 @@ func _fill_workbench() -> void:
 		var b := _button("%s  ←  %s" % [tr(def.get("name", "")), ", ".join(parts)], func() -> void: Economy.craft(r))
 		b.disabled = not Economy.can_craft(r)
 		_list.add_child(b)
+		if not Economy.has_craft_space(r):
+			_list.add_child(_label(tr("WORKBENCH_BAG_FULL"), UiTheme.INK_DIM, 8))
 
 
 # --- Expeditions (M8a) -------------------------------------------------------------
@@ -291,6 +400,7 @@ func _build() -> void:
 	_dim.theme = UiTheme.get_theme()
 	add_child(_dim)
 	var panel := PanelContainer.new()
+	_panel = panel
 	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	panel.offset_left = 40
 	panel.offset_top = 14
@@ -315,10 +425,20 @@ func _build() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 3)
 	scroll.add_child(_list)
-	var close_button := Button.new()
-	close_button.text = "×"
-	close_button.pressed.connect(close)
-	root.add_child(close_button)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 6)
+	root.add_child(actions)
+	_close_button = Button.new()
+	_close_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_close_button.text = "×"
+	_close_button.pressed.connect(close)
+	actions.add_child(_close_button)
+	_port_submit = Button.new()
+	_port_submit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Desk.desk_button(_port_submit, true)
+	_port_submit.pressed.connect(_finish_port)
+	actions.add_child(_port_submit)
+	_port_submit.hide()
 	_hint = Label.new()
 	_hint.add_theme_font_size_override("font_size", 7)
 	_hint.add_theme_color_override("font_color", UiTheme.INK_DIM)

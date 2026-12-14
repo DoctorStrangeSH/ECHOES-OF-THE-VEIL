@@ -391,6 +391,21 @@
   },
   {
    "kind": "pickup",
+   "name": "CensusPage",
+   "x": 576,
+   "y": 200,
+   "item": "ledger_page",
+   "flag": "pickup.census_page",
+   "prompt": "PROMPT_PLATFORM_CENSUS_PAGE",
+   "show_if": {
+    "flag": "boss.census_taker.defeated",
+    "not_flag": "pickup.census_page",
+    "not_evidence": "e_census_page",
+    "not": {"has_item": "ledger_page"}
+   }
+  },
+  {
+   "kind": "pickup",
    "name": "RelayOnTrack",
    "x": 424,
    "y": 96,

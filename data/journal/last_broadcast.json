@@ -1,0 +1,56 @@
+{
+ "cases": {
+  "case_last_broadcast": {
+   "title": "BOAT_TITLE",
+   "summary": "BOAT_SUMMARY",
+   "first_stage": "listen",
+   "stages": {
+    "listen": "BOAT_LISTEN",
+    "dial": "BOAT_EARLY",
+    "decision": "BOAT_SAVED_TAPE",
+    "permission": "BOAT_MEET_NELL",
+    "reprise": "BOAT_REPRISE_TONIGHT"
+   },
+   "outcomes": {
+    "private": "BOAT_QUIET",
+    "public": "BOAT_MUSIC",
+    "reprise": "BOAT_REPRISE_DONE"
+   },
+   "transitions": {
+    "listen": [
+     "dial"
+    ],
+    "dial": [
+     "decision"
+    ],
+    "decision": [
+     "permission"
+    ],
+    "permission": [
+     "reprise"
+    ]
+   },
+   "objectives": {
+    "listen": [
+     {
+      "id": "nell",
+      "text": "BOAT_ASK_NELL",
+      "done_if": {
+       "flag": "air.nell"
+      }
+     },
+     {
+      "id": "martha",
+      "text": "BOAT_ASK_MARTHA",
+      "done_if": {
+       "flag": "air.martha"
+      }
+     }
+    ]
+   },
+   "category": "errand"
+  }
+ },
+ "evidence": {},
+ "hypotheses": {}
+}

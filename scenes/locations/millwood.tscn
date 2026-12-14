@@ -31,37 +31,37 @@ music = "village"
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
 palette_id = "millwood"
-layout = "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwgggggggg
-ggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwggggggg
-ggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwgggggg
-gggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwggggg
-ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg
-ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg
-ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg
-ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg
-ggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg
-ggggggggggggddggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg
-ggggggggggggddggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwgggg
-ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg
-ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg
-ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg
-ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg
-ggggggggggggddggggggggggggggwwwwwwwwwwppwwwwwwwwwwwwgggg
-ggggggggggggddgggggggggggggggwwwwwwwwwppwwwwwwwwwwwggggg
-ggggggggggggddggggggggggggggggwwwwwwwwppwwwwwwwwwwgggggg
-ggggggggggggddggggggggggggggggggggggggppgggggggggggggggg
-ggggggggggggddgggggggggggggggggggggggggggggggggggggggggg
-dddddddddddddddddddddddddddddddddddddddddddddddddddddddd
-dddddddddddddddddddddddddddddddddddddddddddddddddddddddd
-gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+layout = "ggggggggggggggggggggggggggggggggggggggppppppgggggggggggg
+gggggggggggggggggggggggggggdddddddddddppppppdddddddggggg
+gggggggggggggggggggggggggggdgggwwwwwwwwwwwwwwwwwggdggggg
+gggggggggggggggggggggggggggdggwwwwwwwwwwwwwwwwwwwgdggggg
+ggggggggggggggggggggggggggddggwwwwwwwwwwwwwwwwwwwwdddggg
+ggggggggggggggggggggggggggdggwwwwwwwwwwwwwwwwwwwwwwgdggg
+ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
+ggggggggggggggggggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
+gggggggggggddddgggggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
+gggggggggddddddddgggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
+gggggggggdddddddddggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
+gggggggggdddddddddggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
+gggggggggddddddddgggggggggdgwwwwwwwwwwwwwwwwwwwwwwwwdggg
+ggggggggggddddddggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg
+ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg
+ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg
+ggggggggggggddggggggggggggdgwwwwwwwwwwppwwwwwwwwwwwwdggg
+ggggggggggggddggggggggggggdgwwwwuuuuuuppwwwwwwwwwwwwdggg
+ggggggggggggddggggggggggggdggwwwuuuuuuppwwwwwwwwwwwgdggg
+ggggggggggggddggggggggggggdgggwwuuuuuuppwwwwwwwwwwggdggg
+ggggggggggggddgggggggdddggdgggggggggggppggggddddggggdggg
+ooggggggggggddggggggddddggdggggggggggpppgggddddddgggdgoo
+oooddddddddddddddddddddddddddddddddddpppdddddddddddddooo
+oooddddddddddddddddddddddddddddgdddddddddddddddddddddooo
+ooggggggggggggggggggggggggggggggggdggddddddddddddddddgoo
+ggggggggggggggggggggggggggggggggggdgddddgggggggggggggggg
+gggggggggggggggggggggggggggggggggddddddddggggggggggggggg
+ggggggggggggggggggggggggggggggggdddddddddggggggggggggggg
+gggggggggggggggggggggggggggggggddddddddddggggggggggggggg
+ggggggggggggggggggggggggggggggggddddddddgggggggggggggggg
+gggggggggggggggggggggggggggggggggdddddgggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
@@ -77,6 +77,15 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
+[node name="MillwoodLakeBank" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(448, 576)
+texture_path = "res://assets/original/millwood-lake-bank.png"
+placeholder_size = Vector2i(896, 576)
+placeholder_color = Color(1.000,1.000,1.000, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+
 [node name="Caravan" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(208, 160)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mobile_House_Medium_1.png"
@@ -85,13 +94,6 @@ placeholder_color = Color(0.541,0.498,0.600, 1)
 collision_size = Vector2(118, 40)
 collision_offset = Vector2(0, -20)
 casts_shadow = true
-
-[node name="CaravanLook" type="Area2D" parent="Entities"]
-position = Vector2(208, 166)
-script = ExtResource("5_inspect")
-interaction_id = &"inspect_caravan"
-area_size = Vector2(40, 16)
-lines = PackedStringArray("FLAVOR_CARAVAN")
 
 [node name="AdaFire" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(176, 196)
@@ -114,18 +116,18 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="AdaLantern" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(282, 162)
+position = Vector2(257, 173)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
 collision_size = Vector2(9, 4)
 collision_offset = Vector2(0.5, -3)
-light_color = Color(1.00, 0.75, 0.40, 1)
-light_offset = Vector2(0, -10)
-light_radius = 34
+light_color = Color(1.00, 0.70, 0.42, 1)
+light_offset = Vector2(0, -12)
+light_radius = 58
 
 [node name="AdaStump" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(150, 206)
+position = Vector2(154, 204)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Stump_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
@@ -133,7 +135,7 @@ collision_size = Vector2(15, 6)
 collision_offset = Vector2(-0.5, -3)
 
 [node name="AdaClothes" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(120, 150)
+position = Vector2(145, 160)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Clothes_2.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
@@ -157,7 +159,7 @@ anchor_id = &"pier"
 
 [node name="Buoy1" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(560, 150)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Buoy_1.png"
+texture_path = "res://assets/original/millwood-buoy-red.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
 collision_size = Vector2(0, 0)
@@ -165,7 +167,7 @@ collision_offset = Vector2(0, 0)
 
 [node name="Buoy2" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(700, 120)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Buoy_3.png"
+texture_path = "res://assets/original/millwood-buoy-green.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
 collision_size = Vector2(0, 0)
@@ -189,24 +191,24 @@ collision_offset = Vector2(0, 0)
 
 [node name="PierPost1" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(604, 226)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Pole_1.png"
+texture_path = "res://assets/original/millwood-jetty-post.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.416,0.478,0.353, 1)
-collision_size = Vector2(14, 4)
+collision_size = Vector2(4, 4)
 collision_offset = Vector2(0, -2)
 casts_shadow = true
 
 [node name="PierPost2" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(644, 226)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Pole_1.png"
+texture_path = "res://assets/original/millwood-jetty-post.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.416,0.478,0.353, 1)
-collision_size = Vector2(14, 4)
+collision_size = Vector2(4, 4)
 collision_offset = Vector2(0, -2)
 casts_shadow = true
 
 [node name="PierBarrel" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(646, 300)
+position = Vector2(657, 350)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_1.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
@@ -265,12 +267,13 @@ placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
 collision_size = Vector2(12, 6)
 collision_offset = Vector2(0, -3)
-light_color = Color(1.00, 0.55, 0.25, 1)
-light_offset = Vector2(0, -5)
-light_radius = 64
+light_color = Color(1.00, 0.54, 0.26, 1)
+light_offset = Vector2(0, -7)
+light_radius = 82
+light_show_if = {"period": ["evening", "night"]}
 
 [node name="CampLog" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(632, 446)
+position = Vector2(627, 436)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_Bench_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.416,0.478,0.353, 1)
@@ -278,11 +281,12 @@ collision_size = Vector2(26, 6)
 collision_offset = Vector2(0, -3)
 
 [node name="CampRest" type="Area2D" parent="Entities"]
-position = Vector2(600, 452)
+position = Vector2(596, 454)
 script = ExtResource("7_rest")
 interaction_id = &"rest_millwood_camp"
 area_size = Vector2(30, 14)
 prompt_key = "PROMPT_REST_FIRE"
+dialogue_id = &"millwood_camp"
 
 [node name="CampSign" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(470, 400)
@@ -363,7 +367,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Memorial" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(776, 392)
+position = Vector2(776, 411)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_5.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.541,0.498,0.600, 1)
@@ -371,7 +375,7 @@ collision_size = Vector2(12, 6)
 collision_offset = Vector2(0, -3)
 
 [node name="MemorialUse" type="Area2D" parent="Entities"]
-position = Vector2(776, 400)
+position = Vector2(776, 419)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_ford_memorial"
 area_size = Vector2(24, 16)
@@ -796,7 +800,7 @@ screen = "fish:lake"
 prompt_key = "PROMPT_FISH"
 
 [node name="FishBucket" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(648, 306)
+position = Vector2(640, 342)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Fish_Bucket_1.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
@@ -824,3 +828,216 @@ position = Vector2(176, 206)
 interaction_id = &"use_millwood_fire"
 screen = "cook"
 prompt_key = "PROMPT_COOK_FIRE"
+
+[node name="LakeTrailSign" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(407, 338)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Sign_2.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.816,0.816,0.816, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="LakeTrailSignRead" type="Area2D" parent="Entities"]
+position = Vector2(407, 344)
+script = ExtResource("5_inspect")
+interaction_id = &"read_millwood_trail"
+area_size = Vector2(20, 16)
+prompt_key = "PROMPT_READ"
+lines = PackedStringArray("MILLWOOD_BRANCH_SIGN")
+
+[node name="LakeOverlookSign" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(652, 27)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Sign_2.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.816,0.816,0.816, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="LakeOverlookSignRead" type="Area2D" parent="Entities"]
+position = Vector2(652, 33)
+script = ExtResource("5_inspect")
+interaction_id = &"read_millwood_overlook"
+area_size = Vector2(20, 16)
+prompt_key = "PROMPT_READ"
+lines = PackedStringArray("MILLWOOD_OVERLOOK_SIGN")
+
+[node name="LakeEastSign" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(860, 374)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Sign_2.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.816,0.816,0.816, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="LakeEastSignRead" type="Area2D" parent="Entities"]
+position = Vector2(860, 380)
+script = ExtResource("5_inspect")
+interaction_id = &"read_millwood_east"
+area_size = Vector2(20, 16)
+prompt_key = "PROMPT_READ"
+lines = PackedStringArray("MILLWOOD_EAST_SIGN")
+
+[node name="BathingSign" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(517, 333)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Sign_2.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.816,0.816,0.816, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="BathingSignRead" type="Area2D" parent="Entities"]
+position = Vector2(517, 339)
+script = ExtResource("5_inspect")
+interaction_id = &"read_millwood_bathing"
+area_size = Vector2(20, 16)
+prompt_key = "PROMPT_READ"
+lines = PackedStringArray("MILLWOOD_BATHING_SIGN")
+
+[node name="BathingBuoy1" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(516, 272)
+texture_path = "res://assets/original/millwood-buoy-red.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.761,0.412,0.286, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="BathingBuoy2" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(546, 272)
+texture_path = "res://assets/original/millwood-buoy-red.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.761,0.412,0.286, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="BathingBuoy3" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(576, 272)
+texture_path = "res://assets/original/millwood-buoy-red.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.761,0.412,0.286, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="BathingBuoy4" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(602, 272)
+texture_path = "res://assets/original/millwood-buoy-red.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.761,0.412,0.286, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="BathingBuoyWest" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(510, 306)
+texture_path = "res://assets/original/millwood-buoy-red.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.761,0.412,0.286, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="LookoutShelter" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(354, 306)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mobile_House_Small_3.png"
+placeholder_size = Vector2i(96, 96)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(89, 38)
+collision_offset = Vector2(0, -19)
+casts_shadow = true
+
+[node name="TackleShed" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(735, 346)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Junk_Shack_1.png"
+placeholder_size = Vector2i(96, 96)
+placeholder_color = Color(0.541,0.498,0.600, 1)
+collision_size = Vector2(88, 50)
+collision_offset = Vector2(0, -25)
+casts_shadow = true
+
+[node name="CaravanEntrance" type="Area2D" parent="Entities"]
+position = Vector2(183, 163)
+script = ExtResource("6_door")
+interaction_id = &"enter_millwood_caravan"
+area_size = Vector2(26, 14)
+prompt_key = "MILLWOOD_ENTER_CARAVAN"
+target_scene_id = &"millwood_caravan"
+target_spawn_id = &"from_trail"
+
+[node name="CaravanOutside" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(183, 181)
+script = ExtResource("4_spawn")
+spawn_id = &"outside_millwood_caravan"
+facing = Vector2(0, 1)
+
+[node name="LookoutEntrance" type="Area2D" parent="Entities"]
+position = Vector2(352, 312)
+script = ExtResource("6_door")
+interaction_id = &"enter_millwood_lookout"
+area_size = Vector2(26, 14)
+prompt_key = "MILLWOOD_ENTER_LOOKOUT"
+target_scene_id = &"millwood_lookout"
+target_spawn_id = &"from_trail"
+
+[node name="LookoutOutside" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(352, 332)
+script = ExtResource("4_spawn")
+spawn_id = &"outside_millwood_lookout"
+facing = Vector2(0, 1)
+
+[node name="TackleEntrance" type="Area2D" parent="Entities"]
+position = Vector2(759, 350)
+script = ExtResource("6_door")
+interaction_id = &"enter_millwood_tackle"
+area_size = Vector2(26, 14)
+prompt_key = "MILLWOOD_ENTER_TACKLE"
+target_scene_id = &"millwood_tackle"
+target_spawn_id = &"from_trail"
+
+[node name="TackleOutside" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(759, 364)
+script = ExtResource("4_spawn")
+spawn_id = &"outside_millwood_tackle"
+facing = Vector2(0, 1)
+
+[node name="NorthLookoutBench" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(622, 16)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_Bench_1.png"
+placeholder_size = Vector2i(32, 16)
+placeholder_color = Color(0.412,0.388,0.325, 1)
+collision_size = Vector2(25, 6)
+collision_offset = Vector2(0, -3)
+
+[node name="LookoutPathLantern" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(370, 328)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.412,0.388,0.325, 1)
+collision_size = Vector2(9, 4)
+collision_offset = Vector2(0.5, -3)
+light_color = Color(1.00, 0.71, 0.42, 1)
+light_offset = Vector2(0, -8)
+light_radius = 56
+
+[node name="TackleAwningCrates" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(680, 346)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Crates_2.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.412,0.388,0.325, 1)
+collision_size = Vector2(14, 7)
+collision_offset = Vector2(0, -3)
+
+[node name="TacklePathLantern" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(776, 350)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.412,0.388,0.325, 1)
+collision_size = Vector2(9, 4)
+collision_offset = Vector2(0.5, -3)
+light_color = Color(1.00, 0.71, 0.42, 1)
+light_offset = Vector2(0, -8)
+light_radius = 55
+
+[node name="JettyLifeRing" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(604, 332)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Life_Buoy_1.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.412,0.388,0.325, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)

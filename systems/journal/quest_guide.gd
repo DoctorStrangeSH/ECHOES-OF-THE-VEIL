@@ -51,9 +51,20 @@ static func target(case_id: StringName) -> Dictionary:
 			return {"npc": d.get("npc", "")}
 	var by_case: Dictionary = _guides.get(String(case_id), {})
 	var oid := current_objective_id(case_id)
-	if oid != "" and by_case.has(stage + "/" + oid):
-		return by_case[stage + "/" + oid]
-	return by_case.get(stage, {})
+	var guide: Dictionary = by_case.get(stage, {})
+	if oid != "":
+		guide = by_case.get(stage + "/" + oid, guide)
+	if not guide.has("leads"):
+		return guide
+	var next: Dictionary = {}
+	for lead: Dictionary in guide["leads"]:
+		if not StoryRules.evaluate(lead.get("if", {})):
+			continue
+		if next.is_empty():
+			next = lead
+		if when_ok(lead) and (scene_of(lead) != &"" or (not lead.has("npc") and not lead.has("scene") and lead.has("note"))):
+			return lead
+	return next
 
 
 static func when_ok(g: Dictionary) -> bool:
@@ -169,6 +180,9 @@ static func world_target(location: Node, g: Dictionary) -> Node2D:
 	if location == null or g.is_empty():
 		return null
 	var here := GameState.current_scene_id
+	# Some investigations have no single next object to point at inside.
+	if String(here) in g.get("hide_marker_in", []):
+		return null
 	var scene := scene_of(g)
 	if scene == &"":
 		return null
@@ -193,7 +207,16 @@ static func world_target(location: Node, g: Dictionary) -> Node2D:
 
 static func _visible_node(location: Node, names: Array) -> Node2D:
 	for nm: Variant in names:
-		var n := location.find_child(String(nm), true, false)
+		var name := ""
+		if nm is Dictionary:
+			if not StoryRules.evaluate(nm.get("if", {})):
+				continue
+			name = String(nm.get("name", ""))
+		else:
+			name = String(nm)
+		if name.is_empty():
+			continue
+		var n := location.find_child(name, true, false)
 		if n is Node2D and (n as Node2D).is_visible_in_tree():
 			if n is Interactable and not (n as Interactable).enabled:
 				continue

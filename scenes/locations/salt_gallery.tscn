@@ -35,16 +35,16 @@ palette_id = "salt_tunnels"
 layout = "################################
 #WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwwwww#
-#ffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffff#
-#fffppppppppppppppppppppppppfff#
-#fffppppppppppppppppppppppppffff
-#fffppppppppppppppppppppppppffff
-#fffppppppppppppppppppppppppfff#
-#fffppppppppppppppppppppppppfff#
-#fffppppppppppppppppppppppppfff#
-#ffffffffffffffffffffffffffffff#
+#fdddddddffffffffrrrrffffdddddf#
+#fdddddddffffffffrrrrffffdddddf#
+#fdddddddffffffffrrrrffffdddddf#
+#ffffffffffffffffrrrrffffffffff#
+#frrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+#frrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+#ffffffffffrrrfffffffffffffffff#
+#ffffffffffrrrfffffffffffffffff#
+#ffffffffffrrrfffffffffffffffff#
+#ffffffffffrrrfffffffffffffffff#
 #ffffffffffffffffffffffffffffff#
 #ffffffffffffffffffffffffffffff#
 ################################"
@@ -57,6 +57,87 @@ y_sort_enabled = true
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="NpcAnchors" type="Node2D" parent="."]
+
+[node name="CacheCrackFace" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(304, 52)
+texture_path = "res://assets/original/salt-cache-crack.png"
+placeholder_size = Vector2i(32, 29)
+placeholder_color = Color(0.447,0.420,0.400, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="Entities/CacheCrackFace"]
+script = ExtResource("10_cond")
+show_if = {"not_flag": "salt.cache_open"}
+
+[node name="CacheClearFace" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(304, 52)
+texture_path = "res://assets/original/salt-cache-open.png"
+placeholder_size = Vector2i(32, 29)
+placeholder_color = Color(0.447,0.420,0.400, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="Condition" type="Node" parent="Entities/CacheClearFace"]
+script = ExtResource("10_cond")
+show_if = {"flag": "salt.cache_open"}
+
+[node name="GalleryWorkLight" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(80, 53)
+texture_path = "res://assets/original/underpass-steel-lamp.png"
+placeholder_size = Vector2i(16, 23)
+placeholder_color = Color(0.447,0.420,0.400, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.98, 0.78, 0.58, 1)
+light_offset = Vector2(0, -9)
+light_radius = 27
+
+[node name="GalleryCacheLight" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(332, 53)
+texture_path = "res://assets/original/underpass-steel-lamp.png"
+placeholder_size = Vector2i(16, 23)
+placeholder_color = Color(0.447,0.420,0.400, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.98, 0.78, 0.58, 1)
+light_offset = Vector2(0, -9)
+light_radius = 27
+
+[node name="SaltBagStack" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(113, 65)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/11_Halloween_Singles_Shadowless/Halloween_Singles_Shadowless_97.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.447,0.420,0.400, 1)
+collision_size = Vector2(22, 7)
+collision_offset = Vector2(0, -4)
+casts_shadow = true
+
+[node name="MortarChips" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(335, 75)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Stone_7.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.545,0.518,0.506, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="EndPillar1" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(172, 93)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Big_Pillar.png"
+placeholder_size = Vector2i(16, 80)
+placeholder_color = Color(0.443,0.427,0.486, 1)
+collision_size = Vector2(14, 8)
+collision_offset = Vector2(0, -4)
+casts_shadow = true
+
+[node name="EndPillar2" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(390, 93)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Big_Pillar.png"
+placeholder_size = Vector2i(16, 80)
+placeholder_color = Color(0.443,0.427,0.486, 1)
+collision_size = Vector2(14, 8)
+collision_offset = Vector2(0, -4)
+casts_shadow = true
 
 [node name="Sluice" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(48, 64)
@@ -127,8 +208,8 @@ lines = PackedStringArray("SALT_NOTE_1", "SALT_NOTE_2")
 
 [node name="NoteCrate" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(200, 196)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/11_Halloween_Singles_Shadowless/Halloween_Singles_Shadowless_97.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/port-manifest.png"
+placeholder_size = Vector2i(24, 24)
 placeholder_color = Color(0.478,0.439,0.408, 1)
 collision_size = Vector2(17, 10)
 collision_offset = Vector2(-6.5, -15)

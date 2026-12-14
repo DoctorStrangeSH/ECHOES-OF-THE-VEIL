@@ -21,6 +21,8 @@ const WINDOW_MODES: Array[String] = ["windowed", "fullscreen", "borderless"]
 const TEXT_SPEEDS := {"slow": 30.0, "normal": 50.0, "fast": 90.0, "instant": 0.0}
 const TEXT_SPEED_ORDER: Array[String] = ["slow", "normal", "fast", "instant"]
 
+## Override only in isolated test fixtures, as with SaveService.save_dir.
+var settings_path := PATH
 var guidance := "detailed"
 var volume := 8  # 0..VOLUME_STEPS
 var music := 7  # 0..VOLUME_STEPS, relative to the master volume
@@ -42,7 +44,7 @@ func _ready() -> void:
 
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(PATH) != OK:
+	if cfg.load(settings_path) != OK:
 		return
 	guidance = String(cfg.get_value("game", "guidance", guidance))
 	if not guidance in GUIDANCE_MODES:
@@ -74,10 +76,19 @@ func save_settings() -> void:
 	cfg.set_value("video", "window_mode", window_mode)
 	cfg.set_value("video", "resolution", resolution)
 	cfg.set_value("game", "text_speed", text_speed)
-	cfg.save(PATH)
+	cfg.save(settings_path)
 
 
-func apply() -> void:
+## Preview a mixer change without resetting the window position or resolution.
+## The settings screen persists a complete drag only once, at release.
+func set_mix(master_level: int, music_level: int) -> void:
+	volume = clampi(master_level, 0, VOLUME_STEPS)
+	music = clampi(music_level, 0, VOLUME_STEPS)
+	_apply_mix()
+	changed.emit()
+
+
+func _apply_mix() -> void:
 	var bus := AudioServer.get_bus_index(&"Master")
 	AudioServer.set_bus_mute(bus, volume == 0)
 	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(0.001, float(volume) / VOLUME_STEPS)))
@@ -85,6 +96,10 @@ func apply() -> void:
 	if mb >= 0:
 		AudioServer.set_bus_mute(mb, music == 0)
 		AudioServer.set_bus_volume_db(mb, linear_to_db(maxf(0.001, float(music) / VOLUME_STEPS)))
+
+
+func apply() -> void:
+	_apply_mix()
 	fullscreen = window_mode != "windowed"
 	if DisplayServer.get_name() != "headless":
 		_apply_window()
@@ -102,12 +117,24 @@ func _apply_window() -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 			var screen := DisplayServer.screen_get_size()
-			var size := resolution
-			if screen.x > 0 and (size.x > screen.x or size.y > screen.y):
-				size = screen * 9 / 10
-			DisplayServer.window_set_size(size)
+			var size := fitted_window_size(resolution, screen)
+			get_tree().root.size = size
 			if screen.x > 0:
-				DisplayServer.window_set_position(DisplayServer.screen_get_position() + (screen - size) / 2)
+				get_tree().root.position = DisplayServer.screen_get_position() + (screen - size) / 2
+
+
+## Keep the integer-scaled base frame whole on screens too small for the
+## saved size. An arbitrary percentage can cut off menus on a compact display.
+static func fitted_window_size(preferred: Vector2i, screen: Vector2i) -> Vector2i:
+	if screen.x <= 0 or screen.y <= 0:
+		return preferred
+	if preferred.x > 0 and preferred.y > 0 and preferred.x <= screen.x and preferred.y <= screen.y:
+		return preferred
+	var base := Vector2i(480, 270)
+	if screen.x < base.x or screen.y < base.y:
+		return screen
+	var multiple := mini(floori(float(screen.x) / base.x), floori(float(screen.y) / base.y))
+	return base * multiple
 
 
 ## Resolutions that fit the current screen (all of them if it is unknown).
@@ -117,7 +144,7 @@ func resolutions() -> Array[Vector2i]:
 	for r in RESOLUTIONS:
 		if screen.x <= 0 or (r.x <= screen.x and r.y <= screen.y):
 			out.append(r)
-	return out if not out.is_empty() else [RESOLUTIONS[0]]
+	return out if not out.is_empty() else [fitted_window_size(RESOLUTIONS[0], screen)]
 
 
 func cycle_resolution(step: int = 1) -> void:

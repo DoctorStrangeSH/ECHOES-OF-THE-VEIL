@@ -6,6 +6,56 @@
   "dialogue": "martha",
   "schedule": [
    {
+    "period": "evening",
+    "if": {
+     "any": [
+      {
+       "quest_stage": [
+        "case_last_broadcast",
+        "reprise"
+       ]
+      },
+      {
+       "all": [
+        {
+         "any": [
+          {
+           "quest_outcome": [
+            "case_last_broadcast",
+            "public"
+           ]
+          },
+          {
+           "quest_outcome": [
+            "case_last_broadcast",
+            "reprise"
+           ]
+          }
+         ]
+        },
+        {
+         "any": [
+          {
+           "not_flag": "air.broadcast_day"
+          },
+          {
+           "days_since_flag": [
+            "air.broadcast_day",
+            1
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "scene": "cafe",
+    "anchor": "guest_martha_song",
+    "facing": "down",
+    "activity": "look"
+   },
+   {
     "period": [
      "morning",
      "afternoon",
@@ -24,6 +74,13 @@
   "color": "#80a0d0",
   "dialogue": "lou",
   "schedule": [
+   {
+    "period": "morning",
+    "scene": "market_street",
+    "anchor": "lou_opening",
+    "facing": "down",
+    "activity": "work"
+   },
    {
     "period": [
      "afternoon",
@@ -44,14 +101,96 @@
   "schedule": [
    {
     "period": [
-     "morning",
-     "afternoon",
-     "evening"
+     "morning"
     ],
     "scene": "gym",
     "anchor": "coach",
     "facing": "down",
-    "activity": "work"
+    "activity": "look"
+   },
+   {
+    "period": [
+     "afternoon"
+    ],
+    "scene": "gym",
+    "anchor": "coach_strength",
+    "facing": "left",
+    "activity": "look"
+   },
+   {
+    "period": [
+     "evening"
+    ],
+    "scene": "gym",
+    "anchor": "coach_ring",
+    "facing": "left",
+    "activity": "look"
+   }
+  ]
+ },
+ "gym_runner": {
+  "name": "NPC_GYM_RUNNER",
+  "premade": "Premade_Character_03",
+  "color": "#497d75",
+  "dialogue": "gym_runner",
+  "schedule": [
+   {
+    "period": "morning",
+    "if": {
+     "all": [
+      {
+       "quest_outcome": [
+        "case_last_round",
+        "runner"
+       ]
+      },
+      {
+       "not": {
+        "weather": "rain"
+       }
+      }
+     ]
+    },
+    "scene": "greyford_park",
+    "anchor": "barlow_start",
+    "facing": "down",
+    "activity": "look"
+   },
+   {
+    "period": [
+     "morning",
+     "afternoon"
+    ],
+    "scene": "gym",
+    "anchor": "gym_run_belt",
+    "facing": "up",
+    "activity": "gym_run"
+   },
+   {
+    "period": "evening",
+    "scene": "cafe",
+    "anchor": "runner_window",
+    "facing": "up",
+    "activity": "look"
+   }
+  ]
+ },
+ "gym_boxer": {
+  "name": "NPC_GYM_BOXER",
+  "premade": "Premade_Character_15",
+  "color": "#9d7168",
+  "dialogue": "gym_boxer",
+  "schedule": [
+   {
+    "period": [
+     "afternoon",
+     "evening"
+    ],
+    "scene": "gym",
+    "anchor": "gym_box_station",
+    "facing": "right",
+    "activity": "gym_box",
+    "equipment": "NpcHeavyBag"
    }
   ]
  }

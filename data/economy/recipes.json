@@ -2,6 +2,7 @@
  "_doc": "Workbench recipes. Rule (tested): crafting never yields more sale value than the cheapest purchase cost of its inputs.",
  "repair_kit": {
   "name": "ITEM_REPAIR_KIT",
+  "home_upgrade": "workbench",
   "inputs": {
    "scrap": 2
   },

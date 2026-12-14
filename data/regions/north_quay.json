@@ -5,38 +5,32 @@
  "options": {
   "outdoors": true
  },
- "layout": {
-  "generator": "bands",
-  "width": 40,
-  "bands": [
-   [
-    "w",
-    3
-   ],
-   [
-    "o",
-    2
-   ],
-   [
-    "s",
-    7
-   ],
-   [
-    "r",
-    3
-   ],
-   [
-    "s",
-    3
-   ]
-  ]
- },
+ "layout": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "oooooooooooooooooooooooooooooooooooooooo",
+  "oooooooooooooooooooooooooooooooooooooooo",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "sssssssssssssssssssssooooooooossssssssss",
+  "sssssssssssssssssssssooooooooossssssssss",
+  "sssssssssssssssssssssooooooooossssssssss",
+  "sssssssssssssssssssssooooooooosssssbbsss",
+  "sssssssssssssssssssssssssssssssssssbbsss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss"
+ ],
  "nodes": [
   {
    "template": "building",
    "tex": "@building/Hardware_Store.png",
    "x": 176,
-   "y": 192,
+   "y": 160,
    "name": "MeridianAnnex",
    "color": "#808890",
    "depth": 60,
@@ -52,8 +46,8 @@
    "kind": "prop",
    "name": "LightTower",
    "tex": "@worksite/Light_Tower_1.png",
-   "x": 288,
-   "y": 176,
+   "x": 334,
+   "y": 153,
    "col": [
     20,
     8
@@ -68,8 +62,8 @@
    "kind": "prop",
    "name": "Excavator",
    "tex": "@worksite/Excavator_1.png",
-   "x": 400,
-   "y": 190,
+   "x": 417,
+   "y": 153,
    "col": [
     40,
     20
@@ -84,8 +78,8 @@
    "kind": "prop",
    "name": "Lifter",
    "tex": "@worksite/Scissor_Lifter_1.png",
-   "x": 80,
-   "y": 180,
+   "x": 79,
+   "y": 140,
    "col": [
     40,
     12
@@ -102,15 +96,15 @@
    "name": "Stack",
    "points": [
     [
-     340,
-     110
+     356,
+     112
     ],
     [
-     372,
-     110
+     399,
+     112
     ],
     [
-     460,
+     453,
      112
     ]
    ],
@@ -125,7 +119,7 @@
    "name": "UnderpassSteps",
    "tex": "@worksite/Entrance_1.png",
    "x": 540,
-   "y": 200,
+   "y": 172,
    "col": [
     0,
     0
@@ -141,7 +135,7 @@
    "name": "UnderpassDoor",
    "id": "door_quay_underpass",
    "x": 540,
-   "y": 196,
+   "y": 168,
    "area": [
     40,
     14
@@ -180,7 +174,7 @@
    "name": "UnderpassLook",
    "id": "inspect_underpass_closed",
    "x": 540,
-   "y": 196,
+   "y": 168,
    "area": [
     40,
     14
@@ -221,7 +215,7 @@
    "name": "UnderpassFront",
    "id": "underpass_front",
    "x": 540,
-   "y": 220,
+   "y": 184,
    "facing": [
     0,
     1
@@ -243,7 +237,7 @@
    },
    "at": {
     "xs": [
-     120,
+     96,
      360,
      600
     ],
@@ -270,7 +264,7 @@
    "name": "FromGreyford",
    "id": "from_greyford",
    "x": 32,
-   "y": 152,
+   "y": 180,
    "facing": [
     1,
     0
@@ -281,7 +275,7 @@
    "name": "WayBack",
    "id": "door_quay_greyford",
    "x": 6,
-   "y": 152,
+   "y": 180,
    "area": [
     12,
     40
@@ -298,8 +292,8 @@
      128
     ],
     "annex": [
-     200,
-     210
+     260,
+     150
     ]
    }
   },
@@ -363,6 +357,54 @@
     -3
    ],
    "color": "#6080a0"
+  },
+  {
+   "kind": "prop",
+   "name": "WorksBollardWest",
+   "tex": "@camp/Pier_Props_3.png",
+   "x": 341,
+   "y": 156,
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2.0
+   ],
+   "color": "#615a54"
+  },
+  {
+   "kind": "prop",
+   "name": "WorksBollardEast",
+   "tex": "@camp/Pier_Props_3.png",
+   "x": 477,
+   "y": 156,
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2.0
+   ],
+   "color": "#615a54"
+  },
+  {
+   "kind": "prop",
+   "name": "StairLandingLamp",
+   "tex": "@city/Street_Lamp_5.png",
+   "x": 577,
+   "y": 170,
+   "col": [
+    6,
+    4
+   ],
+   "off": [
+    0,
+    -2.0
+   ],
+   "color": "#474650"
   }
  ]
 }

@@ -263,6 +263,17 @@ boss_path = NodePath("../Entities/CensusTaker")
 engaged_flag = &"boss.census_taker.engaged"
 area_size = Vector2(320, 140)
 
+[node name="CensusPage" parent="Entities" instance=ExtResource("16_pickup")]
+position = Vector2(576, 200)
+interaction_id = &"pickup_census_page"
+item_id = &"ledger_page"
+pickup_flag = &"pickup.census_page"
+prompt_key = "PROMPT_PLATFORM_CENSUS_PAGE"
+
+[node name="Condition" type="Node" parent="Entities/CensusPage"]
+script = ExtResource("10_cond")
+show_if = {"flag": "boss.census_taker.defeated", "not_flag": "pickup.census_page", "not_evidence": "e_census_page", "not": {"has_item": "ledger_page"}}
+
 [node name="RelayOnTrack" parent="Entities" instance=ExtResource("16_pickup")]
 position = Vector2(424, 96)
 interaction_id = &"pickup_tram_relay_platform"

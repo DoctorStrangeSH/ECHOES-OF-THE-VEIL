@@ -14,9 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Fast content checks first: they need only Python, no Godot.
+      # Fast content checks first, before installing Godot.
       - name: Validate content (dialogue, quests, scenes, strings, economy)
         run: python3 tools/validate_content.py
+
+      - name: Coastal sand follows the streamed shoreline
+        run: |
+          python3 -m venv "$RUNNER_TEMP/shoreline-venv"
+          "$RUNNER_TEMP/shoreline-venv/bin/python" -m pip install Pillow==12.2.0
+          "$RUNNER_TEMP/shoreline-venv/bin/python" tools/world/build_world.py --check-beach
 
       - name: Asset license guard
         run: python3 tools/validate_assets.py
@@ -34,9 +40,24 @@ jobs:
           mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
           chmod +x godot
 
+      - name: Install and verify the release score
+        run: |
+          command -v ffmpeg >/dev/null || sudo apt-get install -y ffmpeg
+          python3 tools/music/install_score.py
+          python3 tools/music/check_score.py
+
       # LimeZu art is not in the repo (license), so CI runs with placeholders.
       - name: Import project
         run: ./godot --headless --path . --import || true
+
+      - name: Windows data pack on a clean profile and a previous-schema save
+        run: |
+          set -euo pipefail
+          pack_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$pack_dir"' EXIT
+          ./godot --headless --path . --export-pack "Windows x64" "$pack_dir/EchoesOfTheVeil.pck"
+          GODOT="$PWD/godot" bash tools/check_windows_package.sh "$pack_dir/EchoesOfTheVeil.pck"
+          ./godot --headless --fixed-fps 60 --main-pack "$pack_dir/EchoesOfTheVeil.pck" --script "$PWD/tools/score_player_probe.gd"
 
       - name: Compile all scripts
         run: ./godot --headless --path . res://tools/check_scripts.tscn
@@ -44,8 +65,418 @@ jobs:
       - name: Unit tests
         run: ./godot --headless --path . res://tests/test_runner.tscn
 
+      - name: Café dominoes, daily record and save restore
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_DOMINO_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/cafe_domino_test.tscn 2>&1 | tee "domino-$lang.log"
+            grep -Eq '^DOMINO: [0-9]+ checks, 0 failed$' "domino-$lang.log"
+            ! grep -E "SCRIPT ERROR|DOMINO FAIL" "domino-$lang.log"
+          done
+
+      - name: Greyford postcard walk and next-day Mooring exhibit
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_POSTCARD_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/postcard_walk_test.tscn 2>&1 | tee "postcards-$lang.log"
+            grep -Eq '^POSTCARD: [0-9]+ checks, 0 failed$' "postcards-$lang.log"
+            ! grep -E "SCRIPT ERROR|POSTCARD FAIL" "postcards-$lang.log"
+          done
+
+      - name: Greyford day, wages or future thanks
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/greyford_day_test.tscn 2>&1 | tee greyford-day.log
+          grep -Eq '^GREYFORD DAY: [0-9]+ checks, 0 failed$' greyford-day.log
+          ! grep -E 'SCRIPT ERROR|DAY FAIL' greyford-day.log
+
+      - name: Fresh-budget traveler, recoverable engine job and return transport
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_TRAVELER_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/traveler_route_test.tscn 2>&1 | tee "traveler-$lang.log"
+            grep -Eq '^TRAVELER ROUTE: [0-9]+ checks, 0 failed$' "traveler-$lang.log"
+            ! grep -E "SCRIPT ERROR|TRAVEL FAIL" "traveler-$lang.log"
+          done
+
+      - name: Save and open-world restore regression
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/save_world_test.tscn 2>&1 | tee save-world.log
+          grep -Fx "SAVE WORLD: 0 failed" save-world.log
+          ! grep -E "SCRIPT ERROR|SAVE WORLD FAIL" save-world.log
+
+      - name: Drive, park, restore, and return from Greyford harbour
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/car_round_trip_test.tscn 2>&1 | tee car-round-trip.log
+          grep -Eq '^CAR ROUND TRIP: [0-9]+ checks, 0 failed$' car-round-trip.log
+          ! grep -E "SCRIPT ERROR|CAR FAIL" car-round-trip.log
+
+      - name: Ferry timetable, St Carrow chapel, and late return in both languages
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            CARROW_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/ferry_timetable_test.tscn 2>&1 | tee "ferry-$lang.log"
+            grep -Eq '^FERRY TIMETABLE: [0-9]+ checks, 0 failed$' "ferry-$lang.log"
+            ! grep -E "SCRIPT ERROR|FERRY FAIL" "ferry-$lang.log"
+          done
+
+      - name: Passenger flight, cabin transition, and next-day return
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/passenger_flight_test.tscn 2>&1 | tee passenger-flight.log
+          grep -Eq '^PLANE PASSENGER: [0-9]+ checks, 0 failed$' passenger-flight.log
+          ! grep -E "SCRIPT ERROR|PLANE FAIL" passenger-flight.log
+
+      - name: Port wages, fishing gear, and the first passenger ticket
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/port_payday_test.tscn 2>&1 | tee port-payday.log
+          grep -Eq '^PORT PAYDAY: [0-9]+ checks, 0 failed$' port-payday.log
+          ! grep -E "SCRIPT ERROR|PORT FAIL" port-payday.log
+
+      - name: City wages, housing, voluntary rent and distinct talent outcomes
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_HOME_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/home_base_test.tscn 2>&1 | tee "home-base-$lang.log"
+            grep -Eq '^HOME BASE: [0-9]+ checks, 0 failed$' "home-base-$lang.log"
+            ! grep -E "SCRIPT ERROR|HOME FAIL" "home-base-$lang.log"
+          done
+
+      - name: Millwood hiking loop, campsite, and safe swimming
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/millwood_trail_test.tscn 2>&1 | tee millwood-trail.log
+          grep -Eq '^MILLWOOD TRAIL: [0-9]+ checks, 0 failed$' millwood-trail.log
+          ! grep -E "SCRIPT ERROR|TRAIL FAIL" millwood-trail.log
+
+      - name: Bread Boat recording, consent path, and lasting outcomes
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/bread_boat_test.tscn 2>&1 | tee bread-boat.log
+          grep -Eq '^BREAD BOAT: [0-9]+ checks, 0 failed$' bread-boat.log
+          ! grep -E "SCRIPT ERROR|BOAT FAIL" bread-boat.log
+
+      - name: Last Round running club and footwork on the real map
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/club_drill_test.tscn 2>&1 | tee club-drills.log
+          grep -Eq '^CLUB DRILLS: [0-9]+ checks, 0 failed$' club-drills.log
+          ! grep -E "SCRIPT ERROR|CLUB FAIL" club-drills.log
+
+      - name: Jonah's optional harbour meeting in Russian and English
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_QUAY_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/jonah_quay_test.tscn 2>&1 | tee "jonah-quay-$lang.log"
+            grep -Eq '^JONAH QUAY: [0-9]+ checks, 0 failed$' "jonah-quay-$lang.log"
+            ! grep -E "SCRIPT ERROR|QUAY FAIL" "jonah-quay-$lang.log"
+          done
+
+      - name: Mara's Rowan meeting and the archive schedule in Russian and English
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_GREEN_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/mara_green_test.tscn 2>&1 | tee "mara-green-$lang.log"
+            grep -Eq '^MARA GREEN: [0-9]+ checks, 0 failed$' "mara-green-$lang.log"
+            ! grep -E "SCRIPT ERROR|GREEN FAIL" "mara-green-$lang.log"
+          done
+
+      - name: Act I alternate leads and deadlines
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/act_one_routes_test.tscn 2>&1 | tee act-one.log
+          grep -Fx "ACT I ROUTES: 0 failed" act-one.log
+          ! grep -E "SCRIPT ERROR|ACT I FAIL" act-one.log
+
+      - name: Walk Theo’s hallway and preserved mystery doorway
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/theo_hall_walk_test.tscn 2>&1 | tee theo-hall.log
+          grep -Eq '^THEO HALL: [1-9][0-9]* checks, 0 failed' theo-hall.log
+          ! grep -q 'SCRIPT ERROR' theo-hall.log
+      - name: Physical tram stop in rain and dry evening
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/tram_walk_test.tscn 2>&1 | tee tram-walk.log
+          grep -Fx "TRAM WALK: 0 failed" tram-walk.log
+          ! grep -E "SCRIPT ERROR|TRAM WALK FAIL" tram-walk.log
+
+      - name: Census page survives leaving the phantom platform
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/platform_page_test.tscn 2>&1 | tee platform-page.log
+          grep -Fx "PLATFORM PAGE: 0 failed" platform-page.log
+          ! grep -E "SCRIPT ERROR|PLATFORM PAGE FAIL" platform-page.log
+
+      - name: Ward entry after refusal and its independent route
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ward_entry_routes_test.tscn 2>&1 | tee ward-route.log
+          grep -Fx "WARD ROUTE: 0 failed" ward-route.log
+          ! grep -E "SCRIPT ERROR|WARD FAIL" ward-route.log
+
+      - name: Conductor evidence survives leaving and loading
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/conductor_ticket_test.tscn 2>&1 | tee ticket.log
+          grep -Fx "TICKET ROUTE: 0 failed" ticket.log
+          ! grep -E "SCRIPT ERROR|TICKET FAIL" ticket.log
+
+      - name: Resonator and the optional flood deduction
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/resonator_routes_test.tscn 2>&1 | tee resonator.log
+          grep -Fx "RESONATOR ROUTE: 0 failed" resonator.log
+          ! grep -E "SCRIPT ERROR|RESONATOR FAIL" resonator.log
+
+      - name: Act IV memories, verdicts and one-time bonus
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/memory_nights_test.tscn 2>&1 | tee memory-nights.log
+          grep -Fx "MEMORY NIGHTS: 0 failed" memory-nights.log
+          ! grep -E "SCRIPT ERROR|MEMORIES FAIL" memory-nights.log
+
+      - name: Anchor threshold visibility, both doors and saved return
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/anchor_threshold_test.tscn 2>&1 | tee anchor-threshold.log
+          grep -Fx "ANCHOR WALK: 0 failed" anchor-threshold.log
+          ! grep -E "SCRIPT ERROR|ANCHOR WALK FAIL" anchor-threshold.log
+
+      - name: Walk to the Anchor Heart after the real defeat event
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/anchor_heart_walk_test.tscn 2>&1 | tee heart-walk.log
+          grep -Fx "HEART WALK: 0 failed" heart-walk.log
+          ! grep -E "SCRIPT ERROR|HEART WALK FAIL" heart-walk.log
+
+      - name: Three ending choices and epilogue save recovery
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ending_resume_test.tscn 2>&1 | tee ending-resume.log
+          grep -Fx "ENDING RESUME: 0 failed" ending-resume.log
+          ! grep -E "SCRIPT ERROR|ENDINGS FAIL" ending-resume.log
+
+      - name: Gym doors, stations, schedule and save compatibility
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/gym_routes_test.tscn 2>&1 | tee gym.log
+          grep -Fx "GYM: 0 failed" gym.log
+          ! grep -E "SCRIPT ERROR|GYM FAIL" gym.log
+
+      - name: Park rivals, streamed football and rainy café
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/park_rivals_test.tscn 2>&1 | tee park-rivals.log
+          grep -Fx "PARK: 0 failed" park-rivals.log
+          ! grep -E "SCRIPT ERROR|PARK FAIL" park-rivals.log
+
+      - name: Archive clues, Act III doors and save migration
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/archive_routes_test.tscn 2>&1 | tee archive.log
+          grep -Fx "ARCHIVE: 0 failed" archive.log
+          ! grep -E "SCRIPT ERROR|ARCHIVE FAIL" archive.log
+
+      - name: Old Quarter to the Anchor and back to the same street door
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/archive_chain_test.tscn 2>&1 | tee archive-chain.log
+          grep -Fx "ARCHIVE CHAIN: 0 failed" archive-chain.log
+          ! grep -E "SCRIPT ERROR|ARCHIVE CHAIN FAIL" archive-chain.log
+
+      - name: Keepers' stairs, Seal decisions and old room saves
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/seal_walk_test.tscn 2>&1 | tee seal-walk.log
+          grep -Fx "SEAL ROUTE: 0 failed" seal-walk.log
+          ! grep -E "SCRIPT ERROR|SEAL FAIL" seal-walk.log
+
+      - name: Rook Repairs story gate, walkable interactions and save migration
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/rook_shop_routes_test.tscn 2>&1 | tee rook-shop.log
+          grep -Fx "ROOK SHOP: 0 failed" rook-shop.log
+          ! grep -E "SCRIPT ERROR|ROOK SHOP FAIL" rook-shop.log
+
+      - name: Ashbridge museum exhibits, curator and legacy saves
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ashbridge_museum_route_test.tscn 2>&1 | tee ashbridge-museum.log
+          grep -Fx "MUSEUM: 0 failed" ashbridge-museum.log
+          ! grep -E "SCRIPT ERROR|MUSEUM FAIL" ashbridge-museum.log
+
+      - name: Cavenmouth post office clue and walkable route
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/cavenmouth_post_route_test.tscn 2>&1 | tee cavenmouth-post.log
+          grep -Fx "POST: 0 failed" cavenmouth-post.log
+          ! grep -E "SCRIPT ERROR|POST FAIL" cavenmouth-post.log
+
+      - name: Pell's Bakery trade, seating and save migration
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/bakery_routes_test.tscn 2>&1 | tee bakery.log
+          grep -Fx "BAKERY: 0 failed" bakery.log
+          ! grep -E "SCRIPT ERROR|BAKERY FAIL" bakery.log
+
+      - name: The Mooring cafe routes
+        shell: bash
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/cafe_routes_test.tscn 2>&1 | tee cafe.log
+          grep -Fx "CAFE: 0 failed" cafe.log
+          ! grep -E "SCRIPT ERROR|CAFE FAIL" cafe.log
+
+      - name: Coverage of the story and transit location roster
+        run: |
+          set -o pipefail
+          ./godot --headless --path . res://tests/world_purpose_test.tscn 2>&1 | tee world-purpose.log
+          grep -Fx "WORLD PURPOSE: 0 failed" world-purpose.log
+          ! grep -E "SCRIPT ERROR|WORLD PURPOSE FAIL" world-purpose.log
+
+      - name: Lighthouse return visits and distinct consequences
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/lighthouse_locker_test.tscn 2>&1 | tee lighthouse.log
+          grep -Fx "LIGHTHOUSE: 0 failed" lighthouse.log
+          ! grep -E "SCRIPT ERROR|LIGHTHOUSE FAIL" lighthouse.log
+
+      - name: Millstone layout, bar, cards and return door
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/millstone_layout_test.tscn 2>&1 | tee millstone.log
+          grep -Fx "MILLSTONE: 0 failed" millstone.log
+          ! grep -E "SCRIPT ERROR|MILLSTONE FAIL" millstone.log
+
+      - name: Ropeworks paths, repair gauge and saved report
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/ropeworks_route_test.tscn 2>&1 | tee ropeworks.log
+          grep -Fx "ROPE ROUTE: 0 failed" ropeworks.log
+          ! grep -E "SCRIPT ERROR|ROPE ROUTE FAIL" ropeworks.log
+
+      - name: Brook Farm on foot, well repair and house save
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/brook_farm_route_test.tscn 2>&1 | tee brook-route.log
+          grep -Fx "BROOK ROUTE: 0 failed" brook-route.log
+          ! grep -E "SCRIPT ERROR|BROOK ROUTE FAIL" brook-route.log
+
+      - name: Greyford title and save choice
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/greyford_menu_test.tscn 2>&1 | tee greyford-menu.log
+          grep -Fx "MENU failures: 0" greyford-menu.log
+          ! grep -E "SCRIPT ERROR|MENU FAIL" greyford-menu.log
+
+      - name: Field HUD and dialogue in both languages and sizes
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/field_ui_test.tscn 2>&1 | tee field-ui.log
+          grep -q '^FIELD OK:' field-ui.log
+          ! grep -E "SCRIPT ERROR|FIELD FAIL" field-ui.log
+
+      - name: Inventory and character screens in both languages and sizes
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/field_kit_test.tscn 2>&1 | tee field-kit.log
+          grep -Fx "KIT failures: 0" field-kit.log
+          ! grep -E "SCRIPT ERROR|KIT FAIL" field-kit.log
+
+      - name: Field menu tab routes and pause boundaries
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/field_menu_routes_test.tscn 2>&1 | tee field-menu-routes.log
+          grep -Fx "TAB ROUTE failures: 0" field-menu-routes.log
+          ! grep -E "SCRIPT ERROR|TAB ROUTE FAIL" field-menu-routes.log
+
+      - name: Greyford pause, dialogs, audio and preferences
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/greyford_pause_test.tscn 2>&1 | tee greyford-pause.log
+          grep -Fx "PAUSE failures: 0" greyford-pause.log
+          ! grep -E "SCRIPT ERROR|PAUSE FAIL" greyford-pause.log
+
+      - name: Greyford atlas and explicit travel
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/field_routes_test.tscn 2>&1 | tee field-routes.log
+          grep -Fx "ROUTES failures: 0" field-routes.log
+          ! grep -E "SCRIPT ERROR|ROUTES FAIL" field-routes.log
+
+      - name: Walk the Greyford avenue and restore the harbour save
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/greyford_avenue_test.tscn 2>&1 | tee avenue.log
+          grep -Fx "AVENUE failures: 0" avenue.log
+          ! grep -E "SCRIPT ERROR|AVENUE FAIL" avenue.log
+
+      - name: Staged districts preserve road tiles, props, and collision
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/stream_stage_test.tscn 2>&1 | tee streaming-stage.log
+          grep -Fx "STAGE failures: 0" streaming-stage.log
+          ! grep -E "SCRIPT ERROR|STAGE FAIL|will make owner" streaming-stage.log
+
+      - name: Walk the Salt Stair and Tally layouts
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/salt_room_routes_test.tscn 2>&1 | tee salt-room-routes.log
+          grep -Fx "SALT ROOM failures: 0" salt-room-routes.log
+          ! grep -E "SCRIPT ERROR|SALT ROOM FAIL" salt-room-routes.log
+
+      - name: Market pavement, entrances, and live neighbourhood notices
+        run: |
+          set -o pipefail
+          for lang in ru en; do
+            ECHOES_MARKET_LOCALE="$lang" ./godot --headless --fixed-fps 60 --path . res://tests/market_street_routes_test.tscn 2>&1 | tee "market-routes-$lang.log"
+            grep -Fx "MARKET failures: 0" "market-routes-$lang.log"
+            ! grep -E "SCRIPT ERROR|MARKET FAIL" "market-routes-$lang.log"
+          done
+
+      - name: Two-way street traffic, pedestrian collision and queue spacing
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/traffic_safety_test.tscn 2>&1 | tee traffic-safety.log
+          grep -Fx "TRAFFIC failures: 0" traffic-safety.log
+          ! grep -E "SCRIPT ERROR|TRAFFIC FAIL" traffic-safety.log
+
+      - name: Harbour entrances, promenade and fishing walk
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/harbour_routes_test.tscn 2>&1 | tee harbour-routes.log
+          ! grep -E "SCRIPT ERROR|HARBOUR FAIL" harbour-routes.log
+
+      - name: Old Quarter and North Quay pedestrian approaches
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/old_quarter_routes_test.tscn 2>&1 | tee quarter.log
+          ./godot --headless --fixed-fps 60 --path . res://tests/north_quay_routes_test.tscn 2>&1 | tee quay.log
+          grep -q '^QUARTER OK:' quarter.log
+          grep -q '^QUAY OK:' quay.log
+          ! grep -E "SCRIPT ERROR|QUARTER FAIL|QUAY FAIL" quarter.log quay.log
+
+      - name: Flooded passage wayfinding and return through both doors
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/flooded_passage_route_test.tscn 2>&1 | tee flooded-passage.log
+          grep -Fx "PASSAGE failures: 0" flooded-passage.log
+          ! grep -E "SCRIPT ERROR|PASSAGE FAIL" flooded-passage.log
+
+      - name: Five acts as an investigator without lifestyle progression
+        run: |
+          set -o pipefail
+          ./godot --headless --path . res://tests/smoke_test.tscn -- --investigator-only 2>&1 | tee investigator.log
+          grep -Fx "INVESTIGATOR: 5 / 5 acts resumed; 0 failures" investigator.log
+          ! grep -E "SCRIPT ERROR|SMOKE FAIL" investigator.log
+
       - name: Smoke test (plays through the slice)
         run: |
           ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log
           grep -q "SMOKE TEST FINISHED" smoke.log
+          grep -Fx "CAMPAIGN CHECKPOINTS: 5 / 5; act starts: 5" smoke.log
           ! grep -E "SCRIPT ERROR|SMOKE FAIL" smoke.log

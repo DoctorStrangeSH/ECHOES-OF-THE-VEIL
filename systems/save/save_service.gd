@@ -205,10 +205,10 @@ func load_game(slot: int = DEFAULT_SLOT) -> bool:
 		EventHub.toast_requested.emit(tr("TOAST_LOAD_FAILED"))
 		push_error("SaveService: cannot load slot %d: %s" % [slot, result["error"]])
 		return false
-	GameState.from_dict(result["envelope"]["payload"])
+	if not SceneFlow.restore_save(result["envelope"]["payload"]):
+		return false
 	if result["from_backup"]:
 		EventHub.toast_requested.emit(tr("TOAST_LOADED_BACKUP"))
-	SceneFlow.enter_game_from_state()
 	return true
 
 
@@ -241,6 +241,25 @@ func validate(envelope: Variant) -> String:
 	var payload: Dictionary = envelope["payload"]
 	if not payload.get("scene_id") is String or not payload.get("flags") is Dictionary:
 		return "payload missing scene_id/flags"
+	if not SceneFlow.has_location(StringName(payload["scene_id"])):
+		return "unknown scene_id"
+	# Old saves may omit sections. If present, their top-level shapes must
+	# match the consumers before the loader mutates any live systems.
+	for key in ["profile", "appearance", "journal", "clock", "inventory", "society", "life", "party",
+		"progression", "expedition", "farm", "satchel", "relationships", "memory"]:
+		if payload.has(key) and not payload[key] is Dictionary:
+			return "invalid payload section: %s" % key
+	if payload.get("journal", {}).has("cases") and not payload["journal"]["cases"] is Dictionary:
+		return "invalid journal cases"
+	for key in ["position", "facing"]:
+		var pair: Variant = payload.get(key)
+		if pair == null:
+			continue
+		if not pair is Array or pair.size() != 2:
+			return "invalid vector: %s" % key
+		for coord in pair:
+			if not (coord is int or coord is float) or not is_finite(float(coord)):
+				return "invalid coordinate: %s" % key
 	return ""
 
 

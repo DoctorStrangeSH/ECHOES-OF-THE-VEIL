@@ -26,26 +26,26 @@ location_id = &"flooded_underpass"
 name_key = "LOC_FLOODED_UNDERPASS"
 outdoors = false
 combat_enabled = true
-fixed_tint = Color(0.7, 0.8, 0.95, 1.0)
+fixed_tint = Color(0.76, 0.85, 0.96, 1.0)
 enter_dialogue_id = &"underpass_enter"
 enter_condition = {"not_flag": "underpass.entered"}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "underpass"
+palette_id = "flooded_passage"
 layout = "##############################
-##############################
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
 ggggggggwwgggggggggwwggggggggg
 ggggggggwwgggggggggwwggggggggg
 ggggggggwwgggggggggwwggggggggg
 ggggggggwwgggggggggwwggggggggg
-gggggggggggggggggggwwggggggggg
-gggggggggggggggggggggggggggggg
-ggggggggwwgggggggggggggggggggg
-ggggggggwwgggggggggwwggggggggg
-ggggggggwwgggggggggwwggggggggg
-ggggggggwwgggggggggwwggggggggg
-ggggggggwwgggggggggwwggggggggg
+gggggggggggggggggggwwggggggggp
+gggpppppiipppppppppiippppppppp
+gggppgggwwgggggggggggggggggggg
+gggppgggwwgggggggggwwggggggggg
+gggppgggwwgggggggggwwggggggggg
+gggppgggwwgggggggggwwggggggggg
+gggppgggwwgggggggggwwggggggggg
 ###pp#########################"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -57,11 +57,51 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
+[node name="Drain1" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(144, 96)
+texture_path = "res://assets/original/flooded-underpass-drains.png"
+placeholder_size = Vector2i(32, 64)
+placeholder_color = Color(0.247,0.357,0.412, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+region = Rect2(0, 0, 32, 64)
+
+[node name="Drain2" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(144, 208)
+texture_path = "res://assets/original/flooded-underpass-drains.png"
+placeholder_size = Vector2i(32, 80)
+placeholder_color = Color(0.247,0.357,0.412, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+region = Rect2(32, 0, 32, 80)
+
+[node name="Drain3" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(320, 112)
+texture_path = "res://assets/original/flooded-underpass-drains.png"
+placeholder_size = Vector2i(32, 80)
+placeholder_color = Color(0.247,0.357,0.412, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+region = Rect2(32, 0, 32, 80)
+
+[node name="Drain4" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(320, 208)
+texture_path = "res://assets/original/flooded-underpass-drains.png"
+placeholder_size = Vector2i(32, 64)
+placeholder_color = Color(0.247,0.357,0.412, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+region = Rect2(0, 0, 32, 64)
+
 [node name="Pillar1" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(64, 80)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Big_Pillar.png"
 placeholder_size = Vector2i(16, 80)
-placeholder_color = Color(0.439,0.502,0.565, 1)
+placeholder_color = Color(0.349,0.416,0.424, 1)
 collision_size = Vector2(14, 10)
 collision_offset = Vector2(0, -5)
 casts_shadow = true
@@ -70,7 +110,7 @@ casts_shadow = true
 position = Vector2(232, 176)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Big_Pillar.png"
 placeholder_size = Vector2i(16, 80)
-placeholder_color = Color(0.439,0.502,0.565, 1)
+placeholder_color = Color(0.349,0.416,0.424, 1)
 collision_size = Vector2(14, 10)
 collision_offset = Vector2(0, -5)
 casts_shadow = true
@@ -79,7 +119,7 @@ casts_shadow = true
 position = Vector2(400, 80)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Big_Pillar.png"
 placeholder_size = Vector2i(16, 80)
-placeholder_color = Color(0.439,0.502,0.565, 1)
+placeholder_color = Color(0.349,0.416,0.424, 1)
 collision_size = Vector2(14, 10)
 collision_offset = Vector2(0, -5)
 casts_shadow = true
@@ -128,7 +168,7 @@ position = Vector2(64, 216)
 script = ExtResource("6_door")
 interaction_id = &"door_underpass_exit"
 area_size = Vector2(30, 10)
-prompt_key = "PROMPT_LEAVE_ECHO"
+prompt_key = "PROMPT_UNDERPASS_TO_QUAY"
 target_scene_id = &"north_quay"
 target_spawn_id = &"underpass_front"
 
@@ -137,181 +177,58 @@ position = Vector2(472, 112)
 script = ExtResource("6_door")
 interaction_id = &"door_underpass_archive"
 area_size = Vector2(14, 30)
-prompt_key = "PROMPT_FLOODED_ARCHIVE"
+prompt_key = "PROMPT_UNDERPASS_ARCHIVE_ENTRANCE"
 target_scene_id = &"underpass_archive"
 target_spawn_id = &"from_hall"
+required_flag = &"underpass.cleared"
+locked_lines = PackedStringArray("UNDERPASS_ARCHIVE_CLOSED")
 
-[node name="Condition" type="Node" parent="Entities/ToArchive"]
-script = ExtResource("10_cond")
-show_if = {"flag": "underpass.cleared"}
+[node name="QuayStair" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(64, 223)
+texture_path = "res://assets/original/underpass-quay-stair.png"
+placeholder_size = Vector2i(30, 18)
+placeholder_color = Color(0.325,0.388,0.380, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
 
-[node name="Scatter24_207" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(24, 207)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_64.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(28, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
+[node name="StairLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(46, 207)
+texture_path = "res://assets/original/underpass-steel-lamp.png"
+placeholder_size = Vector2i(16, 23)
+placeholder_color = Color(0.678,0.545,0.349, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.96, 0.79, 0.55, 1)
+light_offset = Vector2(0, -15)
+light_radius = 50
 
-[node name="Scatter152_127" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(152, 127)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_41.png"
-placeholder_size = Vector2i(32, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(20, 6)
-collision_offset = Vector2(4, -4)
+[node name="SluiceLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(242, 165)
+texture_path = "res://assets/original/underpass-steel-lamp.png"
+placeholder_size = Vector2i(16, 23)
+placeholder_color = Color(0.678,0.545,0.349, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.83, 0.81, 0.65, 1)
+light_offset = Vector2(0, -15)
+light_radius = 43
 
-[node name="Scatter232_207" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(232, 207)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_44.png"
-placeholder_size = Vector2i(32, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(20, 6)
-collision_offset = Vector2(-4, -4)
-
-[node name="Scatter312_143" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(312, 143)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_3.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(18, 6)
-collision_offset = Vector2(0, -4)
-casts_shadow = true
-
-[node name="Scatter424_207" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(424, 207)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_17.png"
-placeholder_size = Vector2i(16, 32)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(12, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
-
-[node name="Litter11_136" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(11, 136)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
+[node name="ArchiveThreshold" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(469, 134)
+texture_path = "res://assets/original/underpass-archive-threshold.png"
+placeholder_size = Vector2i(23, 39)
+placeholder_color = Color(0.271,0.349,0.341, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
-[node name="Litter6_157" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(6, 157)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Plastic_Bag_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
+[node name="ArchiveLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(461, 97)
+texture_path = "res://assets/original/underpass-steel-lamp.png"
+placeholder_size = Vector2i(16, 23)
+placeholder_color = Color(0.678,0.545,0.349, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
-
-[node name="Litter87_63" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(87, 63)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Crack_6.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter93_135" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(93, 135)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Example_Crack_3.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter119_58" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(119, 58)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Crack_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter120_95" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(120, 95)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter152_108" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(152, 108)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter200_167" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(200, 167)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Plastic_Bag_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter229_72" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(229, 72)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_1.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter259_169" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(259, 169)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Plastic_Bag_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter276_170" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(276, 170)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Example_Crack_3.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter296_47" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(296, 47)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter295_171" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(295, 171)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Example_Crack_3.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter300_189" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(300, 189)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_1.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter347_62" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(347, 62)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_1.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Litter342_107" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(342, 107)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Crack_2.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.541,0.498,0.600, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
+light_color = Color(1.00, 0.80, 0.52, 1)
+light_offset = Vector2(0, -16)
+light_radius = 52

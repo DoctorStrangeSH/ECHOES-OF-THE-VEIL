@@ -26,7 +26,7 @@ location_id = &"salt_stair"
 name_key = "LOC_SALT_STAIR"
 outdoors = false
 combat_enabled = true
-fixed_tint = Color(0.86, 0.9, 1.0, 1.0)
+fixed_tint = Color(0.8, 0.84, 0.96, 1.0)
 enter_dialogue_id = &"salt_enter"
 enter_condition = {"not_flag": "salt.entered"}
 music = "tunnels"
@@ -40,13 +40,13 @@ layout = "########################
 #ffffffffffffffffffffff#
 #ffffffffffffffffffffff#
 #ffffffffffffffffffffff#
-#ffffffffffffffffffffff#
-ffffffffffffffffffffffff
-fffffffffppppppfffffffff
-#ffffffffppppppffffffff#
-#ffffffffppppppffffffff#
-#ffffffffppppppffffffff#
-#ffffffffppppppffffffff#
+#ffrrffffffffffffffffff#
+rrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrr
+#fffffffffrrrrfffffffff#
+#fffffffffrrrrfffffffff#
+#fffffffffrrrrfffffffff#
+#fffffffffrrrrfffffffff#
 ###########ff###########"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -99,7 +99,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Crates1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(120, 96)
+position = Vector2(114, 85)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/11_Halloween_Singles_Shadowless/Halloween_Singles_Shadowless_92.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.478,0.439,0.408, 1)
@@ -108,7 +108,7 @@ collision_offset = Vector2(0, -6)
 casts_shadow = true
 
 [node name="Crate2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(330, 100)
+position = Vector2(302, 82)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/11_Halloween_Singles_Shadowless/Halloween_Singles_Shadowless_97.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.478,0.439,0.408, 1)
@@ -117,7 +117,7 @@ collision_offset = Vector2(-6.5, -16)
 casts_shadow = true
 
 [node name="Sacks" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(290, 200)
+position = Vector2(316, 183)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_2.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.478,0.439,0.408, 1)
@@ -125,7 +125,7 @@ collision_size = Vector2(12, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="Barrel" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(72, 204)
+position = Vector2(88, 183)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_1.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.478,0.439,0.408, 1)
@@ -240,3 +240,43 @@ variant = "doubled"
 [node name="Encounter" type="Node" parent="."]
 script = ExtResource("13_encounter")
 clear_flag = &"salt.hub_cleared"
+
+[node name="PierSupportWest" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(144, 87)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Big_Pillar.png"
+placeholder_size = Vector2i(16, 80)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(14, 8)
+collision_offset = Vector2(0, -4)
+casts_shadow = true
+
+[node name="PierSupportEast" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(250, 87)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Big_Pillar.png"
+placeholder_size = Vector2i(16, 80)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(14, 8)
+collision_offset = Vector2(0, -4)
+casts_shadow = true
+
+[node name="StairWorkLight" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(86, 105)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.99, 0.69, 0.35, 1)
+light_offset = Vector2(0, -8)
+light_radius = 34
+
+[node name="GateWorkLight" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(223, 208)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.97, 0.69, 0.38, 1)
+light_offset = Vector2(0, -8)
+light_radius = 34

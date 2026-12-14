@@ -14,6 +14,15 @@ const JOBS_PER_DAY := 3
 const MAX_ACTIVE_JOBS := 2
 const RENT := 15
 const RENT_EVERY_DAYS := 7
+const PORT_OPEN := 8 * 60
+const PORT_CLOSE := 17 * 60
+const PORT_SHIFT_MINUTES := 50
+const PORT_BASE_PAY := 12
+const PORT_BONUS := 4
+const PORT_RECEIPT := &"harbour.shift_receipt"
+const PORT_CREW_PASS := &"harbour.crew_pass"
+const PORT_MARKS := ["A-17", "B-24", "C-36", "D-42", "E-58", "F-63"]
+const PORT_DESTINATIONS := ["CITY_CAVENMOUTH", "CITY_ASHBRIDGE", "LOC_NORTH_QUAY"]
 
 var job_defs: Dictionary = {}
 var upgrade_defs: Dictionary = {}
@@ -123,8 +132,14 @@ func accept(id: StringName) -> bool:
 
 
 ## A job given in person (a story effect), not picked from the board.
+func can_take(id: StringName) -> bool:
+	var def := job(id)
+	return not def.is_empty() and not active.has(id) \
+		and (not bool(def.get("once", false)) or not done_once.has(id))
+
+
 func take(id: StringName) -> void:
-	if job(id).is_empty() or active.has(id) or (bool(job(id).get("once", false)) and done_once.has(id)):
+	if not can_take(id):
 		return
 	offered.erase(id)
 	active.append(id)
@@ -167,6 +182,71 @@ func complete(id: StringName) -> void:
 	changed.emit()
 
 
+# --- Harbour freight -------------------------------------------------------------
+
+func port_receipt() -> Dictionary:
+	var receipt: Variant = GameState.get_flag(PORT_RECEIPT, {})
+	if receipt is Dictionary and int(receipt.get("day", -1)) == WorldClock.day:
+		return receipt
+	return {}
+
+
+func has_crew_pass() -> bool:
+	return GameState.get_flag(PORT_CREW_PASS, "") == "ready"
+
+
+func use_crew_pass() -> void:
+	if has_crew_pass():
+		GameState.set_flag(PORT_CREW_PASS, "used")
+
+
+func port_shift_is_open() -> bool:
+	return WorldClock.minute_of_day >= PORT_OPEN and WorldClock.minute_of_day < PORT_CLOSE \
+		and port_receipt().is_empty()
+
+
+func can_work_port() -> bool:
+	return GameState.current_scene_id == &"harbour_office" and not SceneFlow.is_transitioning \
+		and port_shift_is_open()
+
+
+## Stable manifest for each day, not rerolled by reopening or reloading.
+## The crate tags are deliberately shown in a different order than the list.
+func port_docket(day: int) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(day * 28499 + 71)
+	var pool := PORT_MARKS.duplicate()
+	var manifest: Array[Dictionary] = []
+	for destination: String in PORT_DESTINATIONS:
+		manifest.append({"mark": pool.pop_at(rng.randi_range(0, pool.size() - 1)), "route": destination})
+	var fault := rng.randi_range(0, manifest.size() - 1)
+	var tags: Array[Dictionary] = []
+	for i in manifest.size():
+		var j := (i + 1 + day % 2) % manifest.size()
+		var route: String = manifest[j]["route"] if j != fault else manifest[(j + 1) % manifest.size()]["route"]
+		tags.append({"mark": manifest[j]["mark"], "route": route})
+	return {"manifest": manifest, "tags": tags, "fault_mark": manifest[fault]["mark"]}
+
+
+func finish_port_shift(mark: String, expected_day: int) -> Dictionary:
+	if expected_day != WorldClock.day or not can_work_port():
+		return {}
+	var docket := port_docket(expected_day)
+	if not (docket["tags"] as Array).any(func(tag: Dictionary) -> bool: return tag["mark"] == mark):
+		return {}
+	var correct: bool = mark == docket["fault_mark"]
+	var pay := PORT_BASE_PAY + (PORT_BONUS if correct else 0)
+	var receipt := {"day": expected_day, "pay": pay, "correct": correct, "fault_mark": docket["fault_mark"]}
+	# Mark before paying or moving the world clock; signals can refresh the screen.
+	GameState.set_flag(PORT_RECEIPT, receipt)
+	if correct and GameState.get_flag(PORT_CREW_PASS) == null:
+		GameState.set_flag(PORT_CREW_PASS, "ready")
+	Inventory.add_money(pay)
+	WorldClock.advance_minutes(PORT_SHIFT_MINUTES)
+	changed.emit()
+	return receipt
+
+
 # --- Home -------------------------------------------------------------------------
 
 func has_home_upgrade(id: StringName) -> bool:
@@ -193,15 +273,22 @@ func home_mods() -> Array:
 
 # --- Rent --------------------------------------------------------------------------
 
-func _collect_rent(amount: int) -> void:
-	var paid := mini(amount, Inventory.money)
-	Inventory.money -= paid
-	rent_debt += amount - paid
-	Inventory.changed.emit()
-	if amount - paid > 0:
-		EventHub.toast_requested.emit(tr("TOAST_RENT_SHORT") % (amount - paid))
-	elif amount > 0:
-		EventHub.toast_requested.emit(tr("TOAST_RENT_PAID") % amount)
+## Bills are visible obligations, not automatic debits. A timed ticket,
+## dialogue or night's sleep must never silently spend the player's budget.
+func rent_installment() -> int:
+	return mini(RENT, rent_debt)
+
+
+func pay_rent() -> bool:
+	var amount := rent_installment()
+	if amount <= 0 or Inventory.money < amount:
+		return false
+	rent_debt -= amount
+	Inventory.spend_money(amount)
+	EventHub.toast_requested.emit(tr("TOAST_RENT_PAID") % amount)
+	Sfx.play(&"coin")
+	changed.emit()
+	return true
 
 
 # --- Stall (business) ------------------------------------------------------------
@@ -283,11 +370,8 @@ func _on_day_started(day: int) -> void:
 	if bool(report["open"]):
 		EventHub.toast_requested.emit(tr("TOAST_STALL_REPORT") % [int(report["sold"]), int(report["income"])])
 	if day > 1 and (day - 1) % RENT_EVERY_DAYS == 0:
-		_collect_rent(RENT)
-	elif rent_debt > 0 and Inventory.money > 0:
-		var debt := rent_debt
-		rent_debt = 0
-		_collect_rent(debt)
+		rent_debt += RENT
+		EventHub.toast_requested.emit(tr("TOAST_RENT_DUE") % rent_debt)
 	done_today.clear()
 	_offer_jobs(day)
 	changed.emit()
@@ -314,7 +398,7 @@ func from_dict(data: Dictionary) -> void:
 	active = _ids(data.get("active", []), job_defs)
 	done_today = _ids(data.get("done_today", []), job_defs)
 	done_once = _ids(data.get("done_once", []), job_defs)
-	rent_debt = int(data.get("rent_debt", 0))
+	rent_debt = maxi(0, int(data.get("rent_debt", 0)))
 	home = _ids(data.get("home", []), upgrade_defs)
 	var s: Variant = data.get("stall", {})
 	stall = {"open": false, "tier": "fair", "stock": 0, "reputation": 0, "upgrades": [], "report": {}}

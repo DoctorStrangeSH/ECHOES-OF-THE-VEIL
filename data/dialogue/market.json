@@ -39,6 +39,25 @@
       "next": null
      },
      {
+      "text": "DAY_ASK_PARCEL",
+      "next": "neighbour_parcel",
+      "if": {
+       "period": "morning",
+       "not_flag": "neighbour.parcel_taken"
+      }
+     },
+     {
+      "text": "DAY_MARTHA_FOLLOWUP",
+      "next": "neighbour_news",
+      "if": {
+       "flag": "neighbour.parcel_shared",
+       "days_since_flag": [
+        "neighbour.parcel_delivered",
+        1
+       ]
+      }
+     },
+     {
       "text": "MARKET_TALK",
       "if": {
        "not_flag": "martha.talk1"
@@ -67,6 +86,56 @@
        "not_quest_started": "case_brook_farm"
       },
       "next": "farm1"
+     },
+     {
+      "text": "BOAT_ASK_MARTHA",
+      "next": "air_lead",
+      "if": {
+       "quest_stage": [
+        "case_last_broadcast",
+        "listen"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_RECALL_MARTHA",
+      "next": "air_recall",
+      "if": {
+       "quest_stage": [
+        "case_last_broadcast",
+        "dial"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_public",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "public"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_private",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "private"
+       ]
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_reprise",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "reprise"
+       ]
+      }
      },
      {
       "text": "MARKET_BYE",
@@ -121,11 +190,96 @@
       "set_flag": "farm.route_known"
      }
     ]
+   },
+   "air_lead": {
+    "text": "BOAT_LEAD_MARTHA",
+    "next": "hub",
+    "speaker": "NPC_MARTHA",
+    "effects": [
+     {
+      "set_flag": "air.martha"
+     },
+     {
+      "first_match": [
+       {
+        "if": {
+         "flag": "air.nell"
+        },
+        "do": [
+         {
+          "quest_stage": [
+           "case_last_broadcast",
+           "dial"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "air_recall": {
+    "text": "BOAT_LEAD_MARTHA",
+    "next": "hub",
+    "speaker": "NPC_MARTHA"
+   },
+   "air_public": {
+    "text": "BOAT_MARTHA_PUBLIC",
+    "next": "hub",
+    "speaker": "NPC_MARTHA"
+   },
+   "air_private": {
+    "text": "BOAT_MARTHA_PRIVATE",
+    "next": "hub",
+    "speaker": "NPC_MARTHA"
+   },
+   "neighbour_parcel": {
+    "speaker": "NPC_MARTHA",
+    "text": "DAY_PARCEL_OFFER",
+    "choices": [
+     {
+      "text": "DAY_ACCEPT_PARCEL",
+      "next": "neighbour_accepted",
+      "effects": [
+       {
+        "set_flag": "neighbour.parcel_taken"
+       },
+       {
+        "give_item": "mooring_bread_basket"
+       }
+      ]
+     },
+     {
+      "text": "DAY_DECLINE_PARCEL",
+      "next": "hub"
+     }
+    ]
+   },
+   "neighbour_accepted": {
+    "speaker": "NPC_MARTHA",
+    "text": "DAY_PARCEL_ACCEPTED",
+    "next": null
+   },
+   "neighbour_news": {
+    "speaker": "NPC_MARTHA",
+    "text": "DAY_MARTHA_NEWS",
+    "next": "hub"
+   },
+   "air_reprise": {
+    "text": "BOAT_MARTHA_REPRISE",
+    "speaker": "NPC_MARTHA",
+    "next": "hub"
    }
   }
  },
  "lou": {
   "entries": [
+   {
+    "node": "neighbour_opening",
+    "if": {
+     "scene": "market_street"
+    }
+   },
    {
     "if": {
      "not_flag": "met.lou"
@@ -152,7 +306,7 @@
    },
    "hub": {
     "speaker": "NPC_LOU",
-    "text": "LOU_HUB",
+    "text": "DAY_LOU_HUB",
     "choices": [
      {
       "text": "MARKET_BUY",
@@ -161,7 +315,33 @@
         "open_screen": "shop:cafe"
        }
       ],
-      "next": null
+      "next": null,
+      "if": {
+       "scene": "cafe"
+      }
+     },
+     {
+      "text": "DAY_DELIVER_PARCEL",
+      "next": "neighbour_delivery",
+      "if": {
+       "flag": "neighbour.parcel_taken",
+       "not_flag": "neighbour.parcel_delivered",
+       "scene": "cafe",
+       "has_item": "mooring_bread_basket"
+      }
+     },
+     {
+      "text": "DAY_ASK_NIGHT_SHIFT",
+      "next": "neighbour_thanks",
+      "if": {
+       "flag": "neighbour.parcel_shared",
+       "not_flag": "neighbour.tea_given",
+       "days_since_flag": [
+        "neighbour.parcel_delivered",
+        1
+       ],
+       "scene": "cafe"
+      }
      },
      {
       "text": "MARKET_TALK",
@@ -185,6 +365,53 @@
        "flag": "lou.talk2"
       },
       "next": "talk3"
+     },
+     {
+      "text": "BOAT_ASK_LOU",
+      "next": "air_offer",
+      "if": {
+       "not_quest_started": "case_last_broadcast",
+       "scene": "cafe"
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_public",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "public"
+       ],
+       "scene": "cafe"
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_private",
+      "if": {
+       "quest_outcome": [
+        "case_last_broadcast",
+        "private"
+       ],
+       "scene": "cafe"
+      }
+     },
+     {
+      "text": "BOAT_AFTER",
+      "next": "air_reprise",
+      "if": {
+       "all": [
+        {
+         "quest_outcome": [
+          "case_last_broadcast",
+          "reprise"
+         ]
+        },
+        {
+         "scene": "cafe"
+        }
+       ]
+      }
      },
      {
       "text": "MARKET_BYE",
@@ -221,6 +448,100 @@
       "set_flag": "lou.talk3"
      }
     ]
+   },
+   "air_offer": {
+    "text": "BOAT_OFFER",
+    "next": "hub",
+    "speaker": "NPC_LOU"
+   },
+   "air_public": {
+    "text": "BOAT_LOU_PUBLIC",
+    "next": "hub",
+    "speaker": "NPC_LOU"
+   },
+   "air_private": {
+    "text": "BOAT_LOU_PRIVATE",
+    "next": "hub",
+    "speaker": "NPC_LOU"
+   },
+   "neighbour_opening": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_OPENING",
+    "next": "hub"
+   },
+   "neighbour_delivery": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_OFFER",
+    "choices": [
+     {
+      "text": "DAY_TAKE_WAGE",
+      "next": "neighbour_wage",
+      "effects": [
+       {
+        "take_item": "mooring_bread_basket"
+       },
+       {
+        "set_day_flag": "neighbour.parcel_delivered"
+       },
+       {
+        "give_money": 3
+       }
+      ]
+     },
+     {
+      "text": "DAY_SHARE_WAGE",
+      "next": "neighbour_shared",
+      "effects": [
+       {
+        "take_item": "mooring_bread_basket"
+       },
+       {
+        "set_day_flag": "neighbour.parcel_delivered"
+       },
+       {
+        "set_flag": "neighbour.parcel_shared"
+       },
+       {
+        "relationship": [
+         "lou_ferrante",
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "text": "DAY_NOT_NOW",
+      "next": "hub"
+     }
+    ]
+   },
+   "neighbour_wage": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_WAGE",
+    "next": null
+   },
+   "neighbour_shared": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_SHARED",
+    "next": null
+   },
+   "neighbour_thanks": {
+    "speaker": "NPC_LOU",
+    "text": "DAY_LOU_THANKS",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "neighbour.tea_given"
+     },
+     {
+      "give_item": "tea_flask"
+     }
+    ]
+   },
+   "air_reprise": {
+    "text": "BOAT_LOU_REPRISE",
+    "speaker": "NPC_LOU",
+    "next": "hub"
    }
   }
  },
@@ -286,6 +607,71 @@
       "next": "photo1"
      },
      {
+      "text": "GYM_ASK_NOTICE",
+      "if": {
+       "flag": "gym.saw_notice",
+       "not_flag": "gym.asked_notice"
+      },
+      "next": "notice"
+     },
+     {
+      "text": "ROUND_ASK",
+      "next": "round_intro",
+      "if": {
+       "not_quest_started": "case_last_round"
+      }
+     },
+     {
+      "text": "ROUND_REPORT",
+      "next": "round_choice",
+      "if": {
+       "quest_stage": [
+        "case_last_round",
+        "return"
+       ]
+      }
+     },
+     {
+      "text": "ROUND_AFTER",
+      "next": "round_after_run",
+      "if": {
+       "quest_outcome": [
+        "case_last_round",
+        "runner"
+       ]
+      }
+     },
+     {
+      "text": "ROUND_AFTER",
+      "next": "round_after_box",
+      "if": {
+       "quest_outcome": [
+        "case_last_round",
+        "boxer"
+       ]
+      }
+     },
+     {
+      "text": "CLUB_ASK_STEP",
+      "next": "club_step",
+      "if": {
+       "all": [
+        {
+         "quest_outcome": [
+          "case_last_round",
+          "boxer"
+         ]
+        },
+        {
+         "period": "evening"
+        },
+        {
+         "scene": "gym"
+        }
+       ]
+      }
+     },
+     {
       "text": "MARKET_BYE",
       "next": null
      }
@@ -333,6 +719,372 @@
       ]
      }
     ]
+   },
+   "notice": {
+    "speaker": "NPC_SOL",
+    "text": "GYM_SOL_NOTICE",
+    "next": "hub",
+    "effects": [
+     {
+      "set_flag": "gym.asked_notice"
+     }
+    ]
+   },
+   "round_intro": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_INTRO",
+    "next": "round_invite"
+   },
+   "round_invite": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_INVITE",
+    "next": null,
+    "choices": [
+     {
+      "text": "ROUND_ACCEPT",
+      "next": "round_start"
+     },
+     {
+      "text": "ROUND_NOT_NOW",
+      "next": "hub"
+     }
+    ]
+   },
+   "round_start": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_START",
+    "next": null,
+    "effects": [
+     {
+      "quest_start": "case_last_round"
+     },
+     {
+      "first_match": [
+       {
+        "if": {
+         "flag": "gym.ran",
+         "all": [
+          {
+           "flag": "gym.boxed"
+          }
+         ]
+        },
+        "do": [
+         {
+          "quest_stage": [
+           "case_last_round",
+           "return"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "round_choice": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_CHOICE",
+    "next": null,
+    "choices": [
+     {
+      "text": "ROUND_RUN",
+      "next": "round_runner"
+     },
+     {
+      "text": "ROUND_BOX",
+      "next": "round_boxer"
+     },
+     {
+      "text": "ROUND_NOT_NOW",
+      "next": "hub"
+     }
+    ]
+   },
+   "round_runner": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_RUN_END",
+    "next": null,
+    "effects": [
+     {
+      "quest_complete": [
+       "case_last_round",
+       "runner"
+      ]
+     },
+     {
+      "remember": [
+       "sol_okafor",
+       "last_round_runner"
+      ]
+     },
+     {
+      "relationship": [
+       "sol_okafor",
+       2
+      ]
+     },
+     {
+      "give_item": "last_round_laces"
+     }
+    ]
+   },
+   "round_boxer": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_BOX_END",
+    "next": null,
+    "effects": [
+     {
+      "quest_complete": [
+       "case_last_round",
+       "boxer"
+      ]
+     },
+     {
+      "remember": [
+       "sol_okafor",
+       "last_round_boxer"
+      ]
+     },
+     {
+      "relationship": [
+       "sol_okafor",
+       2
+      ]
+     },
+     {
+      "give_item": "last_round_wraps"
+     }
+    ]
+   },
+   "round_after_run": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_AFTER_RUN",
+    "next": "hub"
+   },
+   "round_after_box": {
+    "speaker": "NPC_SOL",
+    "text": "ROUND_AFTER_BOX",
+    "next": "hub"
+   },
+   "club_step": {
+    "speaker": "NPC_SOL",
+    "text": "CLUB_STEP_OFFER",
+    "choices": [
+     {
+      "text": "CLUB_START_STEP",
+      "next": null,
+      "effects": [
+       {
+        "open_screen": "club:boxer"
+       }
+      ]
+     },
+     {
+      "text": "ROUND_NOT_NOW",
+      "next": "hub"
+     }
+    ]
+   }
+  }
+ },
+ "gym_cardio": {
+  "start": "station",
+  "nodes": {
+   "station": {
+    "text": "FLAVOR_GYM_TREADMILL",
+    "choices": [
+     {
+      "text": "GYM_CHOICE_CARDIO",
+      "effects": [
+       {
+        "open_screen": "train:gym_cardio"
+       }
+      ],
+      "next": null
+     },
+     {
+      "text": "MARKET_BYE",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ "gym_bag": {
+  "start": "station",
+  "nodes": {
+   "station": {
+    "text": "FLAVOR_GYM_BAG",
+    "choices": [
+     {
+      "text": "GYM_CHOICE_BAG",
+      "effects": [
+       {
+        "open_screen": "train:gym_bag"
+       }
+      ],
+      "next": null
+     },
+     {
+      "text": "MARKET_BYE",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ "gym_notice": {
+  "start": "board",
+  "nodes": {
+   "board": {
+    "text": "GYM_NOTICE",
+    "effects": [
+     {
+      "set_flag": "gym.saw_notice"
+     }
+    ],
+    "next": null
+   },
+   "runner": {
+    "text": "ROUND_BOARD_RUN",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "gym.saw_notice"
+     }
+    ]
+   },
+   "boxer": {
+    "text": "ROUND_BOARD_BOX",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "gym.saw_notice"
+     }
+    ]
+   }
+  },
+  "entries": [
+   {
+    "if": {
+     "quest_outcome": [
+      "case_last_round",
+      "runner"
+     ]
+    },
+    "node": "runner"
+   },
+   {
+    "if": {
+     "quest_outcome": [
+      "case_last_round",
+      "boxer"
+     ]
+    },
+    "node": "boxer"
+   }
+  ]
+ },
+ "gym_bike": {
+  "start": "station",
+  "nodes": {
+   "station": {
+    "text": "GYM_BIKE_LOOK",
+    "choices": [
+     {
+      "text": "GYM_CHOICE_BIKE",
+      "effects": [
+       {
+        "open_screen": "train:gym_cardio"
+       }
+      ],
+      "next": null
+     },
+     {
+      "text": "MARKET_BYE",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ "gym_runner": {
+  "start": "say",
+  "nodes": {
+   "say": {
+    "speaker": "NPC_GYM_RUNNER",
+    "text": "GYM_NPC_RUNNER",
+    "next": null
+   },
+   "neighbour_after_run": {
+    "speaker": "NPC_GYM_RUNNER",
+    "text": "DAY_RUNNER_CAFE",
+    "next": null
+   },
+   "barlow_hub": {
+    "speaker": "NPC_GYM_RUNNER",
+    "text": "CLUB_RUN_OFFER",
+    "choices": [
+     {
+      "text": "CLUB_START_RUN",
+      "next": null,
+      "effects": [
+       {
+        "open_screen": "club:runner"
+       }
+      ]
+     },
+     {
+      "text": "ROUND_NOT_NOW",
+      "next": null
+     }
+    ]
+   },
+   "barlow_rain": {
+    "speaker": "NPC_GYM_RUNNER",
+    "text": "CLUB_RUN_RAIN",
+    "next": null
+   }
+  },
+  "entries": [
+   {
+    "if": {
+     "scene": "greyford_park"
+    },
+    "node": "barlow_hub"
+   },
+   {
+    "if": {
+     "scene": "gym",
+     "weather": "rain",
+     "period": "morning",
+     "all": [
+      {
+       "quest_outcome": [
+        "case_last_round",
+        "runner"
+       ]
+      }
+     ]
+    },
+    "node": "barlow_rain"
+   },
+   {
+    "node": "neighbour_after_run",
+    "if": {
+     "scene": "cafe"
+    }
+   }
+  ]
+ },
+ "gym_boxer": {
+  "start": "say",
+  "nodes": {
+   "say": {
+    "speaker": "NPC_GYM_BOXER",
+    "text": "GYM_NPC_BOXER",
+    "next": null
    }
   }
  }

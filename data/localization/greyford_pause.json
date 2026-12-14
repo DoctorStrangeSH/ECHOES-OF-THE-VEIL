@@ -1,0 +1,16 @@
+{
+  "PAUSE_TIME": {"en": "Day %d · %s", "ru": "День %d · %s"},
+  "PAUSE_SAVE_FAILED": {"en": "Could not save. Check free disk space.", "ru": "Ошибка записи. Проверьте место на диске."},
+  "PAUSE_EMPTY": {"en": "Save slot %d · empty", "ru": "Слот %d · пока пусто"},
+  "PAUSE_UNREADABLE": {"en": "Save slot %d · unreadable", "ru": "Слот %d · не удалось прочитать"},
+  "PAUSE_SLOT": {"en": "Save slot %d · %d h %02d min played", "ru": "Слот %d · в игре %d ч %02d мин"},
+  "PAUSE_CONFIRM_MENU_MAIN_MENU": {"en": "Return to the title?", "ru": "Выйти в главное меню?"},
+  "PAUSE_CONFIRM_MENU_QUIT": {"en": "Quit the game?", "ru": "Закрыть игру?"},
+  "PAUSE_CONFIRM_MENU_LOAD": {"en": "Load this save?", "ru": "Загрузить сохранение?"},
+  "PAUSE_UNSAVED": {"en": "Unsaved progress will be lost.", "ru": "Несохранённый прогресс будет потерян."},
+  "SETTINGS_PLAY_HEADING": {"en": "Play & dialogue", "ru": "Игра и диалоги"},
+  "SETTINGS_DEVICE_HEADING": {"en": "Sound & display", "ru": "Звук и экран"},
+  "SETTINGS_AUDIO_HINT": {"en": "Adjust with the arrows. Music follows the master volume.", "ru": "Меняйте громкость стрелками. Звук музыки зависит и от общей громкости."},
+  "SETTINGS_SPEECH_HINT": {"en": "Sets how fast lines appear during dialogue.", "ru": "Как быстро появляются реплики в диалогах."},
+  "SETTINGS_LANGUAGE_HINT": {"en": "The language changes immediately.", "ru": "Язык меняется сразу."}
+}

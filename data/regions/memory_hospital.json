@@ -1,7 +1,7 @@
 {
  "id": "memory_hospital",
  "name_key": "LOC_MEMORY_HOSPITAL",
- "palette": "echo_corridor",
+ "palette": "memory_hospital",
  "options": {
   "outdoors": false,
   "combat_enabled": true,
@@ -18,33 +18,71 @@
    "not_flag": "memory_hospital.entered"
   }
  },
- "layout": {
-  "generator": "room",
-  "width": 22,
-  "height": 14,
-  "door_x": 10
- },
+ "layout": [
+  "######################",
+  "#WWWWWWWWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwwwwwwwww#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ffffffffffffffffffff#",
+  "#ccccffffffffffffcccc#",
+  "#ccccffffffffffffcccc#",
+  "#ccccffffffffffffcccc#",
+  "#ccccffffffffffffcccc#",
+  "#ffffffffffffffffffff#",
+  "##########ff##########"
+ ],
  "nodes": [
   {
    "kind": "prop",
    "name": "FilingW",
-   "tex": "@library/57.png",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_56.png",
    "x": 40,
    "y": 64,
-   "color": "#6a6a60"
+   "color": "#768e87",
+   "region": [
+    0,
+    0,
+    32,
+    37
+   ],
+   "col": [
+    25,
+    8
+   ],
+   "off": [
+    0,
+    -4
+   ]
   },
   {
    "kind": "prop",
    "name": "FilingE",
-   "tex": "@library/71.png",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_58.png",
    "x": 312,
    "y": 64,
-   "color": "#6a6a60"
+   "color": "#768e87",
+   "region": [
+    0,
+    0,
+    32,
+    37
+   ],
+   "col": [
+    25,
+    8
+   ],
+   "off": [
+    0,
+    -4
+   ]
   },
   {
    "kind": "prop",
    "name": "Cot",
-   "tex": "@bedroom/141.png",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_178.png",
    "x": 32,
    "y": 180,
    "col": [
@@ -55,12 +93,18 @@
     0,
     -20
    ],
-   "color": "#d0d8d0"
+   "color": "#b9cac8",
+   "region": [
+    0,
+    0,
+    32,
+    42
+   ]
   },
   {
    "kind": "prop",
    "name": "Cot2",
-   "tex": "@bedroom/141.png",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_181.png",
    "x": 320,
    "y": 180,
    "col": [
@@ -71,7 +115,95 @@
     0,
     -20
    ],
-   "color": "#d0d8d0"
+   "color": "#b9cac8",
+   "region": [
+    0,
+    0,
+    32,
+    42
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "NurseLogDesk",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_132.png",
+   "x": 96,
+   "y": 69,
+   "region": [
+    0,
+    0,
+    32,
+    22
+   ],
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#758887"
+  },
+  {
+   "kind": "prop",
+   "name": "AdmissionsDesk",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_129.png",
+   "x": 176,
+   "y": 69,
+   "region": [
+    0,
+    0,
+    32,
+    22
+   ],
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#758887"
+  },
+  {
+   "kind": "prop",
+   "name": "DoctorStatementDesk",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_133.png",
+   "x": 256,
+   "y": 69,
+   "region": [
+    0,
+    0,
+    32,
+    22
+   ],
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#758887"
+  },
+  {
+   "kind": "prop",
+   "name": "DutyRota",
+   "tex": "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/19_Hospital_SIngles_Shadowless/Hospital_Singles_Shadowless_49.png",
+   "x": 256,
+   "y": 48,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#9aa8a6"
   },
   {
    "kind": "inspect",
@@ -86,7 +218,8 @@
    "dialogue": "t_nurse_log",
    "show_if": {
     "flag": "boss.matron.defeated"
-   }
+   },
+   "prompt": "PROMPT_HOSPITAL_NURSE_LOG"
   },
   {
    "kind": "inspect",
@@ -101,7 +234,8 @@
    "dialogue": "t_admissions",
    "show_if": {
     "flag": "boss.matron.defeated"
-   }
+   },
+   "prompt": "PROMPT_HOSPITAL_ADMISSIONS"
   },
   {
    "kind": "inspect",
@@ -116,7 +250,8 @@
    "dialogue": "t_doctor",
    "show_if": {
     "flag": "boss.matron.defeated"
-   }
+   },
+   "prompt": "PROMPT_HOSPITAL_DOCTOR"
   },
   {
    "kind": "boss",
@@ -183,9 +318,70 @@
    "scene": "echo_ward",
    "spawn": "from_memory_hospital",
    "prompt": "PROMPT_LEAVE_MEMORY"
+  },
+  {
+   "kind": "prop",
+   "name": "WestBedCabinet",
+   "tex": "@hospital/145.png",
+   "x": 59,
+   "y": 174,
+   "col": [
+    10,
+    6
+   ],
+   "off": [
+    0,
+    -3.0
+   ],
+   "color": "#a5a9a0"
+  },
+  {
+   "kind": "prop",
+   "name": "EastBedCabinet",
+   "tex": "@hospital/148.png",
+   "x": 292,
+   "y": 174,
+   "col": [
+    10,
+    6
+   ],
+   "off": [
+    0,
+    -3.0
+   ],
+   "color": "#a5a9a0"
+  },
+  {
+   "kind": "prop",
+   "name": "WestPrivacyScreen",
+   "tex": "@hospital/185.png",
+   "x": 39,
+   "y": 139,
+   "col": [
+    24,
+    5
+   ],
+   "off": [
+    0,
+    -2.5
+   ],
+   "color": "#aaa4a0"
+  },
+  {
+   "kind": "prop",
+   "name": "EastPrivacyScreen",
+   "tex": "@hospital/185.png",
+   "x": 312,
+   "y": 139,
+   "col": [
+    24,
+    5
+   ],
+   "off": [
+    0,
+    -2.5
+   ],
+   "color": "#aaa4a0"
   }
- ],
- "dress": {
-  "theme": "bare"
- }
+ ]
 }

@@ -52,6 +52,7 @@ window/stretch/scale_mode="integer"
 2d_physics/layer_2="player"
 2d_physics/layer_3="interactable"
 2d_physics/layer_4="npc"
+2d_physics/layer_8="traffic"
 
 [rendering]
 

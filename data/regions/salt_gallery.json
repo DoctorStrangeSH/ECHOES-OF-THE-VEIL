@@ -19,21 +19,90 @@
   "################################",
   "#WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW#",
   "#wwwwwwwwwwwwwwwwwwwwwwwwwwwwww#",
-  "#ffffffffffffffffffffffffffffff#",
-  "#ffffffffffffffffffffffffffffff#",
-  "#ffffffffffffffffffffffffffffff#",
-  "#fffppppppppppppppppppppppppfff#",
-  "#fffppppppppppppppppppppppppffff",
-  "#fffppppppppppppppppppppppppffff",
-  "#fffppppppppppppppppppppppppfff#",
-  "#fffppppppppppppppppppppppppfff#",
-  "#fffppppppppppppppppppppppppfff#",
-  "#ffffffffffffffffffffffffffffff#",
+  "#fdddddddffffffffrrrrffffdddddf#",
+  "#fdddddddffffffffrrrrffffdddddf#",
+  "#fdddddddffffffffrrrrffffdddddf#",
+  "#ffffffffffffffffrrrrffffffffff#",
+  "#frrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "#frrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "#ffffffffffrrrfffffffffffffffff#",
+  "#ffffffffffrrrfffffffffffffffff#",
+  "#ffffffffffrrrfffffffffffffffff#",
+  "#ffffffffffrrrfffffffffffffffff#",
   "#ffffffffffffffffffffffffffffff#",
   "#ffffffffffffffffffffffffffffff#",
   "################################"
  ],
  "nodes": [
+  {"kind": "prop", "name": "CacheCrackFace", "tex": "res://assets/original/salt-cache-crack.png", "x": 304, "y": 52, "color": "#726b66", "col": [0, 0], "off": [0, 0], "show_if": {"not_flag": "salt.cache_open"}},
+  {"kind": "prop", "name": "CacheClearFace", "tex": "res://assets/original/salt-cache-open.png", "x": 304, "y": 52, "color": "#726b66", "col": [0, 0], "off": [0, 0], "show_if": {"flag": "salt.cache_open"}},
+  {"kind": "prop", "name": "GalleryWorkLight", "tex": "res://assets/original/underpass-steel-lamp.png", "x": 80, "y": 53, "color": "#726b66", "col": [0, 0], "off": [0, 0], "light": {"color": [0.98, 0.78, 0.58], "height": 9, "radius": 27}},
+  {"kind": "prop", "name": "GalleryCacheLight", "tex": "res://assets/original/underpass-steel-lamp.png", "x": 332, "y": 53, "color": "#726b66", "col": [0, 0], "off": [0, 0], "light": {"color": [0.98, 0.78, 0.58], "height": 9, "radius": 27}},
+  {
+   "kind": "prop",
+   "name": "SaltBagStack",
+   "tex": "@hal/97.png",
+   "x": 113,
+   "y": 65,
+   "color": "#726b66",
+   "col": [
+    22,
+    7
+   ],
+   "layer": "Entities",
+   "off": [
+    0,
+    -4
+   ],
+   "keep_col": true
+  },
+  {
+   "kind": "prop",
+   "name": "MortarChips",
+   "tex": "@grave/Stone_7.png",
+   "x": 335,
+   "y": 75,
+   "color": "#8b8481",
+   "col": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "EndPillar1",
+   "tex": "@subway/Big_Pillar.png",
+   "x": 172,
+   "y": 93,
+   "color": "#716d7c",
+   "col": [
+    14,
+    8
+   ],
+   "layer": "Entities",
+   "off": [
+    0,
+    -4
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "EndPillar2",
+   "tex": "@subway/Big_Pillar.png",
+   "x": 390,
+   "y": 93,
+   "color": "#716d7c",
+   "col": [
+    14,
+    8
+   ],
+   "layer": "Entities",
+   "off": [
+    0,
+    -4
+   ]
+  },
   {
    "kind": "prop",
    "name": "Sluice",
@@ -144,18 +213,19 @@
   {
    "kind": "prop",
    "name": "NoteCrate",
-   "tex": "@hal/97.png",
+   "tex": "res://assets/original/port-manifest.png",
    "x": 200,
    "y": 196,
    "color": "#7a7068",
    "col": [
-    28,
+    17,
     10
    ],
    "off": [
-    0,
-    -5
-   ]
+    -6.5,
+    -15
+   ],
+   "keep_col": true
   },
   {
    "kind": "prop",

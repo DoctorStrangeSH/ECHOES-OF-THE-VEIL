@@ -1,0 +1,144 @@
+{
+ "id": "millwood_tackle",
+ "name_key": "LOC_MILLWOOD_TACKLE",
+ "palette": "millwood_tackle",
+ "options": {
+  "outdoors": false,
+  "in_place": true
+ },
+ "layout": [
+  "###########",
+  "#WWWWWWWWW#",
+  "#wwwwwwwww#",
+  "#fffffffff#",
+  "#fffffffff#",
+  "#fffffffff#",
+  "#fffffffff#",
+  "#fffffffff#",
+  "####fff####"
+ ],
+ "nodes": [
+  {
+   "kind": "furn",
+   "name": "ServiceCounter",
+   "furn": "checkout_low",
+   "x": 88,
+   "y": 80
+  },
+  {
+   "kind": "prop",
+   "name": "RodRack",
+   "tex": "@fishing/66.png",
+   "x": 133,
+   "y": 72,
+   "col": [
+    24,
+    10
+   ],
+   "off": [
+    0,
+    -9
+   ],
+   "color": "#64776d"
+  },
+  {
+   "kind": "prop",
+   "name": "BaitDisplay",
+   "tex": "@fishing/15.png",
+   "x": 38,
+   "y": 63,
+   "col": [
+    30,
+    11
+   ],
+   "off": [
+    0,
+    -9
+   ],
+   "color": "#64776d"
+  },
+  {
+   "kind": "prop",
+   "name": "TackleCase",
+   "tex": "@fishing/27.png",
+   "x": 38,
+   "y": 96,
+   "col": [
+    29,
+    12
+   ],
+   "off": [
+    0,
+    -9
+   ],
+   "color": "#64776d"
+  },
+  {
+   "kind": "prop",
+   "name": "FoldedLandingNet",
+   "tex": "@fishing/71.png",
+   "x": 137,
+   "y": 105,
+   "col": [
+    20,
+    10
+   ],
+   "off": [
+    0,
+    -9
+   ],
+   "color": "#64776d"
+  },
+  {
+   "kind": "screen",
+   "name": "BuyTackle",
+   "id": "millwood_buy_tackle",
+   "x": 88,
+   "y": 92,
+   "screen": "shop:millwood_tackle",
+   "prompt": "MILLWOOD_BUY_TACKLE"
+  },
+  {
+   "kind": "spawn",
+   "name": "FromTrail",
+   "id": "from_trail",
+   "x": 88,
+   "y": 118,
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "ExitDoor",
+   "id": "exit_millwood_tackle",
+   "x": 88,
+   "y": 133,
+   "area": [
+    28,
+    12
+   ],
+   "scene": "millwood",
+   "spawn": "outside_millwood_tackle",
+   "prompt": "PROMPT_EXIT"
+  },
+  {
+   "kind": "furn",
+   "name": "DryStagingLight",
+   "furn": "lamp_small",
+   "x": 111,
+   "y": 62,
+   "depth": 0,
+   "light": {
+    "color": [
+     1,
+     0.76,
+     0.5
+    ],
+    "height": 9,
+    "radius": 55
+   }
+  }
+ ]
+}

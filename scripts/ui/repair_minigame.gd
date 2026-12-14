@@ -20,6 +20,7 @@ var _flash := 0.0
 var _flash_color := Color.WHITE
 var _active := false
 var _used_kit := false
+var _second_chance := false
 var _root: Control
 
 
@@ -52,6 +53,7 @@ func start(id: StringName) -> void:
 		_zone_width += float(Inventory.def(&"repair_kit").get("use", {}).get("repair_bonus", 0.08))
 		_used_kit = true
 	_hits = 0
+	_second_chance = Progression.has_special("repair_second_chance")
 	_misses = 0
 	_needle = 0.0
 	_new_zone()
@@ -94,6 +96,11 @@ func _try() -> void:
 		else:
 			_new_zone()
 			_speed *= 1.12
+	elif _second_chance:
+		_second_chance = false
+		_flash = 0.15
+		_flash_color = UiTheme.HUD_ACCENT
+		Sfx.play(&"ui_click")
 	else:
 		_misses += 1
 		_flash = 0.15
@@ -140,3 +147,5 @@ func _draw_gauge() -> void:
 	if _used_kit:
 		status += "  " + tr("REPAIR_KIT_USED")
 	_root.draw_string(font, Vector2(x, y + 22), status, HORIZONTAL_ALIGNMENT_CENTER, w, 8, UiTheme.HUD_DIM)
+	if _second_chance:
+		_root.draw_string(font, Vector2(x, y - 10), tr("REPAIR_SECOND_CHANCE"), HORIZONTAL_ALIGNMENT_RIGHT, w, 8, UiTheme.HUD_ACCENT)

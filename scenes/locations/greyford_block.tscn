@@ -26,7 +26,7 @@ location_id = &"greyford_block"
 name_key = "LOC_GREYFORD_BLOCK"
 enter_dialogue_id = &"intro"
 enter_condition = {"not_flag": "intro.done"}
-traffic = {"lanes": [{"y": 318, "dir": -1}]}
+traffic = {"top": 288, "bottom": 352, "crossing": 328, "paint_lead_in": 32}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
@@ -54,8 +54,8 @@ rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 ssssssssssssssssssssssssssssssssssssssss
-gggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggg
+gggggsssssgggggggggggggggggggggssssssggg
+gggggsssssgggggggggggggggggggggssssssggg
 gggggggggggggggggggggggggggggggggggggggg"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -105,11 +105,11 @@ casts_shadow = true
 
 [node name="ImpossibleDoor" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(328, 160)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_4_13.png"
-placeholder_size = Vector2i(80, 64)
-placeholder_color = Color(0.435,0.498,0.690, 1)
-collision_size = Vector2(76, 36)
-collision_offset = Vector2(0, -32)
+texture_path = "res://assets/original/veil-oak-door.png"
+placeholder_size = Vector2i(36, 44)
+placeholder_color = Color(0.439,0.282,0.239, 1)
+collision_size = Vector2(25, 8)
+collision_offset = Vector2(0, -4)
 casts_shadow = true
 
 [node name="Shimmer" type="Node" parent="Entities/ImpossibleDoor"]
@@ -258,7 +258,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Flowers1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(168, 392)
+position = Vector2(75, 408)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.816,0.439,0.565, 1)
@@ -266,7 +266,7 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="Flowers2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(312, 392)
+position = Vector2(257, 410)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.816,0.439,0.565, 1)
@@ -274,7 +274,7 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="Flowers3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(368, 392)
+position = Vector2(389, 410)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.816,0.439,0.565, 1)
@@ -282,7 +282,7 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -5)
 
 [node name="Flowers4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(488, 392)
+position = Vector2(475, 408)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Flower_Bush_1.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.816,0.439,0.565, 1)
@@ -340,7 +340,7 @@ position = Vector2(404, 262)
 interaction_id = &"junk_street"
 
 [node name="RepairCart" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(300, 286)
+position = Vector2(124, 268)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Street_Food_Cart_1.png"
 placeholder_size = Vector2i(48, 48)
 placeholder_color = Color(0.627,0.376,0.188, 1)
@@ -353,7 +353,7 @@ script = ExtResource("10_cond")
 show_if = {"flag": "biz.unlocked"}
 
 [node name="StallUse" parent="Entities" instance=ExtResource("18_screen")]
-position = Vector2(300, 290)
+position = Vector2(124, 272)
 interaction_id = &"use_stall"
 screen = "business"
 
@@ -407,6 +407,7 @@ position = Vector2(600, 70)
 script = ExtResource("5_inspect")
 interaction_id = &"ghost_tram_stop"
 area_size = Vector2(28, 16)
+prompt_key = "PROMPT_GHOST_TRAM_STOP"
 interaction_priority = 20
 dialogue_id = &"ghost_tram"
 
@@ -427,6 +428,7 @@ position = Vector2(208, 246)
 script = ExtResource("6_door")
 interaction_id = &"door_archive_street"
 area_size = Vector2(30, 14)
+prompt_key = "PROMPT_ARCHIVE_FROM_STREET"
 target_scene_id = &"municipal_archive"
 target_spawn_id = &"entrance"
 required_flag = &"archive.key"
@@ -903,7 +905,7 @@ collision_offset = Vector2(0, -3)
 casts_shadow = true
 
 [node name="MyCar" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(150, 344)
+position = Vector2(150, 352)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Left_3.png"
 placeholder_size = Vector2i(64, 48)
 placeholder_color = Color(0.251,0.627,0.502, 1)
@@ -916,7 +918,7 @@ script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
 
 [node name="MyCarUse" type="Area2D" parent="Entities"]
-position = Vector2(150, 350)
+position = Vector2(150, 360)
 script = ExtResource("5_inspect")
 interaction_id = &"use_my_car"
 area_size = Vector2(60, 16)

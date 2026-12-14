@@ -1,5 +1,5 @@
 {
- "_doc": "Quest guide (R0, D-064): where and when each stage/objective happens, for the 'detailed' guidance setting. Key: stage or stage/objective. Fields: npc (follows their schedule) or scene + node (a node name, or a list: first visible wins); period (string or list) and or_rain; note (extra text key). Incidents are guided from data/world/incidents.json.",
+ "_doc": "Quest guide (R0, D-064): where and when each stage/objective happens, for the 'detailed' guidance setting. Key: stage or stage/objective. Fields: npc (follows their schedule) or scene + node (a node name, or a list: first visible wins); period (string or list) and or_rain; note (extra text key). An entry can offer ordered leads with if conditions, preferring leads available now. Incidents are guided from data/world/incidents.json.",
  "case_door": {
   "start": {
    "scene": "greyford_block",
@@ -7,8 +7,7 @@
    "note": "GUIDE_NOTE_DOOR_ASK"
   },
   "decide": {
-   "scene": "greyford_block",
-   "node": "ImpossibleDoorUse"
+   "note": "GUIDE_NOTE_DOOR_DECIDE"
   },
   "inside": {
    "scene": "echo_lantern_row"
@@ -18,8 +17,31 @@
    "node": "ImpossibleDoorUse"
   },
   "start/ask": {
-   "npc": "edda_halloway",
-   "note": "GUIDE_NOTE_DOOR_WHO"
+   "leads": [
+    {
+     "if": {
+      "not_evidence": "e_halloway_lantern_row"
+     },
+     "npc": "edda_halloway",
+     "period": [
+      "morning",
+      "afternoon"
+     ],
+     "note": "GUIDE_NOTE_DOOR_EDDA"
+    },
+    {
+     "if": {
+      "not_evidence": "e_mara_lantern_row"
+     },
+     "npc": "mara_venn",
+     "period": [
+      "morning",
+      "afternoon",
+      "evening"
+     ],
+     "note": "GUIDE_NOTE_DOOR_MARA"
+    }
+   ]
   },
   "start/link": {
    "note": "GUIDE_NOTE_LINK"
@@ -78,7 +100,8 @@
    "node": "CabinetUse"
   },
   "choice": {
-   "npc": "mara_venn"
+   "scene": "municipal_archive",
+   "period": "night"
   }
  },
  "case_bell": {
@@ -113,8 +136,18 @@
    "period": "night"
   },
   "registry": {
-   "scene": "municipal_archive",
-   "node": "ShelvesLook"
+   "leads": [
+    {
+     "if": {"flag": "archive.key"},
+     "scene": "municipal_archive",
+     "node": "ShelvesLook"
+    },
+    {
+     "scene": "lighthouse_point",
+     "node": "LifeboatLocker",
+     "note": "GUIDE_LH_LOCKER"
+    }
+   ]
   },
   "answer": {
    "npc": "hester_ashby"
@@ -128,14 +161,187 @@
    "note": "GUIDE_NOTE_LINK"
   },
   "map": {
-   "scene": "theo_new_room",
-   "node": "DeskLook"
+   "leads": [
+    {
+     "if": {
+      "quest_failed": "case_larger_house"
+     },
+     "npc": "theo_marsh",
+     "note": "GUIDE_MAP_OUTSIDE"
+    },
+    {
+     "if": {
+      "not": {
+       "quest_failed": "case_larger_house"
+      }
+     },
+     "scene": "theo_new_room",
+     "node": "DeskLook"
+    }
+   ]
   },
   "hand": {
-   "note": "GUIDE_NOTE_COMPARE"
+   "leads": [
+    {
+     "if": {
+      "any": [
+       {
+        "evidence": "e_rent_book"
+       },
+       {
+        "evidence": "e_landlord_note"
+       }
+      ]
+     },
+     "note": "GUIDE_NOTE_LINK"
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "not_evidence": "e_rent_book"
+       },
+       {
+        "not_evidence": "e_landlord_note"
+       }
+      ]
+     },
+     "npc": "mara_venn",
+     "note": "GUIDE_NOTE_COMPARE"
+    },
+    {
+     "if": {
+      "all": [
+       {"not_evidence": "e_rent_book"},
+       {"not_evidence": "e_landlord_note"}
+      ]
+     },
+     "scene": "rented_room",
+     "node": "DeskNote",
+     "note": "GUIDE_NOTE_COMPARE_DESK"
+    }
+   ]
   },
   "turn": {
    "npc": "edda_halloway"
+  },
+  "incidents/marks": {
+   "leads": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest_failed": "case_storeroom"
+       },
+       {
+        "not_evidence": "e_storeroom_mark"
+       },
+       {
+        "not_evidence": "e_sealed_store_permit"
+       }
+      ]
+     },
+     "npc": "dana_pike",
+     "note": "GUIDE_PIKE_SEAL"
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "quest_failed": "case_larger_house"
+       },
+       {
+        "not_evidence": "e_house_mark"
+       },
+       {
+        "not_evidence": "e_theo_wall_rubbing"
+       }
+      ]
+     },
+     "npc": "theo_marsh",
+     "note": "GUIDE_THEO_RUBBING"
+    },
+    {
+     "if": {
+      "not_quest_started": "case_storeroom",
+      "not_evidence": "e_storeroom_mark"
+     },
+     "npc": "jonah_rook",
+     "note": "GUIDE_JONAH_STORE"
+    },
+    {
+     "if": {
+      "quest_active": "case_storeroom",
+      "not_evidence": "e_storeroom_mark"
+     },
+     "scene": "greyford_block",
+     "node": [
+      "StoreroomDoor",
+      "StoreroomWall"
+     ],
+     "period": [
+      "evening",
+      "night"
+     ],
+     "note": "GUIDE_JONAH_NIGHT"
+    },
+    {
+     "if": {
+      "not_quest_started": "case_larger_house",
+      "not_evidence": "e_house_mark"
+     },
+     "npc": "theo_marsh",
+     "note": "GUIDE_THEO_COUNT"
+    },
+    {
+     "if": {
+      "quest_stage": [
+       "case_larger_house",
+       "measure"
+      ],
+      "not_evidence": "e_house_mark"
+     },
+     "scene": "theo_flat",
+     "node": "CorridorEnd",
+     "note": "GUIDE_THEO_COUNT"
+    },
+    {
+     "if": {
+      "quest_stage": [
+       "case_larger_house",
+       "room"
+      ],
+      "not_evidence": "e_house_mark"
+     },
+     "scene": "theo_new_room",
+     "node": "BedLook"
+    },
+    {
+     "if": {
+      "not_quest_started": "case_rosalind",
+      "not_evidence": "e_census_page"
+     },
+     "npc": "jonah_rook",
+     "note": "GUIDE_JONAH_ROSALIND"
+    },
+    {
+     "if": {
+      "quest_stage": [
+       "case_rosalind",
+       "start"
+      ],
+      "not_evidence": "e_census_page"
+     },
+     "scene": "greyford_block",
+     "node": "GhostTramStopUse",
+     "period": [
+      "evening",
+      "night"
+     ],
+     "or_rain": true,
+     "note": "GUIDE_TRAM_BELL"
+    }
+   ]
   }
  },
  "case_storeroom": {
@@ -187,11 +393,61 @@
  },
  "case_misplaced": {
   "ward": {
-   "npc": "ivo_calder"
+   "leads": [
+    {
+     "if": {
+      "any": [
+       {"flag": "ward.ivo_invite"},
+       {"flag": "ward.nadiya_invite"},
+       {"flag": "ward.timetable"},
+       {"flag": "ward.open"}
+      ]
+     },
+     "scene": "greyford_block",
+     "node": "WardGate",
+     "period": ["evening", "night"],
+     "note": "GUIDE_WARD_GATE"
+    },
+    {
+     "if": {
+      "not_flag": "ward.ivo_refused",
+      "not": {"any": [{"flag": "ward.ivo_invite"}, {"flag": "ward.nadiya_invite"}, {"flag": "ward.timetable"}, {"flag": "ward.open"}]}
+     },
+     "npc": "ivo_calder",
+     "note": "GUIDE_WARD_IVO"
+    },
+    {
+     "if": {"not": {"any": [{"flag": "ward.ivo_invite"}, {"flag": "ward.nadiya_invite"}, {"flag": "ward.timetable"}, {"flag": "ward.open"}]}},
+     "npc": "nadiya_sol",
+     "note": "GUIDE_WARD_NADIYA"
+    },
+    {
+     "scene": "greyford_block",
+     "node": "HarbourTimetable",
+     "if": {"not": {"any": [{"flag": "ward.ivo_invite"}, {"flag": "ward.nadiya_invite"}, {"flag": "ward.timetable"}, {"flag": "ward.open"}]}},
+     "period": ["evening", "night"],
+     "note": "GUIDE_WARD_TIMETABLE"
+    }
+   ]
   },
   "residents": {
-   "scene": "echo_ward",
-   "note": "GUIDE_NOTE_RESIDENTS"
+   "leads": [
+    {
+     "if": {
+      "all": [
+       {"flag": "ward.heard_bea"},
+       {"flag": "ward.heard_abel"},
+       {"flag": "ward.heard_ellie"}
+      ]
+     },
+     "npc": "alderman_penhallow",
+     "note": "GUIDE_WARD_REPORT"
+    },
+    {
+     "scene": "echo_ward",
+     "note": "GUIDE_NOTE_RESIDENTS"
+    }
+   ]
   },
   "depot": {
    "scene": "echo_ward",
@@ -207,11 +463,20 @@
    "npc": "rosalind_rook"
   },
   "bring": {
-   "npc": "rosalind_rook",
-   "note": "GUIDE_NOTE_BRING_JONAH"
+   "npc": "rosalind_rook"
   },
   "bring/jonah": {
-   "npc": "jonah_rook"
+   "leads": [
+    {
+     "npc": "jonah_rook",
+     "if": {"period": ["morning", "afternoon", "evening"]}
+    },
+    {
+     "npc": "jonah_rook",
+     "period": "morning",
+     "note": "GUIDE_NOTE_FIND_JONAH"
+    }
+   ]
   }
  },
  "case_kindness": {
@@ -257,10 +522,11 @@
   "sites": {
    "scene": "echo_ward",
    "node": [
-    "HospitalDoor",
-    "HomeDoor",
-    "StationDoor"
+    {"name": "HospitalDoor", "if": {"not_flag": "site.hospital.done"}},
+    {"name": "HomeDoor", "if": {"not_flag": "site.home.done"}},
+    {"name": "StationDoor", "if": {"not_flag": "site.station.done"}}
    ],
+   "hide_marker_in": ["memory_hospital", "memory_home", "memory_station"],
    "note": "GUIDE_NOTE_SITES"
   },
   "index": {
@@ -430,5 +696,52 @@
    "scene": "ropeworks_office",
    "node": "Cabinet"
   }
+ },
+ "case_last_broadcast": {
+  "listen/nell": {
+   "npc": "nell_goodwin"
+  },
+  "listen/martha": {
+   "npc": "martha_pell"
+  },
+  "dial": {
+   "scene": "cafe",
+   "node": "CafeRadioLook",
+   "period": "evening"
+  },
+  "listen": {
+   "leads": [
+    {
+     "if": {
+      "not_flag": "air.nell"
+     },
+     "npc": "nell_goodwin"
+    },
+    {
+     "npc": "martha_pell"
+    }
+   ]
+  },
+  "decision": {
+   "scene": "cafe",
+   "node": "CafeRadioLook"
+  },
+  "reprise": {
+   "scene": "cafe",
+   "node": "CafeRadioLook",
+   "period": "evening"
+  },
+  "permission": {
+   "npc": "nell_goodwin"
+  }
+ },
+ "case_last_round": {
+  "practice": {
+   "leads": [
+    {"if": {"not_flag": "gym.ran"}, "scene": "gym", "node": "TreadmillLook", "note": "ROUND_PRACTICE"},
+    {"if": {"not_flag": "gym.boxed"}, "scene": "gym", "node": "BagLook", "note": "ROUND_PRACTICE"}
+   ]
+  },
+  "return": {"npc": "sol_okafor", "note": "ROUND_RETURN"}
  }
 }

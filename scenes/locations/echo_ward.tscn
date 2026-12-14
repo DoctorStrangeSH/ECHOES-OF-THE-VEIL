@@ -36,6 +36,8 @@ layout = "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
 wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
 wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
 oooooooooooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooooooooooo
 ssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssss
@@ -46,15 +48,13 @@ ssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
+ssssssooooosssoooossssssoooosssssoooooos
+ssssssooooosssoooossssssoooosssssoooooos
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-ssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssss
+sssssssssssssssssoooosssssssssssssssssss
+sssssssssssssssssoooosssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssss"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -77,11 +77,11 @@ casts_shadow = true
 
 [node name="WardHall" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(136, 256)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_4_1.png"
-placeholder_size = Vector2i(112, 80)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_5_3.png"
+placeholder_size = Vector2i(96, 176)
 placeholder_color = Color(0.627,0.314,0.251, 1)
-collision_size = Vector2(112, 80)
-collision_offset = Vector2(0, -40)
+collision_size = Vector2(96, 176)
+collision_offset = Vector2(0, -88)
 casts_shadow = true
 
 [node name="WardHallLook" type="Area2D" parent="Entities"]
@@ -117,12 +117,12 @@ collision_offset = Vector2(0, -96)
 casts_shadow = true
 
 [node name="NumberEleven" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(416, 256)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_4_10.png"
-placeholder_size = Vector2i(80, 80)
+position = Vector2(414, 256)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_3_45.png"
+placeholder_size = Vector2i(96, 160)
 placeholder_color = Color(0.627,0.314,0.251, 1)
-collision_size = Vector2(80, 80)
-collision_offset = Vector2(0, -40)
+collision_size = Vector2(96, 160)
+collision_offset = Vector2(0, -80)
 casts_shadow = true
 
 [node name="NumberElevenLook" type="Area2D" parent="Entities"]
@@ -143,12 +143,24 @@ casts_shadow = true
 
 [node name="TramShelter" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(584, 262)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Stop_1.png"
-placeholder_size = Vector2i(80, 48)
+texture_path = "res://assets/original/ward-depot-entry.png"
+placeholder_size = Vector2i(80, 95)
 placeholder_color = Color(0.376,0.439,0.502, 1)
 collision_size = Vector2(76, 8)
 collision_offset = Vector2(0, -4)
+light_color = Color(0.84, 0.65, 0.43, 1)
+light_offset = Vector2(0, -29)
+light_radius = 52
+light_show_if = {"any": [{"quest_stage": ["case_misplaced", "depot"]}, {"quest_stage": ["case_misplaced", "rosalind"]}, {"quest_stage": ["case_misplaced", "bring"]}, {"quest_done": "case_misplaced"}]}
 casts_shadow = true
+
+[node name="DepotPavingPost" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(544, 283)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Stop_Sign_1.png"
+placeholder_size = Vector2i(16, 48)
+placeholder_color = Color(0.408,0.435,0.475, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
 
 [node name="DepotGate" type="Area2D" parent="Entities"]
 position = Vector2(584, 272)
@@ -178,7 +190,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="WardLamp1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(96, 92)
+position = Vector2(80, 85)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_1.png"
 placeholder_size = Vector2i(32, 64)
 placeholder_color = Color(0.267,0.267,0.333, 1)
@@ -193,7 +205,7 @@ casts_shadow = true
 script = ExtResource("9_shimmer")
 
 [node name="WardLamp2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(288, 92)
+position = Vector2(288, 85)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_1.png"
 placeholder_size = Vector2i(32, 64)
 placeholder_color = Color(0.267,0.267,0.333, 1)
@@ -208,7 +220,7 @@ casts_shadow = true
 script = ExtResource("9_shimmer")
 
 [node name="WardLamp3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(544, 92)
+position = Vector2(544, 85)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_1.png"
 placeholder_size = Vector2i(32, 64)
 placeholder_color = Color(0.267,0.267,0.333, 1)

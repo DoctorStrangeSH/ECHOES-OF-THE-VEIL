@@ -1,0 +1,61 @@
+{
+ "mooring_photo_exhibit": {
+  "start": "offer",
+  "nodes": {
+   "offer": {
+    "speaker": "NPC_LOU",
+    "text": "PHOTO_EXHIBIT_INVITE",
+    "choices": [
+     {
+      "text": "PHOTO_BAKERY_NAME",
+      "effects": [
+       {
+        "set_flag": "postcards.exhibit",
+        "value": "bakery"
+       },
+       {
+        "set_day_flag": "postcards.exhibit_day"
+       }
+      ],
+      "next": "promised"
+     },
+     {
+      "text": "PHOTO_FOUNTAIN_NAME",
+      "effects": [
+       {
+        "set_flag": "postcards.exhibit",
+        "value": "fountain"
+       },
+       {
+        "set_day_flag": "postcards.exhibit_day"
+       }
+      ],
+      "next": "promised"
+     },
+     {
+      "text": "PHOTO_HARBOUR_NAME",
+      "effects": [
+       {
+        "set_flag": "postcards.exhibit",
+        "value": "harbour"
+       },
+       {
+        "set_day_flag": "postcards.exhibit_day"
+       }
+      ],
+      "next": "promised"
+     },
+     {
+      "text": "PHOTO_EXHIBIT_LATER",
+      "next": null
+     }
+    ]
+   },
+   "promised": {
+    "speaker": "NPC_LOU",
+    "text": "PHOTO_EXHIBIT_PENDING",
+    "next": null
+   }
+  }
+ }
+}

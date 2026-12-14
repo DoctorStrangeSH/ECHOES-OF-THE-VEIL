@@ -1,17 +1,21 @@
 class_name SettingsScreen
 extends CanvasLayer
-## Settings overlay, opened from the main menu and the pause menu.
+## One sheet shared by the waterfront title and the pause screen.
 
 signal closed
 
+const Desk := preload("res://scripts/ui/field_ui.gd")
 var _panel: PanelContainer
 var _list: VBoxContainer
 var _desc: Label
 var _rows: Dictionary = {}
+var _mix_labels: Dictionary = {}
+var _dragging := false
+var _mix_dirty := false
 
 
 func _ready() -> void:
-	layer = 32  # above the tabbed game window it is opened from
+	layer = 32
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build()
 	visible = false
@@ -21,9 +25,12 @@ func open() -> void:
 	visible = true
 	_refresh()
 	(_rows["guidance"] as Button).grab_focus()
+	_show_desc("guidance")
 
 
 func close() -> void:
+	_dragging = false
+	_commit_mix()
 	visible = false
 	closed.emit()
 
@@ -40,59 +47,124 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _build() -> void:
 	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.6)
+	dim.color = Color("040e18d5")
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.theme = UiTheme.get_theme()
 	add_child(dim)
-	# The same window as the game's tabs, so nothing is left half-hidden
-	# behind it, wherever settings are opened from.
 	_panel = PanelContainer.new()
 	dim.add_child(_panel)
 	GameMenu.place_window(_panel)
-	var center := CenterContainer.new()
-	_panel.add_child(center)
+	_panel.add_theme_stylebox_override("panel", Desk.desk_style(Desk.DESK, Desk.EDGE, 10, 8))
 	_list = VBoxContainer.new()
-	_list.custom_minimum_size = Vector2(380, 0)
-	_list.add_theme_constant_override("separation", 6)
-	center.add_child(_list)
+	_list.add_theme_constant_override("separation", 5)
+	_panel.add_child(_list)
 	var title := Label.new()
 	title.name = "Title"
-	title.add_theme_color_override("font_color", UiTheme.ACCENT)
+	title.text = "SETTINGS_TITLE"
+	title.add_theme_color_override("font_color", Desk.BRASS)
+	title.add_theme_font_size_override("font_size", 13)
 	_list.add_child(title)
-	# Two columns, so everything fits in the window with room to read.
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 6)
-	grid.add_theme_constant_override("v_separation", 4)
-	_list.add_child(grid)
-	for id: String in ["guidance", "text_speed", "volume", "music", "window_mode", "resolution", "language"]:
-		var b := Button.new()
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(_on_row.bind(id))
-		b.focus_entered.connect(_show_desc.bind(id))
-		b.mouse_entered.connect(_show_desc.bind(id))
-		grid.add_child(b)
-		_rows[id] = b
+	var columns := HBoxContainer.new()
+	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	columns.add_theme_constant_override("separation", 8)
+	_list.add_child(columns)
+	var play := Desk.section(columns, "SETTINGS_PLAY_HEADING")
+	var device := Desk.section(columns, "SETTINGS_DEVICE_HEADING")
+	for id: String in ["guidance", "text_speed", "language"]:
+		_add_row(play, id)
+	for id: String in ["volume", "music"]:
+		_add_mix(device, id)
+	for id: String in ["window_mode", "resolution"]:
+		_add_row(device, id)
 	_desc = Label.new()
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_desc.custom_minimum_size = Vector2(380, 30)
+	_desc.custom_minimum_size.y = 28
 	_desc.add_theme_font_size_override("font_size", 9)
-	_desc.add_theme_color_override("font_color", UiTheme.INK_DIM)
+	_desc.add_theme_color_override("font_color", Desk.MUTED)
 	_list.add_child(_desc)
 	var back := Button.new()
 	back.name = "Back"
+	back.text = "CC_BACK"
+	back.custom_minimum_size.x = 95
+	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	back.pressed.connect(close)
+	Desk.desk_button(back, true)
 	_list.add_child(back)
+
+
+func _add_row(parent: Container, id: String) -> void:
+	var b := Button.new()
+	b.custom_minimum_size.y = 22
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	Desk.desk_button(b)
+	b.pressed.connect(_on_row.bind(id))
+	b.focus_entered.connect(_show_desc.bind(id))
+	b.mouse_entered.connect(_show_desc.bind(id))
+	parent.add_child(b)
+	_rows[id] = b
+
+
+func _add_mix(parent: Container, id: String) -> void:
+	var pair := HBoxContainer.new()
+	parent.add_child(pair)
+	var label := Label.new()
+	label.add_theme_color_override("font_color", Desk.IVORY)
+	label.add_theme_font_size_override("font_size", 8)
+	label.custom_minimum_size.x = 85
+	pair.add_child(label)
+	_mix_labels[id] = label
+	var slider := HSlider.new()
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.custom_minimum_size.y = 17
+	slider.max_value = GameSettings.VOLUME_STEPS
+	slider.step = 1
+	slider.scrollable = false
+	slider.add_theme_stylebox_override("slider", Desk.desk_style(Desk.DESK, Desk.EDGE, 1, 2))
+	slider.add_theme_stylebox_override("grabber_area", Desk.desk_style(Desk.SEA, Desk.SEA, 1, 2))
+	slider.add_theme_stylebox_override("grabber_area_highlight", Desk.desk_style(Desk.BRASS, Desk.BRASS, 1, 2))
+	slider.focus_entered.connect(_show_desc.bind(id))
+	slider.mouse_entered.connect(_show_desc.bind(id))
+	slider.drag_started.connect(func() -> void: _dragging = true)
+	slider.drag_ended.connect(func(_changed: bool) -> void:
+		_dragging = false
+		_commit_mix())
+	slider.value_changed.connect(_change_mix.bind(id))
+	pair.add_child(slider)
+	_rows[id] = slider
+
+
+func _change_mix(value: float, id: String) -> void:
+	if not visible:
+		return
+	if id == "volume":
+		GameSettings.set_mix(int(value), GameSettings.music)
+	else:
+		GameSettings.set_mix(GameSettings.volume, int(value))
+	_mix_dirty = true
+	_refresh_mix(id)
+	# A click may emit value_changed before drag_started. Keyboard edits have
+	# no corresponding drag_ended, so commit them at the end of this frame.
+	if not _dragging:
+		_commit_mix.call_deferred()
+
+
+func _commit_mix() -> void:
+	if _mix_dirty and not _dragging:
+		GameSettings.save_settings()
+		_mix_dirty = false
+
+
+func _refresh_mix(id: String) -> void:
+	var value := int(GameSettings.get(id))
+	(_rows[id] as HSlider).set_value_no_signal(value)
+	var key := "SETTINGS_VOLUME" if id == "volume" else "SETTINGS_MUSIC"
+	(_mix_labels[id] as Label).text = tr(key) % (value * 10)
 
 
 func _on_row(id: String) -> void:
 	match id:
 		"guidance":
 			GameSettings.cycle_guidance()
-		"volume":
-			GameSettings.cycle_volume()
-		"music":
-			GameSettings.cycle_music()
 		"window_mode":
 			GameSettings.cycle_window_mode()
 		"resolution":
@@ -113,20 +185,23 @@ func _show_desc(id: String) -> void:
 			_desc.text = tr("SETTINGS_RESOLUTION_DESC")
 		"window_mode":
 			_desc.text = tr("SETTINGS_WINDOW_DESC")
-		_:
-			_desc.text = ""
+		"volume", "music":
+			_desc.text = tr("SETTINGS_AUDIO_HINT")
+		"text_speed":
+			_desc.text = tr("SETTINGS_SPEECH_HINT")
+		"language":
+			_desc.text = tr("SETTINGS_LANGUAGE_HINT")
 
 
 func _refresh() -> void:
-	(_list.get_node("Title") as Label).text = tr("SETTINGS_TITLE")
-	(_list.get_node("Back") as Button).text = tr("CC_BACK")
 	(_rows["guidance"] as Button).text = tr("SETTINGS_GUIDANCE") % tr("SETTINGS_GUIDANCE_" + GameSettings.guidance.to_upper())
-	(_rows["volume"] as Button).text = tr("SETTINGS_VOLUME") % (GameSettings.volume * 10)
-	(_rows["music"] as Button).text = tr("SETTINGS_MUSIC") % (GameSettings.music * 10)
+	for id: String in ["volume", "music"]:
+		_refresh_mix(id)
 	(_rows["window_mode"] as Button).text = tr("SETTINGS_WINDOW_MODE") % tr("SETTINGS_WINDOW_" + GameSettings.window_mode.to_upper())
 	var res := GameSettings.resolution
-	(_rows["resolution"] as Button).text = tr("SETTINGS_RESOLUTION") % ("%d × %d" % [res.x, res.y])
-	(_rows["resolution"] as Button).disabled = GameSettings.window_mode != "windowed"
+	var size_button := _rows["resolution"] as Button
+	size_button.text = tr("SETTINGS_RESOLUTION") % ("%d × %d" % [res.x, res.y])
+	size_button.disabled = GameSettings.window_mode != "windowed"
+	size_button.focus_mode = Control.FOCUS_NONE if size_button.disabled else Control.FOCUS_ALL
 	(_rows["text_speed"] as Button).text = tr("SETTINGS_TEXT_SPEED") % tr("SETTINGS_TEXT_" + GameSettings.text_speed.to_upper())
 	(_rows["language"] as Button).text = tr("SETTINGS_LANGUAGE") % ("Русский" if Localization.get_locale().begins_with("ru") else "English")
-	_show_desc("guidance")

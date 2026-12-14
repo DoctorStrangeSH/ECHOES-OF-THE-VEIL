@@ -8,10 +8,14 @@ extends Node
 const GAME_ROOT := preload("res://scenes/bootstrap/game_root.tscn")
 
 var _step := ""
+var _failures := 0
+var _started_acts: Array[StringName] = []
+var _resumed_acts: Array[StringName] = []
 
 
 func _ready() -> void:
-	SaveService.save_dir = "user://smoke_saves"
+	SaveService.save_dir = "user://smoke_saves-%s" % Time.get_ticks_usec()
+	Campaign.act_started.connect(func(id: StringName) -> void: _started_acts.append(id))
 	var root := GAME_ROOT.instantiate()
 	add_child(root)
 	await _frames(30)
@@ -29,153 +33,18 @@ func _ready() -> void:
 	await _hold(&"move_up", 0.4)
 	_assert(_player().global_position != Vector2.ZERO, "player exists")
 
-	_step = "time + schedules"
-	WorldClock.wait_until_hour(13)
-	await _frames(10)
-	WorldClock.wait_until_hour(19)
-	await _frames(10)
-	WorldClock.sleep_until_hour(8)
-	await _frames(10)
-
-	_step = "dialogue with choices"
-	DialogueService.start(&"pike", {"npc": &"dana_pike"})
-	await _frames(5)
-	await _finish_dialogue()
-	DialogueService.start(&"jonah", {"npc": &"jonah_rook"})
-	await _frames(5)
-	DialogueService.advance()
-	await _frames(2)
-	DialogueService.advance()
-	await _frames(2)
-	DialogueService.choose(0)  # accept the radio
-	await _finish_dialogue()
-	_assert(Journal.case_status(&"case_radio") == Journal.STATUS_ACTIVE, "radio quest started")
-
-	_step = "journal + inventory screens"
-	var gr := get_child(0)
-	(gr.get_node("Journal") as JournalScreen).open()
-	await _frames(5)
-	(gr.get_node("Journal") as JournalScreen).close()
-	(gr.get_node("Inventory") as InventoryScreen).open()
-	await _frames(5)
-	(gr.get_node("Inventory") as InventoryScreen).close()
-
-	_step = "rented room"
-	SceneFlow.travel(&"rented_room", &"from_street")
-	await _wait_location(&"rented_room")
-	await _frames(10)
-
-	_step = "echo"
-	SceneFlow.travel(&"echo_lantern_row", &"entrance")
-	await _wait_location(&"echo_lantern_row")
-	await _frames(10)
-	await _finish_dialogue()
-	await _combat_round()
-
-	_step = "phantom platform"
-	Inventory.add(&"signal_rod", 1, false)
-	Inventory.equip(&"signal_rod")
-	Inventory.add(&"tea_flask", 2, false)
-	SceneFlow.travel(&"phantom_platform", &"entrance")
-	await _wait_location(&"phantom_platform")
-	await _frames(10)
-	await _finish_dialogue()
-	await _combat_round()
-
-	_step = "boss"
-	var boss := get_tree().get_first_node_in_group(&"boss") as CensusTaker
-	_assert(boss != null, "boss present")
-	if boss != null:
-		_player().global_position = boss.global_position + Vector2(-60, 0)
-		await _frames(30)
-		_assert(boss.state != CensusTaker.State.DORMANT, "boss engaged by arena")
-		for i in 160:
-			await _frames(12)
-			if not is_instance_valid(boss) or boss.state == CensusTaker.State.DEAD:
-				break
-			if i % 5 == 0:
-				_player().global_position = boss.global_position + Vector2(-24, 6)
-			boss.health.take_damage(1, _player().global_position)
-		_assert(GameState.has_flag(&"boss.census_taker.defeated"), "boss defeated")
-		await _frames(60)
-		# The boss drops a Census ledger page (Rosalind's side story). Whether
-		# its mote drifts to the player depends on where the boss fell, and
-		# holding it changes what Jonah says later, so the main-story run sets
-		# it aside to stay deterministic (it made CI flaky).
-		for m in SceneFlow.current_location.find_children("*", "ResonanceMote", true, false):
-			if (m as ResonanceMote).item_id == &"ledger_page":
-				m.queue_free()
-		if Inventory.has(&"ledger_page"):
-			Inventory.remove(&"ledger_page")
-
-	_step = "archive (Mara's story)"
-	GameState.set_flag(&"met.mara_venn")
-	GameState.set_flag(&"door.decided")
-	GameState.change_relationship(&"mara_venn", 3)
-	Journal.complete_case(&"case_door", &"opened")
-	DialogueService.start(&"mara", {"npc": &"mara_venn"})
-	await _finish_dialogue()
-	_assert(Journal.case_status(&"case_eleventh") == Journal.STATUS_ACTIVE, "Mara's story starts at friend")
-	WorldClock.wait_until_hour(23)
-	SceneFlow.travel(&"municipal_archive", &"entrance")
-	await _wait_location(&"municipal_archive")
-	await _frames(20)
-	_assert(get_tree().get_nodes_in_group(&"npc_anchor").size() > 0, "archive anchors")
-	DialogueService.start(&"mara", {"npc": &"mara_venn"})
-	await _finish_dialogue()
-	DialogueService.start(&"census_cabinet")
-	await _finish_dialogue()
-	_assert(Inventory.has(&"agnes_file"), "file found")
-	DialogueService.start(&"mara", {"npc": &"mara_venn"})
-	await _frames(3)
-	DialogueService.choose(0)
-	await _finish_dialogue()
-	_assert(Journal.case_status(&"case_eleventh") == Journal.STATUS_DONE, "Mara's story resolved")
-	(get_child(0).get_node("Journal") as JournalScreen).open()
-	(get_child(0).get_node("Journal") as JournalScreen)._set_tab("people")
-	await _frames(5)
-	(get_child(0).get_node("Journal") as JournalScreen).close()
-	WorldClock.wait_until_hour(9)
-	_assert(Society.knows(&"nadiya_sol", &"agnes_signed") or Society.gossip.size() > 0, "gossip queued or spread")
-	SceneFlow.travel(&"greyford_block", &"archive_front")
-	await _wait_location(&"greyford_block")
-	await _frames(20)
-
-	_step = "lighthouse point (region built from data only)"
-	SceneFlow.travel(&"lighthouse_point", &"from_greyford")
-	await _wait_location(&"lighthouse_point")
-	await _frames(20)
-	_assert(_npc_present(&"hester_ashby"), "Hester is at the point by day")
-	DialogueService.start(&"hester", {"npc": &"hester_ashby"})
-	for i in 8:
-		DialogueService.choose(0)
-		DialogueService.advance()
-		await _frames(2)
-		if Journal.case_stage(&"case_lighthouse") == &"watch":
-			break
-	DialogueService.end()
-	await _frames(3)
-	_assert(Journal.case_stage(&"case_lighthouse") == &"watch", "Hester's case reaches the night watch")
-	WorldClock.wait_until_hour(23)
-	DialogueService.start(&"lighthouse_watch")
-	await _finish_dialogue()
-	_assert(Journal.case_stage(&"case_lighthouse") == &"registry", "counting the flashes advances the case")
-	DialogueService.start(&"archive_shelves")
-	await _finish_dialogue()
-	_assert(Journal.case_stage(&"case_lighthouse") == &"answer", "the harbour register answers it")
-	DialogueService.start(&"hester", {"npc": &"hester_ashby"})
-	await _finish_dialogue()
-	_assert(Journal.case_status(&"case_lighthouse") == Journal.STATUS_DONE and GameState.has_flag(&"world.lamp_counts"), "Hester's case resolved")
-	WorldClock.wait_until_hour(9)
-	SceneFlow.travel(&"greyford_block", &"point_steps")
-	await _wait_location(&"greyford_block")
-	await _frames(10)
+	var investigator_only := "--investigator-only" in OS.get_cmdline_user_args()
+	if investigator_only:
+		await _investigator_prologue()
+	else:
+		await _smoke_prologue()
 
 	_step = "act I: the city has two maps"
 	_assert(Campaign.has_started(&"act1"), "act I started after the door case")
 	_assert(Journal.case_status(&"case_two_maps") == Journal.STATUS_ACTIVE, "act I main case open")
 	_assert(Journal.pinned == &"case_two_maps" and (get_child(0).get_node("Hud") as Hud)._objective_line() != "", "the HUD shows the act's objective")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act1", &"case_two_maps")
 	await _talk(&"jonah", {"npc": &"jonah_rook"}, ["JONAH_ASK_STRANGE"])
 	_assert(Journal.case_stage(&"case_storeroom") == &"wall", "Jonah's storeroom case")
 	WorldClock.wait_until_hour(21)
@@ -211,7 +80,11 @@ func _ready() -> void:
 	await _finish_dialogue()
 	_assert(Journal.case_stage(&"case_two_maps") == &"hand", "the pencil map found")
 	if not Journal.can_form(&"halloway_drew_map"):
-		Journal.add_evidence(&"e_rent_book")
+		if investigator_only:
+			await _talk(&"mara", {"npc": &"mara_venn"}, ["MARA_ASK_HAND"])
+			_assert(Journal.has_evidence(&"e_rent_book"), "Mara identifies the hand through her real dialogue")
+		else:
+			Journal.add_evidence(&"e_rent_book")
 	_assert(Journal.form_hypothesis(&"halloway_drew_map"), "handwriting identified")
 	await _talk(&"theo", {"npc": &"theo_marsh"}, ["THEO_TELL", "THEO_SAY_LOST"])
 	_assert(Journal.case_status(&"case_larger_house") == Journal.STATUS_DONE, "Theo's case resolved")
@@ -223,6 +96,7 @@ func _ready() -> void:
 	_assert(Campaign.current_act() == &"act2" and Journal.case_status(&"case_misplaced") == Journal.STATUS_ACTIVE, "act II begins")
 	_assert((get_child(0).get_node("ActCard") as ActCard).is_showing(), "act card shown")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act2", &"case_misplaced")
 	await _talk(&"ivo", {"npc": &"ivo_calder"}, ["IVO_ASK_WARD"])
 
 	_step = "act II: the people we misplaced"
@@ -282,6 +156,7 @@ func _ready() -> void:
 	await _frames(10)
 	_assert(Campaign.current_act() == &"act3" and Journal.case_stage(&"case_kindness") == &"pact", "act III begins")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act3", &"case_kindness")
 	SceneFlow.travel(&"keepers_rooms", &"stairs")
 	await _wait_location(&"keepers_rooms")
 	await _frames(10)
@@ -331,6 +206,7 @@ func _ready() -> void:
 	await _frames(10)
 	_assert(Campaign.current_act() == &"act4" and Journal.case_stage(&"case_index") == &"nodes", "act IV begins")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act4", &"case_index")
 
 	_step = "act IV: the index"
 	SceneFlow.travel(&"echo_ward", &"gate")
@@ -373,28 +249,13 @@ func _ready() -> void:
 	await _talk(&"vale", {"npc": &"sera_vale"}, ["VALE_FINAL", "VALE_SHOW_TRUTH"])
 	_assert(Journal.case_status(&"case_index") == Journal.STATUS_DONE and GameState.has_flag(&"vale.turned"), "Vale turned")
 
-	_step = "fainting leaves a satchel"
-	SceneFlow.travel(&"ward_depot", &"entrance")
-	await _wait_location(&"ward_depot")
-	await _frames(10)
-	Inventory.money = 30
-	var p := get_tree().get_first_node_in_group(&"player") as Player
-	p.health.take_damage(99, p.global_position + Vector2(10, 0))
-	await _wait_location(&"rented_room")
-	await _frames(10)
-	_assert(GameState.satchel.get("scene", "") == "ward_depot" and Inventory.money == 15, "half the money stayed in the depot")
-	SceneFlow.travel(&"ward_depot", &"entrance")
-	await _wait_location(&"ward_depot")
-	await _frames(10)
-	var bag := _find_node_of(SceneFlow.current_location, "Satchel") as Satchel
-	_assert(bag != null, "the satchel lies where you fell")
-	if bag != null:
-		bag._on_interact(get_tree().get_first_node_in_group(&"player"))
-	_assert(Inventory.money == 30 and GameState.satchel.is_empty(), "and can be picked up")
+	if not investigator_only:
+		await _smoke_satchel()
 
 	_step = "act V: what we choose to remember"
 	_assert(Campaign.current_act() == &"act5" and Journal.case_stage(&"case_anchor") == &"gather", "act V begins")
 	await _wait_card()
+	await _resume_campaign_checkpoint(&"act5", &"case_anchor")
 	await _talk(&"jonah", {"npc": &"jonah_rook"}, ["ANCHOR_ASK"])
 	await _talk(&"vale", {"npc": &"sera_vale"}, ["ANCHOR_ASK"])
 	_assert(GameState.has_flag(&"anchor.ally.jonah_rook") and GameState.has_flag(&"anchor.ally.sera_vale"), "allies stand with you")
@@ -430,6 +291,32 @@ func _ready() -> void:
 		await _frames(2)
 	await _wait_location(&"rented_room")
 	_assert(GameState.has_flag(&"game.completed") and GameState.has_flag(&"ending.open_record"), "the world goes on after the ending")
+	var expected: Array[StringName] = [&"act1", &"act2", &"act3", &"act4", &"act5"]
+	_assert(_started_acts == expected and _resumed_acts == expected, "the five acts started once and resumed in order")
+	_assert(SaveService.load_game(), "the morning autosave can be reopened")
+	await _wait_location(&"rented_room")
+	_assert(GameState.has_flag(&"game.completed") and GameState.has_flag(&"ending.open_record")
+		and not epi.is_open() and not GameState.has_flag(&"ending.epilogue_pending"), "the morning autosave preserves the ending without replaying it")
+	print("CAMPAIGN CHECKPOINTS: ", _resumed_acts.size(), " / ", expected.size(), "; act starts: ", _started_acts.size())
+	if investigator_only:
+		_step = "investigator's end state"
+		for optional: StringName in [&"case_radio", &"case_eleventh", &"case_lighthouse", &"case_brook_farm", &"case_last_broadcast", &"case_last_round"]:
+			_assert(Journal.case_status(optional) == Journal.STATUS_NONE, "did not start " + String(optional))
+		_assert(Livelihood.repair_xp == 0 and Livelihood.done_once.is_empty() and Livelihood.done_today.is_empty()
+			and Livelihood.home.is_empty(), "never worked a shift, repaired a job, or bought a home upgrade")
+		_assert(not GameState.has_flag(&"car.owned") and not GameState.has_flag(&"ferry.running")
+			and not GameState.has_flag(&"park.kit.result") and not GameState.has_flag(&"park.dev.result")
+			and not GameState.has_flag(&"romance.mara_venn") and not GameState.has_flag(&"romance.jonah_rook"),
+			"no travel purchases, sports, or romance required")
+		_assert(Progression.talents.is_empty() and Progression.level >= 5, "main story levels up naturally with no planted talents")
+		print("INVESTIGATOR: %d / %d acts resumed; %d failures" % [_resumed_acts.size(), expected.size(), _failures])
+		get_tree().quit(int(_failures > 0))
+		return
+	if "--campaign-only" in OS.get_cmdline_user_args():
+		print("CAMPAIGN SMOKE FINISHED")
+		get_tree().quit(int(_failures > 0))
+		return
+
 
 	print("SMOKE level at the ending: ", Progression.level)
 	var chapters := Chronicle.open_chapters()
@@ -507,6 +394,9 @@ func _ready() -> void:
 
 	_step = "park: a three-a-side match on the pitch"
 	WorldClock.wait_until_hour(15)
+	# Scheduled rivals move indoors in the rain. Select a dry match afternoon.
+	if WorldClock.weather == "rain":
+		WorldClock.sleep_until_hour(15)
 	SceneFlow.travel(&"greyford_park", &"from_town")
 	await _wait_location(&"greyford_park")
 	await _frames(10)
@@ -630,6 +520,176 @@ func _ready() -> void:
 
 
 var _bolt_seen := false
+
+
+func _investigator_prologue() -> void:
+	_step = "investigator prologue"
+	await _talk(&"veil_door", {}, [])
+	_assert(Journal.has_evidence(&"e_door_observed"), "inspect the door")
+	await _talk(&"jonah", {"npc": &"jonah_rook"}, ["JONAH_DECLINE"])
+	_assert(GameState.has_flag(&"met.jonah_rook") and Journal.case_status(&"case_radio") == Journal.STATUS_NONE, "decline the radio errand during the introduction")
+	await _talk(&"pike", {"npc": &"dana_pike"}, ["PIKE_REPORT", "PIKE_REPORT_YES"])
+	_assert(StoryRules.evaluate({"quest_outcome": ["case_door", "reported"]}), "use the ordinary reporting route")
+	_assert(not Inventory.has(&"signal_rod") and Progression.talents.is_empty(), "no items or point allocations provided by the test")
+
+
+func _smoke_prologue() -> void:
+	_step = "time + schedules"
+	WorldClock.wait_until_hour(13)
+	await _frames(10)
+	WorldClock.wait_until_hour(19)
+	await _frames(10)
+	WorldClock.sleep_until_hour(8)
+	await _frames(10)
+
+	_step = "dialogue with choices"
+	DialogueService.start(&"pike", {"npc": &"dana_pike"})
+	await _frames(5)
+	await _finish_dialogue()
+	DialogueService.start(&"jonah", {"npc": &"jonah_rook"})
+	await _frames(5)
+	DialogueService.advance()
+	await _frames(2)
+	DialogueService.advance()
+	await _frames(2)
+	DialogueService.choose(0)  # accept the radio
+	await _finish_dialogue()
+	_assert(Journal.case_status(&"case_radio") == Journal.STATUS_ACTIVE, "radio quest started")
+
+	_step = "journal + inventory screens"
+	var gr := get_child(0)
+	(gr.get_node("Journal") as JournalScreen).open()
+	await _frames(5)
+	(gr.get_node("Journal") as JournalScreen).close()
+	(gr.get_node("Inventory") as InventoryScreen).open()
+	await _frames(5)
+	(gr.get_node("Inventory") as InventoryScreen).close()
+
+	_step = "rented room"
+	SceneFlow.travel(&"rented_room", &"from_street")
+	await _wait_location(&"rented_room")
+	await _frames(10)
+
+	_step = "echo"
+	SceneFlow.travel(&"echo_lantern_row", &"entrance")
+	await _wait_location(&"echo_lantern_row")
+	await _frames(10)
+	await _finish_dialogue()
+	await _combat_round()
+
+	_step = "phantom platform"
+	Inventory.add(&"signal_rod", 1, false)
+	Inventory.equip(&"signal_rod")
+	Inventory.add(&"tea_flask", 2, false)
+	SceneFlow.travel(&"phantom_platform", &"entrance")
+	await _wait_location(&"phantom_platform")
+	await _frames(10)
+	await _finish_dialogue()
+	await _combat_round()
+
+	_step = "boss"
+	var boss := get_tree().get_first_node_in_group(&"boss") as CensusTaker
+	_assert(boss != null, "boss present")
+	if boss != null:
+		_player().global_position = boss.global_position + Vector2(-60, 0)
+		await _frames(30)
+		_assert(boss.state != CensusTaker.State.DORMANT, "boss engaged by arena")
+		for i in 160:
+			await _frames(12)
+			if not is_instance_valid(boss) or boss.state == CensusTaker.State.DEAD:
+				break
+			if i % 5 == 0:
+				_player().global_position = boss.global_position + Vector2(-24, 6)
+			boss.health.take_damage(1, _player().global_position)
+		_assert(GameState.has_flag(&"boss.census_taker.defeated"), "boss defeated")
+		await _frames(60)
+		# This route leaves the optional census page on the platform.
+		_assert(not Inventory.has(&"ledger_page"), "the census page is not collected automatically")
+
+	_step = "archive (Mara's story)"
+	GameState.set_flag(&"met.mara_venn")
+	GameState.set_flag(&"door.decided")
+	GameState.change_relationship(&"mara_venn", 3)
+	Journal.complete_case(&"case_door", &"opened")
+	DialogueService.start(&"mara", {"npc": &"mara_venn"})
+	await _finish_dialogue()
+	_assert(Journal.case_status(&"case_eleventh") == Journal.STATUS_ACTIVE, "Mara's story starts at friend")
+	WorldClock.wait_until_hour(23)
+	SceneFlow.travel(&"municipal_archive", &"entrance")
+	await _wait_location(&"municipal_archive")
+	await _frames(20)
+	_assert(get_tree().get_nodes_in_group(&"npc_anchor").size() > 0, "archive anchors")
+	DialogueService.start(&"mara", {"npc": &"mara_venn"})
+	await _finish_dialogue()
+	DialogueService.start(&"census_cabinet")
+	await _finish_dialogue()
+	_assert(Inventory.has(&"agnes_file"), "file found")
+	DialogueService.start(&"mara", {"npc": &"mara_venn"})
+	await _frames(3)
+	DialogueService.choose(0)
+	await _finish_dialogue()
+	_assert(Journal.case_status(&"case_eleventh") == Journal.STATUS_DONE, "Mara's story resolved")
+	(get_child(0).get_node("Journal") as JournalScreen).open()
+	(get_child(0).get_node("Journal") as JournalScreen)._set_tab("people")
+	await _frames(5)
+	(get_child(0).get_node("Journal") as JournalScreen).close()
+	WorldClock.wait_until_hour(9)
+	_assert(Society.knows(&"nadiya_sol", &"agnes_signed") or Society.gossip.size() > 0, "gossip queued or spread")
+	SceneFlow.travel(&"greyford_block", &"archive_front")
+	await _wait_location(&"greyford_block")
+	await _frames(20)
+
+	_step = "lighthouse point (region built from data only)"
+	SceneFlow.travel(&"lighthouse_point", &"from_greyford")
+	await _wait_location(&"lighthouse_point")
+	await _frames(20)
+	_assert(_npc_present(&"hester_ashby"), "Hester is at the point by day")
+	DialogueService.start(&"hester", {"npc": &"hester_ashby"})
+	for i in 8:
+		DialogueService.choose(0)
+		DialogueService.advance()
+		await _frames(2)
+		if Journal.case_stage(&"case_lighthouse") == &"watch":
+			break
+	DialogueService.end()
+	await _frames(3)
+	_assert(Journal.case_stage(&"case_lighthouse") == &"watch", "Hester's case reaches the night watch")
+	WorldClock.wait_until_hour(23)
+	DialogueService.start(&"lighthouse_watch")
+	await _finish_dialogue()
+	_assert(Journal.case_stage(&"case_lighthouse") == &"registry", "counting the flashes advances the case")
+	DialogueService.start(&"archive_shelves")
+	await _finish_dialogue()
+	_assert(Journal.case_stage(&"case_lighthouse") == &"answer", "the harbour register answers it")
+	DialogueService.start(&"hester", {"npc": &"hester_ashby"})
+	await _finish_dialogue()
+	_assert(Journal.case_status(&"case_lighthouse") == Journal.STATUS_DONE and GameState.has_flag(&"world.lamp_counts"), "Hester's case resolved")
+	WorldClock.wait_until_hour(9)
+	SceneFlow.travel(&"greyford_block", &"point_steps")
+	await _wait_location(&"greyford_block")
+	await _frames(10)
+
+
+
+func _smoke_satchel() -> void:
+	_step = "fainting leaves a satchel"
+	SceneFlow.travel(&"ward_depot", &"entrance")
+	await _wait_location(&"ward_depot")
+	await _frames(10)
+	Inventory.money = 30
+	var p := get_tree().get_first_node_in_group(&"player") as Player
+	p.health.take_damage(99, p.global_position + Vector2(10, 0))
+	await _wait_location(&"rented_room")
+	await _frames(10)
+	_assert(GameState.satchel.get("scene", "") == "ward_depot" and Inventory.money == 15, "half the money stayed in the depot")
+	SceneFlow.travel(&"ward_depot", &"entrance")
+	await _wait_location(&"ward_depot")
+	await _frames(10)
+	var bag := _find_node_of(SceneFlow.current_location, "Satchel") as Satchel
+	_assert(bag != null, "the satchel lies where you fell")
+	if bag != null:
+		bag._on_interact(get_tree().get_first_node_in_group(&"player"))
+	_assert(Inventory.money == 30 and GameState.satchel.is_empty(), "and can be picked up")
 
 
 ## R5: the notice, Hugh, the well, Margaret at dusk, the tin, the purchase,
@@ -1333,12 +1393,38 @@ func _visible_in_location(node_name: String) -> bool:
 	return false
 
 
+## Checkpoint each chapter with the ordinary disk save and scene-load path,
+## then continue in the same fixture rather than seeding a new act.
+func _resume_campaign_checkpoint(id: StringName, case_id: StringName) -> void:
+	var scene_id := GameState.current_scene_id
+	var stage := Journal.case_stage(case_id)
+	var pinned := Journal.pinned
+	var announced := _started_acts.duplicate()
+	_assert(Campaign.current_act() == id and Journal.case_status(case_id) == Journal.STATUS_ACTIVE, "checkpoint starts in %s" % id)
+	_assert(SaveService.save_game() == OK, "disk save written for %s" % id)
+	_assert(SaveService.load_game(), "disk save loaded for %s" % id)
+	await _wait_location(scene_id)
+	await _frames(8)
+	var card := get_child(0).get_node("ActCard") as ActCard
+	var ok := Campaign.current_act() == id and Journal.case_status(case_id) == Journal.STATUS_ACTIVE and Journal.case_stage(case_id) == stage \
+		and Journal.pinned == pinned and announced == _started_acts and not card.is_showing()
+	if not ok:
+		print("CHECKPOINT %s: scene=%s act=%s stage=%s/%s pin=%s/%s announces=%s/%s card=%s" %
+			[id, GameState.current_scene_id, Campaign.current_act(), Journal.case_stage(case_id), stage, Journal.pinned, pinned, _started_acts, announced, card.is_showing()])
+	_assert(ok, "resume preserves stage and pinned case without announcing %s twice" % id)
+	if ok:
+		_resumed_acts.append(id)
+
+
 func _wait_card() -> void:
 	var card := get_child(0).get_node("ActCard") as ActCard
-	for i in 600:
+	# Headless process frames have no fixed wall-time equivalent. Waiting on
+	# physics frames lets the real timed card finish before saving the act.
+	for i in 720:
 		if not card.is_showing():
 			return
-		await get_tree().process_frame
+		await get_tree().physics_frame
+	_assert(false, "act card finished before taking the checkpoint")
 
 
 func _finish_dialogue() -> void:
@@ -1366,4 +1452,5 @@ func _frames(n: int) -> void:
 
 func _assert(cond: bool, message: String) -> void:
 	if not cond:
+		_failures += 1
 		printerr("SMOKE FAIL [%s]: %s" % [_step, message])

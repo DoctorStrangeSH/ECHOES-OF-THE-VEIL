@@ -27,6 +27,8 @@ var _home := Vector2.ZERO
 var _t := 0.0
 var _next := 2.0
 var _busy := false
+var _exercise_prop: WorldProp
+const BOX_REST_SECONDS := 0.72
 var _rng := RandomNumberGenerator.new()
 
 @onready var _sprite: LayeredCharacterSprite = $Sprite
@@ -41,6 +43,7 @@ func _ready() -> void:
 		add_child(ContactShadow.new(), false, Node.INTERNAL_MODE_FRONT)
 		_talk.interacted.connect(_on_talked)
 		DialogueService.dialogue_ended.connect(_on_dialogue_ended)
+		_sprite.animation_frame_changed.connect(_on_exercise_frame)
 
 
 func _configure() -> void:
@@ -65,6 +68,7 @@ func fade_in() -> void:
 
 
 func fade_out_and_free() -> void:
+	_busy = true
 	_talk.enabled = false
 	collision_layer = 0
 	var t := create_tween()
@@ -72,8 +76,12 @@ func fade_out_and_free() -> void:
 	t.finished.connect(queue_free)
 
 
-func set_activity(a: String) -> void:
+func set_activity(a: String, equipment: WorldProp = null) -> void:
 	activity = a
+	_exercise_prop = equipment
+	# On the treadmill the body is above the belt, not behind the machine.
+	# The feet and collision stay on the authored belt anchor.
+	_sprite.z_index = 1 if activity == "gym_run" else 0
 	_home = position
 	_rng.seed = hash(npc_id)
 	_next = _rng.randf_range(1.0, 4.0)
@@ -84,6 +92,12 @@ func _resume() -> void:
 	if _sprite == null:
 		return
 	match activity:
+		"gym_run":
+			_sprite.play(&"run", facing)
+		"gym_box":
+			_t = 0.0
+			_next = 0.32
+			_sprite.play(&"idle", facing)
 		"read":
 			_sprite.play(&"read", LayeredCharacterSprite.Dir.DOWN)
 		"phone":
@@ -96,7 +110,16 @@ func _resume() -> void:
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint() or _busy or activity in ["", "read", "phone"]:
 		return
+	# Never drift around kit: the feet stay on the belt or in the boxing stance.
+	if activity == "gym_run":
+		return
 	_t += delta
+	if activity == "gym_box":
+		if _t >= _next:
+			_t = 0.0
+			_next = BOX_REST_SECONDS + 0.36 if _sprite.animation == &"idle" else BOX_REST_SECONDS
+			_sprite.play(&"punch" if _sprite.animation == &"idle" else &"idle", facing, true)
+		return
 	if activity == "work" and position.distance_to(_target) > 0.5:
 		var d := _target - position
 		position += d.normalized() * minf(d.length(), 14.0 * delta)
@@ -116,6 +139,12 @@ func _process(delta: float) -> void:
 		_sprite.play(&"idle", facing)
 
 
+func _on_exercise_frame(anim: StringName, frame: int) -> void:
+	if not _busy and activity == "gym_box" and anim == &"punch" and frame == 3 and is_instance_valid(_exercise_prop):
+		# Frame 3 is full extension. Move the bag around its hook, not its feet.
+		_exercise_prop.swing_from(Vector2(0, -42), -0.15 if facing == LayeredCharacterSprite.Dir.RIGHT else 0.15)
+
+
 var _target := Vector2.ZERO
 
 
@@ -127,5 +156,8 @@ func _on_talked(actor: Node) -> void:
 
 
 func _on_dialogue_ended(_id: StringName) -> void:
+	if not _busy:
+		# Unrelated inspections must not restart training cycles.
+		return
 	_busy = false
 	_resume()

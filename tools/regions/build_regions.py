@@ -13,6 +13,7 @@ needs the private art submodule (assets/limezu); the game itself does not.
 Usage:
   python3 tools/regions/build_regions.py                 # build every region
   python3 tools/regions/build_regions.py harbour --preview
+  python3 tools/regions/build_regions.py --preview-only  # draw maps without changing scenes
   python3 tools/regions/build_regions.py --check         # fail if scenes are stale
   python3 tools/regions/build_regions.py --format        # rewrite specs canonically
 """
@@ -27,12 +28,15 @@ ART = os.path.join(ROOT, 'assets', 'limezu')
 REGIONS = os.path.join(ROOT, 'data', 'regions')
 PREVIEWS = os.path.join(ROOT, 'build', 'region_previews')
 PAL = json.load(open(os.path.join(ROOT, 'data', 'tiles', 'palettes.json')))
+WINDOW_ENDS = json.load(open(os.path.join(ROOT, 'data', 'tiles', 'window_frames.json')))
 ALIASES = json.load(open(os.path.join(REGIONS, '_aliases.json')))
 SRC = {'modern_exteriors': ART + '/modern_exteriors', 'modern_interiors': ART + '/modern_interiors'}
 _sizes = {}
 
 
 def local(p):
+    if p.startswith('res://assets/original/'):
+        return os.path.join(ROOT, p.removeprefix('res://'))
     pack, rest = p.split('/', 1)
     return SRC.get(pack, ART + '/' + pack) + '/' + rest
 
@@ -67,6 +71,11 @@ LIGHTS = [('Street_Lamp', (1.0, 0.82, 0.5), 0.85, 60), ('Light_Tower', (0.95, 0.
 
 
 def light_of(n):
+    if n.get('light') is False:
+        return None
+    if 'light' in n:
+        light = n['light']
+        return tuple(light['color']), -light.get('height', 0), light['radius']
     tex = resolve_tex(n['tex'])
     for frag, col, frac, rad in LIGHTS:
         if frag in tex:
@@ -233,7 +242,7 @@ def shadowless(p):
     return best[len(ART) + 1:]
 
 
-_P = {k: [shadowless(x) for x in v] for k, v in _P.items()}
+_DRESS_TEXTURES = {}
 THEMES = {
     'home': ['pic', 'shelf', 'collage', 'pic', 'lamp', 'shelf', 'pic', 'lights'],
     'shop': ['board', 'shelf', 'pic', 'bunting', 'shelf', 'pic'],
@@ -247,6 +256,8 @@ THEMES = {
 def dress(nodes, layout, opts, rid):
     """Extra props: hangings along every free stretch of the back wall and
     plants in free floor corners. Deterministic for a given room."""
+    if not _DRESS_TEXTURES:
+        _DRESS_TEXTURES.update({k: [shadowless(x) for x in v] for k, v in _P.items()})
     rows = layout.split('\n')
     wall_rows = [y for y, r in enumerate(rows) if 'W' in r or 'w' in r]
     if not wall_rows:
@@ -298,10 +309,10 @@ def dress(nodes, layout, opts, rid):
             for i in range(slots):
                 kind = theme[k % len(theme)]
                 k += 1
-                tex = _P[kind][k % len(_P[kind])]
+                tex = _DRESS_TEXTURES[kind][k % len(_DRESS_TEXTURES[kind])]
                 w, h = size(tex)
                 if w > width - 2:
-                    tex = _P['pic'][k % len(_P['pic'])]
+                    tex = _DRESS_TEXTURES['pic'][k % len(_DRESS_TEXTURES['pic'])]
                     w, h = size(tex)
                     if w > width - 2:
                         continue
@@ -326,7 +337,7 @@ def dress(nodes, layout, opts, rid):
             clear = clear and all(abs(n['x'] - sx) > 26 or abs(n['y'] - sy) > 26 for n in nodes
                                   if n['kind'] in ('door', 'spawn', 'inspect', 'rest', 'anchor', 'pickup'))
             if clear:
-                tex = _P['plant'][(seed + placed) % len(_P['plant'])]
+                tex = _DRESS_TEXTURES['plant'][(seed + placed) % len(_DRESS_TEXTURES['plant'])]
                 out.append({'kind': 'prop', 'name': 'DressPlant%d' % placed, 'tex': tex, 'x': sx, 'y': sy,
                             'col': [10, 6], 'off': [0, -3], 'color': '#3f6f4f'})
                 boxes.append((sx - 8, sy - 24, sx + 8, sy))
@@ -365,6 +376,12 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
          ('Script','res://scripts/combat/boss_arena.gd','15_arena'),('PackedScene','res://scenes/world/item_pickup.tscn','16_pickup'),
          ('PackedScene','res://scenes/world/repair_spot.tscn','17_spot'),('PackedScene','res://scenes/world/screen_interactable.tscn','18_screen'),
          ('PackedScene','res://scenes/world/junk_pile.tscn','19_junk')]
+    if any(n['kind'] == 'screen' and n.get('screen', '').startswith('photo:') for n in nodes):
+        ext.append(('Script', 'res://scripts/life/postcard_spot.gd', 'postcard_spot'))
+    if any(n['kind'] == 'signal_view' for n in nodes):
+        ext.append(('Script', 'res://scripts/world/carrow_signal_view.gd', 'carrow_signal_view'))
+    if any(n['kind'] == 'beacon' for n in nodes):
+        ext.append(('Script', 'res://scripts/world/lighthouse_beacon.gd', 'lighthouse_beacon'))
     if any(n['kind'] == 'plot' for n in nodes):
         ext.append(('Script', 'res://scripts/farm/farm_plot.gd', '%d_plot' % (len(ext) + 1)))
     if any(n['kind'] == 'forage' for n in nodes):
@@ -396,10 +413,14 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
             L+= [f'position = {v(n["x"],n["y"])}', f'texture_path = "{n["tex"]}"', f'placeholder_size = Vector2i({n["ph"][0]}, {n["ph"][1]})',
                  f'placeholder_color = Color.html("{n["color"]}")' if False else f'placeholder_color = Color({",".join(f"{c/255:.3f}" for c in bytes.fromhex(n["color"][1:]))}, 1)',
                  f'collision_size = {v(*n["col"])}', f'collision_offset = {v(*n["off"])}']
+            if n.get('ground_veneer'): L.append('ground_veneer = true')
+            if n.get('draw_offset'): L.append(f'draw_offset = {v(*n["draw_offset"])}')
             if n.get('region'): L.append('region = Rect2(%d, %d, %d, %d)' % tuple(n['region']))
             lt = light_of(n)
             if lt:
                 L += ['light_color = Color(%.2f, %.2f, %.2f, 1)' % lt[0], f'light_offset = {v(0, lt[1])}', f'light_radius = {lt[2]:g}']
+                if n.get('light', {}).get('show_if'):
+                    L.append(f'light_show_if = {_j.dumps(n["light"]["show_if"])}')
             if casts_shadow(n):
                 L.append('casts_shadow = true')
             for ch in n['children']:
@@ -414,8 +435,9 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
                 f'interaction_id = &"{n["id"]}"', f'area_size = {v(*n["area"])}']
             if 'prompt' in n: L.append(f'prompt_key = "{n["prompt"]}"')
             if 'priority' in n: L.append(f'interaction_priority = {n["priority"]}')
+            if k in ('inspect', 'rest') and n.get('dialogue'):
+                L.append(f'dialogue_id = &"{n["dialogue"]}"')
             if k=='inspect':
-                if n.get('dialogue'): L.append(f'dialogue_id = &"{n["dialogue"]}"')
                 if n.get('speaker'): L.append(f'speaker_key = "{n["speaker"]}"')
                 if n.get('lines'): L.append(f'lines = {psa(n["lines"])}')
                 if n.get('flag'): L.append(f'sets_flag = &"{n["flag"]}"')
@@ -426,6 +448,12 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
                 if n.get('locked'): L.append(f'locked_lines = {psa(n["locked"])}')
             if n.get('show_if') is not None:
                 L+=['',f'[node name="Condition" type="Node" parent="Entities/{n["name"]}"]','script = ExtResource("10_cond")',f'show_if = {_j.dumps(n["show_if"])}']
+        elif k=='signal_view':
+            L+=[f'[node name="{n["name"]}" type="Node2D" parent="FloorDecor"]',f'position = {v(n["x"],n["y"])}',
+                'script = ExtResource("carrow_signal_view")']
+        elif k=='beacon':
+            L+=[f'[node name="{n["name"]}" type="Node2D" parent="."]',f'position = {v(n["x"],n["y"])}',
+                'z_index = 1','script = ExtResource("lighthouse_beacon")']
         elif k=='anchor':
             L+=[f'[node name="{n["name"]}" type="Marker2D" parent="NpcAnchors"]',f'position = {v(n["x"],n["y"])}','script = ExtResource("11_anchor")',f'anchor_id = &"{n["id"]}"']
         elif k=='enemy':
@@ -442,11 +470,17 @@ def write_tscn(path, loc_id, name_key, palette, layout, nodes, margin=0, opts=No
         elif k=='pickup':
             L+=[f'[node name="{n["name"]}" parent="Entities" instance=ExtResource("16_pickup")]',f'position = {v(n["x"],n["y"])}',
                 f'interaction_id = &"{n["flag"].replace(".","_")}"',f'item_id = &"{n["item"]}"',f'pickup_flag = &"{n["flag"]}"']
+            if n.get('prompt'): L.append(f'prompt_key = "{n["prompt"]}"')
             if n.get('show_if') is not None:
                 L+=['',f'[node name="Condition" type="Node" parent="Entities/{n["name"]}"]','script = ExtResource("10_cond")',f'show_if = {_j.dumps(n["show_if"])}']
         elif k in ('spot','screen','junk'):
             rid={'spot':'17_spot','screen':'18_screen','junk':'19_junk'}[k]
-            L+=[f'[node name="{n["name"]}" parent="Entities" instance=ExtResource("{rid}")]',f'position = {v(n["x"],n["y"])}',f'interaction_id = &"{n["id"]}"']
+            if k == 'screen' and n['screen'].startswith('photo:'):
+                L+=[f'[node name="{n["name"]}" type="Area2D" parent="Entities"]',
+                    f'position = {v(n["x"],n["y"])}','script = ExtResource("postcard_spot")',f'interaction_id = &"{n["id"]}"',
+                    f'area_size = {v(*n.get("area", [16,16]))}']
+            else:
+                L+=[f'[node name="{n["name"]}" parent="Entities" instance=ExtResource("{rid}")]',f'position = {v(n["x"],n["y"])}',f'interaction_id = &"{n["id"]}"']
             if k=='spot': L.append(f'spot_id = &"{n["spot"]}"')
             if k=='screen': L.append(f'screen = "{n["screen"]}"')
             if n.get('prompt'): L.append(f'prompt_key = "{n["prompt"]}"')
@@ -508,6 +542,27 @@ def under_char(rows, x, y, joins, fallback):
     return fallback
 
 
+def preview_prop(n):
+    """Match WorldProp's atlas crop and complete window jambs in the preview."""
+    path = local(n['tex'])
+    with Image.open(path) as src:
+        im = src.convert('RGBA')
+    if n.get('region'):
+        x, y, w, h = n['region']
+        im = im.crop((x, y, x + w, y + h))
+    elif im.size == (32, 48) and os.path.basename(path) in WINDOW_ENDS:
+        frame = os.path.join(os.path.dirname(path), WINDOW_ENDS[os.path.basename(path)])
+        right = im.crop((0, 0, 16, 48)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        if os.path.isfile(frame):
+            with Image.open(frame) as src:
+                if src.size == (16, 48):
+                    right = src.convert('RGBA')
+        im.paste(right, (16, 0))  # replace transparent pixels too, just as blit_rect does
+    if n.get('flip'):
+        im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    return im
+
+
 def preview(out, palette, layout, nodes, clean=False):
     """Debug picture: tiles, props, NPCs, interaction areas and markers.
     clean=True: only tiles and always-visible props (for the city map)."""
@@ -531,7 +586,7 @@ def preview(out, palette, layout, nodes, clean=False):
                 c=BLOB['tiles'].get(str(m),BLOB['tiles']['255'])
                 over.append((BLOB['sheet'],(c[0],b['blob']*4+c[1]),x,y))
                 if m!=255 or not b.get('opaque'):
-                    u=under_char(rows,x,y,joins,b.get('under',''))
+                    u=b.get('under_all') or under_char(rows,x,y,joins,b.get('under',''))
                     if u in P and 'blob' not in P[u]: plain(P[u],x,y)
                 d=b.get('decor')
                 if d and m==255 and (abs((x*92837111)^(y*689287499)^0x5bd1e995)%1000)<int(d['density']*1000):
@@ -543,9 +598,9 @@ def preview(out, palette, layout, nodes, clean=False):
     drawables=[]
     for n in nodes:
         if n['kind']=='prop' and not (clean and n.get('show_if')):
-            im=Image.open(local(n['tex'])).convert('RGBA')
-            if n.get('region'): r=n['region']; im=im.crop((r[0],r[1],r[0]+r[2],r[1]+r[3]))
-            drawables.append((n['layer']!='FloorDecor', n['y'], im, n['x']-im.width//2, n['y']-im.height))
+            im=preview_prop(n)
+            dx, dy = n.get('draw_offset', (0, 0))
+            drawables.append((n['layer']!='FloorDecor', n['y'], im, n['x']-im.width//2+dx, n['y']-im.height+dy))
         if n['kind']=='npc':
             im=Image.open(SRC['modern_interiors']+f'/2_Characters/Character_Generator/0_Premade_Characters/16x16/{n["premade"]}.png').convert('RGBA')
             col={0:0,1:6,2:12,3:18}[n['facing']]; fr=im.crop((col*16,32,col*16+16,64)); drawables.append((True,n['y'],fr,n['x']-8,n['y']-32))
@@ -670,7 +725,7 @@ def all_ids():
     return sorted(f[:-5] for f in os.listdir(REGIONS) if f.endswith('.json') and not f.startswith('_'))
 
 
-def build(rid, out_path, want_preview=False):
+def build(rid, out_path, want_preview=False, clean_preview=False):
     spec = load_spec(rid)
     if spec['id'] != rid:
         raise SystemExit(f'{rid}.json: id is {spec["id"]}')
@@ -680,11 +735,12 @@ def build(rid, out_path, want_preview=False):
         nodes += dress(nodes, lay, spec['dress'], rid)
     if spec.get('scatter'):
         nodes += scatter(nodes, lay, spec['scatter'], rid)
-    write_tscn(out_path, rid, spec['name_key'], spec['palette'], lay, nodes,
-               margin=spec.get('camera_margin_tiles', 0), opts=options_of(spec))
+    if out_path is not None:
+        write_tscn(out_path, rid, spec['name_key'], spec['palette'], lay, nodes,
+                   margin=spec.get('camera_margin_tiles', 0), opts=options_of(spec))
     if want_preview:
         os.makedirs(PREVIEWS, exist_ok=True)
-        preview(os.path.join(PREVIEWS, rid + '.png'), spec['palette'], lay, nodes)
+        preview(os.path.join(PREVIEWS, rid + '.png'), spec['palette'], lay, nodes, clean=clean_preview)
     return nodes
 
 
@@ -713,8 +769,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('ids', nargs='*')
     ap.add_argument('--preview', action='store_true', help='also write build/region_previews/<id>.png')
-    ap.add_argument('--check', action='store_true', help='compare with committed scenes, write nothing')
-    ap.add_argument('--format', action='store_true', help='rewrite the JSON specs canonically')
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument('--check', action='store_true', help='compare with committed scenes, write nothing')
+    modes.add_argument('--format', action='store_true', help='rewrite the JSON specs canonically')
+    modes.add_argument('--preview-only', action='store_true', help='draw static room cards without rewriting .tscn files')
     a = ap.parse_args()
     ids = a.ids or all_ids()
     if a.format:
@@ -729,7 +787,9 @@ def main():
     stale = []
     for rid in ids:
         target = scene_path(rid)
-        if a.check:
+        if a.preview_only:
+            build(rid, None, want_preview=True, clean_preview=True)
+        elif a.check:
             tmp = target + '.check'
             build(rid, tmp)
             same = os.path.exists(target) and open(tmp).read() == open(target).read()
@@ -739,6 +799,8 @@ def main():
         else:
             nodes = build(rid, target, a.preview)
             print(f'{rid}: {len(nodes)} nodes')
+    if a.preview_only:
+        print(f'{len(ids)} static previews written')
     if a.check:
         if stale:
             raise SystemExit('stale scenes (run tools/regions/build_regions.py): ' + ', '.join(stale))

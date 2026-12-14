@@ -4,6 +4,7 @@
  "palette": "echo_corridor",
  "options": {
   "outdoors": false,
+  "layout_version": 2,
   "fixed_tint": {
    "color": [
     1.0,
@@ -17,12 +18,20 @@
    "not_flag": "keepers.entered"
   }
  },
- "layout": {
-  "generator": "room",
-  "width": 24,
-  "height": 12,
-  "door_x": 11
- },
+ "layout": [
+  "########################",
+  "#WWWWWWWWWWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwwwwwwwwwww#",
+  "#ttttttfffccccfffffffff#",
+  "#ttttttfffccccfffffffff#",
+  "#ttttttffffffooooooofff#",
+  "#ffffffffffffooooooofff#",
+  "#ffffffffffffooooooofff#",
+  "#ttttttttffffooooooofff#",
+  "#ttttttttffffffffffffff#",
+  "#ffffffffffffffffffffff#",
+  "###########ff###########"
+ ],
  "nodes": [
   {
    "template": "row",
@@ -57,18 +66,19 @@
   {
    "kind": "prop",
    "name": "SealEngine",
-   "tex": "@basement/1.png",
+   "tex": "res://assets/original/seal-engine.png",
    "x": 192,
    "y": 72,
-   "col": [
-    28,
-    12
-   ],
-   "off": [
-    0,
-    -6
-   ],
+   "col": [18, 12],
+   "off": [0, -7],
+   "keep_col": true,
    "color": "#808060",
+   "light": {
+    "color": [0.94, 0.71, 0.41],
+    "height": 6,
+    "radius": 28,
+    "show_if": {"quest_stage": ["case_kindness", "decide"]}
+   },
    "children": [
     "Shimmer"
    ]
@@ -83,6 +93,7 @@
     34,
     12
    ],
+   "prompt": "PROMPT_KEEPERS_SEAL",
    "dialogue": "seal_engine",
    "priority": 25
   },
@@ -90,7 +101,7 @@
    "kind": "prop",
    "name": "CouncilTable",
    "tex": "@library/25.png",
-   "x": 192,
+   "x": 256,
    "y": 128,
    "col": [
     40,
@@ -118,7 +129,7 @@
    },
    "at": {
     "xs": [
-     128,
+     113,
      256
     ],
     "y": 72
@@ -148,13 +159,13 @@
    ],
    "scene": "municipal_archive",
    "spawn": "keepers_return",
-   "prompt": "PROMPT_STAIRS_UP"
+   "prompt": "PROMPT_KEEPERS_TO_ARCHIVE"
   },
   {
    "template": "anchors",
    "points": {
     "council": [
-     192,
+     256,
      144
     ]
    }
@@ -174,6 +185,7 @@
     0
    ],
    "color": "#a090c0",
+   "light": {"color": [0.63, 0.78, 1.0], "height": 9, "radius": 34},
    "children": [
     "Shimmer"
    ],
@@ -230,25 +242,25 @@
   {
    "kind": "furn",
    "furn": "rug_blue",
-   "x": 192,
-   "y": 136
+   "x": 256,
+   "y": 140
   },
   {
    "kind": "furn",
    "furn": "chair_wood",
-   "x": 160,
-   "y": 130
-  },
-  {
-   "kind": "furn",
-   "furn": "chair_wood_b",
    "x": 224,
    "y": 130
   },
   {
    "kind": "furn",
+   "furn": "chair_wood_b",
+   "x": 288,
+   "y": 130
+  },
+  {
+   "kind": "furn",
    "furn": "grandfather_clock",
-   "x": 248,
+   "x": 274,
    "y": 66
   },
   {
@@ -260,8 +272,8 @@
   {
    "kind": "furn",
    "furn": "globe",
-   "x": 288,
-   "y": 150
+   "x": 300,
+   "y": 101
   },
   {
    "kind": "furn",
@@ -284,19 +296,20 @@
   {
    "kind": "furn",
    "furn": "lamp_cream",
-   "x": 124,
-   "y": 156
+   "x": 130,
+   "y": 155
   },
   {
    "kind": "inspect",
    "name": "KeepersClockLook",
    "id": "inspect_keepers_clock",
-   "x": 248,
+   "x": 274,
    "y": 74,
    "area": [
     16,
     10
    ],
+   "prompt": "PROMPT_KEEPERS_CLOCK",
    "lines": [
     "FLAVOR_KEEPERS_CLOCK"
    ]

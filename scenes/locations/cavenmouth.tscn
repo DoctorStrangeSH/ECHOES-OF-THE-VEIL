@@ -26,7 +26,7 @@ location_id = &"cavenmouth"
 name_key = "LOC_CAVENMOUTH"
 outdoors = true
 music = "harbour"
-traffic = {"lanes": [{"y": 318, "dir": -1}]}
+traffic = {"top": 288, "bottom": 336, "crossing": 384}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
@@ -47,18 +47,18 @@ ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssssssssssssss
+ssssbbbbbbbbbsssssbbbbbsssssssssssssssssssssssssss
+ssssbbbbbbbbbsssssbbbbbsssssssssssssssssssssssssss
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-ssssssssssssssssssssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssssssssssssssssssssss
-dddddddddddddddddddddddddddddddddddddddddddddddddd
-dddddddddddddddddddddddddddddddddddddddddddddddddd
-dddddddddddddddddddddddddddddddddddddddddddddddddd
-dddddddddddddddddddddddddddddddddddddddddddddddddd
-dddddddddddddddddddddddddddddddddddddddddddddddddd
+ssssssssssssssssssssssooooossooooooossssssssssssss
+ssssssssssssssssssssssooooossooooooossssssssssssss
+dddddddddddddbbbbbddddooooodddddddoooooddddddddddd
+ddddddddddddddddddddddddddddddddddoooooddddddddddd
+dddddddddddddddddddddddddddddddddddppddddddddddddd
+dddddddddddddddddddddddddddddddddddppddddddddddddd
+dddddddddddddddddddddddddddddddddddppddddddddddddd
 wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwww
 wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwww
 wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwww
@@ -293,7 +293,7 @@ area_size = Vector2(60, 16)
 lines = PackedStringArray("FLAVOR_CAV_BANK")
 
 [node name="PostBox" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(300, 272)
+position = Vector2(300, 269)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Mailbox_1.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.753,0.188,0.188, 1)
@@ -302,7 +302,7 @@ collision_offset = Vector2(-0.5, -3)
 casts_shadow = true
 
 [node name="Lamp1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(16, 282)
+position = Vector2(16, 271)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -314,7 +314,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(136, 282)
+position = Vector2(136, 271)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -326,7 +326,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(264, 282)
+position = Vector2(264, 271)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -338,7 +338,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(392, 282)
+position = Vector2(392, 271)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -350,7 +350,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp5" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(520, 282)
+position = Vector2(520, 271)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -362,7 +362,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp6" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(648, 282)
+position = Vector2(648, 271)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -374,7 +374,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp7" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(776, 282)
+position = Vector2(776, 271)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -398,7 +398,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp9" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(248, 364)
+position = Vector2(270, 373)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -410,7 +410,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Lamp10" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(600, 364)
+position = Vector2(617, 368)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png"
 placeholder_size = Vector2i(16, 64)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -434,7 +434,7 @@ light_radius = 60
 casts_shadow = true
 
 [node name="Bench1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(120, 362)
+position = Vector2(111, 361)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -443,7 +443,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Bench2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(520, 362)
+position = Vector2(235, 378)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -452,7 +452,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Bench3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(690, 362)
+position = Vector2(692, 355)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.541,0.541,0.541, 1)
@@ -508,17 +508,8 @@ collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
 casts_shadow = true
 
-[node name="Umbrella3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(470, 412)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Green_Beach_Umbrella_Opened.png"
-placeholder_size = Vector2i(48, 64)
-placeholder_color = Color(0.251,0.502,0.753, 1)
-collision_size = Vector2(6, 4)
-collision_offset = Vector2(0, -2)
-casts_shadow = true
-
 [node name="Umbrella4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(700, 416)
+position = Vector2(704, 428)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Lightblue_Beach_Umbrella_Opened.png"
 placeholder_size = Vector2i(48, 64)
 placeholder_color = Color(0.251,0.502,0.753, 1)
@@ -527,7 +518,7 @@ collision_offset = Vector2(0, -2)
 casts_shadow = true
 
 [node name="SandCastle" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(300, 420)
+position = Vector2(232, 429)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Sand_Castle_Red_Flag_Vers_1.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.816,0.690,0.439, 1)
@@ -536,42 +527,10 @@ collision_offset = Vector2(0.5, -4)
 casts_shadow = true
 
 [node name="Bucket" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(326, 424)
+position = Vector2(257, 433)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Small_Red_Bucket_Sand.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.753,0.251,0.251, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Starfish1" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(240, 400)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Blue_Small_Starfish.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.816,0.439,0.251, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Starfish2" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(410, 440)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Purple_Big_Starfish.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.816,0.439,0.251, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Starfish3" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(640, 400)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Yellow_Small_Starfish.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.816,0.439,0.251, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
-[node name="Starfish4" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(760, 436)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Green_Small_Starfish.png"
-placeholder_size = Vector2i(16, 16)
-placeholder_color = Color(0.816,0.439,0.251, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
@@ -600,7 +559,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Sign" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(560, 384)
+position = Vector2(552, 389)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Beach_Sign.png"
 placeholder_size = Vector2i(48, 48)
 placeholder_color = Color(0.627,0.439,0.251, 1)
@@ -665,14 +624,6 @@ placeholder_color = Color(0.251,0.502,0.753, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
-[node name="Towel3" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(494, 424)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Green_Beach_Towel_1.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.251,0.502,0.753, 1)
-collision_size = Vector2(0, 0)
-collision_offset = Vector2(0, 0)
-
 [node name="FishSpot" parent="Entities" instance=ExtResource("18_screen")]
 position = Vector2(592, 488)
 interaction_id = &"fish_cav_pier"
@@ -680,7 +631,7 @@ screen = "fish:sea"
 prompt_key = "PROMPT_FISH"
 
 [node name="FishBucket" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(610, 496)
+position = Vector2(607, 489)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Fish_Bucket_1.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.376,0.502,0.627, 1)
@@ -712,3 +663,22 @@ dialogue_id = &"car"
 [node name="Condition" type="Node" parent="Entities/MyCarUse"]
 script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
+
+[node name="PierRescueRing" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(614, 454)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Life_Buoy_1.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.663,0.384,0.298, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="PierEntryLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(564, 433)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.533,0.573,0.545, 1)
+collision_size = Vector2(9, 4)
+collision_offset = Vector2(0.5, -3)
+light_color = Color(1.00, 0.77, 0.53, 1)
+light_offset = Vector2(0, -12)
+light_radius = 46

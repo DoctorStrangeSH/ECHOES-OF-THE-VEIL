@@ -100,36 +100,34 @@
    ],
    "placeholder": "#8e8e96"
   },
-  "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
-   "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#3f8fb4"
-  }
+  "w": {"texture": "res://assets/original/greyford-tidal-water.png", "tiles": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], "solid": true, "placeholder": "#4199aa"}
  },
  "rented_room": {
   "f": {
    "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
    "tiles": [
     [
+     34,
+     41
+    ],
+    [
      35,
-     21
+     41
+    ],
+    [
+     34,
+     42
+    ],
+    [
+     35,
+     42
     ]
    ],
-   "placeholder": "#b88a4e"
+   "placeholder": "#b39984",
+   "grid": [
+    2,
+    2
+   ]
   },
   "W": {
    "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
@@ -163,18 +161,253 @@
    ],
    "solid": true,
    "placeholder": "#23222c"
+  },
+  "t": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     43,
+     13
+    ]
+   ],
+   "placeholder": "#986d61",
+   "edging": "#e2c999"
   }
  },
- "echo_corridor": {
+ "cavenmouth_post": {
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 41], [35, 41], [34, 42], [35, 42]], "placeholder": "#b39984", "grid": [2, 2]},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 37]], "placeholder": "#dcd0b2", "solid": true},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 38]], "placeholder": "#46766d", "solid": true},
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"},
+  "t": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[38, 15]], "placeholder": "#b6a594", "edging": "#8f7b69"},
+  "s": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 26]], "placeholder": "#818397", "edging": "#d6bf93"}
+ },
+ "cavenmouth_inn": {
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 41], [35, 41], [34, 42], [35, 42]], "placeholder": "#b39984", "grid": [2, 2]},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"},
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"},
+  "t": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 13]], "placeholder": "#986d61", "edging": "#e2c999"},
+  "b": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 16]], "placeholder": "#aa817e", "edging": "#e2c999"},
+  "o": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 33], [35, 33], [34, 34], [35, 34]], "placeholder": "#ab8c73", "grid": [2, 2]}
+ },
+ "memory_kitchen": {
   "f": {
    "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
    "tiles": [
     [
-     35,
-     25
+     46,
+     18
     ]
    ],
-   "placeholder": "#6b5a48"
+   "placeholder": "#776a60"
+  },
+  "W": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     11
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#9a6a3c"
+  },
+  "w": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     12
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#7c522c"
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  },
+  "c": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     43,
+     11
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     44,
+     12
+    ]
+   ],
+   "placeholder": "#92796d",
+   "grid": [
+    2,
+    2
+   ]
+  }
+ },
+ "millstone_pub": {
+  "f": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     46,
+     35
+    ],
+    [
+     47,
+     35
+    ],
+    [
+     48,
+     35
+    ],
+    [
+     46,
+     36
+    ],
+    [
+     47,
+     36
+    ],
+    [
+     48,
+     36
+    ]
+   ],
+   "placeholder": "#69513a",
+   "grid": [
+    3,
+    2
+   ]
+  },
+  "W": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     11
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#9a6a3c"
+  },
+  "w": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     12
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#7c522c"
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  },
+  "c": {"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[34,33],[35,33],[34,34],[35,34]],"placeholder":"#ab8c73","grid":[2,2]},
+  "b": {"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[43,16]],"placeholder":"#aa817e","edging":"#e2c999"},
+  "t": {"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[43,13]],"placeholder":"#986d61","edging":"#e2c999"}
+ },
+ "rook_stockroom": {
+  "o": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     34,
+     33
+    ],
+    [
+     35,
+     33
+    ],
+    [
+     34,
+     34
+    ],
+    [
+     35,
+     34
+    ]
+   ],
+   "placeholder": "#a99886",
+   "grid": [
+    2,
+    2
+   ]
+  },
+  "c": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     43,
+     38
+    ]
+   ],
+   "placeholder": "#606e74",
+   "edging": "#c5b28a"
+  },
+  "t": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     47,
+     32
+    ]
+   ],
+   "placeholder": "#615654",
+   "edging": "#bca089"
+  },
+  "f": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     34,
+     41
+    ],
+    [
+     35,
+     41
+    ],
+    [
+     34,
+     42
+    ],
+    [
+     35,
+     42
+    ]
+   ],
+   "placeholder": "#b39984",
+   "grid": [
+    2,
+    2
+   ]
   },
   "W": {
    "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
@@ -210,7 +443,251 @@
    "placeholder": "#1c1b24"
   }
  },
+ "ropeworks_office": {"f":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[34,41],[35,41],[34,42],[35,42]],"placeholder":"#b39984","grid":[2,2]},"W":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[12,11]],"solid":true,"placeholder":"#9a6a3c"},"w":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[12,12]],"solid":true,"placeholder":"#7c522c"},"#":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[12,0]],"solid":true,"placeholder":"#23222c"},"c":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[46,35],[47,35],[48,35],[46,36],[47,36],[48,36]],"placeholder":"#69513a","grid":[3,2]},"t":{"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[43,13]],"placeholder":"#986d61","edging":"#e2c999"}},
+ "ashbridge_museum": {
+  "f": {
+   "texture": "res://assets/original/ashbridge-stone-floor.png",
+   "tiles": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "placeholder": "#91938a",
+   "grid": [
+    2,
+    2
+   ]
+  },
+  "W": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     23,
+     37
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#9a6a3c"
+  },
+  "w": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     23,
+     38
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#7c522c"
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  },
+  "c": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     47,
+     12
+    ]
+   ],
+   "placeholder": "#778884"
+  }
+ },
+ "gym": {
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "placeholder": "#1c1b24", "solid": true},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 37]], "placeholder": "#dcd0b2", "solid": true},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 38]], "placeholder": "#46766d", "solid": true},
+  "H": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[24, 37]], "placeholder": "#dcd0b2", "solid": true},
+  "h": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[24, 38]], "placeholder": "#46766d", "solid": true},
+  "J": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[22, 37]], "placeholder": "#dcd0b2", "solid": true},
+  "j": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[22, 38]], "placeholder": "#46766d", "solid": true},
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 33], [35, 33], [34, 34], [35, 34]], "placeholder": "#a89884", "grid": [2, 2]},
+  "r": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 38]], "placeholder": "#5c6971", "edging": "#b7bfa9"},
+  "e": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 25]], "placeholder": "#635e5e", "edging": "#b7bfa9"},
+  "b": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 16]], "placeholder": "#aa817e", "edging": "#e2c999"},
+  "m": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[42, 39], [43, 39], [42, 40], [43, 40]], "placeholder": "#668397", "grid": [2, 2], "edging": "#9eac9d"},
+  "l": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[38, 15]], "placeholder": "#b6a594", "edging": "#8f7b69"},
+  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 13]], "placeholder": "#986d61", "edging": "#e2c999"},
+  "d": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 16]], "placeholder": "#aa817e", "edging": "#e2c999"}
+ },
+ "bakery": {
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#1c1b24"},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 33]], "placeholder": "#efe0b4", "solid": true},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 34]], "placeholder": "#b79b68", "solid": true},
+  "o": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 33], [35, 33], [34, 34], [35, 34]], "placeholder": "#ab8c73", "grid": [2, 2]},
+  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[38, 15]], "placeholder": "#cdbda8", "edging": "#805d4f"},
+  "r": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 26]], "placeholder": "#818397", "edging": "#d6bf93"},
+  "t": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 33], [35, 33], [34, 34], [35, 34]], "placeholder": "#ab8c73", "grid": [2, 2]},
+  "e": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 13]], "placeholder": "#986d61", "edging": "#e2c999"}
+ },
+ "rook_shop": {
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#1c1b24"
+  },
+  "W": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     25
+    ]
+   ],
+   "placeholder": "#b3a5a1",
+   "solid": true
+  },
+  "w": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     26
+    ]
+   ],
+   "placeholder": "#776564",
+   "solid": true
+  },
+  "o": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     34,
+     41
+    ],
+    [
+     35,
+     41
+    ],
+    [
+     34,
+     42
+    ],
+    [
+     35,
+     42
+    ]
+   ],
+   "placeholder": "#b39984",
+   "grid": [
+    2,
+    2
+   ]
+  },
+  "c": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     47,
+     32
+    ]
+   ],
+   "placeholder": "#615654",
+   "edging": "#bca089"
+  },
+  "t": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     34,
+     43
+    ],
+    [
+     35,
+     43
+    ],
+    [
+     34,
+     44
+    ],
+    [
+     35,
+     44
+    ]
+   ],
+   "placeholder": "#a89884",
+   "grid": [
+    2,
+    2
+   ]
+  },
+  "e": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     43,
+     13
+    ]
+   ],
+   "placeholder": "#986d61",
+   "edging": "#e2c999"
+  }
+ },
+ "municipal_archive": {
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#1c1b24"},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 37]], "solid": true, "placeholder": "#cfc59a"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 38]], "solid": true, "placeholder": "#4f7a62"},
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 43], [35, 43], [34, 44], [35, 44]], "placeholder": "#a89884", "grid": [2, 2]},
+  "o": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 43], [35, 43], [34, 44], [35, 44]], "placeholder": "#a89884", "grid": [2, 2]},
+  "r": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 26]], "placeholder": "#818397", "edging": "#d6bf93"},
+  "s": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 43], [35, 43], [34, 44], [35, 44]], "placeholder": "#a89884", "grid": [2, 2]},
+  "e": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 13]], "placeholder": "#986d61", "edging": "#e2c999"}
+ },
+ "echo_corridor": {
+  "o": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 33], [35, 33], [34, 34], [35, 34]], "placeholder": "#a99886", "grid": [2, 2]},
+  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 38]], "placeholder": "#606e74", "edging": "#c5b28a"},
+  "t": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[42, 39], [43, 39], [42, 40], [43, 40]], "placeholder": "#64819b", "grid": [2, 2], "edging": "#c7a576"},
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[38, 43], [39, 43], [38, 44], [39, 44]], "placeholder": "#a4a0ac", "grid": [2, 2]},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 37]], "solid": true, "placeholder": "#cfc59a"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 38]], "solid": true, "placeholder": "#4f7a62"},
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#1c1b24"}
+ },
+ "anchor_hall": {
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#1c1b24"},
+  "W": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[4, 0], [4, 1]], "solid": true, "placeholder": "#46495b"},
+  "w": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[5, 0], [5, 1]], "solid": true, "placeholder": "#3d424f"},
+  "f": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[0, 0], [0, 1]], "placeholder": "#4f4f5d"},
+  "s": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[1, 0], [1, 1]], "placeholder": "#3c424f"},
+  "c": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[2, 0], [2, 1]], "placeholder": "#585965"},
+  "r": {"texture": "res://assets/original/anchor-hall-stone.png", "tiles": [[3, 0], [3, 1]], "placeholder": "#414252"}
+ },
+ "memory_hospital": {
+  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[47, 16]], "placeholder": "#9ba39d"},
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[47, 12]], "placeholder": "#83938e"},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 37]], "solid": true, "placeholder": "#cfc59a"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 38]], "solid": true, "placeholder": "#4f7a62"},
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#1c1b24"}
+ },
  "tram_platform": {
+  "a": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[44, 36]], "placeholder": "#8f8c91"},
   "p": {
    "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_16x16.png",
    "tiles": [
@@ -262,6 +739,72 @@
    ],
    "solid": true,
    "placeholder": "#15141c"
+  }
+ },
+ "memory_station": {
+  "a": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[44, 36]], "placeholder": "#8f8c91"},
+  "p": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_16x16.png",
+   "tiles": [
+    [
+     16,
+     8
+    ]
+   ],
+   "placeholder": "#d8d8dc"
+  },
+  "g": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_16x16.png",
+   "tiles": [
+    [
+     16,
+     11
+    ]
+   ],
+   "placeholder": "#8a8a94"
+  },
+  "y": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_16x16.png",
+   "tiles": [
+    [
+     20,
+     7
+    ]
+   ],
+   "placeholder": "#e8c040"
+  },
+  "r": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_16x16.png",
+   "tiles": [
+    [
+     4,
+     14
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#3a3a42"
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#15141c"
+  },
+  "s": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_16x16.png",
+   "tiles": [
+    [
+     4,
+     15
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#676775"
   }
  },
  "lighthouse_point": {
@@ -364,25 +907,7 @@
    ],
    "placeholder": "#8e8e96"
   },
-  "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
-   "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#3f8fb4"
-  },
+  "w": {"texture": "res://assets/original/greyford-tidal-water.png", "tiles": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], "solid": true, "placeholder": "#4199aa"},
   "d": {
    "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_16x16.png",
    "tiles": [
@@ -404,6 +929,165 @@
     ]
    ],
    "placeholder": "#e2b467"
+  }
+ },
+ "flooded_passage": {
+  "p": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "placeholder": "#797971"
+  },
+  "g": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "placeholder": "#50595b"
+  },
+  "i": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "placeholder": "#46575a"
+  },
+  "m": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "placeholder": "#555a58",
+   "solid": true
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#15141c"
+  },
+  "w": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
+   "tiles": [
+    [
+     25,
+     5
+    ],
+    [
+     26,
+     5
+    ],
+    [
+     27,
+     5
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#3f8fb4"
+  }
+ },
+ "dry_archive": {
+  "p": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "placeholder": "#797971"
+  },
+  "g": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "placeholder": "#626265"
+  },
+  "b": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "placeholder": "#5d655f"
+  },
+  "m": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "placeholder": "#555a58",
+   "solid": true
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#15141c"
   }
  },
  "underpass": {
@@ -481,6 +1165,7 @@
  },
  "brookside": {
   "g": {
+   "joins": "d",
    "blob": 12,
    "under": "s",
    "placeholder": "#4f8f4a",
@@ -580,20 +1265,20 @@
    "placeholder": "#8e8e96"
   },
   "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
+   "texture": "res://assets/original/millwood-freshwater.png",
    "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
+    [0, 0],
+    [1, 0],
+    [2, 0],
+    [3, 0],
+    [4, 0],
+    [5, 0],
+    [0, 1],
+    [1, 1],
+    [2, 1],
+    [3, 1],
+    [4, 1],
+    [5, 1]
    ],
    "solid": true,
    "placeholder": "#3f8fb4"
@@ -606,7 +1291,9 @@
  },
  "millwood": {
   "g": {
+   "joins": "d",
    "blob": 12,
+   "under_all": "G",
    "under": "s",
    "placeholder": "#4f8f4a",
    "decor": {
@@ -627,6 +1314,16 @@
     ],
     "density": 0.14
    }
+  },
+  "G": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/Autotiles_16x16/Godot_Autotiles_16x16.png",
+   "tiles": [
+    [
+     9,
+     50
+    ]
+   ],
+   "placeholder": "#4f8f4a"
   },
   "s": {
    "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/2_City_Terrains_16x16.png",
@@ -705,26 +1402,46 @@
    "placeholder": "#8e8e96"
   },
   "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
+   "texture": "res://assets/original/millwood-freshwater.png",
    "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
+    [0, 0],
+    [1, 0],
+    [2, 0],
+    [3, 0],
+    [4, 0],
+    [5, 0],
+    [0, 1],
+    [1, 1],
+    [2, 1],
+    [3, 1],
+    [4, 1],
+    [5, 1]
    ],
    "solid": true,
    "placeholder": "#3f8fb4"
   },
+  "u": {
+   "texture": "res://assets/original/millwood-freshwater.png",
+   "tiles": [
+    [0, 0],
+    [1, 0],
+    [2, 0],
+    [3, 0],
+    [4, 0],
+    [5, 0],
+    [0, 1],
+    [1, 1],
+    [2, 1],
+    [3, 1],
+    [4, 1],
+    [5, 1]
+   ],
+   "placeholder": "#3f8fb4",
+   "swimmable": true
+  },
   "d": {
    "blob": 0,
+   "under_all": "G",
    "opaque": true,
    "placeholder": "#a08a5a"
   },
@@ -839,25 +1556,7 @@
    ],
    "placeholder": "#8e8e96"
   },
-  "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
-   "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#3f8fb4"
-  },
+  "w": {"texture": "res://assets/original/greyford-tidal-water.png", "tiles": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], "solid": true, "placeholder": "#4199aa"},
   "d": {
    "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_16x16.png",
    "tiles": [
@@ -892,90 +1591,17 @@
   }
  },
  "salt_tunnels": {
-  "f": {
-   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
-   "tiles": [
-    [
-     46,
-     26
-    ],
-    [
-     47,
-     26
-    ],
-    [
-     48,
-     26
-    ],
-    [
-     46,
-     27
-    ],
-    [
-     47,
-     27
-    ],
-    [
-     48,
-     27
-    ]
-   ],
-   "placeholder": "#6a625a"
-  },
-  "p": {
-   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
-   "tiles": [
-    [
-     46,
-     25
-    ],
-    [
-     47,
-     25
-    ],
-    [
-     48,
-     25
-    ]
-   ],
-   "placeholder": "#5c5a5e"
-  },
-  "W": {
-   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
-   "tiles": [
-    [
-     1,
-     41
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#8a8680"
-  },
-  "w": {
-   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
-   "tiles": [
-    [
-     1,
-     42
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#6e6a66"
-  },
-  "#": {
-   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
-   "tiles": [
-    [
-     12,
-     0
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#141318"
-  }
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 27], [47, 27], [46, 28], [47, 28]], "placeholder": "#645b55", "grid": [2, 2]},
+  "r": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 25], [47, 25], [46, 26], [47, 26]], "placeholder": "#6f6c68", "grid": [2, 2]},
+  "d": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 43], [35, 43], [34, 44], [35, 44]], "grid": [2, 2], "placeholder": "#7c6f63"},
+  "p": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 25], [47, 25], [46, 26], [47, 26]], "placeholder": "#6f6c68", "grid": [2, 2]},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[1, 41]], "solid": true, "placeholder": "#8a8680"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[1, 42]], "solid": true, "placeholder": "#6e6a66"},
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#141318"}
  },
  "open_world": {
   "g": {
+   "joins": "d",
    "blob": 12,
    "under": "s",
    "placeholder": "#4f8f4a",
@@ -1074,30 +1700,13 @@
    ],
    "placeholder": "#8e8e96"
   },
-  "w": {
-   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
-   "tiles": [
-    [
-     25,
-     5
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     27,
-     5
-    ]
-   ],
-   "solid": true,
-   "placeholder": "#3f8fb4"
-  },
+  "w": {"texture": "res://assets/original/greyford-tidal-water.png", "tiles": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], "solid": true, "placeholder": "#4199aa"},
   "d": {
    "blob": 0,
    "opaque": true,
    "placeholder": "#a08a5a"
   },
+  "a": {"texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_16x16.png", "tiles": [[9, 7], [10, 7], [11, 7], [12, 7]], "placeholder": "#e2b467"},
   "p": {
    "texture": "modern_farm/16x16/1_Terrains_16x16.png",
    "tiles": [
@@ -1107,6 +1716,390 @@
     ]
    ],
    "placeholder": "#a07040"
+  }
+ },
+ "mooring_cafe": {
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"},
+  "J": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[22, 23]], "solid": true, "placeholder": "#478a8d"},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 23]], "solid": true, "placeholder": "#478a8d"},
+  "H": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[24, 23]], "solid": true, "placeholder": "#478a8d"},
+  "j": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[22, 24]], "solid": true, "placeholder": "#43777c"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 24]], "solid": true, "placeholder": "#43777c"},
+  "h": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[24, 24]], "solid": true, "placeholder": "#43777c"},
+  "o": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 33], [35, 33], [34, 34], [35, 34]], "placeholder": "#a99886", "grid": [2, 2]},
+  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 38]], "placeholder": "#606e74", "edging": "#c5b28a"},
+  "b": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[42, 39], [43, 39], [42, 40], [43, 40]], "placeholder": "#64819b", "grid": [2, 2], "edging": "#c7a576"},
+  "e": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 13]], "placeholder": "#986d61", "edging": "#e2c999"}
+ },
+ "millwood_lookout": {"f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 18]], "placeholder": "#776a60"}, "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"}, "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"}, "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"}},
+ "millwood_tackle": {"f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 35], [47, 35], [48, 35], [46, 36], [47, 36], [48, 36]], "placeholder": "#69513a", "grid": [3, 2]}, "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"}, "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"}, "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"}},
+ "st_carrow_chapel": {
+  "f": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     47,
+     14
+    ]
+   ],
+   "placeholder": "#a7aaab"
+  },
+  "W": {
+   "texture": "res://assets/original/carrow-chapel-floor.png",
+   "tiles": [
+    [
+     2,
+     0
+    ]
+   ],
+   "placeholder": "#777177",
+   "solid": true
+  },
+  "w": {
+   "texture": "res://assets/original/carrow-chapel-floor.png",
+   "tiles": [
+    [
+     3,
+     0
+    ]
+   ],
+   "placeholder": "#5e5c63",
+   "solid": true
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  },
+  "r": {
+   "texture": "res://assets/original/carrow-chapel-floor.png",
+   "tiles": [
+    [
+     0,
+     0
+    ]
+   ],
+   "placeholder": "#795454"
+  },
+  "s": {
+   "texture": "res://assets/original/carrow-chapel-floor.png",
+   "tiles": [
+    [
+     1,
+     0
+    ]
+   ],
+   "placeholder": "#795454"
+  }
+ },
+ "st_carrow_gallery": {
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  },
+  "f": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
+   "tiles": [
+    [
+     25,
+     9
+    ],
+    [
+     26,
+     9
+    ],
+    [
+     25,
+     10
+    ],
+    [
+     26,
+     10
+    ]
+   ],
+   "grid": [
+    2,
+    2
+   ],
+   "placeholder": "#77757d"
+  },
+  "w": {
+   "texture": "res://assets/original/greyford-tidal-water.png",
+   "tiles": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#4199aa"
+  },
+  "d": {
+   "texture": "res://assets/original/greyford-tidal-water.png",
+   "tiles": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#4199aa"
+  },
+  "g": {
+   "blob": 12,
+   "under_all": "s",
+   "placeholder": "#4f8f4a",
+   "decor": {
+    "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
+    "tiles": [
+     [
+      25,
+      2
+     ],
+     [
+      26,
+      2
+     ],
+     [
+      27,
+      2
+     ]
+    ],
+    "density": 0.14
+   },
+   "solid": true
+  },
+  "s": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_16x16.png",
+   "tiles": [
+    [
+     9,
+     7
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     12,
+     7
+    ]
+   ],
+   "placeholder": "#e2b467",
+   "solid": true
+  }
+ },
+ "millwood_caravan": {
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 41], [35, 41], [34, 42], [35, 42]], "placeholder": "#b39984", "grid": [2, 2]},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"},
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"},
+  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 11], [44, 11], [43, 12], [44, 12]], "placeholder": "#92796d", "grid": [2, 2]}
+ },
+ "theo_corridor": {
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 41], [35, 41], [34, 42], [35, 42]], "placeholder": "#b39984", "grid": [2, 2]},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"},
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"},
+  "q": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[46, 18]], "placeholder": "#776a60"}
+ },
+ "rowan_number13": {
+  "f": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 41], [35, 41], [34, 42], [35, 42]], "placeholder": "#b39984", "grid": [2, 2]},
+  "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 11]], "solid": true, "placeholder": "#9a6a3c"},
+  "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 12]], "solid": true, "placeholder": "#7c522c"},
+  "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#23222c"},
+  "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 11], [44, 11], [43, 12], [44, 12]], "placeholder": "#92796d", "grid": [2, 2]}
+ },
+ "brook_farmhouse": {
+  "f": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     34,
+     33
+    ],
+    [
+     35,
+     33
+    ],
+    [
+     34,
+     34
+    ],
+    [
+     35,
+     34
+    ]
+   ],
+   "placeholder": "#ab8c73",
+   "grid": [
+    2,
+    2
+   ]
+  },
+  "W": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     11
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#9a6a3c"
+  },
+  "w": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     12
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#7c522c"
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#23222c"
+  },
+  "c": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     43,
+     11
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     44,
+     12
+    ]
+   ],
+   "placeholder": "#92796d",
+   "grid": [
+    2,
+    2
+   ]
   }
  }
 }

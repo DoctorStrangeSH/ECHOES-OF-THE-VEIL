@@ -29,18 +29,18 @@
   "gggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggooooooggggggggggggggggg",
+  "ggggggggggggggggoooooooogggggggggggggggg",
+  "ggggggggggggggggoooooooogggggggggggggggg",
+  "ggggggggggggggggoooooooogggggggggggggggg",
+  "gggggggggggggggggooooooggggggggggggggggg",
+  "ddddggggddddddggoooooooggggggggggggggggg",
+  "ddddddddddddddddoooooogggggggggggggggggg",
+  "ddddddddddddddddoooooogggggggggggggggggg",
+  "ddddggggggggggggggoooogggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggddggggggggggggggggggg",
-  "gggggggggggggggggggddggggggggggggggggggg",
-  "gggggggggggggggggggddggggggggggggggggggg",
-  "gggggggggggggggggggddggggggggggggggggggg",
-  "dddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddddddddddd",
-  "gggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggdddddggggggggggggggggdddddggggggg",
+  "ggggggggddddggggggggggggggggdddddggggggg",
   "gggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggg",
@@ -81,8 +81,8 @@
    "kind": "prop",
    "name": "Rubble1",
    "tex": "@grave/Stone_1.png",
-   "x": 120,
-   "y": 140,
+   "x": 52,
+   "y": 222,
    "color": "#707070",
    "col": [
     12,
@@ -97,8 +97,8 @@
    "kind": "prop",
    "name": "Rubble2",
    "tex": "@grave/Stone_2.png",
-   "x": 160,
-   "y": 120,
+   "x": 50,
+   "y": 287,
    "color": "#707070",
    "col": [
     12,
@@ -113,8 +113,8 @@
    "kind": "prop",
    "name": "Rubble3",
    "tex": "@grave/Stone_3.png",
-   "x": 500,
-   "y": 130,
+   "x": 245,
+   "y": 207,
    "color": "#707070",
    "col": [
     12,
@@ -129,8 +129,8 @@
    "kind": "prop",
    "name": "Rubble4",
    "tex": "@grave/Stone_4.png",
-   "x": 540,
-   "y": 150,
+   "x": 393,
+   "y": 208,
    "color": "#707070",
    "col": [
     12,
@@ -145,8 +145,8 @@
    "kind": "prop",
    "name": "Rubble5",
    "tex": "@grave/Stone_5.png",
-   "x": 90,
-   "y": 360,
+   "x": 91,
+   "y": 346,
    "color": "#707070",
    "col": [
     12,
@@ -162,7 +162,7 @@
    "name": "Rubble6",
    "tex": "@grave/Stone_6.png",
    "x": 560,
-   "y": 360,
+   "y": 350,
    "color": "#707070",
    "col": [
     12,
@@ -337,8 +337,8 @@
    "kind": "prop",
    "name": "Candle1",
    "tex": "@grave/Big_Red_Candle.png",
-   "x": 260,
-   "y": 190,
+   "x": 270,
+   "y": 187,
    "color": "#e0a040",
    "col": [
     6,
@@ -347,14 +347,23 @@
    "off": [
     0,
     -2
-   ]
+   ],
+   "light": {
+    "color": [
+     1,
+     0.67,
+     0.41
+    ],
+    "height": 10,
+    "radius": 28
+   }
   },
   {
    "kind": "prop",
    "name": "Candle2",
    "tex": "@grave/Big_Brown_Candle.png",
-   "x": 380,
-   "y": 190,
+   "x": 371,
+   "y": 187,
    "color": "#e0a040",
    "col": [
     6,
@@ -363,7 +372,16 @@
    "off": [
     0,
     -2
-   ]
+   ],
+   "light": {
+    "color": [
+     1,
+     0.67,
+     0.41
+    ],
+    "height": 10,
+    "radius": 28
+   }
   },
   {
    "kind": "prop",
@@ -379,7 +397,16 @@
    "off": [
     0,
     -2
-   ]
+   ],
+   "light": {
+    "color": [
+     1,
+     0.67,
+     0.41
+    ],
+    "height": 10,
+    "radius": 28
+   }
   },
   {
    "kind": "prop",
@@ -395,7 +422,16 @@
    "off": [
     0,
     -2
-   ]
+   ],
+   "light": {
+    "color": [
+     1,
+     0.67,
+     0.41
+    ],
+    "height": 10,
+    "radius": 28
+   }
   },
   {
    "kind": "prop",
@@ -443,22 +479,6 @@
    "off": [
     0,
     0
-   ]
-  },
-  {
-   "kind": "prop",
-   "name": "GateL",
-   "tex": "@grave/High_Gate.png",
-   "x": 40,
-   "y": 250,
-   "color": "#404040",
-   "col": [
-    16,
-    8
-   ],
-   "off": [
-    0,
-    -4
    ]
   },
   {

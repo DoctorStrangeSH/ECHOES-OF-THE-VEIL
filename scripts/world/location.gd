@@ -28,6 +28,9 @@ const TINT_KEYS := [
 @export var fixed_tint: Color = Color(0, 0, 0, 0)
 ## Extra tiles of camera room beyond the ground (useful for small rooms).
 @export var camera_margin_tiles: int = 0
+## Bump for a redesigned standalone interior whose old coordinates no longer fit.
+## Earlier saves keep their progress and arrive at the normal entrance.
+@export var layout_version: int = 0
 ## Music piece for this place (assets/music/<id>.ogg); empty picks by
 ## time of day and indoors. Region option "music".
 @export var music: String = ""
@@ -54,6 +57,14 @@ var _follower: Npc = null
 var _anchors: Dictionary = {}  # anchor_id -> NpcAnchor
 var _tint: CanvasModulate
 var _npc_refresh_pending := false
+const STAGE_TILE_CELLS := 144
+const STAGE_PROPS := 6
+var _preparing_stream := false
+var _stream_ground_started := false
+var _stream_ground_finished := false
+var _stream_props: Array[Dictionary] = []
+var _stream_prop_index := 0
+
 
 @onready var ground: TileMapLayer = $Ground
 @onready var entities: Node2D = $Entities
@@ -62,7 +73,8 @@ var _npc_refresh_pending := false
 func _ready() -> void:
 	entities.y_sort_enabled = true
 	if chunk_mode:
-		_ready_as_chunk()
+		if not _preparing_stream:
+			_ready_as_chunk()
 		return
 	var bounds := _bounds_px()
 	_add_edge_walls(bounds)
@@ -86,7 +98,7 @@ func _ready() -> void:
 		t.name = "Traffic"
 		t.y_sort_enabled = true
 		entities.add_child(t)
-		t.setup(traffic, float(bounds.end.x))
+		t.setup(traffic, float(bounds.end.x), $FloorDecor)
 	Incidents.populate(self)
 	if Crowd.defs().has(location_id):
 		var crowd := Crowd.new()
@@ -96,13 +108,78 @@ func _ready() -> void:
 	Party.companion_changed.connect(_on_companion_changed)
 	WorldClock.time_changed.connect(_on_time_changed)
 	WorldClock.period_changed.connect(_on_story_changed)
+	WorldClock.weather_changed.connect(_on_story_changed, CONNECT_DEFERRED)
 	EventHub.flag_changed.connect(_on_flag_changed)
 	Journal.case_changed.connect(_on_story_changed)
 	DialogueService.dialogue_ended.connect(_on_dialogue_ended)
-	if not name_key.is_empty():
-		EventHub.toast_requested.emit(tr(name_key))
+	EventHub.location_name_requested.emit(tr(name_key) if not name_key.is_empty() else "")
 	if enter_dialogue_id != &"" and StoryRules.evaluate(enter_condition):
 		_start_enter_dialogue.call_deferred()
+
+
+## Before entering the tree: keep expensive props detached so their _ready
+## handlers run in batches. Markers and interactions stay in original order.
+func prepare_stream() -> void:
+	_preparing_stream = true
+	hide()
+	process_mode = Node.PROCESS_MODE_DISABLED
+	var painter := get_node("Ground") as TilePainter
+	if painter != null:
+		painter.defer_initial_paint = true
+	for folder_name: String in ["FloorDecor", "Entities"]:
+		var folder := get_node(folder_name)
+		var children := folder.get_children()
+		for index in children.size():
+			var prop := children[index]
+			if prop is WorldProp:
+				_stream_props.append({"node": prop, "folder": folder, "index": index})
+				prop.owner = null  # runtime reattachment is not scene serialization
+				folder.remove_child(prop)
+
+
+## The scene stays hidden and is not published to OpenWorld until this returns true.
+func advance_stream(deadline_us: int = -1) -> bool:
+	var immediate := deadline_us < 0
+	var painter := ground as TilePainter
+	if not _stream_ground_started:
+		_stream_ground_started = true
+		if painter != null:
+			painter.begin_paint()
+		if not immediate:
+			return false  # do not paint cells on the same frame the atlases are set up
+	if not _stream_ground_finished:
+		if painter != null and not painter.advance_paint(-1 if immediate else STAGE_TILE_CELLS, deadline_us):
+			return false
+		_stream_ground_finished = true
+		if not immediate:
+			return false
+	var count := 0
+	while _stream_prop_index < _stream_props.size():
+		if not immediate and (count >= STAGE_PROPS or (count > 0 and Time.get_ticks_usec() >= deadline_us)):
+			return false
+		var record := _stream_props[_stream_prop_index]
+		var folder: Node = record.folder
+		var prop: Node = record.node
+		folder.add_child(prop)
+		folder.move_child(prop, mini(int(record.index), folder.get_child_count() - 1))
+		_stream_prop_index += 1
+		count += 1
+	if count > 0 and not immediate:
+		return false  # start services on their own frame
+	_stream_props.clear()
+	_preparing_stream = false
+	_ready_as_chunk()
+	process_mode = Node.PROCESS_MODE_INHERIT
+	show()
+	return true
+
+
+func _exit_tree() -> void:
+	# Interrupted approaches can leave unparented props which queue_free on
+	# the Location would not otherwise own.
+	for idx in range(_stream_prop_index, _stream_props.size()):
+		(_stream_props[idx].node as Node).free()
+	_stream_props.clear()
 
 
 func _ready_as_chunk() -> void:
@@ -117,8 +194,11 @@ func _ready_as_chunk() -> void:
 		ground.z_index = 0
 		$FloorDecor.z_index = 0
 		var ts := ground.tile_set
-		if ts != null and ts.get_physics_layers_count() > 0:
-			ts.set_physics_layer_collision_layer(0, LAYER_ROOM)
+		if not ground is TilePainter and ts != null and ts.get_physics_layers_count() > 0:
+			# Authored non-generated maps may still share an editor resource.
+			var room_tiles := ts.duplicate() as TileSet
+			room_tiles.set_physics_layer_collision_layer(0, LAYER_ROOM)
+			ground.tile_set = room_tiles
 		for body in find_children("*", "CollisionObject2D", true, false):
 			if body is StaticBody2D or body is CharacterBody2D:
 				(body as CollisionObject2D).collision_layer = LAYER_ROOM
@@ -135,7 +215,7 @@ func _ready_as_chunk() -> void:
 		t.name = "Traffic"
 		t.y_sort_enabled = true
 		entities.add_child(t)
-		t.setup(traffic, float(_bounds_px().end.x))
+		t.setup(traffic, float(_bounds_px().end.x), $FloorDecor)
 	Incidents.populate(self)
 	if Crowd.defs().has(location_id):
 		var crowd := Crowd.new()
@@ -143,6 +223,7 @@ func _ready_as_chunk() -> void:
 		add_child(crowd)
 		crowd.setup(location_id, entities)
 	WorldClock.period_changed.connect(_on_story_changed)
+	WorldClock.weather_changed.connect(_on_story_changed, CONNECT_DEFERRED)
 	EventHub.flag_changed.connect(_on_flag_changed)
 	Journal.case_changed.connect(_on_story_changed)
 	DialogueService.dialogue_ended.connect(_on_dialogue_ended)
@@ -153,8 +234,7 @@ func became_active(world_player: Player) -> void:
 	player = world_player
 	Party.companion_changed.connect(_on_companion_changed)
 	_refresh_follower()
-	if not name_key.is_empty():
-		EventHub.toast_requested.emit(tr(name_key))
+	EventHub.location_name_requested.emit(tr(name_key) if not name_key.is_empty() else "")
 	if enter_dialogue_id != &"" and StoryRules.evaluate(enter_condition):
 		_start_enter_dialogue.call_deferred()
 
@@ -201,6 +281,8 @@ func _place_satchel() -> void:
 
 
 func _refresh_follower() -> void:
+	if not is_inside_tree():
+		return
 	var id := Party.companion
 	if _follower != null and is_instance_valid(_follower) and _follower.npc_id != id:
 		_follower.fade_out_and_free()
@@ -217,6 +299,10 @@ func _refresh_follower() -> void:
 
 
 func _refresh_npcs(animate: bool = true) -> void:
+	# Save restoration can emit schedule signals after the old scene has been
+	# detached but before its queued deletion. Only populate the incoming scene.
+	if not is_inside_tree():
+		return
 	for id: StringName in NpcRegistry.defs():
 		var entry := NpcRegistry.resolve(id)
 		var anchor_id := StringName(entry.get("anchor", ""))
@@ -241,7 +327,9 @@ func _refresh_npcs(animate: bool = true) -> void:
 			npc.npc_id = id
 			npc.facing = NpcRegistry.facing_of(entry) as LayeredCharacterSprite.Dir
 			npc._target = npc.position
-			npc.set_activity(String(entry.get("activity", "")))
+			var equipment_name := String(entry.get("equipment", ""))
+			var equipment := entities.get_node_or_null(NodePath(equipment_name)) as WorldProp if not equipment_name.is_empty() else null
+			npc.set_activity(String(entry.get("activity", "")), equipment)
 			_npcs[id] = npc
 			if room_mode:
 				npc.collision_layer = LAYER_ROOM
@@ -302,6 +390,11 @@ func _update_tint() -> void:
 
 
 func _place_player() -> void:
+	if layout_version > 0:
+		var key := StringName("layout_version." + String(location_id))
+		if int(GameState.get_flag(key, 0)) < layout_version:
+			GameState.pending_position = null
+			GameState.set_flag(key, layout_version)
 	if GameState.pending_position is Vector2:
 		player.place(GameState.pending_position, GameState.pending_facing)
 		GameState.pending_position = null

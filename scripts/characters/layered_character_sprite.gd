@@ -13,11 +13,14 @@ enum Dir { RIGHT = 0, UP = 1, LEFT = 2, DOWN = 3 }
 
 ## Emitted when a non-looping animation reaches its last frame.
 signal animation_finished(anim: StringName)
+signal animation_frame_changed(anim: StringName, frame: int)
 
 const FRAME_SIZE := Vector2i(16, 32)
 const ANIMATIONS := {
 	&"idle": {"row": 1, "frames": 6, "fps": 8.0, "loop": true},
 	&"walk": {"row": 2, "frames": 6, "fps": 10.0, "loop": true},
+	# Premade and generator sheets: the run row is 8, not the sleep row 3.
+	&"run": {"row": 8, "frames": 6, "fps": 12.0, "loop": true},
 	&"punch": {"row": 14, "frames": 6, "fps": 16.0, "loop": false},
 	&"hurt": {"row": 19, "frames": 3, "fps": 10.0, "loop": false},
 	# Activities (R1d): one direction (facing the viewer), looping a range of
@@ -50,7 +53,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _uses_placeholder or _layers.is_empty():
+	if _layers.is_empty():
 		return
 	var spec: Dictionary = ANIMATIONS[animation]
 	if not spec["loop"] and _frame >= int(spec["frames"]) - 1:
@@ -63,6 +66,7 @@ func _process(delta: float) -> void:
 		if _frame >= int(spec["frames"]):
 			_frame = 0
 		_apply_frame()
+		animation_frame_changed.emit(animation, _frame)
 		if not spec["loop"] and _frame == int(spec["frames"]) - 1:
 			animation_finished.emit(animation)
 
@@ -131,6 +135,24 @@ func _apply_frame() -> void:
 	for s in _layers:
 		s.region_rect = rect
 	_sync_overlay(spec, rect)
+
+
+## Visible pixel bounds of the current pose, relative to the feet anchor.
+## UI previews use this instead of centering the whole transparent sheet frame.
+func pose_bounds() -> Rect2:
+	var bounds := Rect2()
+	for sprite in _layers:
+		var frame := sprite.texture.get_image()
+		if frame == null or frame.is_empty():
+			continue
+		if sprite.region_enabled:
+			frame = frame.get_region(Rect2i(sprite.region_rect))
+		var ink := frame.get_used_rect()
+		if not ink.has_area():
+			continue
+		var layer_bounds := Rect2(sprite.position + sprite.offset + Vector2(ink.position), Vector2(ink.size))
+		bounds = layer_bounds if not bounds.has_area() else bounds.merge(layer_bounds)
+	return bounds
 
 
 ## A held prop (the book) over layered characters while an activity needs it.

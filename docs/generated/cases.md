@@ -7,7 +7,7 @@ Solid arrows: declared stage transitions. Dotted: fail-forward help the game giv
 
 ```mermaid
 flowchart LR
-  case_two_maps_incidents["incidents<br/>Look into the incidents: ask Jonah if a…"]
+  case_two_maps_incidents["incidents<br/>Follow any two of three leads: the Rook…"]
   case_two_maps_map["map<br/>The same mark is in every incident. Fin…"]
   case_two_maps_hand["hand<br/>A pencil map of streets that don't exis…"]
   case_two_maps_turn["turn<br/>The handwriting is Mrs Halloway's. Show…"]
@@ -57,8 +57,8 @@ Evidence that advances this case: `e_house_longer`, `e_house_mark`
 
 ```mermaid
 flowchart LR
-  case_misplaced_ward["ward<br/>Find out what the Ward is. Ivo Calder k…"]
-  case_misplaced_residents["residents<br/>Meet the Ward. The Alderman asks you to…"]
+  case_misplaced_ward["ward<br/>Ivo Calder and Nadiya Sol speak of the …"]
+  case_misplaced_residents["residents<br/>Hear Bea at the bakery, Abel at the qua…"]
   case_misplaced_depot["depot<br/>People go missing from the Ward into th…"]
   case_misplaced_rosalind["rosalind<br/>Rosalind Rook is on Platform Eleven. Sh…"]
   case_misplaced_bring["bring<br/>Bring Jonah to Platform Eleven (ask him…"]
@@ -365,13 +365,44 @@ flowchart LR
   case_inc_patrol_START(("start")) --> case_inc_patrol_clear
 ```
 
+## case_last_broadcast — The Bread Boat
+
+```mermaid
+flowchart LR
+  case_last_broadcast_listen["listen<br/>Lou points across the street. “Martha’s…"]
+  case_last_broadcast_dial["dial<br/>The set in the Mooring only answers at …"]
+  case_last_broadcast_decision["decision<br/>The recording is at the Mooring. Return…"]
+  case_last_broadcast_permission["permission<br/>Lou puts the tape under the counter. Yo…"]
+  case_last_broadcast_reprise["reprise<br/>The tape stays with Nell. Meet Lou at t…"]
+  case_last_broadcast_listen --> case_last_broadcast_dial
+  case_last_broadcast_dial --> case_last_broadcast_decision
+  case_last_broadcast_decision --> case_last_broadcast_permission
+  case_last_broadcast_permission --> case_last_broadcast_reprise
+  case_last_broadcast_out_private(["outcome: private<br/>The speaker stays silent. The…"])
+  case_last_broadcast_out_public(["outcome: public<br/>The café sings along. Where t…"])
+  case_last_broadcast_out_reprise(["outcome: reprise<br/>The reels don’t move. Martha …"])
+  case_last_broadcast_START(("start")) --> case_last_broadcast_listen
+```
+
+## case_last_round — The Last Round
+
+```mermaid
+flowchart LR
+  case_last_round_practice["practice<br/>Try cardio (treadmill or bike) and the …"]
+  case_last_round_return["return<br/>Talk to Sol about both halves of the ol…"]
+  case_last_round_practice --> case_last_round_return
+  case_last_round_out_runner(["outcome: runner<br/>Barlow’s running drill is bac…"])
+  case_last_round_out_boxer(["outcome: boxer<br/>Inez’s footwork drill is back…"])
+  case_last_round_START(("start")) --> case_last_round_practice
+```
+
 ## case_lighthouse — The Light That Counts
 
 ```mermaid
 flowchart LR
   case_lighthouse_ask["ask<br/>Ask Hester Ashby what the lighthouse is…"]
   case_lighthouse_watch["watch<br/>Watch the lamp from the end of the sea …"]
-  case_lighthouse_registry["registry<br/>Find out what answers to seven. The har…"]
+  case_lighthouse_registry["registry<br/>Find out what answers to seven. Check t…"]
   case_lighthouse_answer["answer<br/>Tell Hester what the light is counting."]
   case_lighthouse_ask --> case_lighthouse_watch
   case_lighthouse_watch --> case_lighthouse_registry
@@ -379,10 +410,11 @@ flowchart LR
   case_lighthouse_out_remembered(["outcome: remembered<br/>You told Hester about the Mar…"])
   case_lighthouse_out_rested(["outcome: rested<br/>You told Hester it was a faul…"])
   case_lighthouse_out_missed(["outcome: missed<br/>You never came to watch. The …"])
+  case_lighthouse_out_relieved(["outcome: relieved<br/>Hester kept the record of the…"])
   case_lighthouse_START(("start")) --> case_lighthouse_ask
 ```
 
-Evidence that advances this case: `e_flash_count`, `e_ship_register`
+Evidence that advances this case: `e_flash_count`, `e_ship_register`, `e_ship_register_lifeboat`
 
 ## case_abbey_lights — Lights in the Abbey
 

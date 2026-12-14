@@ -1,0 +1,19 @@
+{
+  "GREYFORD_NOTICE_TITLE": {"ru":"Доска объявлений","en":"Neighbourhood board"},
+  "GREYFORD_NOTICE_READ": {"ru":"Почитать объявления","en":"Read the notices"},
+  "GREYFORD_NOTICE_BOTH": {"ru":"Дев у футбольных ворот, Кит у баскетбольного кольца. Оба в парке, до вечера.","en":"Dev’s at the goal and Kit’s at the hoop. Both are in the park until evening."},
+  "GREYFORD_NOTICE_KIT": {"ru":"Кит у баскетбольного кольца в парке. Дев выходит к воротам после полудня.","en":"Kit’s at the park hoop. Dev comes out to the goal after noon."},
+  "GREYFORD_NOTICE_DEV": {"ru":"Дев у футбольных ворот в парке. Ищет, с кем сыграть.","en":"Dev’s at the park goal, looking for someone to play."},
+  "GREYFORD_NOTICE_RAIN_CAFE": {"ru":"Площадки мокрые. Дев и Кит пережидают дождь в «Причале».","en":"The courts are soaked. Dev and Kit are waiting out the rain at the Mooring."},
+  "GREYFORD_NOTICE_EVENING_CAFE": {"ru":"Матчи на сегодня закончились. Дев и Кит ушли пить чай в «Причале».","en":"No more matches today. Dev and Kit have gone for tea at the Mooring."},
+  "GREYFORD_NOTICE_RAIN_MORNING": {"ru":"Утром площадки залило. Дев и Кит собираются в «Причале» после полудня.","en":"The courts flooded this morning. Dev and Kit will be at the Mooring after noon."},
+  "GREYFORD_NOTICE_PARK_CLOSED": {"ru":"Матчей сейчас нет. В сухую погоду игроков можно поискать в парке днём.","en":"No matches right now. Look for players in the park on a dry day."},
+  "GREYFORD_NOTICE_PORT_DONE": {"ru":"Сегодняшняя смена закрыта. Новый список грузов появится утром в портовой конторе.","en":"Today’s shift is done. A new manifest will be at the harbour office in the morning."},
+  "GREYFORD_NOTICE_PORT_NOW": {"ru":"Портовая контора ищет человека сверить грузовые бирки. Берут до 17:00.","en":"The harbour office needs someone to check cargo tags. Starts before 17:00."},
+  "GREYFORD_NOTICE_PORT_LATER": {"ru":"Желающих сверить грузовые бирки ждут в портовой конторе с 08:00 до 17:00.","en":"Cargo tag shifts start between 08:00 and 17:00 at the harbour office."},
+  "GREYFORD_NOTICE_CAFE_LATER": {"ru":"«Причал» открывается в полдень. Афиша фотопрогулки висит снаружи, у входа.","en":"The Mooring opens at noon. Its photo walk notice is outside by the door."},
+  "GREYFORD_NOTICE_CAFE_NOW": {"ru":"В «Причале» открыто. Внутри достали домино, а у входа висит афиша фотопрогулки.","en":"The Mooring is open. Dominoes are out inside; the photo walk notice is by the door."},
+  "GREYFORD_NOTICE_OFFER_PRINT": {"ru":"Лу освободил рамку в «Причале» для одного из снимков фотопрогулки.","en":"Lou has cleared a frame at the Mooring for a print from the photo walk."},
+  "GREYFORD_NOTICE_PRINT_PENDING": {"ru":"Лу готовит отпечаток для стены «Причала». Повесит завтра.","en":"Lou is getting the print ready for the Mooring wall. It goes up tomorrow."},
+  "GREYFORD_NOTICE_EXHIBIT": {"ru":"В «Причале» уже повесили снимок с фотопрогулки. На него заглядывают соседи.","en":"The photo walk print is up at the Mooring. Neighbours have been stopping to look."}
+}

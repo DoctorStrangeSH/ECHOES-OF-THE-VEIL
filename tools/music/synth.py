@@ -301,10 +301,101 @@ def choir(f, dur, vel, rng):
     return out * env * vel * 0.12
 
 
+
+# Voiced for the new small-band score. These are synthesized from scratch:
+# no SoundFont, model, records, samples or proprietary plugin required.
+def sax(f, dur, vel, rng):
+    """Muted tenor: delayed breath/vibrato and asymmetric reed harmonics."""
+    n = int((dur + .38) * SR)
+    t = _t(n)
+    bend = 1 - .01 * np.exp(-t * 28) + .0034 * np.sin(2*np.pi*4.9*t) * np.minimum(1, t/.32)
+    ph = 2*np.pi * f * np.cumsum(bend) / SR
+    raw = sum(a * np.sin(k*ph + .09*k*k)
+              for k, a in enumerate((0, 1, .40, .37, .22, .09, .12, .08, .045))
+              if k*f < 6500)
+    breath = lowpass(highpass(rng.normal(0, 1, n), 720), 3300)
+    envelope = adsr(n, min(.038, dur*.38), .16, .79, .29, dur)
+    air = (.05 + .1*np.exp(-t*18)) * breath
+    return (np.tanh((raw + air) * 1.15) * (.93 + .07*np.sin(2*np.pi*4.9*t))
+            * envelope * vel * .265)
+
+
+def guitar(f, dur, vel, rng):
+    """Palm-muted hollow body guitar, with a bright pick and softer decay."""
+    n = int((dur + .52) * SR)
+    t = _t(n)
+    bent = 1 + .0021*np.exp(-t*11) + .0013*np.sin(2*np.pi*4.8*t)*(1 - np.exp(-2*t))
+    ph = 2*np.pi*f*np.cumsum(bent)/SR
+    wave = sum((1/k**1.25) * np.sin(k*ph + .34*k) * np.exp(-t*(1.9+.52*k))
+               for k in range(1, 13) if f*k < 5800)
+    pick = lowpass(highpass(rng.normal(0, 1, n), 1300), 4900) * np.exp(-t*95)
+    envelope = np.minimum(1, t/.003) * np.exp(-np.maximum(0, t-dur)*13)
+    return (wave + .14*pick) * envelope * vel * .29
+
+
+def felt(f, dur, vel, rng):
+    """Wool-muffled upright with little attack transient, pitched forward."""
+    n = int((dur + .9) * SR)
+    t = _t(n)
+    q = 2*np.pi*f*t
+    wave = sum(np.sin(q*k*np.sqrt(1+.00035*k*k) + .2*k) * np.exp(-t*(1.45+.73*k)) / k**1.78
+               for k in range(1, 8) if f*k < 4600)
+    ae = np.minimum(1, t/.009) * np.exp(-np.maximum(0,t-dur)*5.5)
+    tap = lowpass(rng.normal(0, 1, n), 1900)*np.exp(-t*100)*.07
+    return (wave*ae + tap) * vel * .32
+
+
+def vibes(f, dur, vel, rng):
+    n = int((dur + 1.1) * SR)
+    t = _t(n)
+    phase = 2*np.pi*f*t
+    wave = (np.sin(phase)*np.exp(-t*1.1)
+            + .19*np.sin(phase*3.99)*np.exp(-t*6.9)
+            + .039*np.sin(phase*9.19)*np.exp(-t*14))
+    pedal = np.exp(-np.maximum(0, t-dur)*5.5)
+    return wave * pedal * np.minimum(1,t/.005) * (.84+.16*np.cos(2*np.pi*4.8*t)) * vel * .29
+
+
+def upright(f, dur, vel, rng):
+    """Woody double bass: separate attack and pitched string resonances."""
+    n = int((dur + .35) * SR)
+    t = _t(n)
+    q = 2*np.pi*f*t + .4*(1-np.exp(-21*t))
+    wave = sum(a*np.sin(q*k+.19*k)*np.exp(-t*(1.4+.49*k))
+               for k,a in enumerate((0, 1, .77, .35, .29, .16, .12, .10)))
+    finger = lowpass(rng.normal(0, 1, n), 650) * np.exp(-t*56) * .17
+    amp = np.minimum(1, t/.011)*np.exp(-np.maximum(0,t-dur)*18)
+    return (np.tanh(wave*1.3) + finger) * amp * vel * .39
+
+
+def cello(f, dur, vel, rng):
+    """Close bowed string with delayed vibrato, dark body resonance."""
+    n = int((dur + .44) * SR)
+    t = _t(n)
+    drift = 1 + .0036*np.sin(2*np.pi*5.2*t)*np.minimum(1,t/.35)
+    q = 2*np.pi*f*np.cumsum(drift)/SR
+    wave = sum(np.sin(k*q+.25*k) * (1 if k in (1, 2, 4) else .55) / k**.9
+               for k in range(1, 14) if f*k < 5800)
+    rasp = lowpass(highpass(rng.normal(0,1,n),750),3200)*.05
+    env = adsr(n, min(.065,dur*.45), .2, .88, .37, dur)
+    return (lowpass(wave, 2400) + rasp) * env * vel * .23
+
+
+def rim(vel, rng):
+    """Low, dry cross-stick, not a bright EDM-style snare."""
+    n = int(.17 * SR)
+    t = _t(n)
+    wood = .61*np.sin(2*np.pi*880*t)*np.exp(-t*89)
+    skin = .22*np.sin(2*np.pi*360*t)*np.exp(-t*61)
+    noise = lowpass(highpass(rng.normal(0,1,n),1000),5600)*.3*np.exp(-t*102)
+    return (wood+skin+noise) * np.minimum(1,t/.0007) * vel * .32
+
+
 VOICES = {"piano": piano, "epiano": epiano, "pad": pad, "bell": bell, "musicbox": musicbox,
           "pluck": pluck, "bass": bass, "lead": lead, "strings": strings,
-          "accordion": accordion, "organ": organ, "flute": flute, "choir": choir}
-DRUMS = {"kick": kick, "snare": snare, "brush": brush, "hat": hat, "shaker": shaker, "timpani": timpani}
+          "accordion": accordion, "organ": organ, "flute": flute, "choir": choir,
+          "sax": sax, "guitar": guitar, "felt": felt, "vibes": vibes, "upright": upright, "cello": cello}
+DRUMS = {"kick": kick, "snare": snare, "brush": brush, "hat": hat, "shaker": shaker, "timpani": timpani, "rim": rim}
 
 
 # --- Song ----------------------------------------------------------------------
@@ -349,7 +440,7 @@ class Song:
             buf = np.zeros(L + tail)
             voice = tr["voice"]
             for (start, m, dur, v) in tr["events"]:
-                s = int(max(0.0, start) * SR)
+                s = int(start * SR) % L
                 if voice in DRUMS:
                     x = DRUMS[voice](v, self.rng)
                 else:
@@ -380,7 +471,11 @@ class Song:
             out[:k] += rest[:k]
             rest = rest[k:]
         # Gentle master: high-pass rumble, soft clip, normalise to an even loudness.
-        out = np.stack([highpass(out[:, ch], 35) for ch in range(2)], axis=1)
+        # Warm up the IIR from the actual previous turn, not silence, so
+        # low notes at the seam don't produce a filter transient.
+        warmup = min(L, int(.25 * SR))
+        prefix = np.concatenate([out[-warmup:], out])
+        out = np.stack([highpass(prefix[:, ch], 35)[warmup:] for ch in range(2)], axis=1)
         rms = np.sqrt(np.mean(out ** 2)) + 1e-9
         out *= 0.12 / rms
         out = np.tanh(out * 1.1) * master

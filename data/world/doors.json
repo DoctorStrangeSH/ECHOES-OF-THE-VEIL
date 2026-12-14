@@ -6,7 +6,12 @@
    "to": "mill_hill"
   }
  ],
- "ashbridge": [],
+ "ashbridge": [
+  {
+   "node": "MuseumDoor",
+   "to": "ashbridge_museum"
+  }
+ ],
  "ashbridge_museum": [
   {
    "node": "ExitDoor",
@@ -251,6 +256,10 @@
  ],
  "greyford_harbour": [
   {
+   "node": "OfficeDoor",
+   "to": "harbour_office"
+  },
+  {
    "node": "ToTunnels",
    "to": "salt_stair"
   }
@@ -265,6 +274,12 @@
   {
    "node": "ExitDoor",
    "to": "market_street"
+  }
+ ],
+ "harbour_office": [
+  {
+   "node": "ExitDoor",
+   "to": "greyford_harbour"
   }
  ],
  "keepers_rooms": [
@@ -383,6 +398,36 @@
   {
    "node": "ToMillHill",
    "to": "mill_hill"
+  },
+  {
+   "node": "CaravanEntrance",
+   "to": "millwood_caravan"
+  },
+  {
+   "node": "LookoutEntrance",
+   "to": "millwood_lookout"
+  },
+  {
+   "node": "TackleEntrance",
+   "to": "millwood_tackle"
+  }
+ ],
+ "millwood_caravan": [
+  {
+   "node": "ExitDoor",
+   "to": "millwood"
+  }
+ ],
+ "millwood_lookout": [
+  {
+   "node": "ExitDoor",
+   "to": "millwood"
+  }
+ ],
+ "millwood_tackle": [
+  {
+   "node": "ExitDoor",
+   "to": "millwood"
   }
  ],
  "municipal_archive": [
@@ -549,8 +594,33 @@
    "to": "salt_stair"
   }
  ],
- "st_carrow": [],
+ "st_carrow": [
+  {
+   "node": "LighthouseDoor",
+   "to": "st_carrow_lighthouse"
+  },
+  {
+   "node": "ChapelDoor",
+   "to": "st_carrow_chapel"
+  }
+ ],
+ "st_carrow_chapel": [
+  {
+   "node": "ShoreDoor",
+   "to": "st_carrow"
+  }
+ ],
+ "st_carrow_gallery": [
+  {
+   "node": "StairsDown",
+   "to": "st_carrow_lighthouse"
+  }
+ ],
  "st_carrow_lighthouse": [
+  {
+   "node": "LadderUp",
+   "to": "st_carrow_gallery"
+  },
   {
    "node": "ExitDoor",
    "to": "st_carrow"

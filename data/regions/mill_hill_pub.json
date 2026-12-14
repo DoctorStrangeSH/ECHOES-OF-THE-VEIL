@@ -1,17 +1,24 @@
 {
  "id": "mill_hill_pub",
  "name_key": "LOC_MH_PUB",
- "palette": "rented_room",
+ "palette": "millstone_pub",
  "options": {
   "outdoors": false,
   "music": "village"
  },
- "layout": {
-  "generator": "room",
-  "width": 18,
-  "height": 11,
-  "door_x": 8
- },
+ "layout": [
+  "##################",
+  "#WWWWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwwwww#",
+  "#fffffcccccfffbbb#",
+  "#fffffcccccffffff#",
+  "#fffffcccccffffff#",
+  "#fffffcccccffffff#",
+  "#ffffffffffffffff#",
+  "#ffffffffffffffff#",
+  "#fffffffttfffffff#",
+  "########tt########"
+ ],
  "nodes": [
   {
    "kind": "furn",
@@ -27,7 +34,7 @@
   },
   {
    "kind": "furn",
-   "furn": "bookcase_bottles",
+   "furn": "bookcase_jars",
    "x": 120,
    "y": 64
   },
@@ -36,30 +43,28 @@
    "furn": "bookcase_bottles",
    "x": 152,
    "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "counter_left",
-   "x": 120,
-   "y": 104
-  },
-  {
-   "kind": "furn",
-   "furn": "counter_right",
-   "x": 152,
-   "y": 104
   },
   {
    "kind": "furn",
    "furn": "fireplace_brick",
    "x": 40,
-   "y": 64
+   "y": 64,
+   "light": {
+    "color": [
+     1,
+     0.58,
+     0.3
+    ],
+    "height": 7,
+    "radius": 73
+   }
   },
   {
    "kind": "furn",
-   "furn": "table_wood",
+   "furn": "table_cloth_red",
    "x": 56,
-   "y": 124
+   "y": 124,
+   "name": "CardsTable"
   },
   {
    "kind": "furn",
@@ -76,19 +81,19 @@
   {
    "kind": "furn",
    "furn": "table_wood_b",
-   "x": 224,
+   "x": 217,
    "y": 124
   },
   {
    "kind": "furn",
    "furn": "stool_wood",
-   "x": 204,
+   "x": 197,
    "y": 124
   },
   {
    "kind": "furn",
    "furn": "stool_wood_b",
-   "x": 244,
+   "x": 237,
    "y": 126
   },
   {
@@ -102,12 +107,6 @@
    "furn": "grandfather_clock",
    "x": 184,
    "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "rug_round",
-   "x": 140,
-   "y": 150
   },
   {
    "kind": "rest",
@@ -140,7 +139,7 @@
    "points": {
     "bar": [
      136,
-     84
+     79
     ],
     "table": [
      100,
@@ -153,7 +152,7 @@
    "name": "BarUse",
    "id": "use_mh_bar",
    "x": 136,
-   "y": 112,
+   "y": 115,
    "area": [
     40,
     10
@@ -194,9 +193,52 @@
    "y": 136,
    "screen": "cards:millstone",
    "prompt": "PROMPT_CARDS"
+  },
+  {
+   "kind": "prop",
+   "name": "MillstoneBar",
+   "tex": "res://assets/original/millstone-bar.png",
+   "x": 136,
+   "y": 105,
+   "col": [
+    63,
+    9
+   ],
+   "off": [
+    0,
+    -4.5
+   ],
+   "color": "#785136",
+   "keep_col": true
+  },
+  {
+   "kind": "prop",
+   "name": "SplitMillstone",
+   "tex": "res://assets/original/millstone-split-stone.png",
+   "x": 59,
+   "y": 47,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0.0
+   ],
+   "layer": "FloorDecor",
+   "color": "#8c7c75"
+  },
+  {
+   "kind": "furn",
+   "furn": "nightstand",
+   "x": 234,
+   "y": 68
+  },
+  {
+   "kind": "furn",
+   "furn": "plant_tall",
+   "x": 248,
+   "y": 151
   }
- ],
- "dress": {
-  "theme": "tavern"
- }
+ ]
 }

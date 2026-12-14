@@ -1,5 +1,5 @@
 {
- "_doc": "Towns and the roads between them (R12a, systems/world/world_map.gd). pos: on the coast map (300x220). scenes: which scenes belong to the town (Greyford gets the rest). arrive: [scene, spawn]. Routes: mode (coach now; car and plane later), fare, minutes, optional 'if'.",
+ "_doc": "Towns and the roads between them (R12a, systems/world/world_map.gd). pos: on the coast map (300x220). scenes: which scenes belong to the town (Greyford gets the rest). arrive: [scene, spawn]. Routes: mode, fare, minutes, optional shared 'if'; 'outbound_if' gates only the first direction, 'return_fare' can override the reverse fare. Times in 'departures' are minutes since midnight, keyed by port of departure.",
  "cities": {
   "greyford": {
    "name": "CITY_GREYFORD",
@@ -13,6 +13,7 @@
     "coach_stop"
    ],
    "scenes": [],
+   "arrive_plane": ["greyford_airfield", "passenger_gate"],
    "arrive_ferry": [
     "greyford_harbour",
     "ferry_pier"
@@ -52,7 +53,9 @@
    ],
    "scenes": [
     "st_carrow",
-    "st_carrow_lighthouse"
+    "st_carrow_lighthouse",
+    "st_carrow_chapel",
+    "st_carrow_gallery"
    ],
    "known_if": {}
   },
@@ -67,6 +70,7 @@
     "ashbridge",
     "air_stop"
    ],
+   "arrive_plane": ["ashbridge", "passenger_gate"],
    "scenes": [
     "ashbridge",
     "ashbridge_museum"
@@ -97,8 +101,13 @@
    "to": "st_carrow",
    "mode": "ferry",
    "fare": 8,
+   "return_fare": 0,
    "minutes": 120,
-   "if": {
+   "departures": {
+    "greyford": [480, 840],
+    "st_carrow": [660, 1020]
+   },
+   "outbound_if": {
     "flag": "ferry.running"
    }
   },
@@ -108,6 +117,18 @@
    "mode": "air",
    "fare": 40,
    "minutes": 60
+  },
+  {
+   "from": "greyford",
+   "to": "ashbridge",
+   "mode": "plane",
+   "fare": 15,
+   "return_fare": 0,
+   "minutes": 45,
+   "departures": {
+    "greyford": [540, 900],
+    "ashbridge": [630, 990]
+   }
   }
  ]
 }

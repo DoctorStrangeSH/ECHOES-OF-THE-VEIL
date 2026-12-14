@@ -96,6 +96,7 @@ flags_read, flags_set = defaultdict(set), set()
 RULE_KEYS = {
     'add_evidence': 'evidence', 'evidence': 'evidence', 'not_evidence': 'evidence',
     'quest_start': 'case', 'quest_active': 'case', 'quest_done': 'case', 'not_quest_started': 'case',
+    'accept_job': 'job', 'can_take_job': 'job',
     'hypothesis': 'hyp', 'not_hypothesis': 'hyp', 'tell': 'fact', 'publish': 'fact', 'knows': 'fact', 'not_knows': 'fact',
 }
 
@@ -138,9 +139,9 @@ def walk(v, where):
                 refs.append(('faction', a[0], where))
             elif k == 'open_screen':
                 refs.append(('screen', a, where))
-            elif k in ('flag', 'not_flag', 'flag_equals'):
+            elif k in ('flag', 'not_flag', 'flag_equals', 'days_since_flag'):
                 flags_read[a[0] if isinstance(a, list) else a].add(where)
-            elif k in ('set_flag', 'clear_flag'):
+            elif k in ('set_flag', 'clear_flag', 'set_day_flag'):
                 flags_set.add(a[0] if isinstance(a, list) else a)
             elif k == 'toast':
                 key(a[0] if isinstance(a, list) else a, where)
@@ -351,7 +352,9 @@ for sid, shop in SHOPS.items():
         if 'item' in e and e.get('price', 0) < I.get(e['item'], {}).get('value', 0) * 0.5:
             err(f'shop {sid}: {e["item"]} sells below buy-back value')
 for r, v in RECIPES.items():
-    for it in list(v.get('inputs', {})) + [r]:
+    if 'home_upgrade' in v and v['home_upgrade'] not in UPG:
+        err(f'recipe {r}: unknown home upgrade {v["home_upgrade"]}')
+    for it in list(v.get('inputs', {})) + list(v.get('output', {})):
         if it not in I:
             err(f'recipe {r}: unknown item {it}')
 for u, v in UPG.items():
@@ -490,17 +493,22 @@ for f in sorted(glob.glob('data/regions/*.json')):
     if 'LOC_' + rid.upper() not in S:
         err(f'{f}: no LOC_{rid.upper()} string (the quest guide names the place by it)')
 
-# Music: every piece a region or dialogue asks for exists (R10a).
+# Music: every cue requested by content has a release recording in the manifest.
+score = load("data/audio/score.json")
+score_cues = score.get("cues", {})
+score_tracks = score.get("tracks", {})
+if set(score_cues.values()) != set(score_tracks):
+    err("score: missing or unused release recordings")
 for f in sorted(glob.glob('data/regions/*.json')):
     if os.path.basename(f).startswith('_'):
         continue
-    m = json.load(open(f)).get('options', {}).get('music')
-    if m and not os.path.exists(f'assets/music/{m}.ogg'):
-        err(f'{f}: music "{m}" has no assets/music/{m}.ogg')
+    cue = json.load(open(f)).get('options', {}).get('music')
+    if cue and cue not in score_cues:
+        err(f'{f}: music "{cue}" is not in the release cue map')
 for f in sorted(glob.glob('data/dialogue/*.json')):
     for did, d in json.load(open(f)).items():
-        if isinstance(d, dict) and d.get('music') and not os.path.exists(f'assets/music/{d["music"]}.ogg'):
-            err(f'{f}: dialogue {did} music "{d["music"]}" has no file')
+        if isinstance(d, dict) and d.get('music') and d['music'] not in score_cues:
+            err(f'{f}: dialogue {did} has unknown cue "{d["music"]}"')
 
 if _sp.run([sys.executable, 'tools/regions/door_graph.py', '--check']).returncode != 0:
     err('data/world/doors.json is stale: run tools/regions/door_graph.py')
@@ -528,21 +536,44 @@ for cid, g in GUIDES.items():
         if oid and oid not in {o['id'] for o in cdef.get('objectives', {}).get(st, [])}:
             err(f'guide {cid}: unknown objective {gkey}')
         where = f'guide {cid}/{gkey}'
-        if 'npc' in t and t['npc'] not in N:
-            err(f'{where}: unknown npc {t["npc"]}')
-        if 'scene' in t:
-            if t['scene'] not in LOCS:
-                err(f'{where}: unknown scene {t["scene"]}')
-            for nm in (t['node'] if isinstance(t.get('node'), list) else ([t['node']] if 'node' in t else [])):
-                if nm not in _region_nodes(t['scene']):
-                    err(f'{where}: no node {nm} in {t["scene"]}')
-        for pr in (t['period'] if isinstance(t.get('period'), list) else ([t['period']] if 'period' in t else [])):
-            if pr not in ('morning', 'afternoon', 'evening', 'night'):
-                err(f'{where}: bad period {pr}')
-        if 'note' in t:
-            key(t['note'], where)
-        if not any(k in t for k in ('npc', 'scene', 'note')):
-            err(f'{where}: guide says nothing')
+        leads = t.get('leads', [t])
+        if not isinstance(leads, list) or not leads:
+            err(f'{where}: expected a nonempty leads list')
+            continue
+        for lead in leads:
+            if not isinstance(lead, dict):
+                err(f'{where}: lead must be an object')
+                continue
+            if 'leads' in t:
+                walk(lead.get('if', {}), where)
+                if not any(k in lead for k in ('npc', 'scene', 'note')):
+                    err(f'{where}: each lead needs an npc, scene, or note')
+            if 'npc' in lead and lead['npc'] not in N:
+                err(f'{where}: unknown npc {lead["npc"]}')
+            if 'scene' in lead:
+                if lead['scene'] not in LOCS:
+                    err(f'{where}: unknown scene {lead["scene"]}')
+                for candidate in (lead['node'] if isinstance(lead.get('node'), list) else ([lead['node']] if 'node' in lead else [])):
+                    if isinstance(candidate, dict):
+                        walk(candidate.get('if', {}), where)
+                    nm = candidate.get('name') if isinstance(candidate, dict) else candidate
+                    if not isinstance(nm, str) or nm not in _region_nodes(lead['scene']):
+                        err(f'{where}: no node {nm} in {lead["scene"]}')
+            if 'hide_marker_in' in lead:
+                scenes = lead['hide_marker_in']
+                if not isinstance(scenes, list):
+                    err(f'{where}: hide_marker_in must be an array of scenes')
+                else:
+                    for scene in scenes:
+                        if not isinstance(scene, str) or scene not in LOCS:
+                            err(f'{where}: unknown hidden-marker scene {scene}')
+            for pr in (lead['period'] if isinstance(lead.get('period'), list) else ([lead['period']] if 'period' in lead else [])):
+                if pr not in ('morning', 'afternoon', 'evening', 'night'):
+                    err(f'{where}: bad period {pr}')
+            if 'note' in lead:
+                key(lead['note'], where)
+            if not any(k in lead for k in ('npc', 'scene', 'note')):
+                err(f'{where}: guide says nothing')
 
 # --- scenes ----------------------------------------------------------------
 spawns = {loc: set(re.findall(r'spawn_id = &"([^"]+)"', t)) for loc, t in LOCS.items()}
@@ -595,12 +626,17 @@ for e, locs in enemy_ids.items():
         err(f'enemy_id {e} used more than once ({", ".join(locs)}): defeat flags would collide')
 for nid, n in N.items():
     for e in n.get('schedule', []):
-        if e.get('activity', '') not in ('', 'look', 'read', 'phone', 'work'):
+        if e.get('activity', '') not in ('', 'look', 'read', 'phone', 'work', 'gym_run', 'gym_box'):
             err(f'npc {nid}: unknown activity {e.get("activity")}')
         if e.get('scene') not in LOCS:
             err(f'npc {nid}: schedule scene {e.get("scene")} does not exist')
         elif e.get('anchor') not in anchors[e['scene']]:
             err(f'npc {nid}: anchor {e.get("anchor")} not in {e["scene"]}')
+        elif e.get('activity') == 'gym_box':
+            prop = e.get('equipment')
+            scene_text = LOCS[e['scene']]
+            if not isinstance(prop, str) or not re.fullmatch(r'[A-Za-z0-9_]+', prop) or f'[node name="{prop}" parent="Entities" instance=ExtResource("3_prop")]' not in scene_text:
+                err(f'npc {nid}: boxing needs a named WorldProp in {e["scene"]}/Entities')
 
 # --- check collected references --------------------------------------------
 def screen_ok(s):
@@ -610,9 +646,11 @@ def screen_ok(s):
         return s[7:] in JOBS
     if s.startswith('fish:'):
         return s[5:] in ('sea', 'harbour', 'lake', 'island')
-    if s in ('cards:millstone', 'cards:gull'):
+    if s in ('cards:millstone', 'cards:gull', 'table:domino', 'greyford_notice'):
         return True
-    return s in ('jobs', 'workbench', 'business', 'epilogue', 'expeditions', 'sport:basketball', 'sport:football', 'match:football', 'map:travel', 'train:gym', 'world:travel', 'world:drive', 'map:drive', 'world:ferry', 'world:air', 'cook', 'drive')
+    if s in ('photo:board', 'photo:bakery', 'photo:fountain', 'photo:harbour', 'photo:exhibit'):
+        return True
+    return s in ('jobs', 'port_shift', 'workbench', 'business', 'epilogue', 'expeditions', 'sport:basketball', 'sport:hoops_challenge', 'sport:football', 'match:football', 'map:travel', 'train:gym', 'train:gym_cardio', 'train:gym_bag', 'club:runner', 'club:boxer', 'world:travel', 'world:drive', 'map:drive', 'world:ferry', 'world:air', 'world:plane', 'cook', 'drive')
 
 CHECK = {
     'evidence': lambda a: a in J['evidence'], 'case': lambda a: a in J['cases'], 'hyp': lambda a: a in J['hypotheses'],
@@ -620,7 +658,7 @@ CHECK = {
     'stage': lambda a: a[1] in J['cases'].get(a[0], {}).get('stages', {}),
     'outcome': lambda a: a[1] in J['cases'].get(a[0], {}).get('outcomes', {}),
     'item': lambda a: a in I, 'npc': lambda a: a in N or a == 'player', 'faction': lambda a: a in FACTION,
-    'fact': lambda a: a in FACT, 'screen': screen_ok,
+    'fact': lambda a: a in FACT, 'job': lambda a: a in JOBS, 'screen': screen_ok,
 }
 for kind, a, where in refs:
     if not CHECK[kind](a):

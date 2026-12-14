@@ -1,0 +1,126 @@
+{
+ "id": "millwood_lookout",
+ "name_key": "LOC_MILLWOOD_LOOKOUT",
+ "palette": "millwood_lookout",
+ "options": {
+  "outdoors": false,
+  "in_place": true
+ },
+ "layout": [
+  "##########",
+  "#WWWWWWWW#",
+  "#wwwwwwww#",
+  "#ffffffff#",
+  "#ffffffff#",
+  "#ffffffff#",
+  "#ffffffff#",
+  "#ffffffff#",
+  "####ff####"
+ ],
+ "nodes": [
+  {
+   "kind": "furn",
+   "name": "TrailBoard",
+   "furn": "world_map",
+   "x": 80,
+   "y": 53
+  },
+  {
+   "kind": "furn",
+   "name": "LogDesk",
+   "furn": "reading_desk",
+   "x": 80,
+   "y": 77
+  },
+  {
+   "kind": "furn",
+   "name": "StationRadio",
+   "furn": "radiogram",
+   "x": 38,
+   "y": 70
+  },
+  {
+   "kind": "furn",
+   "name": "TrailBench",
+   "furn": "chair_wood_b",
+   "x": 126,
+   "y": 102
+  },
+  {
+   "kind": "furn",
+   "name": "CoatRack",
+   "furn": "coat_stand",
+   "x": 34,
+   "y": 127
+  },
+  {
+   "kind": "furn",
+   "name": "GuideBooks",
+   "furn": "bookcase_red",
+   "x": 31,
+   "y": 104
+  },
+  {
+   "kind": "inspect",
+   "name": "TrailLog",
+   "id": "millwood_read_log",
+   "x": 80,
+   "y": 89,
+   "area": [
+    30,
+    14
+   ],
+   "prompt": "PROMPT_READ",
+   "dialogue": "millwood_lookout_log"
+  },
+  {
+   "kind": "spawn",
+   "name": "FromTrail",
+   "id": "from_trail",
+   "x": 80,
+   "y": 118,
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "ExitDoor",
+   "id": "exit_millwood_lookout",
+   "x": 80,
+   "y": 133,
+   "area": [
+    28,
+    12
+   ],
+   "scene": "millwood",
+   "spawn": "outside_millwood_lookout",
+   "prompt": "PROMPT_EXIT"
+  },
+  {
+   "kind": "furn",
+   "name": "LookoutWoolRug",
+   "furn": "rug_check",
+   "x": 124,
+   "y": 121
+  },
+  {
+   "kind": "furn",
+   "name": "ReadByLamplight",
+   "furn": "lamp_small",
+   "x": 111,
+   "y": 67,
+   "depth": 0,
+   "light": {
+    "color": [
+     1,
+     0.78,
+     0.52
+    ],
+    "height": 7,
+    "radius": 47
+   }
+  }
+ ]
+}

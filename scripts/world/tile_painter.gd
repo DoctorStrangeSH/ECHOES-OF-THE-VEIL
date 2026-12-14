@@ -11,6 +11,7 @@ extends TileMapLayer
 const PALETTES_PATH := "res://data/tiles/palettes.json"
 const BLOB_PATH := "res://data/tiles/blob47.json"
 const EMPTY_CHARS := " ."
+const LAYER_FOOT_ONLY_WATER := 1 << 6
 ## Neighbour bits for blob terrains (see tools/regions/blob_map.py).
 const N := 1
 const NE := 2
@@ -20,6 +21,9 @@ const S := 16
 const SW := 32
 const W := 64
 const NW := 128
+
+# Rooms revealed in place must not rewrite a cached street TileSet.
+var base_collision_layer := 1
 
 @export var palette_id: String = "":
 	set(value):
@@ -33,11 +37,35 @@ const NW := 128
 		layout = value
 		_queue_paint()
 
+# Runtime palettes are a fixed part of the build. Reuse atlases and polygon
+# definitions across chunks; the cells and their physics bodies stay per map.
+static var _runtime_palettes: Dictionary = {}
+static var _runtime_tilesets: Dictionary = {}
+
 var _paint_queued := false
+var _inlay: FloorInlay
+var _swim_cells: Dictionary = {}
+# Only an offscreen outdoor chunk sets this before entering the tree.
+var defer_initial_paint := false
+var _paint_rows := PackedStringArray()
+var _paint_palette: Dictionary = {}
+var _paint_brushes: Dictionary = {}
+var _paint_blob_layer: TileMapLayer
+var _paint_decor_layer: TileMapLayer
+var _paint_x := 0
+var _paint_y := 0
+
+
+class FloorInlay extends Node2D:
+	var texture: Texture2D
+
+	func _draw() -> void:
+		draw_texture(texture, Vector2.ZERO)
 
 
 func _ready() -> void:
-	paint()
+	if not defer_initial_paint:
+		paint()
 
 
 func _queue_paint() -> void:
@@ -48,33 +76,122 @@ func _queue_paint() -> void:
 
 
 func paint() -> void:
+	begin_paint()
+	advance_paint()
+
+
+func begin_paint() -> void:
 	_paint_queued = false
+	if is_instance_valid(_inlay):
+		_inlay.free()
 	clear()
-	var palette := load_palette(palette_id)
-	if palette.is_empty():
+	_swim_cells.clear()
+	_paint_rows.clear()
+	_paint_palette = load_palette(palette_id)
+	if _paint_palette.is_empty():
 		push_warning("TilePainter: palette '%s' not found" % palette_id)
 		return
-	var built := build_tileset(palette)
+	var built: Dictionary
+	var key := "%s|%d" % [palette_id, base_collision_layer]
+	if Engine.is_editor_hint():
+		built = build_tileset(_paint_palette, base_collision_layer)
+	else:
+		if not _runtime_tilesets.has(key):
+			_runtime_tilesets[key] = build_tileset(_paint_palette, base_collision_layer)
+		built = _runtime_tilesets[key]
 	tile_set = built["tileset"]
-	var brushes: Dictionary = built["brushes"]
-	var rows := layout.split("\n")
-	var blob_layer := _overlay("BlobLayer", tile_set)
-	var decor_layer := _overlay("DecorLayer", tile_set)
+	_paint_brushes = built["brushes"]
+	_paint_rows = layout.split("\n")
+	_paint_blob_layer = _overlay("BlobLayer", tile_set)
+	_paint_decor_layer = _overlay("DecorLayer", tile_set)
+	_paint_x = context_margin
+	_paint_y = context_margin
+
+
+## Reserve the synchronous form for a normal arrival or a nearby safety fallback.
+func advance_paint(cell_limit: int = -1, deadline_us: int = -1) -> bool:
+	if _paint_rows.is_empty():
+		return true
+	var cells := 0
 	var m := context_margin
-	for y in range(m, rows.size() - m):
-		var row: String = rows[y]
-		for x in range(m, row.length() - m):
+	while _paint_y < _paint_rows.size() - m:
+		var row := _paint_rows[_paint_y]
+		while _paint_x < row.length() - m:
+			if (cell_limit >= 0 and cells >= cell_limit) or (deadline_us >= 0 and cells > 0 and Time.get_ticks_usec() >= deadline_us):
+				return false
+			var x := _paint_x
+			_paint_x += 1
+			cells += 1
 			var ch := row[x]
 			if ch in EMPTY_CHARS:
 				continue
-			if not brushes.has(ch):
-				push_warning("TilePainter: no brush for '%s' at %d,%d" % [ch, x, y])
+			if not _paint_brushes.has(ch):
+				push_warning("TilePainter: no brush for '%s' at %d,%d" % [ch, x, _paint_y])
 				continue
-			var brush: Dictionary = brushes[ch]
+			var brush: Dictionary = _paint_brushes[ch]
 			if brush.has("blob"):
-				_paint_blob(rows, x, y, ch, brush, brushes, blob_layer, decor_layer)
+				_paint_blob(_paint_rows, x, _paint_y, ch, brush, _paint_brushes, _paint_blob_layer, _paint_decor_layer)
 				continue
-			_paint_plain(Vector2i(x, y), brush)
+			var cell := Vector2i(x, _paint_y)
+			_paint_plain(cell, brush)
+			if brush.get("swimmable", false):
+				_swim_cells[cell] = true
+		_paint_y += 1
+		_paint_x = m
+	_finish_floor(_paint_rows, _paint_palette)
+	_paint_rows.clear()
+	_paint_brushes = {}
+	_paint_palette = {}
+	return true
+
+
+## The playable water uses an explicit brush on one authored map. All other
+## water retains normal collision even after restoring a save in the lane.
+func is_swimmable_at(point: Vector2) -> bool:
+	return not _swim_cells.is_empty() and _swim_cells.has(local_to_map(to_local(point)))
+
+
+## Join inset mats and service floors by material, not by layout character.
+## One pixel layer per room, painted once, below props and actors. Shadows
+## stop at the edge of solid walls, leaving each walkable doorway open.
+func _finish_floor(rows: PackedStringArray, palette: Dictionary) -> void:
+	var rim: Dictionary = palette.get("W", {})
+	if not String(rim.get("texture", "")).ends_with("/Room_Builder_16x16.png"):
+		return
+	var bounds := get_used_rect()
+	if not bounds.has_area() or context_margin != 0:
+		return
+	var step := tile_set.tile_size
+	var extent := bounds.size * step
+	var film := Image.create_empty(extent.x, extent.y, false, Image.FORMAT_RGBA8)
+	for cell in get_used_cells():
+		var brush: Dictionary = palette[rows[cell.y][cell.x]]
+		if brush.get("solid", false):
+			continue
+		var origin := (cell - bounds.position) * step
+		for side: Vector2i in [Vector2i.UP, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT]:
+			var near := cell + side
+			if not bounds.has_point(near) or near.x >= rows[near.y].length():
+				continue
+			var other: Dictionary = palette.get(rows[near.y][near.x], {})
+			var wall: bool = other.get("solid", false)
+			if not wall and (not brush.has("edging") or brush == other or other.is_empty()):
+				continue
+			var edge := origin + Vector2i(maxi(0, side.x), maxi(0, side.y)) * (step - Vector2i.ONE)
+			var strip := Vector2i(step.x, 1) if side.y else Vector2i(1, step.y)
+			if wall:
+				film.fill_rect(Rect2i(edge, strip), Color("17132766"))
+				film.fill_rect(Rect2i(edge - side, strip), Color("17132732"))
+				if side == Vector2i.UP:
+					film.fill_rect(Rect2i(edge - side * 2, strip), Color("1713271c"))
+			else:
+				film.fill_rect(Rect2i(edge, strip), Color("312434"))
+				film.fill_rect(Rect2i(edge - side, strip), Color.html(brush["edging"]))
+	_inlay = FloorInlay.new()
+	_inlay.name = "FloorInlay"
+	_inlay.position = bounds.position * step
+	_inlay.texture = ImageTexture.create_from_image(film)
+	add_child(_inlay, false, Node.INTERNAL_MODE_BACK)
 
 
 func _paint_plain(cell: Vector2i, brush: Dictionary) -> void:
@@ -87,12 +204,13 @@ func _paint_plain(cell: Vector2i, brush: Dictionary) -> void:
 ## of decor on the plain middle tiles, the way LimeZu's own scenes are dressed.
 func _paint_blob(rows: PackedStringArray, x: int, y: int, ch: String, brush: Dictionary, brushes: Dictionary, blob_layer: TileMapLayer, decor_layer: TileMapLayer) -> void:
 	var joins: String = brush["joins"]
-	var mask := blob_mask(rows, x, y, joins)
+	var mask := blob_mask(rows, x, y, joins, context_margin > 0)
 	var tiles: Dictionary = brush["blob"]
 	var cell := Vector2i(x, y)
 	blob_layer.set_cell(cell, brush["source"], tiles.get(mask, tiles[255]))
 	if mask != 255 or not brush["opaque"]:
-		var under := _under_char(rows, x, y, joins, brush)
+		var base := String(brush["under_all"])
+		var under := base if not base.is_empty() else _under_char(rows, x, y, joins, brush)
 		if under != "" and brushes.has(under) and not brushes[under].has("blob"):
 			_paint_plain(cell, brushes[under])
 	var decor: Dictionary = brush["decor"]
@@ -105,13 +223,16 @@ func _paint_blob(rows: PackedStringArray, x: int, y: int, ch: String, brush: Dic
 
 ## Which neighbours continue the same terrain. Off-map counts as continuing,
 ## so terrain running into the map edge has no border drawn there.
-static func blob_mask(rows: PackedStringArray, x: int, y: int, joins: String) -> int:
+## A streamed filler leaves blanks where a loaded district owns the ground.
+## Do not outline those ownership boundaries as if they were paving.
+static func blob_mask(rows: PackedStringArray, x: int, y: int, joins: String, bridge_owned_cells := false) -> int:
 	var same := func(dx: int, dy: int) -> bool:
 		var yy := y + dy
 		var xx := x + dx
 		if yy < 0 or yy >= rows.size() or xx < 0 or xx >= rows[yy].length():
 			return true
-		return rows[yy][xx] in joins
+		var ch := rows[yy][xx]
+		return ch in joins or (bridge_owned_cells and ch == " ")
 	var n: bool = same.call(0, -1)
 	var e: bool = same.call(1, 0)
 	var s: bool = same.call(0, 1)
@@ -168,21 +289,32 @@ static func pick_variant(x: int, y: int, count: int) -> int:
 
 
 static func load_palette(id: String) -> Dictionary:
-	if not FileAccess.file_exists(PALETTES_PATH):
-		return {}
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(PALETTES_PATH))
-	if not data is Dictionary or not data.has(id):
-		return {}
-	return data[id]
+	if Engine.is_editor_hint() or _runtime_palettes.is_empty():
+		var data: Variant = DataFiles.read_json(PALETTES_PATH)
+		if not data is Dictionary:
+			return {}
+		if Engine.is_editor_hint():
+			return data.get(id, {})
+		_runtime_palettes = data
+	return _runtime_palettes.get(id, {})
 
 
 ## Returns {tileset: TileSet, brushes: {char: {source, coords: Array[Vector2i], grid: Vector2i}}}.
-static func build_tileset(palette: Dictionary) -> Dictionary:
+static func build_tileset(palette: Dictionary, collision_layer := 1) -> Dictionary:
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(AssetLibrary.TILE_SIZE, AssetLibrary.TILE_SIZE)
 	ts.add_physics_layer()
-	ts.set_physics_layer_collision_layer(0, 1)
+	ts.set_physics_layer_collision_layer(0, collision_layer)
 	ts.set_physics_layer_collision_mask(0, 0)
+	# Only add the extra layer for a palette that actually has swimming cells.
+	var water_layer := -1
+	for brush: Dictionary in palette.values():
+		if brush.get("swimmable", false):
+			water_layer = ts.get_physics_layers_count()
+			ts.add_physics_layer()
+			ts.set_physics_layer_collision_layer(water_layer, LAYER_FOOT_ONLY_WATER)
+			ts.set_physics_layer_collision_mask(water_layer, 0)
+			break
 	var sources := {}  # texture path -> source id
 	var brushes := {}
 	var half := AssetLibrary.TILE_SIZE / 2.0
@@ -197,11 +329,13 @@ static func build_tileset(palette: Dictionary) -> Dictionary:
 				continue
 			b = {"texture": "", "placeholder": b.get("placeholder", "#ff00ff")}
 		var solid: bool = b.get("solid", false)
+		var swimmable: bool = b.get("swimmable", false)
 		var tex := AssetLibrary.load_texture(b.get("texture", ""))
 		var source_id: int
 		var coords: Array[Vector2i] = []
 		if tex != null:
-			var key: String = b["texture"]
+			# Passable lake water must not share the collision polygons of deep water.
+			var key: String = b["texture"] + ("|swim" if swimmable else "")
 			if not sources.has(key):
 				var atlas := TileSetAtlasSource.new()
 				atlas.texture = tex
@@ -217,25 +351,29 @@ static func build_tileset(palette: Dictionary) -> Dictionary:
 		else:
 			var color := Color.html(b.get("placeholder", "#ff00ff"))
 			var atlas := TileSetAtlasSource.new()
-			atlas.texture = AssetLibrary.placeholder(ts.tile_size, color)
+			# Props need a dark silhouette; continuous fallback floors do not.
+			var fill := Image.create_empty(ts.tile_size.x, ts.tile_size.y, false, Image.FORMAT_RGBA8)
+			fill.fill(color)
+			atlas.texture = ImageTexture.create_from_image(fill)
 			atlas.texture_region_size = ts.tile_size
 			atlas.create_tile(Vector2i.ZERO)
 			source_id = ts.add_source(atlas)
 			coords.append(Vector2i.ZERO)
-		if solid:
+		if solid or swimmable:
+			var layer := water_layer if swimmable else 0
 			var src := ts.get_source(source_id) as TileSetAtlasSource
 			for cell in coords:
 				var data := src.get_tile_data(cell, 0)
-				if data.get_collision_polygons_count(0) == 0:
-					data.add_collision_polygon(0)
-					data.set_collision_polygon_points(0, 0, square)
+				if data.get_collision_polygons_count(layer) == 0:
+					data.add_collision_polygon(layer)
+					data.set_collision_polygon_points(layer, 0, square)
 		if coords.is_empty():
 			continue
 		var grid := Vector2i.ZERO
 		var g: Variant = b.get("grid")
 		if g is Array and g.size() == 2 and tex != null:
 			grid = Vector2i(int(g[0]), int(g[1]))
-		brushes[ch] = {"source": source_id, "coords": coords, "grid": grid}
+		brushes[ch] = {"source": source_id, "coords": coords, "grid": grid, "swimmable": swimmable}
 	return {"tileset": ts, "brushes": brushes}
 
 
@@ -276,7 +414,8 @@ static func _blob_brush(ts: TileSet, sources: Dictionary, ch: String, b: Diction
 				coords.append(cell)
 			decor = {"source": da["id"], "coords": coords, "density": float(d.get("density", 0.1))}
 	return {"source": atlas["id"], "blob": tiles, "joins": ch + String(b.get("joins", "")),
-		"under": String(b.get("under", "")), "opaque": bool(b.get("opaque", false)), "decor": decor}
+		"under": String(b.get("under", "")), "under_all": String(b.get("under_all", "")),
+		"opaque": bool(b.get("opaque", false)), "decor": decor}
 
 
 static func _atlas(ts: TileSet, sources: Dictionary, key: String, tex: Texture2D) -> Dictionary:

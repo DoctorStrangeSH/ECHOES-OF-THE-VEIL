@@ -1,0 +1,282 @@
+{
+ "id": "st_carrow_chapel",
+ "name_key": "LOC_ST_CARROW_CHAPEL",
+ "palette": "st_carrow_chapel",
+ "options": {
+  "outdoors": false,
+  "music": "harbour"
+ },
+ "layout": [
+  "##################",
+  "#WWWWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwwwww#",
+  "#fffffffrsfffffff#",
+  "#fffffffrsfffffff#",
+  "#fffffffrsfffffff#",
+  "#fffffffrsfffffff#",
+  "#fffffffrsfffffff#",
+  "#fffffffrsfffffff#",
+  "#fffffffrsfffffff#",
+  "#fffffffrsfffffff#",
+  "#fffffffrsfffffff#",
+  "########ff########"
+ ],
+ "nodes": [
+  {
+   "kind": "prop",
+   "name": "WestWindow",
+   "tex": "res://assets/original/carrow-chapel.png",
+   "region": [
+    87,
+    0,
+    26,
+    28
+   ],
+   "x": 72,
+   "y": 47,
+   "color": "#7e9c9b",
+   "col": [
+    0,
+    0
+   ],
+   "keep_col": true,
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "EastWindow",
+   "tex": "res://assets/original/carrow-chapel.png",
+   "region": [
+    87,
+    0,
+    26,
+    28
+   ],
+   "x": 216,
+   "y": 47,
+   "color": "#7e9c9b",
+   "col": [
+    0,
+    0
+   ],
+   "keep_col": true,
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "RollOfNames",
+   "tex": "res://assets/original/carrow-chapel.png",
+   "region": [
+    50,
+    0,
+    31,
+    30
+   ],
+   "x": 144,
+   "y": 49,
+   "color": "#6f655e",
+   "col": [
+    0,
+    0
+   ],
+   "keep_col": true
+  },
+  {
+   "kind": "inspect",
+   "name": "ReadRoll",
+   "id": "read_carrow_chapel_roll",
+   "x": 144,
+   "y": 59,
+   "area": [
+    30,
+    16
+   ],
+   "prompt": "PROMPT_CARROW_READ_ROLL",
+   "dialogue": "carrow_chapel_roll"
+  },
+  {
+   "kind": "prop",
+   "name": "VotiveTray",
+   "tex": "res://assets/original/carrow-chapel.png",
+   "region": [
+    48,
+    31,
+    29,
+    17
+   ],
+   "x": 205,
+   "y": 84,
+   "color": "#9d785d",
+   "col": [
+    21,
+    6
+   ],
+   "keep_col": true,
+   "off": [
+    0,
+    -4
+   ],
+   "light": {
+    "color": [
+     1,
+     0.68,
+     0.36
+    ],
+    "height": 9,
+    "radius": 28
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "MemorialFlame",
+   "tex": "res://assets/original/carrow-chapel.png",
+   "region": [
+    79,
+    33,
+    7,
+    9
+   ],
+   "x": 207,
+   "y": 80,
+   "color": "#ebaa52",
+   "col": [
+    0,
+    0
+   ],
+   "keep_col": true,
+   "show_if": {
+    "flag": "carrow.chapel_candle"
+   }
+  },
+  {
+   "kind": "inspect",
+   "name": "Votive",
+   "id": "use_carrow_chapel_candle",
+   "x": 205,
+   "y": 96,
+   "area": [
+    30,
+    16
+   ],
+   "prompt": "PROMPT_CARROW_VOTIVE",
+   "dialogue": "carrow_chapel_candle"
+  },
+  {
+   "kind": "prop",
+   "name": "Pew0",
+   "tex": "res://assets/original/carrow-chapel.png",
+   "region": [
+    0,
+    0,
+    48,
+    32
+   ],
+   "x": 81,
+   "y": 122,
+   "color": "#725b50",
+   "col": [
+    40,
+    9
+   ],
+   "keep_col": true,
+   "off": [
+    0,
+    -6
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "Pew1",
+   "tex": "res://assets/original/carrow-chapel.png",
+   "region": [
+    0,
+    0,
+    48,
+    32
+   ],
+   "x": 207,
+   "y": 122,
+   "color": "#725b50",
+   "col": [
+    40,
+    9
+   ],
+   "keep_col": true,
+   "off": [
+    0,
+    -6
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "Pew2",
+   "tex": "res://assets/original/carrow-chapel.png",
+   "region": [
+    0,
+    0,
+    48,
+    32
+   ],
+   "x": 81,
+   "y": 163,
+   "color": "#725b50",
+   "col": [
+    40,
+    9
+   ],
+   "keep_col": true,
+   "off": [
+    0,
+    -6
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "Pew3",
+   "tex": "res://assets/original/carrow-chapel.png",
+   "region": [
+    0,
+    0,
+    48,
+    32
+   ],
+   "x": 207,
+   "y": 163,
+   "color": "#725b50",
+   "col": [
+    40,
+    9
+   ],
+   "keep_col": true,
+   "off": [
+    0,
+    -6
+   ]
+  },
+  {
+   "kind": "spawn",
+   "name": "Entrance",
+   "id": "entrance",
+   "x": 144,
+   "y": 186,
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "ShoreDoor",
+   "id": "door_carrow_chapel_out",
+   "x": 144,
+   "y": 202,
+   "area": [
+    30,
+    16
+   ],
+   "scene": "st_carrow",
+   "spawn": "chapel_front",
+   "prompt": "PROMPT_EXIT"
+  }
+ ]
+}

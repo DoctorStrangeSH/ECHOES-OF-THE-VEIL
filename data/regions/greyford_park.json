@@ -9,29 +9,29 @@
   "ggggggggggggggggsssggggggggggggggggggggggggg",
   "ggggggggggggggggsssggggggggggggggggggggggggg",
   "ggggggggggggggggsssggggggggggggggggggggggggg",
+  "ggggggggggggggggsssssggggggggggggggggggggggg",
+  "ggggggggggggggggsssssggggggggggggggggggggggg",
+  "ggggggggggggggggsssssggggggggggggggggggggggg",
   "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "ggggggggggggggggsssggggggggggggggggggggggggg",
-  "sssssssssssssssssssssssssssssssggggggggggggg",
-  "sssssssssssssssssssssssssssssssggggggggggggg",
-  "sssssssssssssssssssssssssssssssggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggbbbbbbbbbgggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggssssssgggggggggggggggggggggg",
+  "ggggggggggggggggssssssgggggggggggggggggggggg",
+  "ggggggggggggggggssssssgggggggggggggggggggggg",
+  "ggggggggggggggggsssssssbbbbbbbbggggggggggggg",
+  "ggggggggggggggggsssssssbbbbbbbbsgggggggggggg",
+  "gggggsssssssggggssssssssssssssssgggggggggggg",
+  "ggggsssssssssssssssssssssssssssssssssssssggg",
+  "ggggsssssssssssssssssssssssssssssssssssssggg",
+  "ggggggggssgggggsssssgggggggggggggsssssssssgg",
+  "ggggggggssgggbbbbbbbbbgggggggggggggggggggggg",
+  "ggggggggssggbbbbbbbbbbbggggggggggggggggggggg",
+  "ggggggggssggbbbbbbbbbbbggggggggggggggggggggg",
+  "ggggggggssggbbbbbbbbbbbggggggggggggggggggggg",
+  "ggggggggssggbbbbbbbbbbbggggggggggggggggggggg",
+  "ggggggggssggbbbbbbbbbbbggggggggggggggggggggg",
+  "gggggggssssgbbbbbbbbbbbggggggggggggggggggggg",
+  "gggggggssssgggbbssbbbggggggggggggggggggggggg",
+  "gggggggsssssssssssgggggggggggggggggggggggggg",
+  "gggggggggsssssssssgggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggg",
@@ -41,10 +41,29 @@
   "gggggggggggggggggggggggggggggggggggggggggggg"
  ],
  "nodes": [
+  {"kind": "screen", "name": "PostcardFountain", "id": "postcard_fountain", "x": 280, "y": 357, "area": [18, 15], "screen": "photo:fountain", "prompt": "PHOTO_SHOOT"},
+  {
+   "kind": "prop",
+   "name": "ParkPaving",
+   "tex": "res://assets/original/greyford-park-paving.png",
+   "x": 352,
+   "y": 528,
+   "color": "#ffffff",
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor",
+   "ground_veneer": true
+  },
   {
    "kind": "prop",
    "name": "BasketballCourt",
-   "tex": "modern_exteriors/Modern_Exteriors_16x16/Modern_Exteriors_Complete_Singles_16x16/ME_Singles_School_16x16_Basketball_Court_5.png",
+   "tex": "res://assets/original/greyford-basketball-court.png",
    "x": 136,
    "y": 520,
    "color": "#8a7a70",
@@ -61,7 +80,7 @@
   {
    "kind": "prop",
    "name": "SoccerField",
-   "tex": "modern_exteriors/Modern_Exteriors_16x16/Modern_Exteriors_Complete_Singles_16x16/ME_Singles_School_16x16_Soccer_Court_2.png",
+   "tex": "res://assets/original/greyford-football-pitch.png",
    "x": 600,
    "y": 528,
    "color": "#4a8a3a",
@@ -94,25 +113,41 @@
   {
    "kind": "prop",
    "name": "CoffeeKiosk",
-   "tex": "@city/Kiosk_Coffee_Cup_Example.png",
+   "tex": "@farm/Market_Stand_Yellow_Example_16x16.png",
    "x": 376,
    "y": 204,
-   "color": "#a07050"
+   "color": "#a07050",
+   "col": [
+    58,
+    9
+   ],
+   "off": [
+    0,
+    -5
+   ]
   },
   {
    "kind": "prop",
    "name": "IceCreamKiosk",
-   "tex": "@city/Kiosk_Icecream_Example.png",
-   "x": 476,
+   "tex": "@city/Candies_Cart_1.png",
+   "x": 469,
    "y": 204,
-   "color": "#e0a0c0"
+   "color": "#e0a0c0",
+   "col": [
+    40,
+    8
+   ],
+   "off": [
+    0,
+    -5
+   ]
   },
   {
    "kind": "prop",
    "name": "BenchN1",
    "tex": "@city/Bench_2.png",
-   "x": 72,
-   "y": 204,
+   "x": 108,
+   "y": 209,
    "color": "#6a8a5a",
    "col": [
     44,
@@ -127,8 +162,8 @@
    "kind": "prop",
    "name": "BenchN2",
    "tex": "@city/Bench_2.png",
-   "x": 168,
-   "y": 204,
+   "x": 170,
+   "y": 209,
    "color": "#6a8a5a",
    "col": [
     44,
@@ -143,8 +178,8 @@
    "kind": "prop",
    "name": "BenchP1",
    "tex": "@city/Bench_2.png",
-   "x": 240,
-   "y": 380,
+   "x": 238,
+   "y": 370,
    "color": "#6a8a5a",
    "col": [
     44,
@@ -159,8 +194,8 @@
    "kind": "prop",
    "name": "BenchP2",
    "tex": "@city/Bench_2.png",
-   "x": 320,
-   "y": 380,
+   "x": 322,
+   "y": 370,
    "color": "#6a8a5a",
    "col": [
     44,
@@ -175,8 +210,8 @@
    "kind": "prop",
    "name": "Lamp1",
    "tex": "@city/Street_Lamp_5.png",
-   "x": 232,
-   "y": 260,
+   "x": 231,
+   "y": 281,
    "color": "#6a8a5a",
    "col": [
     6,
@@ -191,8 +226,8 @@
    "kind": "prop",
    "name": "Lamp2",
    "tex": "@city/Street_Lamp_5.png",
-   "x": 344,
-   "y": 260,
+   "x": 329,
+   "y": 281,
    "color": "#6a8a5a",
    "col": [
     6,
@@ -207,8 +242,8 @@
    "kind": "prop",
    "name": "Lamp3",
    "tex": "@city/Street_Lamp_5.png",
-   "x": 120,
-   "y": 256,
+   "x": 118,
+   "y": 238,
    "color": "#6a8a5a",
    "col": [
     6,
@@ -223,8 +258,8 @@
    "kind": "prop",
    "name": "Lamp4",
    "tex": "@city/Street_Lamp_5.png",
-   "x": 480,
-   "y": 256,
+   "x": 485,
+   "y": 237,
    "color": "#6a8a5a",
    "col": [
     6,
@@ -239,8 +274,8 @@
    "kind": "prop",
    "name": "InfoSign",
    "tex": "@city/Info_Sign_2.png",
-   "x": 224,
-   "y": 208,
+   "x": 216,
+   "y": 218,
    "color": "#6a8a5a",
    "col": [
     10,
@@ -255,8 +290,8 @@
    "kind": "prop",
    "name": "Bin1",
    "tex": "@city/Trashbin_7.png",
-   "x": 208,
-   "y": 208,
+   "x": 196,
+   "y": 218,
    "color": "#6a8a5a",
    "col": [
     12,
@@ -351,8 +386,8 @@
    "kind": "prop",
    "name": "Tree6",
    "tex": "@city/Tree_11.png",
-   "x": 400,
-   "y": 152,
+   "x": 395,
+   "y": 133,
    "color": "#3f7f3f",
    "col": [
     14,
@@ -399,8 +434,8 @@
    "kind": "prop",
    "name": "Tree9",
    "tex": "@city/Tree_11.png",
-   "x": 380,
-   "y": 190,
+   "x": 365,
+   "y": 130,
    "color": "#3f7f3f",
    "col": [
     14,
@@ -415,8 +450,8 @@
    "kind": "prop",
    "name": "Tree10",
    "tex": "@city/Tree_7.png",
-   "x": 470,
-   "y": 190,
+   "x": 512,
+   "y": 195,
    "color": "#3f7f3f",
    "col": [
     14,
@@ -543,8 +578,8 @@
    "kind": "prop",
    "name": "Flowers3",
    "tex": "@city/Flower_Bush_1.png",
-   "x": 200,
-   "y": 380,
+   "x": 202,
+   "y": 365,
    "color": "#6a8a5a",
    "col": [
     30,
@@ -559,8 +594,8 @@
    "kind": "prop",
    "name": "Flowers4",
    "tex": "@city/Flower_Bush_1.png",
-   "x": 360,
-   "y": 380,
+   "x": 358,
+   "y": 365,
    "color": "#6a8a5a",
    "col": [
     30,
@@ -571,28 +606,13 @@
     -5.0
    ]
   },
-  {
-   "kind": "screen",
-   "name": "BasketballUse",
-   "id": "use_basketball",
-   "x": 136,
-   "y": 436,
-   "screen": "sport:basketball",
-   "prompt": "PROMPT_PLAY"
-  },
-  {
-   "kind": "screen",
-   "name": "SoccerUse",
-   "id": "use_football",
-   "x": 600,
-   "y": 476,
-   "screen": "sport:football",
-   "prompt": "PROMPT_PLAY"
-  },
+  {"kind": "screen", "name": "BasketballUse", "id": "use_basketball", "x": 136, "y": 436, "screen": "sport:basketball", "prompt": "PROMPT_PLAY", "show_if": {"not": {"weather": "rain"}, "period": ["morning", "afternoon", "evening"]}},
+  {"kind": "screen", "name": "SoccerUse", "id": "use_football", "x": 600, "y": 476, "screen": "sport:football", "prompt": "PROMPT_PLAY", "show_if": {"not": {"weather": "rain"}, "period": "afternoon"}},
   {
    "kind": "inspect",
    "name": "CoffeeLook",
    "id": "inspect_park_coffee",
+   "priority": 8,
    "x": 376,
    "y": 212,
    "area": [
@@ -607,7 +627,8 @@
    "kind": "inspect",
    "name": "IceCreamLook",
    "id": "inspect_park_icecream",
-   "x": 476,
+   "priority": 8,
+   "x": 469,
    "y": 212,
    "area": [
     40,
@@ -666,7 +687,8 @@
     "goal": [
      600,
      256
-    ]
+    ],
+    "barlow_start": [257, 69]
    }
   },
   {
@@ -704,6 +726,10 @@
     0,
     1
    ]
-  }
+  },
+  {"kind": "prop", "name": "MatchBoard", "tex": "res://assets/original/park-match-board.png", "x": 318, "y": 69, "col": [23, 8], "off": [0, -6], "color": "#967854"},
+  {"kind": "inspect", "name": "MatchBoardLook", "id": "inspect_park_notice", "x": 318, "y": 76, "area": [30, 12], "dialogue": "park_notice", "prompt": "PARK_BOARD_PROMPT"},
+  {"kind": "prop", "name": "TouchlineWest", "tex": "@city/Bench_2.png", "x": 549, "y": 232, "color": "#6a8a5a", "col": [44, 10], "off": [0, -5]},
+  {"kind": "prop", "name": "TouchlineEast", "tex": "@city/Bench_2.png", "x": 654, "y": 232, "color": "#6a8a5a", "col": [44, 10], "off": [0, -5]}
  ]
 }

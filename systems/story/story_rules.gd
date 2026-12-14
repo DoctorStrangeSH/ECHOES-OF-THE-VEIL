@@ -5,6 +5,7 @@ extends RefCounted
 ##
 ## Conditions (all keys in one dictionary must hold; empty/null = true):
 ##   {"flag": "id"}  {"not_flag": "id"}  {"flag_equals": ["id", value]}
+##   {"days_since_flag": ["id", minimum_days]}  # false until a day was recorded
 ##   {"background": "courier"}  {"evidence": "id"}  {"not_evidence": "id"}
 ##   {"hypothesis": "id"}  {"not_hypothesis": "id"}
 ##   {"companion": "id" | ""}  {"can_join": "id"}  {"bond_at_least": ["id", tier]}
@@ -12,7 +13,7 @@ extends RefCounted
 ##   {"verdicts_correct_at_least": [["e1", "e2", "e3"], 2]}  {"count_at_least": [[c1, c2, ...], n]}
 ##   {"quest_active": "id"}  {"quest_done": "id"}  {"quest_failed": "id"}  {"quest_stage": ["id", "stage"]} (open cases only)
 ##   {"not_quest_started": "id"}
-##   {"period": "night" | ["morning", "afternoon"]}  {"weather": "rain"}
+##   {"scene": "id"}  {"period": "night" | ["morning", "afternoon"]}  {"weather": "rain"}
 ##   {"relationship_at_least": ["npc", 2]}  {"remembers": ["npc", "event"]}
 ##   {"has_item": "id" | ["id", n]}  {"money_at_least": n}
 ##   {"stat_at_least": ["perception", 3]}  {"level_at_least": 5}
@@ -23,10 +24,11 @@ extends RefCounted
 ##
 ## Effects (applied in order):
 ##   {"set_flag": "id", "value": v}  {"clear_flag": "id"}  {"add_evidence": "id"}
+##   {"set_day_flag": "id"}  # stamps the current world day
 ##   {"quest_start": "id"}  {"quest_stage": ["id", "stage"]}  {"quest_complete": ["id", "outcome"]}
 ##   {"relationship": ["npc", delta]}  {"remember": ["npc", "event"]}
 ##   {"toast": "KEY"}  {"advance_minutes": n}  {"sleep_until_hour": h}  {"wait_until_hour": h}
-##   {"save_game": true}  {"travel": ["scene_id", "spawn_id"]}  {"heal_player": true}
+##   {"save_game": true}  {"travel": ["scene_id", "spawn_id"]}  {"heal_player": true}  {"heal_player_amount": n}
 ##   {"give_item": "id" | ["id", n]}  {"take_item": "id" | ["id", n]}  {"give_money": n}  {"spend_money": n}
 ##   {"open_screen": "shop:jonah" | "jobs" | "workbench" | "business"}
 ##   {"verdict": ["e", "authentic" | "edited" | "unreliable"]}  (judge a testimony)
@@ -62,6 +64,9 @@ static func _check(key: String, arg: Variant) -> bool:
 			return not GameState.has_flag(StringName(arg))
 		"flag_equals":
 			return GameState.get_flag(StringName(arg[0])) == arg[1]
+		"days_since_flag":
+			var recorded: Variant = GameState.get_flag(StringName(arg[0]), null)
+			return (recorded is int or recorded is float) and WorldClock.day - int(recorded) >= int(arg[1])
 		"background":
 			return String(GameState.background) == String(arg)
 		"evidence":
@@ -107,6 +112,8 @@ static func _check(key: String, arg: Variant) -> bool:
 		"quest_stage":  # only while the case is open: a closed case keeps its last stage
 			return Journal.case_status(StringName(arg[0])) == Journal.STATUS_ACTIVE \
 				and Journal.case_stage(StringName(arg[0])) == StringName(arg[1])
+		"scene":
+			return GameState.current_scene_id == StringName(arg)
 		"period":
 			if arg is Array:
 				return WorldClock.get_period() in arg
@@ -121,6 +128,8 @@ static func _check(key: String, arg: Variant) -> bool:
 			if arg is Array:
 				return Inventory.has(StringName(arg[0]), int(arg[1]))
 			return Inventory.has(StringName(arg))
+		"can_take_job":
+			return Livelihood.can_take(StringName(arg))
 		"repair_level_at_least":
 			return Livelihood.repair_level() >= int(arg)
 		"money_at_least":
@@ -193,6 +202,8 @@ static func _apply_one(key: String, arg: Variant, whole: Dictionary) -> void:
 					break
 		"set_flag":
 			GameState.set_flag(StringName(arg), whole.get("value", true))
+		"set_day_flag":
+			GameState.set_flag(StringName(arg), WorldClock.day)
 		"clear_flag":
 			GameState.clear_flag(StringName(arg))
 		"add_evidence":
@@ -235,6 +246,8 @@ static func _apply_one(key: String, arg: Variant, whole: Dictionary) -> void:
 			SceneFlow.travel(StringName(arg[0]), StringName(arg[1]))
 		"heal_player":
 			EventHub.player_heal_requested.emit()
+		"heal_player_amount":
+			EventHub.player_heal_requested_amount.emit(int(arg))
 		"give_item":  # "id" or ["id", n]
 			var g: Array = arg if arg is Array else [arg]
 			Inventory.add(StringName(g[0]), int(g[1]) if g.size() > 1 else 1)

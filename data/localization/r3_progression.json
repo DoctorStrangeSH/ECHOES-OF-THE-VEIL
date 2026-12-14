@@ -3,8 +3,8 @@
   "NPC_SOL": {"en": "Sol Okafor", "ru": "Сол Окафор"},
   "SOL_INTRO_1": {"en": "Sol Okafor has the patience of a man who has taught a hundred people to breathe properly and watched ninety of them forget. He nods at the treadmills as if introducing old friends.", "ru": "У Сола Окафора терпение человека, который научил правильно дышать сотню людей и видел, как девяносто из них это забыли. Он кивает на беговые дорожки, будто знакомит со старыми друзьями."},
   "SOL_INTRO_2": {"en": "\"First rule here: nobody is behind. Second rule: you're slightly behind. An hour a day, and the stairs in this town stop arguing with you.\"", "ru": "«Первое правило зала: никто ни от кого не отстаёт. Второе: ты немного отстаёшь. По часу в день, и лестницы в этом городе перестанут с тобой спорить»."},
-  "SOL_HUB": {"en": "Sol wipes down a bench that nobody has used yet today.", "ru": "Сол протирает скамью, на которой сегодня ещё никто не сидел."},
-  "SOL_TRAIN": {"en": "\"Put me through an hour.\"", "ru": "«Погоняй меня часок»."},
+  "SOL_HUB": {"en": "Sol glances over the gym. “The gear is for everyone. If you have an hour, I can put you through the whole circuit.”", "ru": "Сол оглядывает зал. «Тренажёры для всех. Если есть час, проведу тебя по всему комплексу»."},
+  "SOL_TRAIN": {"en": "\"Train with Sol · 60 min / 25 XP\"", "ru": "«Тренировка с Солом · 60 мин / 25 опыта»."},
   "SOL_LIFT": {"en": "(Strength 4) Lift the old kettlebell by the door.", "ru": "(Сила 4) Поднять старую гирю у двери."},
   "SOL_LIFT_1": {"en": "The kettlebell leaves the floor with a sound like a door unsticking. Sol laughs once, surprised. \"Nobody's lifted that since my grandmother's brother. He used it to keep the door shut in sixty-two.\"", "ru": "Гиря отрывается от пола со звуком, с каким отлипает разбухшая дверь. Сол коротко смеётся, удивлённо. «Её никто не поднимал со времён брата моей бабушки. В шестьдесят втором он подпирал ею дверь»."},
   "SOL_PHOTO": {"en": "(Perception 3) Ask about the photograph behind the counter.", "ru": "(Восприятие 3) Спросить про фотографию за стойкой."},
@@ -12,8 +12,72 @@
   "SOL_PHOTO_2": {"en": "\"Annie. My grandmother. That sign is her name, in capitals, because her mother told her to say it loud enough that the men would have to write it down. They didn't. She shouted anyway, every November, until she died.\"", "ru": "«Энни. Моя бабушка. На табличке её имя, заглавными буквами: мать велела ей произносить его так громко, чтобы те люди были вынуждены его записать. Они не записали. А она всё равно кричала его каждый ноябрь, до самой смерти»."},
   "GYM_TRAINED": {"en": "An hour of Sol counting your breaths for you. Your legs file a complaint; your lungs, for once, don't.", "ru": "Час, пока Сол считает за вас вдохи. Ноги подают жалобу, а лёгкие на этот раз молчат."},
   "GYM_ALREADY": {"en": "\"One hour a day,\" says Sol. \"The second hour is just pride.\"", "ru": "«По часу в день, — говорит Сол. — Второй час — это уже гордыня»."},
-  "FLAVOR_GYM_TREADMILL": {"en": "The treadmills face a mirror, so everyone running can watch themselves not arriving anywhere, very sincerely.", "ru": "Беговые дорожки смотрят в зеркало, и каждый бегущий может видеть, как он очень старательно никуда не прибегает."},
+  "FLAVOR_GYM_TREADMILL": {"en": "The right belt is worn smooth down the middle. Sol marks the incline with white tape.", "ru": "Правая лента стёрлась посередине. Сол пометил наклон белой полоской изоленты."},
   "FLAVOR_GYM_BAG": {"en": "The punching bag has been patched with tape so many times that it is mostly tape. Someone has drawn a small smile on it in marker, which seems unfair.", "ru": "Боксёрская груша столько раз заклеена изолентой, что почти из неё и состоит. Кто-то нарисовал на ней маркером маленькую улыбку, и это кажется нечестным."},
+  "GYM_PROMPT_CARDIO": {
+    "en": "Check the treadmill",
+    "ru": "Подойти к дорожке"
+  },
+  "GYM_PROMPT_BIKE": {"en": "Check the exercise bike", "ru": "Подойти к велотренажёру"},
+  "GYM_BIKE_LOOK": {"en": "The chain clicks, once per turn. The odometer still works.", "ru": "Цепь щёлкает раз за оборот. Счётчик километров ещё работает."},
+  "GYM_CHOICE_BIKE": {"en": "Cycle · 30 min / 10 XP", "ru": "Покрутить педали · 30 мин / 10 опыта"},
+  "GYM_PROMPT_BAG": {
+    "en": "Check the punching bag",
+    "ru": "Подойти к груше"
+  },
+  "GYM_PROMPT_NOTICE": {
+    "en": "Read the noticeboard",
+    "ru": "Прочитать объявление"
+  },
+  "GYM_CHOICE_CARDIO": {
+    "en": "Run · 30 min / 10 XP",
+    "ru": "Пробежка · 30 мин / 10 опыта"
+  },
+  "GYM_CHOICE_BAG": {
+    "en": "Work the bag · 45 min / 18 XP",
+    "ru": "Поработать на груше · 45 мин / 18 опыта"
+  },
+  "GYM_CARDIO_DONE": {
+    "en": "You finish the run. +10 XP.",
+    "ru": "Пробежка закончена. +10 опыта."
+  },
+  "GYM_BAG_DONE": {
+    "en": "You finish the last round. +18 XP.",
+    "ru": "Последний раунд закончен. +18 опыта."
+  },
+  "GYM_CLOSING": {
+    "en": "Not enough time to finish before the gym closes at 22:00.",
+    "ru": "До закрытия в 22:00 не хватит времени на тренировку."
+  },
+  "GYM_NOTICE": {
+    "en": "06:00–22:00. Beneath the hours, someone pencilled in: “Thursday, 19:00. Rescue crew. If you were there, write your name.” Two names are crossed out in a different hand.",
+    "ru": "06:00–22:00. Под расписанием карандашом: «Четверг, 19:00. Спасатели. Кто там был, впишите своё имя». Два имени зачёркнуты чужой рукой."
+  },
+  "GYM_ASK_NOTICE": {
+    "en": "Why are the names crossed out?",
+    "ru": "Почему имена зачёркнуты?"
+  },
+  "GYM_SOL_NOTICE": {
+    "en": "“Their families asked me to. The city put them on a plaque in the wrong uniforms. Here they got to decide how they wanted to be remembered. Even if that meant not at all.”",
+    "ru": "«Семьи попросили. Город повесил памятную доску и изобразил их не в той форме. А здесь они сами решали, как их запомнят. Или что запоминать их не нужно»."
+  },
+  "GYM_WEIGHTS": {
+    "en": "The leg press has no numbers. Sol marked the stops with two strips of blue tape.",
+    "ru": "На тренажёре для ног нет цифр. Сол отметил упоры двумя полосками синей ленты."
+  },
+  "NPC_GYM_RUNNER": {"en": "Nell Ward", "ru": "Нелл Уорд"},
+  "NPC_GYM_BOXER": {"en": "Rory Bell", "ru": "Рори Белл"},
+  "GYM_NPC_RUNNER": {"en": "I run before my shift. The treadmill on the left is free.", "ru": "Я бегаю перед сменой. Левая дорожка свободна."},
+  "GYM_NPC_BOXER": {"en": "Give me one more round on the blue bag. The red one’s free.", "ru": "Я ещё раунд на синей груше. Красная свободна."},
+  "GYM_STRETCH": {"en": "Mats and a stability ball. Sol keeps this corner clear so nobody has to stretch in the aisle.", "ru": "Коврики и мяч для упражнений. Сол оставляет здесь место, чтобы не растягиваться в проходе."},
+  "GYM_KETTLEBELL": {
+    "en": "A deep gouge in the handle fits a door latch, not a hand. Ask Sol about it.",
+    "ru": "Вмятина на ручке как раз под дверную щеколду, а не под ладонь. Можно спросить Сола."
+  },
+  "GYM_PHOTO_LOOK": {
+    "en": "An old photo sits by the sign-in book. The girl is holding a sign, but glare on the glass hides the writing.",
+    "ru": "Рядом с журналом посетителей стоит старая фотография. Девочка держит табличку, но надпись скрывает блик на стекле."
+  },
   "PROG_TITLE": {"en": "%s · level %d", "ru": "%s · уровень %d"},
   "PROG_XP": {"en": "Experience: %d / %d", "ru": "Опыт: %d / %d"},
   "PROG_POINTS": {"en": "Points to spend: %d · talent points: %d", "ru": "Очков характеристик: %d · очков талантов: %d"},

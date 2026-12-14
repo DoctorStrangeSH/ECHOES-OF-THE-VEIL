@@ -14,9 +14,14 @@ const SPEC_PATH := "res://data/world/open_world.json"
 const FILLER_INDEX := "res://data/world/filler_index.json"
 const FILLER_DIR := "res://scenes/world/filler/"
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
-## Load what is this far (px) beyond the screen; free what is twice as far.
+## Mount the next nearby chunk without spending a frame on distant scenery.
 const LOAD_MARGIN := 420.0
+const KEEP_MARGIN := 840.0
 const STREAM_EVERY := 0.25
+# A driver can move 52.5 world pixels between stream ticks. Preserve all
+# collision in view and more than two ticks ahead, even at driving speed.
+const STREAM_SAFE_MARGIN := 112.0
+const STAGE_SLICE_US := 3500
 
 static var _spec: Dictionary = {}
 
@@ -25,6 +30,8 @@ var active: Location = null
 var _pieces := {}  # id -> {rect: Rect2 (px), path: String, node: Location or null, region: bool}
 var _tint: CanvasModulate
 var _stream_t := 0.0
+var _staged_piece: Dictionary = {}
+var _staged_location: Location
 
 
 static func spec() -> Dictionary:
@@ -73,7 +80,7 @@ func _ready() -> void:
 	EventHub.car_parked.connect(_on_car_parked)
 	SceneFlow.transition_started.connect(func() -> void:
 		if player != null and is_instance_valid(player) and player.driving:
-			player.stop_driving())
+			player.stop_driving(true))
 	var spot: Variant = GameState.get_flag(&"car.spot")
 	if GameState.has_flag(&"car.away") and spot is Array and (spot as Array).size() >= 3:
 		_place_car(Vector2(float(spot[0]), float(spot[1])), String(spot[2]))
@@ -99,12 +106,15 @@ func place_player(region_id: StringName, spawn_id: StringName, local_pos: Varian
 
 
 func _process(delta: float) -> void:
-	_stream_t -= delta
-	if _stream_t > 0.0 or player == null:
+	if player == null:
 		return
-	_stream_t = STREAM_EVERY
-	_stream(player.global_position, false)
-	_track_active()
+	_stream_t -= delta
+	if _stream_t <= 0.0:
+		_stream_t = STREAM_EVERY
+		_stream(player.global_position, false)
+		_track_active()
+	if _staged_location != null:
+		_step_stream_stage()
 
 
 ## Loads pieces near `at` and frees the far ones.
@@ -112,20 +122,90 @@ func _stream(at: Vector2, now: bool) -> void:
 	var view := Vector2(480, 270)
 	if player != null and player.has_node("Camera2D"):
 		view = get_viewport_rect().size / (player.get_node("Camera2D") as Camera2D).zoom
-	var near := Rect2(at - view / 2.0, view).grow(LOAD_MARGIN)
-	var far := near.grow(LOAD_MARGIN)
+	var screen := Rect2(at - view / 2.0, view)
+	var near := screen.grow(LOAD_MARGIN)
+	var required := screen.grow(STREAM_SAFE_MARGIN)
+	var far := screen.grow(KEEP_MARGIN)
+	if now and _staged_location != null:
+		if near.intersects(_staged_piece.rect):
+			_step_stream_stage(true)
+		else:
+			_cancel_stream_stage()
+	elif _staged_location != null and not far.intersects(_staged_piece.rect):
+		_cancel_stream_stage()
+	var next_piece: Dictionary = {}
+	var distance := INF
+	var retire_piece: Dictionary = {}
 	for id: String in _pieces:
 		var p: Dictionary = _pieces[id]
 		var r: Rect2 = p["rect"]
 		if p["node"] == null and near.intersects(r):
-			var loc: Location = load(String(p["path"])).instantiate()
-			loc.chunk_mode = true
-			loc.position = r.position
-			add_child(loc)
-			p["node"] = loc
+			if _staged_location != null and p.path == _staged_piece.path:
+				if required.intersects(r):
+					_step_stream_stage(true)
+			elif now or required.intersects(r):
+				_mount_piece(p)
+			elif _staged_location == null:
+				var d := at.distance_squared_to(at.clamp(r.position, r.end))
+				if d < distance:
+					distance = d
+					next_piece = p
 		elif p["node"] != null and not far.intersects(r) and p["node"] != active and String(id) != String(_room_street):
-			(p["node"] as Node).queue_free()
-			p["node"] = null
+			if now:
+				_retire_piece(p)
+			elif retire_piece.is_empty():
+				retire_piece = p
+	# Don't bring several decorative outskirts into the scene tree in the
+	# same walking frame. Arrival/restore still builds every safety piece.
+	if not now and _staged_location == null and not next_piece.is_empty():
+		_begin_stream_stage(next_piece)
+	if not retire_piece.is_empty():
+		_retire_piece(retire_piece)
+
+
+func _begin_stream_stage(piece: Dictionary) -> void:
+	var packed := load(String(piece["path"])) as PackedScene
+	if packed == null:
+		push_error("OpenWorld: cannot prepare " + String(piece["path"]))
+		return
+	var loc := packed.instantiate() as Location
+	loc.chunk_mode = true
+	loc.position = (piece["rect"] as Rect2).position
+	loc.prepare_stream()
+	_staged_piece = piece
+	_staged_location = loc
+	add_child(loc)
+
+
+func _step_stream_stage(immediate := false) -> void:
+	var deadline := -1 if immediate else Time.get_ticks_usec() + STAGE_SLICE_US
+	if _staged_location.advance_stream(deadline):
+		_staged_piece["node"] = _staged_location
+		_staged_location = null
+		_staged_piece = {}
+
+
+func _cancel_stream_stage() -> void:
+	_staged_location.queue_free()
+	_staged_location = null
+	_staged_piece = {}
+
+
+func _mount_piece(piece: Dictionary) -> void:
+	var packed := load(String(piece["path"])) as PackedScene
+	if packed == null:
+		push_error("OpenWorld: cannot load " + String(piece["path"]))
+		return
+	var loc := packed.instantiate() as Location
+	loc.chunk_mode = true
+	loc.position = (piece["rect"] as Rect2).position
+	add_child(loc)
+	piece["node"] = loc
+
+
+func _retire_piece(piece: Dictionary) -> void:
+	(piece["node"] as Node).queue_free()
+	piece["node"] = null
 
 
 func _track_active() -> void:
@@ -249,8 +329,8 @@ func _place_car(at: Vector2, dir: String) -> void:
 		_parked.queue_free()
 	var car: WorldProp = load("res://scenes/props/world_prop.tscn").instantiate()
 	car.texture_path = Player.CAR_ART % dir
-	car.placeholder_size = Vector2i(48, 32)
-	car.collision_size = Vector2(40, 12) if dir in ["Left", "Right"] else Vector2(24, 20)
+	car.placeholder_size = Vector2i(48, 32) if dir in ["Left", "Right"] else Vector2i(32, 48)
+	car.collision_size = Player.parked_car_size(dir)
 	car.collision_offset = Vector2(0, -6)
 	car.casts_shadow = true
 	car.position = at
@@ -260,15 +340,35 @@ func _place_car(at: Vector2, dir: String) -> void:
 	use.interaction_id = &"use_parked_car"
 	use.prompt_key = "PROMPT_PARKED_CAR"
 	use.interaction_priority = 10
-	use.area_size = Vector2(48, 16)
-	use.position = Vector2(0, 6)
+	use.area_size = car.collision_size + Vector2(16, 16)
+	use.position = car.collision_offset
 	car.add_child(use)
-	use.interacted.connect(func(_a: Node) -> void:
-		car.queue_free()
-		_parked = null
-		player.global_position = at
-		player.start_driving())
+	use.interacted.connect(func(_a: Node) -> void: _take_parked_car(dir))
 	_parked = car
+
+
+func _take_parked_car(direction: String, keep_position := false) -> void:
+	if not is_instance_valid(_parked) or _parked.is_queued_for_deletion():
+		return
+	if not keep_position:
+		player.global_position = _parked.global_position
+	_parked.hide()
+	(_parked as WorldProp).collision_layer = 0
+	_parked.queue_free()
+	_parked = null
+	GameState.clear_flag(&"car.spot")
+	player.start_driving(direction)
+
+
+## Old saves sometimes put the player inside the parked collider, two pixels
+## away from its anchor. Resume the car so the player can park with clearance.
+func restore_driving(direction: String) -> void:
+	if not direction.is_empty():
+		player.start_driving(direction)
+	elif GameState.has_flag(&"car.owned") and is_instance_valid(_parked) \
+			and player.global_position.is_equal_approx(_parked.global_position - Vector2(0, 2)):
+		var spot: Array = GameState.get_flag(&"car.spot")
+		_take_parked_car(String(spot[2]), true)
 
 
 # --- Rooms in place ------------------------------------------------------------
@@ -350,12 +450,15 @@ func can_open_room(id: StringName) -> bool:
 
 ## Opens a room in place. `door` is the street door used (null when arriving
 ## by loading a save or a story jump); `local_pos` a saved position in it.
-func enter_room(id: StringName, spawn_id: StringName, local_pos: Variant = null, door: DoorInteractable = null, animate := true) -> void:
+func enter_room(id: StringName, spawn_id: StringName, local_pos: Variant = null, door: DoorInteractable = null, animate := true, saved_facing := Vector2.UP) -> void:
 	if room != null:
 		_close_room(false)
 	var street := _street_of(id)
-	if door == null:
-		place_player(street, &"", null, Vector2.DOWN)
+	if door == null and _pieces.has(String(street)):
+		# Load the street mesh to locate the door without visiting it or firing
+		# street story triggers during a saved-room restore.
+		var street_rect: Rect2 = _pieces[String(street)]["rect"]
+		_stream(street_rect.get_center(), true)
 		door = _street_door(id)
 	if door == null:
 		push_warning("OpenWorld: no street door into %s" % id)
@@ -366,6 +469,9 @@ func enter_room(id: StringName, spawn_id: StringName, local_pos: Variant = null,
 	var r: Location = load(String(SceneFlow.LOCATIONS[id])).instantiate()
 	r.chunk_mode = true
 	r.room_mode = true
+	var painter := r.get_node("Ground") as TilePainter
+	if painter != null:
+		painter.base_collision_layer = Location.LAYER_ROOM
 	# Line the room's way out up with the street door.
 	var exit_local := Vector2.ZERO
 	for d in r.find_children("*", "DoorInteractable", true, false):
@@ -395,6 +501,7 @@ func enter_room(id: StringName, spawn_id: StringName, local_pos: Variant = null,
 	var face := Vector2.UP
 	if local_pos is Vector2:
 		at = r.global_position + Vector2(local_pos)
+		face = saved_facing
 	else:
 		var sp := r.find_spawn(spawn_id)
 		at = sp.global_position if sp != null else _room_door_at - Vector2(0, 24)

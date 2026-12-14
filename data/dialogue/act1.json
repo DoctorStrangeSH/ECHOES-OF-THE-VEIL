@@ -76,6 +76,53 @@
       "next": "after"
      },
      {
+      "text": "THEO_ASK_RUBBING",
+      "if": {
+       "quest_stage": [
+        "case_two_maps",
+        "incidents"
+       ],
+       "all": [
+        {
+         "all": [
+          {
+           "quest_failed": "case_larger_house"
+          },
+          {
+           "not_evidence": "e_house_mark"
+          },
+          {
+           "not_evidence": "e_theo_wall_rubbing"
+          }
+         ]
+        }
+       ]
+      },
+      "next": "closed_room_rubbing"
+     },
+     {
+      "text": "THEO_ASK_CLOSED_MAP",
+      "if": {
+       "quest_stage": [
+        "case_two_maps",
+        "map"
+       ],
+       "all": [
+        {
+         "all": [
+          {
+           "quest_failed": "case_larger_house"
+          },
+          {
+           "not_evidence": "e_two_maps"
+          }
+         ]
+        }
+       ]
+      },
+      "next": "closed_room_map"
+     },
+     {
       "text": "BYE",
       "next": null
      }
@@ -232,6 +279,26 @@
       ]
      }
     ]
+   },
+   "closed_room_rubbing": {
+    "speaker": "NPC_THEO",
+    "text": "THEO_CLOSED_ROOM_RUBBING",
+    "effects": [
+     {
+      "add_evidence": "e_theo_wall_rubbing"
+     }
+    ],
+    "next": "hub"
+   },
+   "closed_room_map": {
+    "speaker": "NPC_THEO",
+    "text": "THEO_CLOSED_ROOM_MAP",
+    "effects": [
+     {
+      "add_evidence": "e_two_maps"
+     }
+    ],
+    "next": "hub"
    }
   }
  },

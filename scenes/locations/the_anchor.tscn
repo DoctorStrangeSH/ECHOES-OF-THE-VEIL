@@ -27,29 +27,29 @@ location_id = &"the_anchor"
 name_key = "LOC_THE_ANCHOR"
 outdoors = false
 combat_enabled = true
-fixed_tint = Color(0.82, 0.78, 1.0, 1.0)
+fixed_tint = Color(0.87, 0.89, 1.0, 1.0)
 enter_dialogue_id = &"anchor_enter"
 enter_condition = {"not_flag": "anchor.entered"}
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "echo_corridor"
+palette_id = "anchor_hall"
 layout = "##########################
 #WWWWWWWWWWWWWWWWWWWWWWWW#
 #wwwwwwwwwwwwwwwwwwwwwwww#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-#ffffffffffffffffffffffff#
-############ff############"
+#ssssfffccccccccccfffssss#
+#sssrfffccccccccccfffrsss#
+#sssrfffccccccccccfffrsss#
+#sssrffffffffffffffffrsss#
+#sssrffffffffffffffffrsss#
+#sssrffffffffffffffffrsss#
+#sssrffffffffffffffffrsss#
+#sssrffffffffffffffffrsss#
+#sssrffffffffffffffffrsss#
+#sssrffffffccccffffffrsss#
+#sssrffffffccccffffffrsss#
+#ssssffffffccccffffffssss#
+############cc############"
 
 [node name="FloorDecor" type="Node2D" parent="."]
 
@@ -60,13 +60,48 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
+[node name="AnchorBed" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(208, 81)
+texture_path = "res://assets/original/anchor-engine-plinth.png"
+placeholder_size = Vector2i(172, 53)
+placeholder_color = Color(0.349,0.318,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+ground_veneer = true
+
+[node name="WallLamp1" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(120, 50)
+texture_path = "res://assets/original/anchor-recess-lamp.png"
+placeholder_size = Vector2i(20, 20)
+placeholder_color = Color(0.502,0.459,0.573, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.63, 0.78, 1.00, 1)
+light_offset = Vector2(0, -12)
+light_radius = 27
+
+[node name="WallLamp2" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(296, 50)
+texture_path = "res://assets/original/anchor-recess-lamp.png"
+placeholder_size = Vector2i(20, 20)
+placeholder_color = Color(0.502,0.459,0.573, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.63, 0.78, 1.00, 1)
+light_offset = Vector2(0, -12)
+light_radius = 27
+
 [node name="Anchor" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(208, 64)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_1.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/anchor-engine.png"
+placeholder_size = Vector2i(56, 42)
 placeholder_color = Color(0.627,0.565,0.753, 1)
 collision_size = Vector2(18, 12)
 collision_offset = Vector2(0, -7)
+light_color = Color(0.98, 0.79, 0.55, 1)
+light_offset = Vector2(0, -2)
+light_radius = 42
+light_show_if = {"flag": "boss.director.defeated"}
 casts_shadow = true
 
 [node name="Shimmer" type="Node" parent="Entities/Anchor"]
@@ -123,6 +158,7 @@ position = Vector2(208, 76)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_anchor_heart"
 area_size = Vector2(40, 16)
+prompt_key = "PROMPT_EXAMINE_ANCHOR_HEART"
 interaction_priority = 30
 dialogue_id = &"anchor_heart"
 
@@ -154,7 +190,7 @@ position = Vector2(208, 248)
 script = ExtResource("6_door")
 interaction_id = &"door_anchor_exit"
 area_size = Vector2(30, 10)
-prompt_key = "PROMPT_STAIRS_UP"
+prompt_key = "PROMPT_ANCHOR_TO_KEEPERS"
 target_scene_id = &"keepers_rooms"
 target_spawn_id = &"anchor_return"
 

@@ -1,0 +1,158 @@
+{
+ "ROUND_TITLE": {
+  "en": "The Last Round",
+  "ru": "Последний раунд"
+ },
+ "ROUND_SUMMARY": {
+  "en": "Sol has kept the gym open in the name of two people who trained here before it had a roof. He wants help bringing their old routine back.",
+  "ru": "Сол хранит память о двоих, которые тренировались здесь ещё до того, как у зала появилась крыша. Он хочет вернуть их старую тренировку."
+ },
+ "ROUND_PRACTICE": {
+  "en": "Try cardio (treadmill or bike) and the punching bag at Okafor’s gym on different days.",
+  "ru": "Попробовать кардио (дорожка или велотренажёр) и тренировку на груше в разные дни."
+ },
+ "ROUND_RETURN": {
+  "en": "Talk to Sol about both halves of the old routine.",
+  "ru": "Рассказать Солу о двух частях старой тренировки."
+ },
+ "ROUND_OUT_RUN": {
+  "en": "Barlow’s running drill is back on the board. Sol gave you his laces.",
+  "ru": "На доску вернулась беговая программа Барлоу. Сол отдал вам его шнурки."
+ },
+ "ROUND_OUT_BOX": {
+  "en": "Inez’s footwork drill is back on the board. Sol gave you her wraps.",
+  "ru": "На доску вернулась тренировка Инес на движение. Сол отдал вам её бинты."
+ },
+ "ROUND_ASK": {
+  "en": "Ask Sol about the two crossed-out names on the board.",
+  "ru": "Спросить Сола о двух зачёркнутых именах на доске."
+ },
+ "ROUND_INTRO": {
+  "en": "“Barlow used to run here before work. Inez would stay till closing, making the new kids box without throwing a punch. Said feet went first.”",
+  "ru": "«Барлоу бегал здесь перед сменой. Инес оставалась до закрытия, учила новичков боксировать, не выбрасывая ни одного удара. Говорила: ноги идут первыми»."
+ },
+ "ROUND_INVITE": {
+  "en": "“The roof came down, and I was the only one with a key. Now the dock shift wants the mornings and the youngsters want a late class. I can run one. Try both drills on different days, then tell me what you would keep alive.”",
+  "ru": "«Крыша рухнула, а ключ остался только у меня. Люди с причала просятся на утро, ребята после школы на вечер. На оба занятия меня не хватит. Попробуй обе тренировки в разные дни, потом скажешь, какую оставить»."
+ },
+ "ROUND_ACCEPT": {
+  "en": "“I’ll try both.”",
+  "ru": "«Попробую обе»."
+ },
+ "ROUND_NOT_NOW": {
+  "en": "“Not yet.”",
+  "ru": "«Не сейчас»."
+ },
+ "ROUND_START": {
+  "en": "“The bike counts if the belt’s occupied. The old bag’s still there. I’m not going to stand over you with a whistle.”",
+  "ru": "«Если дорожка занята, велосипед тоже считается. Старая груша на месте. Со свистком над душой стоять не буду»."
+ },
+ "ROUND_REPORT": {
+  "en": "Tell Sol how both drills went.",
+  "ru": "Рассказать Солу, как прошли обе тренировки."
+ },
+ "ROUND_CHOICE": {
+  "en": "Sol takes the chalk. “Only one line left today. Which would you put up first?”",
+  "ru": "Сол берёт мел. «На сегодня осталась одна строка. Что написать первым?»"
+ },
+ "ROUND_RUN": {
+  "en": "Barlow’s running drill. Take the laces (+6% movement speed).",
+  "ru": "Беговую Барлоу. Взять шнурки (+6% к скорости)."
+ },
+ "ROUND_BOX": {
+  "en": "Inez’s footwork drill. Take the wraps (−12% dodge cooldown).",
+  "ru": "Работу ног Инес. Взять бинты (−12% ко времени восстановления уклонения)."
+ },
+ "ROUND_RUN_END": {
+  "en": "Sol writes BARLOW at the top. “He kept these in the end locker, always laced and ready to go.”",
+  "ru": "Сол выводит наверху «БАРЛОУ». «Они у него в крайнем шкафчике лежали. Всегда зашнурованы, бери и беги»."
+ },
+ "ROUND_BOX_END": {
+  "en": "Sol writes INEZ at the top. “She taught me to step out of a fight without turning my back. Keep the wraps.”",
+  "ru": "Сол выводит наверху «ИНЕС». «Она научила меня выходить из драки, не поворачиваясь спиной. Бери бинты»."
+ },
+ "ROUND_AFTER": {
+  "en": "Ask whether anyone tried the old drill.",
+  "ru": "Спросить, пробовал ли кто-нибудь старую тренировку."
+ },
+ "ROUND_AFTER_RUN": {
+  "en": "“The dockers are measuring the old loop at the north gate. Try it on a dry morning. You’ve already got the right laces.”",
+  "ru": "«Портовые отмерили старый круг у северных ворот сквера. Попробуй в сухое утро. Шнурки у тебя уже подходящие»."
+ },
+ "ROUND_AFTER_BOX": {
+  "en": "“They’re not asking how hard she could hit anymore. Come in the evening and I’ll mark Inez’s steps out for you.”",
+  "ru": "«Теперь ребята не спрашивают, как сильно она била. Приходи вечером, я размечу её шаги»."
+ },
+ "ITEM_ROUND_LACES": {
+  "en": "Barlow’s laces",
+  "ru": "Шнурки Барлоу"
+ },
+ "ITEM_ROUND_LACES_DESC": {
+  "en": "Waxed laces from the first morning shift. +6% movement speed while equipped.",
+  "ru": "Вощёные шнурки с первой утренней смены. +6% к скорости передвижения, пока экипированы."
+ },
+ "ITEM_ROUND_WRAPS": {
+  "en": "Inez’s wraps",
+  "ru": "Бинты Инес"
+ },
+ "ITEM_ROUND_WRAPS_DESC": {
+  "en": "Soft cotton, folded neatly. −12% dodge cooldown while equipped.",
+  "ru": "Мягкий хлопок, сложенный как на уроке. −12% ко времени восстановления уклонения, пока экипированы."
+ },
+ "MEM_LAST_ROUND_RUNNER": {
+  "en": "You brought back Barlow’s running drill.",
+  "ru": "Вы вернули беговую тренировку Барлоу."
+ },
+ "MEM_LAST_ROUND_BOXER": {
+  "en": "You brought back Inez’s footwork drill.",
+  "ru": "Вы вернули тренировку Инес."
+ },
+ "ROUND_BOARD_RUN": {
+  "en": "BARLOW — MORNING RUN is written in fresh chalk at the top. Underneath, two dockers have scrawled their names.",
+  "ru": "Свежим мелом вверху написано: «БАРЛОУ. УТРЕННИЙ БЕГ». Под ним нацарапаны два имени с причала."
+ },
+ "ROUND_BOARD_BOX": {
+  "en": "INEZ — FOOTWORK. Someone has drawn three sets of footprints, going in and out of a chalk square.",
+  "ru": "«ИНЕС. РАБОТА НОГ». Кто-то нарисовал три пары следов, ведущих в меловой квадрат и обратно."
+ },
+ "CLUB_ASK_STEP": {
+  "en": "Can you show me Inez’s steps?",
+  "ru": "Показать шаги Инес?"
+ },
+ "CLUB_STEP_OFFER": {
+  "en": "“Start between the bags. Lead with your feet, not your hands. Step aside, come back, then the other way. I’ll mark the spots. No rush.”",
+  "ru": "«Встань между мешками. Веди ногами, не руками. Шаг в сторону, обратно, шаг в другую. Я отмечу, куда. Здесь спешить некуда»."
+ },
+ "CLUB_START_STEP": {
+  "en": "Practise the footwork.",
+  "ru": "Начать работу ног."
+ },
+ "CLUB_STEP_INSTRUCTIONS": {
+  "en": "Step onto each mark in order. No timer, no punches.",
+  "ru": "Иди к отметкам по очереди. Без таймера и ударов."
+ },
+ "CLUB_STEP_RESULT": {
+  "en": "Sol nods. “Now try leaving a fight just as calmly.”",
+  "ru": "Сол кивает: «Теперь попробуй так же спокойно выйти из драки»."
+ },
+ "CLUB_RUN_OFFER": {
+  "en": "“Barlow started here while the rest were trudging to work. Down the path, along the trees, then back. The clock starts when you cross the first mark.”",
+  "ru": "«Барлоу начинал здесь, пока остальные топали на смену. По дорожке вниз, вдоль деревьев и обратно. Первую отметку пересечёшь, я засеку время»."
+ },
+ "CLUB_START_RUN": {
+  "en": "Run Barlow’s loop.",
+  "ru": "Пробежать круг Барлоу."
+ },
+ "CLUB_RUN_INSTRUCTIONS": {
+  "en": "Start at the first mark, then follow the course.",
+  "ru": "Старт у первой отметки. Дальше беги по меткам."
+ },
+ "CLUB_RUN_RAIN": {
+  "en": "“No park run in this rain. The slabs are slick. Meet me by the north gate on a dry morning.”",
+  "ru": "«Сегодня не бежим в сквере: на плитах скользко. В сухое утро приходи к северным воротам»."
+ },
+ "CLUB_RUN_RESULT": {
+  "en": "Lap: %s s · best %s s",
+  "ru": "Круг за %s с · рекорд %s с"
+ }
+}

@@ -2,7 +2,6 @@
 .godot/
 *.translation
 export/
-export_presets.cfg
 *.tmp
 
 # Purchased third-party assets live in a PRIVATE submodule at assets/limezu
@@ -18,3 +17,6 @@ desktop.ini
 .vscode/
 __pycache__/
 /build/
+
+# Derivatives from the pinned CC BY score catalogue (tools/music/install_score.py).
+/assets/music/

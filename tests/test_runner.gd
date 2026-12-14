@@ -137,6 +137,24 @@ func test_input_actions_registered() -> void:
 		check(InputMap.has_action(a) and not InputMap.action_get_events(a).is_empty(), "action %s" % a)
 
 
+func test_runtime_tilesets_reuse_atlases_without_sharing_room_collisions() -> void:
+	var street := TilePainter.new()
+	var duplicate_street := TilePainter.new()
+	var room := TilePainter.new()
+	room.base_collision_layer = Location.LAYER_ROOM
+	for layer: TilePainter in [street, duplicate_street, room]:
+		layer.palette_id = "greyford_exterior"
+		layer.layout = "sss"
+		add_child(layer)
+	check(street.tile_set == duplicate_street.tile_set, "repeated street palette uses one atlas")
+	check(street.tile_set != room.tile_set, "street and cutaway room never write the same physics layer")
+	check(street.tile_set.get_physics_layer_collision_layer(0) == 1, "street collision stays on the world layer")
+	check(room.tile_set.get_physics_layer_collision_layer(0) == Location.LAYER_ROOM, "cutaway collision lives on the room layer")
+	check(street.get_used_rect() == room.get_used_rect(), "cache keys do not alter painted bounds")
+	for layer: TilePainter in [street, duplicate_street, room]:
+		layer.free()
+
+
 func test_tile_painter() -> void:
 	check(TilePainter.pick_index(0, 0, 4, Vector2i(2, 2)) == 0, "grid 0,0")
 	check(TilePainter.pick_index(1, 0, 4, Vector2i(2, 2)) == 1, "grid 1,0")
@@ -581,10 +599,15 @@ func test_rent_and_debt_are_gentle() -> void:
 	for i in 7:
 		WorldClock.sleep_until_hour(7)
 	check(WorldClock.day == 8, "a week passed")
-	check(Inventory.money == 0 and Livelihood.rent_debt == 5, "short rent becomes debt, not eviction")
+	check(Inventory.money == 10 and Livelihood.rent_debt == 15, "the bill accrues without taking the starting budget")
+	check(not Livelihood.pay_rent() and Inventory.money == 10, "cannot claim an installment for less than its price")
 	Inventory.money = 20
 	WorldClock.sleep_until_hour(7)
-	check(Livelihood.rent_debt == 0 and Inventory.money == 15, "debt collected when possible")
+	check(Livelihood.rent_debt == 15 and Inventory.money == 20, "later income is not swept overnight")
+	check(Livelihood.pay_rent() and Livelihood.rent_debt == 0 and Inventory.money == 5, "explicit payment costs exactly the balance")
+	check(not Livelihood.pay_rent() and Inventory.money == 5, "a settled bill cannot charge twice")
+	Livelihood.from_dict({"rent_debt": 5})
+	check(Livelihood.rent_installment() == 5 and Livelihood.pay_rent() and Inventory.money == 0, "legacy partial arrears remain payable at the original balance")
 	GameState.reset_for_new_game()
 
 
@@ -610,9 +633,14 @@ func test_home_upgrades_and_crafting() -> void:
 	check(Livelihood.has_home_upgrade(&"good_bed") and int(Inventory.stat("max_health")) == 1, "bed gives +1 health")
 	check(not Economy.buy(&"halloway", 1), "cannot buy twice")
 	Inventory.add(&"scrap", 4, false)
+	check(not Economy.craft(&"repair_kit") and Inventory.count(&"scrap") == 4, "without the workbench, no resources are spent")
+	check(Economy.buy(&"halloway", 0), "buy the workbench")
 	check(Economy.craft(&"repair_kit") and Inventory.count(&"repair_kit") == 1, "craft a kit")
 	check(not Inventory.use(&"repair_kit"), "kits are not used by hand")
 	check(Economy.sell(&"repair_kit") and Inventory.count(&"repair_kit") == 0, "sell a kit")
+	Inventory.add(&"repair_kit", Inventory.stack_limit(&"repair_kit"), false)
+	check(not Economy.craft(&"repair_kit") and Inventory.count(&"scrap") == 2, "full output bag preserves scrap")
+	check(Inventory.money == 31, "each upgrade charged exactly once; sale paid £1")
 	GameState.reset_for_new_game()
 
 
@@ -786,6 +814,39 @@ func test_combat_depth() -> void:
 	await get_tree().create_timer(0.15, true, false, true).timeout
 	check(is_equal_approx(Engine.time_scale, 1.0), "and lets it go")
 	room.queue_free()
+	await get_tree().process_frame
+
+
+func test_dodge_cancels_a_charged_blow_without_releasing_it() -> void:
+	GameState.reset_for_new_game()
+	GameState.is_playing = true
+	var player := (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
+	add_child(player)
+	player.combat_enabled = true
+	player.set_physics_process(false)
+	await get_tree().physics_frame
+	Input.action_press(&"attack")
+	# Establish a fully charged attack without backdating below the -1 sentinel
+	# on a fast CI runner. This test exercises interruption and release.
+	player._hold_start = player._now()
+	player._set_charge(1.0)
+	check(Input.is_action_pressed(&"attack") and player._charge == 1.0, "attack is still held at full charge")
+	player._dodge()
+	player._update_charge()
+	check(player._dodge_time > 0.0 and player._charge == 0.0 and player._hold_start < 0.0, "dodge clears the pending charge")
+	check(player._attack_ready_at == 0.0 and player._action_anim_time == 0.0, "no heavy attack fires or consumes cooldown during dodge")
+	Input.action_release(&"attack")
+	player._update_charge()
+	check(player._attack_ready_at == 0.0, "releasing the cancelled charge does not fire it later")
+	player._dodge_time = 0.0
+	Input.action_press(&"attack")
+	player._hold_start = player._now()
+	player._set_charge(1.0)
+	Input.action_release(&"attack")
+	player._update_charge()
+	check(player._attack_ready_at > player._now(), "an uninterrupted charge still fires the heavy attack on release")
+	player.queue_free()
+	GameState.is_playing = false
 	await get_tree().process_frame
 
 
@@ -1017,6 +1078,15 @@ func test_flood_water_and_islands() -> void:
 	check(not w.is_wet(Vector2(50, 30)), "above it is dry")
 	check(not w.is_wet(Vector2(20, 70)), "islands stay dry")
 	check(not w.is_wet(Vector2(150, 80)), "outside the arena is dry")
+	for level in [0.1, 0.5, 0.73, 1.0]:
+		w.level = level
+		var draw_pieces := w.surface_rects()
+		var draw_area := 0.0
+		for piece: Rect2 in draw_pieces:
+			check(not piece.intersects(w.islands[0]), "dry islands have no raster water")
+			draw_area += piece.get_area()
+		var expected := Rect2(0, w.water_top(), 100, 100 - w.water_top())
+		check(is_equal_approx(draw_area, expected.get_area() - expected.intersection(w.islands[0]).get_area()), "drawn water matches the wet arena at %s" % level)
 	w.free()
 	var a := (load("res://scenes/combat/archivist.tscn") as PackedScene).instantiate() as Archivist
 	add_child(a)
@@ -1407,8 +1477,41 @@ func test_blob_terrain_masks() -> void:
 	check(TilePainter.blob_mask(rows, 1, 1, "g") == TilePainter.E | TilePainter.S | TilePainter.SE, "top-left corner tile joins east and south")
 	check(TilePainter.blob_mask(rows, 2, 1, "g") == TilePainter.E | TilePainter.S | TilePainter.W | TilePainter.SE | TilePainter.SW, "top edge tile")
 	check(TilePainter.blob_mask(PackedStringArray(["g"]), 0, 0, "g") == 255, "terrain running off the map has no border")
+	var seam := PackedStringArray(["gg ", "gg ", "gg "])
+	check(TilePainter.blob_mask(seam, 1, 1, "g", true) == 255, "filler grass joins across cells drawn by another district")
+	check(TilePainter.blob_mask(seam, 1, 1, "g") & TilePainter.E == 0, "an intentional blank in an ordinary layout does not join")
+	seam[1] = "ggs"
+	check(TilePainter.blob_mask(seam, 1, 1, "g", true) & TilePainter.E == 0, "a real grass-to-paving edge still gets a border")
+
+	# The opaque dirt brush contains its own grassy edges. Drawing a second
+	# grass silhouette next to it opens transparent seams on farm paths.
+	for id in ["brookside", "millwood", "open_world"]:
+		var p := TilePainter.load_palette(id)
+		var joins := "g" + String(p["g"].get("joins", ""))
+		check(TilePainter.blob_mask(PackedStringArray(["gd"]), 0, 0, joins) == 255, id + " grass meets dirt without a gap")
+		check(TilePainter.blob_mask(PackedStringArray(["gs"]), 0, 0, joins) & TilePainter.E == 0, id + " still keeps the paving edge")
+	var lake := TilePainter.load_palette("millwood")
+	check(lake["w"]["texture"] == lake["u"]["texture"] and lake["w"]["tiles"] == lake["u"]["tiles"],
+		"deep water and the playable swim zone share exactly the same surface")
+	check(lake["w"]["solid"] and lake["u"]["swimmable"] and not lake["u"].get("solid", false),
+		"water artwork must not change the swimming boundary")
+
 	var blob: Variant = DataFiles.read_json("res://data/tiles/blob47.json")
 	check(blob is Dictionary and blob["tiles"].size() == 47 and blob["tiles"].has("255") and blob["tiles"].has("0"), "47-tile blob table")
+
+
+func test_window_fallback_keeps_the_pixel_grid() -> void:
+	var large := Vector2i(1440, 810)
+	check(GameSettings.fitted_window_size(large, Vector2i(1024, 768)) == Vector2i(960, 540),
+		"small monitor gets the complete 2x viewport")
+	check(GameSettings.fitted_window_size(large, Vector2i(1024, 576)) == Vector2i(960, 540),
+		"small widescreen does not crop the default 3x layout")
+	check(GameSettings.fitted_window_size(large, Vector2i(1366, 768)) == Vector2i(960, 540),
+		"1366x768 falls back to the supported 2x window")
+	check(GameSettings.fitted_window_size(large, Vector2i(800, 600)) == Vector2i(480, 270),
+		"a monitor narrower than the 2x preset still gets a complete viewport")
+	check(GameSettings.fitted_window_size(large, Vector2i(1920, 1080)) == large,
+		"desktop keeps a saved setting that fits")
 
 
 func test_settings_window_and_text_speed() -> void:
@@ -1607,6 +1710,38 @@ func test_quest_guide_says_where_and_when() -> void:
 	GameState.reset_for_new_game()
 
 
+func test_door_guide_tracks_uncollected_available_leads() -> void:
+	GameState.reset_for_new_game()
+	WorldClock.reset()
+	Journal.start_case(&"case_door")
+	check(QuestGuide.target(&"case_door").get("node", "") == "ImpossibleDoorUse", "the door is the first action")
+	Journal.add_evidence(&"e_door_observed")
+	WorldClock.wait_until_hour(9)
+	check(QuestGuide.target(&"case_door").get("npc", "") == "edda_halloway", "a fresh lead is marked")
+	Journal.add_evidence(&"e_halloway_lantern_row")
+	var mara := QuestGuide.target(&"case_door")
+	check(mara.get("npc", "") == "mara_venn" and QuestGuide.when_ok(mara), "the used clue stops pointing at Edda")
+	WorldClock.wait_until_hour(23)
+	mara = QuestGuide.target(&"case_door")
+	check(mara.get("npc", "") == "mara_venn" and not QuestGuide.when_ok(mara), "at night point to the missing source, not a collected one")
+	check(QuestGuide.describe(mara).contains("T"), "the unavailable lead has a wait hint")
+	Journal.add_evidence(&"e_mara_lantern_row")
+	check(Journal.can_form(&"lantern_row_fragment"), "the two established sources still unlock the hypothesis")
+	check(QuestGuide.target(&"case_door").get("note", "") == "GUIDE_NOTE_LINK", "after the clues the next action is the journal")
+	Journal.form_hypothesis(&"lantern_row_fragment")
+	var decision := QuestGuide.target(&"case_door")
+	check(decision.get("note", "") == "GUIDE_NOTE_DOOR_DECIDE" and not decision.has("node"), "the decision guide gives choices instead of picking the door")
+
+	GameState.reset_for_new_game()
+	WorldClock.reset()
+	Journal.start_case(&"case_door")
+	Journal.add_evidence(&"e_door_observed")
+	WorldClock.wait_until_hour(19)
+	check(QuestGuide.target(&"case_door").get("npc", "") == "mara_venn", "prefer an available evening lead even if Edda's clue is first")
+	GameState.reset_for_new_game()
+	WorldClock.reset()
+
+
 func test_every_open_step_has_a_guide() -> void:
 	for id: StringName in Journal.case_defs:
 		if String(id).begins_with("case_inc_"):
@@ -1766,6 +1901,26 @@ func test_progression_levels_points_and_stats() -> void:
 	check(Progression.level == 3 and Progression.get_stat("strength") == 7, "progression survives a save")
 	var env := {"schema_version": 8, "payload": {"journal": {"cases": {"a": {"status": "done"}, "b": {"status": "done"}}}}}
 	check(int(SaveService.migrate(env)["payload"]["progression"]["level"]) == 3, "old saves get levels for their closed cases")
+	GameState.reset_for_new_game()
+	GameState.is_playing = false
+
+
+func test_progression_raising_a_stat_does_not_store_talent_bonuses() -> void:
+	GameState.reset_for_new_game()
+	GameState.is_playing = true
+	Progression.add_xp(Progression.xp_to_next(1) + Progression.xp_to_next(2))
+	check(Progression.learn("tracker/keen_eye"), "learn the perception talent through earned progression")
+	var old_total := Progression.get_stat("perception")
+	check(Progression.raise("perception"), "spend a point from the character sheet")
+	check(Progression.get_stat("perception") == old_total + 1 and Progression.points == 1, "one point increases effective perception by exactly one")
+	var payload := GameState.to_dict()
+	GameState.reset_for_new_game()
+	GameState.from_dict(payload)
+	check(Progression.get_stat("perception") == old_total + 1 and int(Progression.stats["perception"]) == 2, "save keeps base points separate from the talent")
+	Progression.stats["perception"] = Progression.MAX_STAT - 3
+	check(Progression.raise("perception") and Progression.get_stat("perception") == Progression.MAX_STAT, "one point reaches the spending cap without overshooting")
+	Progression.points = 1
+	check(not Progression.raise("perception") and Progression.points == 1, "cap refuses further spending")
 	GameState.reset_for_new_game()
 	GameState.is_playing = false
 

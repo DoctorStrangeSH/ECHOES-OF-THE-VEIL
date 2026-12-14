@@ -125,6 +125,24 @@
       "next": "saved"
      },
      {
+      "text": "REST_DAY_NAP",
+      "if": {
+       "scene": "rented_room",
+       "flag": "home.good_bed",
+       "period": ["morning", "afternoon"],
+       "any": [
+        {"not_flag": "home.nap_day"},
+        {"days_since_flag": ["home.nap_day", 1]}
+       ]
+      },
+      "effects": [
+       {"set_day_flag": "home.nap_day"},
+       {"advance_minutes": 30},
+       {"heal_player": true}
+      ],
+      "next": null
+     },
+     {
       "text": "REST_WAIT_EVENING",
       "if": {
        "period": [
@@ -529,10 +547,20 @@
      "evidence": "e_tram_stop"
     },
     "node": "again"
+   },
+   {
+    "if": {
+     "weather": "rain"
+    },
+    "node": "1"
    }
   ],
-  "start": "1",
+  "start": "dry",
   "nodes": {
+   "dry": {
+    "text": "TRAM_STOP_DRY",
+    "next": "2"
+   },
    "1": {
     "text": "TRAM_STOP_1",
     "next": "2"

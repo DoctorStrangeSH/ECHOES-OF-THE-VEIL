@@ -74,17 +74,29 @@
    "dialogue": "carrow_log"
   },
   {
-   "kind": "inspect",
+   "kind": "door",
    "name": "LadderUp",
-   "id": "inspect_carrow_ladder",
+   "id": "door_carrow_to_gallery",
    "x": 128,
    "y": 72,
    "area": [
     20,
-    10
+    16
    ],
-   "dialogue": "carrow_lamp",
-   "prompt": "PROMPT_CLIMB"
+   "prompt": "PROMPT_CLIMB",
+   "scene": "st_carrow_gallery",
+   "spawn": "stairs"
+  },
+  {
+   "kind": "spawn",
+   "name": "LadderLanding",
+   "id": "ladder_landing",
+   "x": 128,
+   "y": 89,
+   "facing": [
+    0,
+    1
+   ]
   },
   {
    "template": "anchors",

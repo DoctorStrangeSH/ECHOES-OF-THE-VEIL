@@ -19,46 +19,44 @@
    "not_evidence": "e_conductor_seen"
   }
  },
- "layout": {
-  "generator": "bands",
-  "width": 30,
-  "bands": [
-   [
-    "#",
-    2
-   ],
-   [
-    "r",
-    2
-   ],
-   [
-    "y",
-    1
-   ],
-   [
-    "g",
-    10
-   ],
-   [
-    "y",
-    1
-   ],
-   [
-    "#",
-    1
-   ]
-  ],
-  "carve": [
-   [
-    "g",
-    0,
-    9,
-    1,
-    2
-   ]
-  ]
- },
+ "layout": [
+  "##############################",
+  "##############################",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+  "gggggggggggggggggggggggaaaaaag",
+  "gggggggggggggggggggggggaaaaaag",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "ggggggggaaaaaggggggggggggggggg",
+  "ggggggggaaaaaggggggggggggggggg",
+  "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+  "##############################"
+ ],
  "nodes": [
+  {
+   "kind": "prop",
+   "name": "RailBed",
+   "tex": "res://assets/original/ward-track-bed.png",
+   "x": 240,
+   "y": 64,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79",
+   "layer": "FloorDecor",
+   "ground_veneer": true
+  },
   {
    "kind": "prop",
    "name": "TramCar",
@@ -99,6 +97,83 @@
   },
   {
    "kind": "prop",
+   "name": "WaitingCase",
+   "tex": "@subway/Brown_Baggage_1.png",
+   "x": 452,
+   "y": 110,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79",
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "WaitingSeat",
+   "tex": "@subway/Orange_Couple_Wait_Seat_2.png",
+   "x": 164,
+   "y": 232,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79",
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "WaitingCase2",
+   "tex": "@subway/Brown_Baggage_2.png",
+   "x": 193,
+   "y": 230,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79",
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "PlatformSign",
+   "tex": "@subway/Stop_Sign.png",
+   "x": 460,
+   "y": 92,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79",
+   "layer": "FloorDecor",
+   "light": {
+    "color": [
+     0.75,
+     0.69,
+     0.51
+    ],
+    "height": 15,
+    "radius": 40
+   }
+  },
+  {
+   "kind": "prop",
    "name": "Gate",
    "tex": "@subway/Turnstile_Closed.png",
    "x": 44,
@@ -136,6 +211,21 @@
    ]
   },
   {
+   "kind": "pickup",
+   "name": "LastTicket",
+   "x": 264,
+   "y": 160,
+   "item": "last_ticket",
+   "flag": "pickup.depot_last_ticket",
+   "show_if": {
+    "flag": "boss.conductor.defeated",
+    "not_evidence": "e_last_ticket",
+    "not": {
+     "has_item": "last_ticket"
+    }
+   }
+  },
+  {
    "kind": "spawn",
    "name": "FromHall",
    "id": "from_hall",
@@ -169,8 +259,5 @@
     ]
    }
   }
- ],
- "scatter": {
-  "kit": "station"
- }
+ ]
 }

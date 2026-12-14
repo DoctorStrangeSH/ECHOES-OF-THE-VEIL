@@ -28,15 +28,15 @@ outdoors = false
 
 [node name="Ground" type="TileMapLayer" parent="."]
 script = ExtResource("2_paint")
-palette_id = "rented_room"
+palette_id = "theo_corridor"
 layout = "########################################
 #WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#
-#ffffffffffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffffffffffff#
-#ffffffffffffffffffffffffffffffffffffff#
+#fffffffffffffffffffffqqqqqqqqqqqqqqqqq#
+#ffffffffffffffffffffffqqqqqqqqqqqqqqqq#
+#ffffffffffffffffffffffqqqqqqqqqqqqqqqq#
+#fffffffffffffffffffffqqqqqqqqqqqqqqqqq#
+#fffffffffffffffffffffqqqqqqqqqqqqqqqqq#
 ###ff###################################"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -128,6 +128,9 @@ placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.878,0.816,0.690, 1)
 collision_size = Vector2(8, 6)
 collision_offset = Vector2(0, -3)
+light_color = Color(1.00, 0.74, 0.45, 1)
+light_offset = Vector2(0, -12)
+light_radius = 76
 casts_shadow = true
 
 [node name="Drawers" parent="Entities" instance=ExtResource("3_prop")]
@@ -140,7 +143,7 @@ collision_offset = Vector2(0.5, -11)
 casts_shadow = true
 
 [node name="Plant" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(440, 110)
+position = Vector2(462, 104)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_13.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.247,0.561,0.247, 1)
@@ -183,12 +186,15 @@ script = ExtResource("10_cond")
 show_if = {"any": [{"quest_stage": ["case_larger_house", "room"]}, {"quest_stage": ["case_larger_house", "tell"]}, {"quest_done": "case_larger_house"}]}
 
 [node name="NewRoomFrame" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(608, 48)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/14_Basement_Singles_Shadowless/Basement_Singles_Shadowless_240.png"
-placeholder_size = Vector2i(16, 32)
+position = Vector2(608, 51)
+texture_path = "res://assets/original/veil-oak-door.png"
+placeholder_size = Vector2i(36, 44)
 placeholder_color = Color(0.604,0.541,0.439, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
+light_color = Color(0.63, 0.72, 1.00, 1)
+light_offset = Vector2(0, -11)
+light_radius = 65
 
 [node name="Condition" type="Node" parent="Entities/NewRoomFrame"]
 script = ExtResource("10_cond")
@@ -244,6 +250,9 @@ placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
 collision_size = Vector2(7, 4)
 collision_offset = Vector2(-0.5, -13)
+light_color = Color(1.00, 0.74, 0.45, 1)
+light_offset = Vector2(0, -12)
+light_radius = 62
 casts_shadow = true
 
 [node name="SideboardFruit_152_66" parent="Entities" instance=ExtResource("3_prop")]
@@ -255,8 +264,8 @@ collision_size = Vector2(30, 10)
 collision_offset = Vector2(0, -11)
 casts_shadow = true
 
-[node name="GrandfatherClock_184_66" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(184, 66)
+[node name="GrandfatherClock_184_103" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(184, 103)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_90.png"
 placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -273,8 +282,8 @@ collision_size = Vector2(10, 6)
 collision_offset = Vector2(0, -15)
 casts_shadow = true
 
-[node name="ChairWood_400_68" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(400, 68)
+[node name="ChairWood_400_119" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(400, 119)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_92.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -283,7 +292,7 @@ collision_offset = Vector2(0, -12)
 casts_shadow = true
 
 [node name="ClockLook" type="Area2D" parent="Entities"]
-position = Vector2(184, 74)
+position = Vector2(184, 110)
 script = ExtResource("5_inspect")
 interaction_id = &"inspect_theo_clock"
 area_size = Vector2(20, 16)
@@ -295,6 +304,37 @@ script = ExtResource("5_inspect")
 interaction_id = &"inspect_theo_photos"
 area_size = Vector2(30, 16)
 lines = PackedStringArray("FLAVOR_THEO_PHOTOS")
+
+[node name="HallTimetableDesk" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(280, 112)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_55.png"
+placeholder_size = Vector2i(32, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(23, 10)
+collision_offset = Vector2(0.5, -11)
+casts_shadow = true
+
+[node name="HallLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(276, 96)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_540.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(1.00, 0.74, 0.45, 1)
+light_offset = Vector2(0, -12)
+light_radius = 54
+
+[node name="LastHallLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(449, 115)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_540.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.541,0.478,0.416, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.63, 0.72, 1.00, 1)
+light_offset = Vector2(0, -11)
+light_radius = 51
 
 [node name="Dress79_45" parent="FloorDecor" instance=ExtResource("3_prop")]
 position = Vector2(79, 45)
@@ -320,27 +360,26 @@ placeholder_color = Color(0.478,0.416,0.353, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
-[node name="Dress472_37" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(472, 37)
+[node name="Dress408_37" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(408, 37)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_61.png"
 placeholder_size = Vector2i(32, 16)
 placeholder_color = Color(0.478,0.416,0.353, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
-[node name="Dress536_48" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(536, 48)
+[node name="Dress472_48" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(472, 48)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/4_Bedroom_Singles_Shadowless/Bedroom_Singles_Shadowless_451.png"
 placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.478,0.416,0.353, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
-[node name="DressPlant0" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(26, 66)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_13.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.247,0.435,0.310, 1)
-collision_size = Vector2(10, 6)
-collision_offset = Vector2(0, -3)
-casts_shadow = true
+[node name="Dress536_45" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(536, 45)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/7_Art_Singles_Shadowless/Art_Singles_Shadowless_43.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.478,0.416,0.353, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)

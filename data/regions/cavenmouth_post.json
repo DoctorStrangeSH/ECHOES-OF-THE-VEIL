@@ -1,131 +1,38 @@
 {
  "id": "cavenmouth_post",
  "name_key": "LOC_CAV_POST",
- "palette": "rented_room",
+ "palette": "cavenmouth_post",
  "options": {
   "outdoors": false
  },
- "layout": {
-  "generator": "room",
-  "width": 16,
-  "height": 10,
-  "door_x": 7
- },
- "nodes": [
-  {
-   "kind": "furn",
-   "furn": "window",
-   "x": 56,
-   "y": 62
-  },
-  {
-   "kind": "furn",
-   "furn": "world_map",
-   "x": 120,
-   "y": 60
-  },
-  {
-   "kind": "furn",
-   "furn": "filing_cabinet",
-   "x": 168,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "filing_cabinet",
-   "x": 184,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "shelf_boxes",
-   "x": 208,
-   "y": 64
-  },
-  {
-   "kind": "furn",
-   "furn": "counter_left",
-   "x": 104,
-   "y": 104
-  },
-  {
-   "kind": "furn",
-   "furn": "counter_right",
-   "x": 136,
-   "y": 104
-  },
-  {
-   "kind": "furn",
-   "furn": "crate",
-   "x": 200,
-   "y": 110
-  },
-  {
-   "kind": "furn",
-   "furn": "crate_open",
-   "x": 216,
-   "y": 124
-  },
-  {
-   "kind": "furn",
-   "furn": "stool",
-   "x": 40,
-   "y": 120
-  },
-  {
-   "kind": "furn",
-   "furn": "plant_small",
-   "x": 28,
-   "y": 140
-  },
-  {
-   "kind": "inspect",
-   "name": "SackLook",
-   "id": "inspect_cav_sacks",
-   "x": 208,
-   "y": 118,
-   "area": [
-    34,
-    14
-   ],
-   "dialogue": "cav_sacks"
-  },
-  {
-   "template": "anchors",
-   "points": {
-    "counter": [
-     120,
-     84
-    ]
-   }
-  },
-  {
-   "kind": "spawn",
-   "name": "Entrance",
-   "id": "entrance",
-   "x": 120,
-   "y": 138,
-   "facing": [
-    0,
-    -1
-   ]
-  },
-  {
-   "kind": "door",
-   "name": "ExitDoor",
-   "id": "door_cav_post_exit",
-   "x": 120,
-   "y": 156,
-   "area": [
-    30,
-    10
-   ],
-   "scene": "cavenmouth",
-   "spawn": "post_front",
-   "prompt": "PROMPT_EXIT"
-  }
+ "layout": [
+  "################",
+  "#WWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwww#",
+  "#ffffffffssssss#",
+  "#ffffffffssssss#",
+  "#ffffffffssssss#",
+  "#tttttfffssssss#",
+  "#tttttfffssssss#",
+  "#tttttfffffffff#",
+  "#######ff#######"
  ],
- "dress": {
-  "theme": "office"
- }
+ "nodes": [
+  {"kind": "furn", "furn": "window", "x": 56, "y": 62},
+  {"kind": "furn", "furn": "world_map", "x": 120, "y": 60},
+  {"kind": "furn", "furn": "filing_cabinet", "x": 168, "y": 64},
+  {"kind": "furn", "furn": "filing_cabinet", "x": 184, "y": 64},
+  {"kind": "furn", "furn": "shelf_boxes", "x": 208, "y": 64},
+  {"kind": "furn", "furn": "counter_left", "x": 104, "y": 104},
+  {"kind": "furn", "furn": "counter_right", "x": 136, "y": 104},
+  {"kind": "prop", "name": "OutgoingParcels", "tex": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/22_Post_Office_Singles_16x16/22_Post_Office_16x16_Multiple_Packages_1.png", "x": 225, "y": 98, "col": [24, 7], "off": [0, -4], "color": "#967956"},
+  {"kind": "prop", "name": "ReturnedMailSacks", "tex": "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Sack_Jute_Load_1_16x16.png", "x": 210, "y": 125, "col": [25, 8], "off": [0, -5], "color": "#827166"},
+  {"kind": "inspect", "name": "SackLook", "id": "inspect_cav_sacks", "x": 210, "y": 135, "area": [34, 14], "dialogue": "cav_sacks", "prompt": "PROMPT_CAV_SACKS", "priority": 8},
+  {"template": "anchors", "points": {"counter": [120, 84]}},
+  {"kind": "spawn", "name": "Entrance", "id": "entrance", "x": 120, "y": 138, "facing": [0, -1]},
+  {"kind": "door", "name": "ExitDoor", "id": "door_cav_post_exit", "x": 120, "y": 156, "area": [30, 10], "scene": "cavenmouth", "spawn": "post_front", "prompt": "PROMPT_EXIT"},
+  {"kind": "furn", "name": "WaitingChairA", "furn": "chair_wood", "x": 40, "y": 124},
+  {"kind": "furn", "name": "WaitingChairB", "furn": "chair_wood", "x": 72, "y": 124},
+  {"kind": "furn", "name": "PostQueuePlant", "furn": "plant_small", "x": 28, "y": 141}
+ ]
 }

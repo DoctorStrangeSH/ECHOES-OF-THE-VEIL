@@ -26,7 +26,7 @@ location_id = &"salt_tally"
 name_key = "LOC_SALT_TALLY"
 outdoors = false
 combat_enabled = true
-fixed_tint = Color(0.86, 0.9, 1.0, 1.0)
+fixed_tint = Color(0.8, 0.84, 0.96, 1.0)
 music = "tunnels"
 
 [node name="Ground" type="TileMapLayer" parent="."]
@@ -37,14 +37,14 @@ layout = "################################
 #wwwwwwwwwwwwwwwwwwwwwwwwwwwwww#
 #ffffffffffffffffffffffffffffff#
 #ffffffffffffffffffffffffffffff#
-#fffffffffffffffffffppppppppppf#
-#fffffffffffffffffffppppppppppf#
-ffffffffffffffffffffppppppppppf#
-ffffffffffffffffffffppppppppppf#
-#fffffffffffffffffffppppppppppf#
-#fffffffffffffffffffppppppppppf#
-#fffffffffffffffffffppppppppppf#
-#fffffffffffffffffffppppppppppf#
+#ffffffrrrffffffffffffffddddddf#
+#ffffffrrrffffffffffffffddddddf#
+rrrrrrrrrrrrrrrrrrrrrrffddddddf#
+rrrrrrrrrrrrrrrrrrrrrrffddddddf#
+#fffffffffffffffffffffffddddddf#
+#ffffffffffffffffffffffffffffff#
+#ffffffffffffffffffffffffffffff#
+#ffffffffffffffffffffffffffffff#
 #ffffffffffffffffffffffffffffff#
 #ffffffffffffffffffffffffffffff#
 ################################"
@@ -194,7 +194,7 @@ item_id = &"tally_key"
 pickup_flag = &"salt.key_taken"
 
 [node name="Coffin" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(470, 236)
+position = Vector2(470, 228)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/11_Halloween_Singles_Shadowless/Halloween_Singles_Shadowless_49.png"
 placeholder_size = Vector2i(32, 48)
 placeholder_color = Color(0.478,0.439,0.408, 1)
@@ -211,7 +211,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Barrel" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(330, 236)
+position = Vector2(406, 229)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_1.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.478,0.439,0.408, 1)
@@ -264,3 +264,69 @@ variant = "clinger"
 [node name="Encounter" type="Node" parent="."]
 script = ExtResource("13_encounter")
 clear_flag = &"salt.tally_cleared"
+
+[node name="TallyAisleLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(32, 108)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.95, 0.66, 0.38, 1)
+light_offset = Vector2(0, -8)
+light_radius = 34
+
+[node name="TallyDeskLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(465, 117)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(1.00, 0.73, 0.43, 1)
+light_offset = Vector2(0, -8)
+light_radius = 34
+
+[node name="TallyChair" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(408, 119)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_41.png"
+placeholder_size = Vector2i(16, 32)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(12, 8)
+collision_offset = Vector2(0, -4)
+casts_shadow = true
+
+[node name="TallyCounterLow" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(466, 82)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_44.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(30, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true
+
+[node name="TallyPapers" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(392, 117)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Ground_Paper_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+
+[node name="TallyEntranceSupport" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(328, 93)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Big_Pillar.png"
+placeholder_size = Vector2i(16, 80)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(15, 8)
+collision_offset = Vector2(0, -4)
+casts_shadow = true
+
+[node name="TallyLowerRack" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(370, 229)
+texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_55.png"
+placeholder_size = Vector2i(32, 48)
+placeholder_color = Color(0.439,0.396,0.380, 1)
+collision_size = Vector2(26, 10)
+collision_offset = Vector2(0, -5)
+casts_shadow = true

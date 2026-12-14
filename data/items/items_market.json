@@ -46,5 +46,14 @@
    "heal": 2
   },
   "icon": "raven_icons/raven_16x16.png#0,33"
+ },
+ "mooring_bread_basket": {
+  "category": "key",
+  "name": "ITEM_MOORING_BASKET",
+  "desc": "ITEM_MOORING_BASKET_DESC",
+  "color": "#c79556",
+  "value": 0,
+  "stack": 1,
+  "icon": "raven_icons/raven_16x16.png#0,32"
  }
 }

@@ -7,14 +7,7 @@
   "enter_condition": {
    "not_flag": "intro.done"
   },
-  "traffic": {
-   "lanes": [
-    {
-     "y": 318,
-     "dir": -1
-    }
-   ]
-  }
+  "traffic": {"top": 288, "bottom": 352, "crossing": 328, "paint_lead_in": 32}
  },
  "layout": [
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
@@ -40,8 +33,8 @@
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "ssssssssssssssssssssssssssssssssssssssss",
-  "gggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggsssssgggggggggggggggggggggssssssggg",
+  "gggggsssssgggggggggggggggggggggssssssggg",
   "gggggggggggggggggggggggggggggggggggggggg"
  ],
  "nodes": [
@@ -112,18 +105,18 @@
   {
    "kind": "prop",
    "name": "ImpossibleDoor",
-   "tex": "@building/Condo_4_13.png",
+   "tex": "res://assets/original/veil-oak-door.png",
    "x": 328,
    "y": 160,
    "col": [
-    76,
-    36
+    25,
+    8
    ],
    "off": [
     0,
-    -32
+    -4
    ],
-   "color": "#6f7fb0",
+   "color": "#70483d",
    "children": [
     "Shimmer"
    ],
@@ -359,8 +352,8 @@
    "kind": "prop",
    "name": "Flowers1",
    "tex": "@city/Flower_Bush_1.png",
-   "x": 168,
-   "y": 392,
+   "x": 75,
+   "y": 408,
    "col": [
     30,
     10
@@ -375,8 +368,8 @@
    "kind": "prop",
    "name": "Flowers2",
    "tex": "@city/Flower_Bush_1.png",
-   "x": 312,
-   "y": 392,
+   "x": 257,
+   "y": 410,
    "col": [
     30,
     10
@@ -391,8 +384,8 @@
    "kind": "prop",
    "name": "Flowers3",
    "tex": "@city/Flower_Bush_1.png",
-   "x": 368,
-   "y": 392,
+   "x": 389,
+   "y": 410,
    "col": [
     30,
     10
@@ -407,8 +400,8 @@
    "kind": "prop",
    "name": "Flowers4",
    "tex": "@city/Flower_Bush_1.png",
-   "x": 488,
-   "y": 392,
+   "x": 475,
+   "y": 408,
    "col": [
     30,
     10
@@ -514,8 +507,8 @@
    "kind": "prop",
    "name": "RepairCart",
    "tex": "@vehicle/Street_Food_Cart_1.png",
-   "x": 300,
-   "y": 286,
+   "x": 124,
+   "y": 268,
    "col": [
     40,
     10
@@ -533,8 +526,8 @@
    "kind": "screen",
    "name": "StallUse",
    "id": "use_stall",
-   "x": 300,
-   "y": 290,
+   "x": 124,
+   "y": 272,
    "screen": "business",
    "show_if": {
     "flag": "biz.unlocked"
@@ -634,6 +627,7 @@
     28,
     14
    ],
+   "prompt": "PROMPT_GHOST_TRAM_STOP",
    "priority": 20,
    "dialogue": "ghost_tram",
    "show_if": {
@@ -687,6 +681,7 @@
    ],
    "scene": "municipal_archive",
    "spawn": "entrance",
+   "prompt": "PROMPT_ARCHIVE_FROM_STREET",
    "required_flag": "archive.key",
    "locked": [
     "CONDO_TEAL_1",
@@ -1520,7 +1515,7 @@
    "name": "MyCar",
    "tex": "@vehicle/Car_Left_3.png",
    "x": 150,
-   "y": 344,
+   "y": 352,
    "col": [
     56,
     20
@@ -1540,7 +1535,7 @@
    "name": "MyCarUse",
    "id": "use_my_car",
    "x": 150,
-   "y": 350,
+   "y": 360,
    "area": [
     60,
     12

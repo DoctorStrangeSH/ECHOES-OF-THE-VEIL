@@ -18,12 +18,18 @@
    "not_flag": "house.entered"
   }
  },
- "layout": {
-  "generator": "room",
-  "width": 14,
-  "height": 10,
-  "door_x": 6
- },
+ "layout": [
+  "##############",
+  "#WWWWWWWWWWWW#",
+  "#wwwwwwwwwwww#",
+  "#ffffffffffff#",
+  "#ffffffffffff#",
+  "#ffffffffffff#",
+  "#ffffffffffff#",
+  "#ffffffffffff#",
+  "#ffffffffffff#",
+  "######ff######"
+ ],
  "nodes": [
   {
    "kind": "prop",
@@ -93,8 +99,8 @@
    "kind": "prop",
    "name": "Teddy",
    "tex": "@bedroom/301.png",
-   "x": 56,
-   "y": 120,
+   "x": 58,
+   "y": 106,
    "col": [
     0,
     0
@@ -135,7 +141,16 @@
     0,
     0
    ],
-   "color": "#f0e0a0"
+   "color": "#f0e0a0",
+   "light": {
+    "color": [
+     0.63,
+     0.72,
+     1.0
+    ],
+    "height": 11,
+    "radius": 65
+   }
   },
   {
    "template": "scatter",
@@ -235,8 +250,33 @@
   {
    "kind": "furn",
    "furn": "rug_pink",
-   "x": 112,
-   "y": 110
+   "x": 83,
+   "y": 97
+  },
+  {
+   "kind": "furn",
+   "name": "BoxByDesk",
+   "furn": "crate_open",
+   "x": 182,
+   "y": 94,
+   "depth": 5
+  },
+  {
+   "kind": "furn",
+   "name": "DeskReadingLight",
+   "furn": "lamp_small",
+   "x": 132,
+   "y": 56,
+   "depth": 0,
+   "light": {
+    "color": [
+     1,
+     0.74,
+     0.45
+    ],
+    "height": 12,
+    "radius": 45
+   }
   }
  ],
  "dress": {

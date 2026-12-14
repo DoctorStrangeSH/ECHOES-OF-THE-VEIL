@@ -55,7 +55,8 @@
      "quest_stage": [
       "case_eleventh",
       "start"
-     ]
+     ],
+     "scene": "municipal_archive"
     },
     "node": "arch_in1"
    },
@@ -64,7 +65,8 @@
      "quest_stage": [
       "case_eleventh",
       "search"
-     ]
+     ],
+     "scene": "municipal_archive"
     },
     "node": "arch_wait"
    },
@@ -73,7 +75,8 @@
      "quest_stage": [
       "case_eleventh",
       "choice"
-     ]
+     ],
+     "scene": "municipal_archive"
     },
     "node": "file_ask"
    },
@@ -144,6 +147,60 @@
   ],
   "start": "hub",
   "nodes": {
+   "green_map": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_NOTE",
+    "choices": [
+     {
+      "text": "MARA_GREEN_FRIEND_PICK",
+      "if": {
+       "not_flag": "romance.mara_venn"
+      },
+      "next": "green_friend"
+     },
+     {
+      "text": "MARA_GREEN_ROMANCE_PICK",
+      "if": {
+       "flag": "romance.mara_venn"
+      },
+      "next": "green_romance"
+     },
+     {
+      "text": "MARA_GREEN_LATER",
+      "next": null
+     }
+    ]
+   },
+   "green_friend": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_FRIEND",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "mara.green_seen"
+     }
+    ]
+   },
+   "green_romance": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_ROMANCE",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "mara.green_seen"
+     }
+    ]
+   },
+   "green_friend_again": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_FRIEND_AGAIN",
+    "next": null
+   },
+   "green_romance_again": {
+    "speaker": "NPC_MARA",
+    "text": "MARA_GREEN_ROMANCE_AGAIN",
+    "next": null
+   },
    "intro1": {
     "speaker": "NPC_MARA",
     "text": "MARA_1",
@@ -174,6 +231,40 @@
     "speaker": "NPC_MARA",
     "text": "MARA_HUB",
     "choices": [
+     {
+      "text": "MARA_GREEN_MAP",
+      "if": {
+       "flag": "bond.mara_venn.3",
+       "scene": "rowan_terrace",
+       "period": "night",
+       "not_flag": "mara.green_seen"
+      },
+      "next": "green_map"
+     },
+     {
+      "text": "MARA_GREEN_REVISIT",
+      "if": {
+       "flag": "mara.green_seen",
+       "scene": "rowan_terrace",
+       "period": "night",
+       "not_flag": "romance.mara_venn"
+      },
+      "next": "green_friend_again"
+     },
+     {
+      "text": "MARA_GREEN_REVISIT",
+      "if": {
+       "flag": "mara.green_seen",
+       "scene": "rowan_terrace",
+       "period": "night",
+       "all": [
+        {
+         "flag": "romance.mara_venn"
+        }
+       ]
+      },
+      "next": "green_romance_again"
+     },
      {
       "text": "MARA_ASK_PLAZA",
       "if": {
@@ -214,7 +305,8 @@
       "text": "MARA_GIVE_PAGE",
       "if": {
        "has_item": "ledger_page",
-       "flag": "rosalind.spared"
+       "flag": "rosalind.spared",
+       "not_flag": "rosalind.archived"
       },
       "next": "page1"
      },
@@ -520,6 +612,9 @@
       "set_flag": "rosalind.archived"
      },
      {
+      "add_evidence": "e_rosalind_archived"
+     },
+     {
       "relationship": [
        "mara_venn",
        2
@@ -586,6 +681,15 @@
     "speaker": "NPC_MARA",
     "choices": [
      {
+      "text": "MARA_GIVE_PAGE",
+      "if": {
+       "has_item": "ledger_page",
+       "flag": "rosalind.spared",
+       "not_flag": "rosalind.archived"
+      },
+      "next": "page1"
+     },
+     {
       "text": "MARA_FILE_SHOW",
       "next": "show1"
      },
@@ -596,6 +700,10 @@
      {
       "text": "MARA_FILE_LIE",
       "next": "lie1"
+     },
+     {
+      "text": "MARA_FILE_LATER",
+      "next": null
      }
     ]
    },
@@ -1120,6 +1228,60 @@
   ],
   "start": "hub",
   "nodes": {
+   "quay_offer": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_OFFER",
+    "choices": [
+     {
+      "text": "JONAH_QUAY_FRIEND_ACCEPT",
+      "if": {
+       "not_flag": "romance.jonah_rook"
+      },
+      "next": "quay_friend"
+     },
+     {
+      "text": "JONAH_QUAY_ROMANCE_ACCEPT",
+      "if": {
+       "flag": "romance.jonah_rook"
+      },
+      "next": "quay_romance"
+     },
+     {
+      "text": "JONAH_QUAY_LATER",
+      "next": null
+     }
+    ]
+   },
+   "quay_friend": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_FRIEND",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "jonah.quay_listened"
+     }
+    ]
+   },
+   "quay_romance": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_ROMANCE",
+    "next": null,
+    "effects": [
+     {
+      "set_flag": "jonah.quay_listened"
+     }
+    ]
+   },
+   "quay_friend_again": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_FRIEND_AGAIN",
+    "next": null
+   },
+   "quay_romance_again": {
+    "speaker": "NPC_JONAH",
+    "text": "JONAH_QUAY_ROMANCE_AGAIN",
+    "next": null
+   },
    "intro1": {
     "speaker": "NPC_JONAH",
     "text": "JONAH_1",
@@ -1263,6 +1425,40 @@
     "text": "JONAH_HUB",
     "choices": [
      {
+      "text": "JONAH_QUAY_LISTEN",
+      "if": {
+       "flag": "bond.jonah_rook.3",
+       "scene": "greyford_harbour",
+       "period": "night",
+       "not_flag": "jonah.quay_listened"
+      },
+      "next": "quay_offer"
+     },
+     {
+      "text": "JONAH_QUAY_RETURN",
+      "if": {
+       "flag": "jonah.quay_listened",
+       "scene": "greyford_harbour",
+       "period": "night",
+       "not_flag": "romance.jonah_rook"
+      },
+      "next": "quay_friend_again"
+     },
+     {
+      "text": "JONAH_QUAY_RETURN",
+      "if": {
+       "flag": "jonah.quay_listened",
+       "scene": "greyford_harbour",
+       "period": "night",
+       "all": [
+        {
+         "flag": "romance.jonah_rook"
+        }
+       ]
+      },
+      "next": "quay_romance_again"
+     },
+     {
       "text": "JONAH_ASK_TRAM",
       "next": "tram1"
      },
@@ -1295,9 +1491,18 @@
       "next": "offer"
      },
      {
+      "text": "JONAH_REPORT_ROSALIND",
+      "if": {
+       "quest_active": "case_rosalind",
+       "has_item": "ledger_page"
+      },
+      "next": "page1"
+     },
+     {
       "text": "JONAH_ASK_SISTER",
       "if": {
-       "quest_active": "case_rosalind"
+       "quest_active": "case_rosalind",
+       "not": {"has_item": "ledger_page"}
       },
       "next": "sister_remind"
      },
@@ -3735,6 +3940,31 @@
       "next": "stamp1"
      },
      {
+      "text": "PIKE_ASK_SEALED_STORE",
+      "if": {
+       "quest_stage": [
+        "case_two_maps",
+        "incidents"
+       ],
+       "all": [
+        {
+         "all": [
+          {
+           "quest_failed": "case_storeroom"
+          },
+          {
+           "not_evidence": "e_storeroom_mark"
+          },
+          {
+           "not_evidence": "e_sealed_store_permit"
+          }
+         ]
+        }
+       ]
+      },
+      "next": "sealed_store_permit"
+     },
+     {
       "text": "BYE",
       "next": null
      }
@@ -3994,6 +4224,16 @@
    "stamp_ok": {
     "speaker": "NPC_PIKE",
     "text": "PIKE_STAMP_OK",
+    "next": "hub"
+   },
+   "sealed_store_permit": {
+    "speaker": "NPC_PIKE",
+    "text": "PIKE_SEALED_STORE_PERMIT",
+    "effects": [
+     {
+      "add_evidence": "e_sealed_store_permit"
+     }
+    ],
     "next": "hub"
    }
   }

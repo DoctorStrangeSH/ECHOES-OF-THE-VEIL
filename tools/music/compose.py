@@ -1,679 +1,240 @@
 #!/usr/bin/env python3
-"""Composes and renders the Echoes of the Veil soundtrack into assets/music/*.ogg.
+"""Echoes of the Veil · The tide remembers. Original chamber score.
 
-Every piece shares one leitmotif, the "echo": a rising A-D-E-F (in D minor),
-answered a beat later by a softer voice an octave up, the way the Veil
-answers the city. Day themes turn it major; combat compresses it; the
-epilogue finally lets it resolve.
+Render with: python3 tools/music/compose.py [harbour night ...]
+Historical prototype only; see docs/production/chamber-score.ru.md.
+The original synthesized title chart is retained as a development reference.
 
-    python3 tools/music/compose.py            # all tracks
-    python3 tools/music/compose.py title day  # some tracks
-
-Needs numpy, scipy and ffmpeg (libvorbis).
+Requires numpy, scipy and FFmpeg. No recordings, drums or external samples.
 """
-import os
+import argparse
+from dataclasses import dataclass
+from pathlib import Path
 import subprocess
-import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
+from synth import SR, midi
+from chamber import Chamber
 
-sys.path.insert(0, os.path.dirname(__file__))
-from synth import SR, Song, midi  # noqa: E402
+OUT = Path(__file__).resolve().parents[2] / "build/prototype-music"
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "music")
-
-
-def melody(song, track, start_bar, notes, vel=0.75, octave_shift=0, bpb=4):
-    """notes: list of (pitch or None, beats)."""
-    beat = start_bar * bpb
-    for p, d in notes:
-        if p is not None:
-            m = midi(p) + 12 * octave_shift
-            song.note(track, beat, m, d * 0.95, vel)
-        beat += d
-    return beat
-
-
-def echo(song, track, start_bar, notes, delay=1.0, vel=0.35, shift=12, bpb=4):
-    """The Veil's answer: the same line later, softer, higher."""
-    beat = start_bar * bpb + delay
-    for p, d in notes:
-        if p is not None:
-            song.note(track, beat, midi(p) + shift, d * 0.9, vel)
-        beat += d
-
-
-CHORDS = {
-    # name: pad voicing (low to high)
-    "Dm": ["D3", "A3", "D4", "F4"], "Bb": ["Bb2", "F3", "Bb3", "D4"], "F": ["F2", "C3", "A3", "C4"],
-    "C": ["C3", "G3", "C4", "E4"], "Gm": ["G2", "D3", "G3", "Bb3"], "A": ["A2", "E3", "A3", "C#4"],
-    "Asus": ["A2", "E3", "A3", "D4"], "Am": ["A2", "E3", "A3", "C4"], "Gm7": ["G2", "D3", "F3", "Bb3"],
-    "C7": ["C3", "G3", "Bb3", "E4"], "Dm9": ["D3", "F3", "A3", "C4", "E4"], "Bbmaj7": ["Bb2", "D3", "F3", "A3"],
-    "Gm9": ["G2", "Bb2", "D3", "F3", "A3"], "A7sus": ["A2", "D3", "E3", "G3"], "A7": ["A2", "C#3", "E3", "G3"],
-    "Eb": ["Eb3", "Bb3", "Eb4", "G4"], "Cm": ["C3", "G3", "C4", "Eb4"], "Fmaj7": ["F2", "C3", "E3", "A3"],
-    "Dm/F": ["F2", "A3", "D4", "F4"], "Gm/D": ["D3", "G3", "Bb3", "D4"], "Bbmaj7#11": ["Bb2", "F3", "A3", "E4"],
-    "Dmadd9": ["D3", "A3", "E4", "F4"], "Em7b5": ["E3", "Bb3", "D4", "G4"],
-    "G": ["G2", "D3", "G3", "B3"], "Dsus": ["D3", "A3", "D4", "G4"],
+H = {
+    # Pedal bass, inner voices and singing top voice. Inversions are deliberate.
+    'Dm': 'D2 A2 F3 A3 E4', 'Dm/F': 'F2 A2 D3 A3 E4',
+    'Dm/A': 'A2 D3 F3 A3 D4', 'Bb': 'Bb1 F2 D3 A3 F4',
+    'Bb/D': 'D2 F2 Bb2 F3 A3', 'Gm': 'G2 D3 Bb3 D4 A4',
+    'Gm/Bb': 'Bb1 F2 D3 G3 C4', 'F': 'F2 C3 A3 C4 G4',
+    'F/A': 'A2 F3 A3 C4 F4', 'C': 'C2 G2 E3 G3 D4',
+    'C/E': 'E2 G2 C3 G3 D4', 'Csus': 'C2 G2 F3 G3 D4',
+    'Am': 'A2 E3 C4 E4 B4', 'Am/G': 'G2 E3 A3 C4 E4',
+    'Em': 'E2 B2 G3 B3 F#4', 'Em/G': 'G2 B2 E3 B3 F#4',
+    'A7': 'A2 E3 G3 C#4 E4', 'Asus': 'A2 E3 G3 B3 D4',
+    'Eb': 'Eb2 Bb2 G3 Bb3 F4', 'Ab': 'Ab2 Eb3 G3 C4 Eb4',
+    'Fm': 'F2 C3 Ab3 C4 G4', 'F#m': 'F#2 C#3 A3 C#4 G#4',
+    'E': 'E2 B2 E3 G#3 B3', 'E7': 'E2 B2 D3 G#3 F4',
+    'B': 'B1 F#2 D3 F#3 A3', 'Db': 'Db2 Ab2 F3 Ab3 Eb4',
+    'Dsus': 'D2 A2 E3 A3 D4', 'Dveil': 'D2 A2 Eb3 A3 E4',
+    'G': 'G2 D3 B3 D4 A4', 'G/B': 'B1 G2 D3 G3 A3',
+    'D': 'D2 A2 F#3 A3 E4', 'Cm': 'C2 G2 Eb3 G3 D4',
 }
 
+@dataclass(frozen=True)
+class Cue:
+    title: str
+    bpm: int
+    meter: int
+    lead: str
+    bed: str
+    answer: str
+    style: str
+    harmony: str
+    melody: str
 
-def root(ch):
-    return CHORDS[ch][0]
+# Every cue has sixteen written bars, grouped as four distinct phrases.
+# A note's hold runs until the next event unless capped by a rest.
+# The opening A–D–F–E answer appears in multiple contexts, including the ending.
+CHARTS = {
+ 'title': Cue('The Tide Remembers', 66, 4, 'piano','bow','oboe','ballad',
+ 'Dm Bb/D Gm/Bb Asus | Dm/F Bb Gm A7 | F C/E Dm Bb | Gm Dm/A Asus Dm',
+ 'A3:.5 D4:1 F4:1.5 E4:1 | D4:2 A3:1 C4:1 | G4:2 F4:1 D4:1 | E4:3 -:1 /'
+ 'A4:.5 D5:1 F5:1.5 E5:1 | C5:1 A4:2 F4:1 | G4:1 Bb4:1 D5:1 C5:1 | Bb4:1.5 A4:1.5 -:1 /'
+ 'A4:1 C5:1 G5:2 | E5:1 D5:1 C5:2 | F5:2 E5:1 D5:1 | C5:1 A4:1 F4:2 /'
+ 'G4:1 Bb4:1 D5:2 | A4:1 F4:1 E4:2 | D4:1 E4:2 -:1 | D4:3 -:1'),
+ 'day': Cue('The Flower Stall', 86, 4, 'flute','nylon','piano','open',
+ 'F C/E Dm Bb | F/A Gm Csus F | Dm Am Bb Gm | F/A C Bb F',
+ 'C5:.5 F5:1 E5:.5 C5:1 A4:1 | G4:1 E5:1 D5:1 C5:1 | A4:.5 D5:1 F5:1.5 A5:1 | G5:1 F5:2 -:1 /'
+ 'E5:.5 F5:.5 A5:1 G5:1 F5:1 | D5:1 Bb4:1 D5:1 G5:1 | F5:1 E5:1 D5:1 C5:1 | A4:2 G4:1 F4:1 /'
+ 'A4:1 D5:1 A5:2 | G5:1 E5:1 C5:2 | D5:1 F5:1 Bb5:1 A5:1 | G5:2 D5:1 -:1 /'
+ 'C5:1 A4:1 F4:2 | G4:.5 C5:1 E5:1.5 D5:1 | C5:2 A4:1 Bb4:1 | A4:1 F4:2 -:1'),
+ 'night': Cue('When the Last Window Closes', 58, 4, 'piano','glass','bow','still',
+ 'Dm Am/G Bb/D Gm/Bb | Bb Gm Dm/A Asus | Fm Db Eb Cm | Gm Dm/F Bb Dm',
+ 'A4:1 E4:1 D4:2 | -:1 C4:1 E4:2 | F4:1 E4:1 A3:2 | D4:3 -:1 /'
+ 'F4:2 C5:1 Bb4:1 | A4:1 Bb4:1 G4:2 | E4:1 A4:2 F4:1 | E4:3 -:1 /'
+ 'Ab4:1 C5:1 Eb5:2 | C5:1 Ab4:1 F4:2 | G4:1 Bb4:1 F5:2 | Eb5:1 D5:1 G4:2 /'
+ 'Bb4:1 D5:1 A4:2 | F4:1 E4:1 D4:2 | F4:3 -:1 | A3:1 D4:2 -:1'),
+ 'interior': Cue('The Kindness of Small Rooms', 78, 3, 'nylon','piano','clar','circle',
+ 'Bb F/A Gm F | Eb Bb/D Csus F | Dm Am/G Gm/Bb Bb | F/A Gm Csus Bb',
+ 'F4:1 Bb4:1 D5:1 | C5:1 A4:1 F4:1 | G4:.5 A4:.5 Bb4:2 | C5:2 -:1 /'
+ 'Bb4:1 Eb5:1 G5:1 | F5:1 D5:1 Bb4:1 | G4:1 C5:1 D5:1 | A4:2 -:1 /'
+ 'A4:.5 D5:.5 F5:2 | E5:1 C5:1 A4:1 | Bb4:1 D5:1 A5:1 | F5:2 D5:1 /'
+ 'C5:1 A4:1 F4:1 | G4:.5 Bb4:.5 D5:2 | C5:1 G4:2 | Bb4:2 -:1'),
+ 'veil': Cue('A Door Without a House', 54, 4, 'glass','bow','clar','still',
+ 'Dsus Dveil Eb Dm/A | Gm/Bb Dveil Dsus A7 | Fm Ab Cm Eb | Dveil Gm Asus Dsus',
+ 'A4:2 -:1 D5:1 | Eb5:2 E5:1 -:1 | Bb4:1 F5:2 G5:1 | E5:2 A4:2 /'
+ 'Bb4:2 A4:1 D5:1 | Eb5:3 -:1 | E5:1 A5:2 D5:1 | C#5:2 E5:1 -:1 /'
+ 'Ab5:2 C6:1 G5:1 | Eb5:1 C5:1 Ab4:2 | G4:1 C5:1 D5:2 | F5:3 -:1 /'
+ 'Eb5:2 E5:1 D5:1 | Bb4:2 D5:2 | A4:2 E5:1 -:1 | D5:3 -:1'),
+ 'combat': Cue('A Shadow at Your Heels', 110, 4, 'bow','nylon','piano','urgent',
+ 'Dm Dm/F Eb Asus | Dm Gm Bb A7 | Fm Eb Db E7 | Dm/F Gm Asus Dm',
+ 'A3:.5 D4:.5 F4:1 E4:1 A4:1 | F4:.5 A4:.5 D5:1 C5:1 A4:1 | Bb4:1 G4:.5 F4:.5 Eb4:1 D4:1 | E4:1 G4:1 A4:2 /'
+ 'A4:1 D5:1 F5:1 E5:1 | D5:.5 Bb4:.5 G4:1 A4:1 Bb4:1 | D5:1 F5:1 G5:1 F5:1 | E5:1 C#5:1 Bb4:.5 A4:.5 -:1 /'
+ 'Ab4:1 C5:1 F5:2 | G5:1 F5:1 Eb5:1 Bb4:1 | Ab4:1 Eb5:1 F5:2 | E5:1 D5:1 B4:1 G#4:1 /'
+ 'A4:.5 D5:.5 F5:1 A5:2 | Bb5:1 A5:1 G5:2 | E5:1 D5:1 C#5:1 E5:1 | D5:2 A4:1 -:1'),
+ 'boss': Cue('Everything the Sea Took', 83, 4, 'bow','piano','oboe','crest',
+ 'Dm Bb/D Gm A7 | Dveil Bb Eb Dm/A | Fm Db Cm A7 | Gm Bb/D Asus Dm',
+ 'A3:1 D4:1 F4:1 E4:1 | Bb3:1 D4:1 F4:2 | G4:1 A4:1 Bb4:2 | A4:1 E4:1 C#4:2 /'
+ 'A4:1 D5:1 Eb5:1 E5:1 | F5:2 C5:1 Bb4:1 | G5:1 F5:1 Eb5:2 | D5:1 C5:1 A4:2 /'
+ 'Ab4:1 C5:1 F5:2 | Ab5:1 G5:1 F5:2 | G5:1 Eb5:1 D5:2 | C#5:1 E5:1 A5:2 /'
+ 'Bb5:2 A5:1 G5:1 | F5:1 D5:1 A4:2 | D5:1 C#5:1 E5:2 | D5:3 -:1'),
+ 'epilogue': Cue('The Shore on the Other Side', 62, 4, 'piano','bow','flute','ballad',
+ 'Dm Bb/D Gm Asus | F C/E Bb F/A | D G/B Em A7 | D Dsus G D',
+ 'A3:.5 D4:1 F4:1.5 E4:1 | D4:2 F4:1 A4:1 | Bb4:1 A4:1 G4:2 | E4:2 -:2 /'
+ 'C5:1 A4:1 G4:1 F4:1 | E4:1 G4:1 C5:2 | Bb4:1 A4:1 F4:2 | A4:2 C5:1 E5:1 /'
+ 'A4:.5 D5:1 F#5:1.5 E5:1 | D5:2 B4:1 A4:1 | G4:1 B4:1 D5:2 | C#5:1 B4:1 A4:2 /'
+ 'A4:1 D5:1 F#5:2 | A5:1 E5:1 D5:2 | B4:2 A4:1 G4:1 | F#4:1 E4:1 D4:2'),
+ 'farm': Cue('An Orchard After Rain', 79, 3, 'flute','nylon','clar','open',
+ 'G D Em C | G/B Am C G | Em B C Am | G/B C D G',
+ 'D4:.5 G4:.5 B4:1 D5:1 | F#5:1 E5:1 D5:1 | B4:1 G4:1 E4:1 | G4:2 -:1 /'
+ 'D5:1 G5:1 F#5:1 | E5:1 C5:1 A4:1 | G4:1 C5:1 E5:1 | D5:2 -:1 /'
+ 'E5:1 B4:1 G4:1 | F#4:1 D5:1 A4:1 | G4:1 C5:1 G5:1 | A5:1 E5:1 C5:1 /'
+ 'D5:1 B4:1 G4:1 | E4:1 G4:1 C5:1 | D5:1 F#4:1 A4:1 | G4:2 -:1'),
+ 'harbour': Cue('Lanterns Across the Water', 94, 6, 'clar','nylon','bow','tide',
+ 'Dm Bb Gm Asus | Dm/F Bb C F | F/A Gm Bb Csus | Dm Bb/D Gm Dm',
+ 'A3:1 D4:1 F4:2 E4:1 D4:1 | F4:1 Bb4:2 C5:1 Bb4:2 | A4:1 G4:1 D4:2 Bb3:2 | D4:1 E4:2 A4:2 -:1 /'
+ 'A4:1 D5:1 F5:2 E5:1 D5:1 | C5:2 A4:1 Bb4:2 F4:1 | G4:1 C5:2 D5:2 E5:1 | F5:3 C5:2 -:1 /'
+ 'A4:1 C5:1 F5:2 A5:2 | G5:2 D5:1 Bb4:2 A4:1 | Bb4:1 F5:1 C5:2 Bb4:2 | G4:1 D5:2 C5:2 -:1 /'
+ 'A4:1 F4:2 E4:1 D4:2 | F4:1 A4:2 Bb4:2 C5:1 | D5:1 Bb4:1 A4:2 G4:2 | F4:1 E4:1 D4:3 -:1'),
+ 'village': Cue('On the Lane to St Carrow', 82, 4, 'nylon','bow','flute','open',
+ 'C Am F G | C/E F Csus C | Am Em/G F C/E | Dm F G C',
+ 'G4:.5 C5:.5 E5:1 D5:1 C5:1 | A4:1 E5:1 G5:2 | F5:1 C5:1 A4:1 G4:1 | B4:1 D5:1 G4:2 /'
+ 'E4:1 G4:1 C5:1 E5:1 | A5:1 G5:1 F5:2 | F5:1 D5:1 C5:2 | E5:1 G4:1 C5:2 /'
+ 'A4:1 C5:1 E5:2 | B4:1 E5:1 G5:2 | A5:1 G5:1 F5:2 | E5:1 G5:1 E5:1 C5:1 /'
+ 'A4:1 F4:1 D4:2 | F4:1 A4:1 C5:2 | B4:1 D5:1 G4:2 | C5:3 -:1'),
+ 'abbey': Cue('The Stone Keeps Singing', 60, 3, 'bow','glass','oboe','still',
+ 'Dm Bb/D Gm/Bb A7 | Dm/F Gm Asus Dm | Fm Db Ab Eb | Gm Bb/D Asus Dm',
+ 'D4:2 A3:1 | Bb3:1 D4:1 F4:1 | G4:1 D4:2 | C#4:2 -:1 /'
+ 'A3:1 D4:1 F4:1 | G4:2 Bb4:1 | A4:1 E4:2 | F4:1 E4:1 D4:1 /'
+ 'Ab4:1 C5:1 Eb5:1 | Db5:2 Ab4:1 | C5:1 Eb5:1 G5:1 | F5:2 -:1 /'
+ 'D5:1 Bb4:1 G4:1 | F4:1 A4:1 Bb4:1 | D5:1 E5:2 | D5:2 -:1'),
+ 'tunnels': Cue('Below the Waterline', 65, 4, 'clar','glass','bow','still',
+ 'Dveil Eb Dsus Dm/A | Cm Eb Dveil A7 | Gm/Bb Fm Db Asus | Dveil Eb Asus Dsus',
+ 'D4:1 -:1 Eb4:2 | G4:2 F4:1 Eb4:1 | A3:2 E4:2 | F4:2 E4:1 -:1 /'
+ 'G4:1 C5:1 D5:2 | Eb5:2 Bb4:2 | A4:2 Eb5:1 E5:1 | C#5:3 -:1 /'
+ 'Bb4:2 D5:2 | C5:2 Ab4:1 G4:1 | Ab4:1 Eb5:1 F5:2 | E5:2 A4:1 -:1 /'
+ 'Eb5:1 D5:1 A4:2 | Bb4:1 G4:1 F4:2 | E4:2 A3:2 | D4:3 -:1'),
+ 'jonah': Cue('In Between Stations', 77, 4, 'clar','piano','nylon','open',
+ 'Bb Gm F/A Bb/D | Eb Gm Csus F | Am Dm Bb C/E | F/A Gm F Bb',
+ 'F4:.5 Bb4:1 C5:.5 D5:1 F5:1 | G5:2 Bb4:1 D5:1 | C5:1 A4:1 G4:2 | F4:1 A4:1 Bb4:2 /'
+ 'G4:1 Bb4:1 Eb5:2 | D5:1 Bb4:1 G4:2 | F4:1 G4:1 C5:1 D5:1 | A4:3 -:1 /'
+ 'E5:1 G5:1 A5:2 | F5:1 E5:1 D5:2 | D5:1 F5:1 Bb5:2 | G5:1 E5:1 D5:2 /'
+ 'C5:1 A4:1 F4:2 | G4:1 D5:1 A4:2 | C5:1 A4:1 F4:2 | Bb4:3 -:1'),
+ 'mara': Cue('The Things She Did Not Write', 69, 3, 'piano','bow','nylon','circle',
+ 'Am F C/E Em | Am/G Dm Bb E7 | F C G/B Am | Dm F/A E7 Am',
+ 'E4:.5 A4:.5 C5:1 B4:1 | A4:1 F4:2 | G4:1 C5:1 E5:1 | B4:2 -:1 /'
+ 'E5:1 C5:1 A4:1 | F4:1 A4:1 D5:1 | F5:1 C5:1 Bb4:1 | B4:1 G#4:1 E4:1 /'
+ 'A4:.5 C5:.5 F5:2 | G5:1 E5:1 C5:1 | D5:1 B4:1 A4:1 | C5:2 -:1 /'
+ 'A4:1 D5:1 F5:1 | E5:1 C5:1 A4:1 | G#4:1 B4:1 E5:1 | A4:2 -:1'),
+ 'hester': Cue('A Light That Waits', 72, 4, 'oboe','bow','piano','ballad',
+ 'Gm Bb/D Eb F | Gm Dm/F Bb C | F C/E Dm Bb | Eb Gm Asus Gm',
+ 'D4:1 G4:1 Bb4:1 A4:1 | F4:1 Bb4:1 D5:2 | Eb5:1 D5:1 Bb4:2 | C5:1 A4:1 F4:2 /'
+ 'G4:1 Bb4:1 G5:2 | F5:1 E5:1 D5:2 | C5:1 Bb4:1 F4:2 | G4:1 C5:1 E5:2 /'
+ 'F5:1 A5:1 C6:2 | G5:1 E5:1 C5:2 | A4:1 D5:1 F5:2 | D5:2 C5:1 Bb4:1 /'
+ 'G4:1 Bb4:1 Eb5:2 | D5:1 Bb4:1 G4:2 | A4:1 E5:1 D5:2 | Bb4:1 A4:1 G4:2'),
+}
 
-
-def arp(song, track, bar, ch, pattern, step, vel=0.45, up=0, bpb=4):
-    """Arpeggiate a chord: pattern indexes into its voicing (+12 per extra octave)."""
-    v = [midi(p) + 12 * up for p in CHORDS[ch]]
-    b = bar * bpb
-    for i, idx in enumerate(pattern):
-        oct_, k = divmod(idx, len(v))
-        song.note(track, b + i * step, v[k] + 12 * oct_, step * 1.6, vel)
-
-
-# --- Tracks ---------------------------------------------------------------------
-
-def title():
-    """The main theme (R10b): the echo grows from one bell into the whole town.
-
-    0-3   intro: a bell counts the echo (A-D-E-F) over a held D, the choir hums
-    4-11  theme A on the piano, harp-like arpeggios, strings underneath
-    12-19 theme B: strings carry the tune, flute answers, choir and timpani
-    20-23 the echo, full: strings, choir and organ, timpani on every bar
-    24-27 coda: the piano alone, the bell once more, back to the start
-    """
-    s = Song(bpm=72, bars=28, seed=11)
-    s.track("pad", "pad", gain=0.8, reverb=0.5)
-    s.track("ch", "choir", gain=0.75, reverb=0.8)
-    s.track("org", "organ", gain=0.45, reverb=0.7)
-    s.track("lh", "piano", gain=0.7, pan=-0.15, reverb=0.35)
-    s.track("rh", "piano", gain=1.0, pan=0.1, reverb=0.4)
-    s.track("harp", "pluck", gain=0.55, pan=-0.3, reverb=0.5)
-    s.track("str", "strings", gain=0.9, pan=0.15, reverb=0.55)
-    s.track("str2", "strings", gain=0.55, pan=-0.2, reverb=0.55)
-    s.track("fl", "flute", gain=0.6, pan=0.35, reverb=0.5)
-    s.track("bell", "bell", gain=0.6, pan=0.35, reverb=0.7)
-    s.track("timp", "timpani", gain=0.75, reverb=0.5)
-    s.track("bass", "bass", gain=0.55, reverb=0.15)
-    a = [("A4", 1.5), ("D5", 0.5), ("E5", 1), ("F5", 1),
-         ("F5", 2), ("E5", 1), ("D5", 1),
-         ("C5", 1.5), ("A4", 0.5), ("C5", 1), ("F5", 1),
-         ("E5", 3), ("G4", 1),
-         ("A4", 1.5), ("D5", 0.5), ("E5", 1), ("F5", 1),
-         ("G5", 2), ("F5", 1), ("D5", 1),
-         ("Bb5", 1.5), ("A5", 0.5), ("G5", 1), ("F5", 1),
-         ("E5", 2), ("C#5", 1), ("A4", 1)]
-    b = [("A5", 1.5), ("D6", 0.5), ("C6", 1), ("A5", 1),
-         ("Bb5", 2), ("A5", 1), ("F5", 1),
-         ("A5", 1.5), ("G5", 0.5), ("F5", 1), ("C5", 1),
-         ("E5", 2), ("D5", 1), ("E5", 1),
-         ("F5", 1.5), ("E5", 0.5), ("D5", 1), ("A4", 1),
-         ("D5", 2), ("F5", 1), ("Bb5", 1),
-         ("A5", 1.5), ("G5", 0.5), ("E5", 1), ("C#5", 1),
-         ("D5", 4)]
-    prog_a = ["Dm", "Bb", "F", "C", "Dm", "Bb", "Gm", "A"]
-    prog_b = ["Dm", "Bb", "F", "C", "Dm", "Bb", "Gm", "A"]
-    # Intro (bars 0-3): a held D, the choir hums, the bell counts the echo.
-    for i in range(4):
-        s.chord("pad", i * 4, CHORDS["Dm"], 4, 0.35 + 0.05 * i)
-        s.note("bass", i * 4, "D2", 4, 0.4)
-    s.chord("ch", 4, ["D4", "A4"], 8, 0.3)
-    melody(s, "bell", 0, [("A5", 2), ("D6", 2), ("E6", 2), ("F6", 6), (None, 4)], 0.4)
-    melody(s, "fl", 2, [(None, 2), ("A5", 1), ("D6", 1), ("E6", 1), ("F6", 3)], 0.35)
-    # Theme A (bars 4-11): piano.
-    for k, ch in enumerate(prog_a):
-        i = 4 + k
-        s.chord("pad", i * 4, CHORDS[ch], 4, 0.45)
-        arp(s, "lh", i, ch, [0, 1, 2, 3, 2, 1, 2, 1], 0.5, 0.33, up=-1 if ch in ("Bb", "Gm") else 0)
-        arp(s, "harp", i, ch, [0, 1, 2, 3], 1.0, 0.25, up=1)
-        s.note("bass", i * 4, midi(root(ch)) - 12, 3.8, 0.5)
-        if k >= 4:
-            s.note("str2", i * 4, midi(CHORDS[ch][1]), 4, 0.3)
-    melody(s, "rh", 4, a, 0.6)
-    echo(s, "bell", 4, a[:4], vel=0.26)
-    # Theme B (bars 12-19): strings take the tune, the flute answers.
-    for k, ch in enumerate(prog_b):
-        i = 12 + k
-        s.chord("pad", i * 4, CHORDS[ch], 4, 0.5)
-        s.chord("ch", i * 4, CHORDS[ch][1:], 4, 0.3)
-        arp(s, "lh", i, ch, [0, 1, 2, 3, 2, 1, 2, 1], 0.5, 0.36)
-        s.note("bass", i * 4, midi(root(ch)) - 12, 3.8, 0.6)
-        s.note("str2", i * 4, midi(CHORDS[ch][0]), 4, 0.35)
-        if k in (0, 4):
-            s.hit("timp", i * 4, 0.55)
-    melody(s, "str", 12, b, 0.55)
-    melody(s, "rh", 12, b, 0.35, octave_shift=1)
-    echo(s, "fl", 12, b[:4], delay=2, vel=0.35, shift=0)
-    echo(s, "fl", 16, b[14:18], delay=2, vel=0.35, shift=0)
-    # The echo, full (bars 20-23).
-    climax = [("A5", 2), ("D6", 1), ("E6", 1), ("F6", 3), ("E6", 1),
-              ("D6", 2), ("Bb5", 2), ("C6", 2), ("A5", 2),
-              ("Bb5", 1.5), ("A5", 0.5), ("G5", 1), ("Bb5", 1), ("A5", 4)]
-    for k, ch in enumerate(["Dm", "Bb", "Gm", "A"]):
-        i = 20 + k
-        s.chord("pad", i * 4, CHORDS[ch], 4, 0.62)
-        s.chord("ch", i * 4, CHORDS[ch], 4, 0.45)
-        s.chord("org", i * 4, CHORDS[ch][:3], 4, 0.4)
-        s.note("bass", i * 4, midi(root(ch)) - 12, 4, 0.7)
-        s.note("str2", i * 4, midi(CHORDS[ch][-1]), 4, 0.45)
-        s.hit("timp", i * 4, 0.75)
-        s.hit("timp", i * 4 + 3.5, 0.4)
-    melody(s, "str", 20, climax, 0.72, octave_shift=-1)
-    melody(s, "fl", 20, climax, 0.4)
-    # Coda (bars 24-27): the piano alone, back to the beginning.
-    for k, ch in enumerate(["Dm", "Bb", "Asus", "Dm"]):
-        i = 24 + k
-        s.chord("pad", i * 4, CHORDS[ch], 4, 0.35 - 0.05 * k)
-        arp(s, "lh", i, ch, [0, 1, 2, 3], 1.0, 0.28)
-    melody(s, "rh", 24, [("A4", 1.5), ("D5", 0.5), ("E5", 1), ("F5", 1), ("E5", 2), ("D5", 2), ("C#5", 3), ("E5", 1), ("D5", 4)], 0.45)
-    s.note("bell", 27 * 4 + 1, "D6", 2, 0.25)
+def make_song(name):
+    c = CHARTS[name]
+    symbols = c.harmony.replace('|', '').split()
+    notes = [bar.strip() for section in c.melody.split('/') for bar in section.split('|')]
+    assert len(symbols) == len(notes) == 16, (name,len(symbols),len(notes))
+    s = Chamber(c.bpm, c.meter * 32, seed=1617 + list(CHARTS).index(name))
+    for ix in range(32):
+        i, take = ix % 16, ix//16
+        b, phrase = ix*c.meter, i//4
+        chord = list(map(midi,H[symbols[i]].split()))
+        root, fifth, low, middle, high = chord
+        p = [fifth, low, middle, high]
+        crest = ([.82,1.,1.16,.85] if not take else [.76,.93,1.10,.64])[phrase]
+        if c.style == 'still':
+            s.note('bow', b+.02, root+12, c.meter*.96,.17*crest,-.25)
+            s.note(c.bed,b+.16,middle,c.meter*.78,.21*crest,.42)
+            if i%4 in (1,2):
+                s.note(c.bed,b+1.55,high,c.meter*.49,.14*crest,-.32)
+        elif c.style in ('crest','urgent'):
+            s.note('bow',b+.04,root+12,c.meter*.86,.28*crest,-.36)
+            s.note('bow',b+.13,low,c.meter*.70,.19*crest,.36)
+            if i not in (7,15):
+                pattern = ((0,0),(.65,1),(1.2,2),(2.15,3),(2.67,1),(3.25,2)) if c.style=='urgent' else ((0,0),(.8,2),(1.8,1),(2.5,3))
+                for t,k in pattern:
+                    s.note(c.bed,b+t,p[k],.72,.29*crest,(-.25,.25)[k%2])
+        else:
+            if i!=15 or not take:
+                s.note('bow' if c.style=='ballad' else 'nylon',b+.025,root+12,c.meter*.87,.17*crest,-.25)
+            pattern = {
+                'ballad': ((.0,0),(.52,1),(1.16,2),(2.52,3)),
+                'open': ((.0,0),(.72,2),(1.45,3)),
+                'circle': ((.0,0),(.63,1),(1.22,2),(2.05,3)),
+                'tide': ((.0,0),(.80,1),(1.54,2),(3.16,3),(4.34,2),(5.05,1)),
+            }[c.style]
+            for t,k in pattern:
+                if i%4==3 and k==3 and (take or phrase!=1):
+                    continue
+                hold = min(c.meter-t,.95 if c.bed!='bow' else 1.80)
+                s.note(c.bed,b+t,p[k],hold,.21*crest,(-.33,.33)[k%2])
+        t=0
+        for j, tok in enumerate(notes[i].split()):
+            n, hold = tok.split(':')
+            d = float(hold)
+            if n!='-':
+                voice = c.answer if take and phrase in (0,2) else c.lead
+                m=midi(n)
+                # Keep the second appearance intimate, then answer in a different register.
+                if take and phrase==3 and c.style!='urgent' and m>=67:
+                    m-=12
+                h = d*(.94 if voice in ('bow','flute','oboe','clar') else .88)
+                s.note(voice,b+t,m,h,(.55 if j==0 else .44)*crest,.03 if not take else .13)
+                if i%4 in (1,2) and j==0 and phrase in (1,2) and c.style!='still':
+                    p2=min(p,key=lambda q: abs(q+12-m+5))
+                    s.note('bow',b+t+.3,p2,min(c.meter-t-.3,d+1),.16*crest,-.47)
+            t+=d
+        assert t==c.meter,(name,i,t,c.meter)
     return s
 
+def render(name):
+    song = make_song(name)
+    audio = song.render()
+    path = OUT / (name + '.ogg')
+    with tempfile.NamedTemporaryFile(suffix='.f32') as raw, tempfile.NamedTemporaryFile(suffix='.ogg',dir=OUT) as ogg:
+        audio.astype('<f4').tofile(raw.name)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','2','-i',raw.name,
+                        '-c:a','libvorbis','-q:a','5','-metadata',f'title={CHARTS[name].title}',
+                        '-metadata','album=Echoes of the Veil: The Tide Remembers',ogg.name],check=True)
+        path.write_bytes(Path(ogg.name).read_bytes())
+    return f'{name}: {song.length:.1f}s → {path.name}'
 
-def day():
-    s = Song(bpm=100, bars=16, seed=21)
-    s.track("ep", "epiano", gain=0.7, pan=-0.2, reverb=0.25)
-    s.track("gtr", "pluck", gain=1.0, pan=0.2, reverb=0.25)
-    s.track("bass", "bass", gain=0.7, reverb=0.05)
-    s.track("pad", "pad", gain=0.5, reverb=0.4)
-    s.track("brush", "brush", gain=0.55, pan=0.1, reverb=0.15)
-    s.track("shk", "shaker", gain=0.35, pan=0.4, reverb=0.1)
-    s.track("kick", "kick", gain=0.5, reverb=0.05)
-    s.track("bell", "bell", gain=0.45, pan=-0.4, reverb=0.5)
-    prog = ["F", "Am", "Bb", "C", "F", "Dm", "Gm7", "C7", "Bb", "C", "Am", "Dm", "Gm", "C", "F", "F"]
-    for i, ch in enumerate(prog):
-        b = i * 4
-        for off in (0.5, 1.5, 2.5, 3.25):
-            s.chord("ep", b + off, [p for p in CHORDS[ch][1:]], 0.45, 0.32)
-        r = midi(root(ch))
-        s.note("bass", b, r - 12, 1.4, 0.7)
-        s.note("bass", b + 1.5, r - 12 + 7, 0.45, 0.5)
-        s.note("bass", b + 2, r - 12 + (12 if i % 2 else 7), 1.4, 0.6)
-        s.chord("pad", b, CHORDS[ch], 4, 0.35)
-        s.hit("kick", b, 0.6)
-        s.hit("kick", b + 2.5, 0.35)
-        s.hit("brush", b + 1, 0.7)
-        s.hit("brush", b + 3, 0.7)
-        for e in range(8):
-            s.hit("shk", b + e * 0.5, 0.5 if e % 2 else 0.8)
-    m = [("C5", .5), ("F5", .5), ("G5", .5), ("A5", 1.5), ("G5", .5), ("F5", .5),
-         ("E5", 1), ("C5", 1), ("E5", .5), ("G5", 1.5),
-         ("F5", .5), ("D5", .5), ("F5", 1), ("Bb5", 1), ("A5", 1),
-         ("G5", 3), (None, 1),
-         ("C5", .5), ("F5", .5), ("G5", .5), ("A5", 1.5), ("C6", .5), ("A5", .5),
-         ("F5", 2), ("D5", 1), ("F5", 1),
-         ("Bb5", 1), ("A5", .5), ("G5", .5), ("F5", 1), ("D5", 1),
-         ("E5", 2), ("G5", 1), ("C5", 1),
-         ("D5", 1), ("F5", 1), ("Bb5", 1.5), ("A5", .5),
-         ("G5", 1), ("E5", 1), ("C5", 2),
-         ("E5", 1), ("A5", 1), ("C6", 1.5), ("B5", .5),
-         ("A5", 2), ("F5", 2),
-         ("G5", 1), ("Bb5", 1), ("D6", 1), ("C6", .5), ("Bb5", .5),
-         ("A5", 1), ("G5", 1), ("E5", 1), ("C5", 1),
-         ("F5", 1.5), ("G5", .5), ("A5", 1), ("C6", 1),
-         ("F5", 3), (None, 1)]
-    melody(s, "gtr", 0, m, 0.75, octave_shift=-1)
-    echo(s, "bell", 0, m[:4], vel=0.25, delay=2, shift=12)
-    echo(s, "bell", 4, m[16:20], vel=0.25, delay=2, shift=12)
-    return s
-
-
-def night():
-    s = Song(bpm=66, bars=16, seed=31)
-    s.track("ep", "epiano", gain=0.9, pan=-0.1, reverb=0.4)
-    s.track("pad", "pad", gain=0.7, reverb=0.5)
-    s.track("bass", "bass", gain=0.55, reverb=0.1)
-    s.track("pn", "piano", gain=0.9, pan=0.2, reverb=0.5)
-    s.track("bell", "bell", gain=0.45, pan=-0.35, reverb=0.7)
-    s.track("hat", "brush", gain=0.5, pan=0.3, reverb=0.3)
-    prog = ["Dm9", "Bbmaj7", "Gm9", "A7sus"] * 4
-    for i, ch in enumerate(prog):
-        b = i * 4
-        voicing = CHORDS["A7"] if (ch == "A7sus" and i % 2 == 1) else CHORDS[ch]
-        s.chord("ep", b, voicing, 2.5, 0.42, strum=0.03)
-        s.chord("ep", b + 2.5, voicing[1:], 1.4, 0.3, strum=0.02)
-        s.chord("pad", b, CHORDS[ch], 4, 0.38)
-        s.note("bass", b, midi(CHORDS[ch][0]) - 12, 3.5, 0.5)
-        if i >= 4:
-            s.hit("hat", b + 1, 0.45)
-            s.hit("hat", b + 3, 0.45)
-            s.hit("hat", b + 3.5, 0.25)
-    m = [(None, 2), ("A5", 1), ("D6", 1),
-         ("C6", 3), ("A5", 1),
-         ("Bb5", 2), ("A5", 1), ("F5", 1),
-         ("E5", 4),
-         (None, 1), ("F5", 1), ("A5", 1), ("D6", 1),
-         ("E6", 2), ("D6", 1), ("C6", 1),
-         ("D6", 1.5), ("Bb5", .5), ("A5", 1), ("G5", 1),
-         ("A5", 4)]
-    m2 = [(None, 2), ("A5", 1), ("D6", 1),
-          ("C6", 2), ("A5", 1), ("G5", 1),
-          ("F5", 2), ("E5", 1), ("D5", 1),
-          ("E5", 4),
-          (None, 1), ("D5", 1), ("E5", 1), ("F5", 1),
-          ("A5", 2), ("G5", 1), ("F5", 1),
-          ("E5", 1.5), ("D5", .5), ("C#5", 1), ("E5", 1),
-          ("D5", 4)]
-    melody(s, "pn", 0, m, 0.5, octave_shift=-1)
-    melody(s, "pn", 8, m2, 0.52)
-    echo(s, "bell", 0, m[:4], vel=0.22, delay=1.5)
-    echo(s, "bell", 8, m2[:4], vel=0.22, delay=1.5)
-    return s
-
-
-def interior():
-    s = Song(bpm=92, bars=16, beats_per_bar=3, seed=41)
-    s.track("box", "musicbox", gain=1.0, pan=0.15, reverb=0.4)
-    s.track("pn", "piano", gain=0.7, pan=-0.15, reverb=0.3)
-    s.track("pad", "pad", gain=0.45, reverb=0.4)
-    prog = ["Bb", "Gm", "Eb", "F", "Bb", "Gm", "Cm", "F", "Eb", "F", "Dm/F", "Gm", "Cm", "F", "Bb", "Bb"]
-    for i, ch in enumerate(prog):
-        b = i * 3
-        v = [midi(p) for p in CHORDS[ch]]
-        s.note("pn", b, v[0] - 12 if v[0] > midi("E3") else v[0], 1.0, 0.45)
-        s.chord("pn", b + 1, v[1:3], 0.8, 0.25)
-        s.chord("pn", b + 2, v[1:3], 0.8, 0.22)
-        s.chord("pad", b, CHORDS[ch], 3, 0.3)
-    m = [("D5", 1), ("F5", 1), ("Bb5", 1), ("A5", 2), ("G5", 1), ("G5", 1), ("F5", 1), ("Eb5", 1), ("F5", 3),
-         ("D5", 1), ("F5", 1), ("D6", 1), ("C6", 2), ("Bb5", 1), ("G5", 1), ("F5", 1), ("Eb5", 1), ("F5", 3),
-         ("G5", 1), ("Bb5", 1), ("Eb6", 1), ("D6", 2), ("C6", 1), ("F5", 1), ("A5", 1), ("D6", 1), ("D6", 2), ("Bb5", 1),
-         ("C6", 1), ("Eb6", 1), ("C6", 1), ("A5", 2), ("C6", 1), ("Bb5", 3), ("D5", 1), ("F5", 1), ("Bb4", 1)]
-    melody(s, "box", 0, m, 0.7, bpb=3)
-    return s
-
-
-def veil():
-    s = Song(bpm=56, bars=16, seed=51)
-    s.track("pad", "pad", gain=1.0, reverb=0.7)
-    s.track("str", "strings", gain=0.7, pan=0.2, reverb=0.7)
-    s.track("bell", "bell", gain=0.6, pan=-0.3, reverb=0.85)
-    s.track("box", "musicbox", gain=0.35, pan=0.4, reverb=0.9)
-    s.track("drone", "bass", gain=0.4, reverb=0.3)
-    prog = ["Dmadd9", "Dmadd9", "Bbmaj7#11", "Bbmaj7#11", "Gm/D", "Gm/D", "Asus", "A",
-            "Dmadd9", "Dmadd9", "Em7b5", "Em7b5", "Bbmaj7#11", "Bbmaj7#11", "Asus", "Asus"]
-    for i in range(0, 16, 2):
-        s.chord("pad", i * 4, CHORDS[prog[i]], 8, 0.55)
-        s.note("drone", i * 4, "D2", 7.8, 0.35)
-        s.note("str", i * 4 + 2, midi(CHORDS[prog[i]][-1]) + 12, 6, 0.4)
-    scale = ["D5", "E5", "F5", "A5", "C6", "D6", "E6"]
-    rng = np.random.default_rng(7)
-    beat = 0.0
-    while beat < 16 * 4 - 2:
-        s.note("bell", beat, scale[rng.integers(len(scale))], 2, float(rng.uniform(0.15, 0.32)))
-        beat += float(rng.choice([1.5, 2, 2.5, 3, 4]))
-    motif = [("A4", 1.5), ("D5", .5), ("E5", 1), ("F5", 3)]
-    melody(s, "box", 8, motif, 0.4, octave_shift=1)
-    echo(s, "bell", 8, motif, delay=2, vel=0.22, shift=0)
-    melody(s, "box", 12, [("F5", 1.5), ("E5", .5), ("D5", 1), ("A4", 3)], 0.35, octave_shift=1)
-    return s
-
-
-def combat():
-    s = Song(bpm=138, bars=16, seed=61)
-    s.track("bass", "bass", gain=0.9, reverb=0.05)
-    s.track("str", "strings", gain=0.9, pan=-0.2, reverb=0.2)
-    s.track("lead", "lead", gain=0.9, pan=0.15, reverb=0.25)
-    s.track("kick", "kick", gain=0.9, reverb=0.05)
-    s.track("snare", "snare", gain=0.6, reverb=0.25)
-    s.track("hat", "hat", gain=0.45, pan=0.3, reverb=0.05)
-    s.track("pad", "pad", gain=0.5, reverb=0.3)
-    prog = ["Dm", "Dm", "Bb", "C", "Dm", "Dm", "Bb", "A", "Gm", "Gm", "Dm", "Dm", "Bb", "C", "A", "A"]
-    for i, ch in enumerate(prog):
-        b = i * 4
-        r = midi(root(ch)) - 12
-        if r > midi("E2"):
-            r -= 12
-        for e, iv in enumerate([0, 0, 12, 0, 10, 0, 7, 0]):
-            s.note("bass", b + e * 0.5, r + iv, 0.42, 0.75 if e % 2 == 0 else 0.55)
-        for e in range(8):
-            if e % 2:
-                s.chord("str", b + e * 0.5, CHORDS[ch][1:], 0.3, 0.5)
-            s.hit("hat", b + e * 0.5, 0.6 if e % 2 else 0.35)
-        s.hit("kick", b, 0.9)
-        s.hit("kick", b + 1.5, 0.6)
-        s.hit("kick", b + 2, 0.85)
-        s.hit("snare", b + 1, 0.7)
-        s.hit("snare", b + 3, 0.75)
-        if i % 4 == 3:
-            s.hit("snare", b + 3.5, 0.5)
-            s.hit("snare", b + 3.75, 0.6)
-        s.chord("pad", b, CHORDS[ch], 4, 0.4)
-    m = [("A4", 1), ("D5", .5), ("E5", .5), ("F5", 2), ("E5", 1), ("D5", .5), ("C5", .5), ("D5", 2),
-         ("A4", 1), ("D5", .5), ("E5", .5), ("F5", 1), ("G5", 1), ("E5", 2), ("C#5", 2)]
-    melody(s, "lead", 4, m, 0.7)
-    m2 = [("D5", 1), ("G5", .5), ("A5", .5), ("Bb5", 2), ("A5", 1), ("G5", 1), ("F5", 1.5), ("E5", .5), ("D5", 2),
-          ("F5", 1), ("G5", 1), ("A5", 2), ("E5", 2), ("C#5", 1), ("E5", 1), ("A5", 4)]
-    melody(s, "lead", 8, m2, 0.75)
-    return s
-
-
-def boss():
-    s = Song(bpm=146, bars=16, seed=71)
-    s.track("bass", "bass", gain=1.0, reverb=0.05)
-    s.track("str", "strings", gain=1.0, pan=-0.25, reverb=0.25)
-    s.track("lead", "lead", gain=0.8, pan=0.2, reverb=0.3)
-    s.track("lead2", "lead", gain=0.5, pan=-0.2, reverb=0.3)
-    s.track("kick", "kick", gain=1.0, reverb=0.05)
-    s.track("snare", "snare", gain=0.7, reverb=0.3)
-    s.track("hat", "hat", gain=0.6, pan=0.3, reverb=0.05)
-    s.track("timp", "timpani", gain=0.8, reverb=0.4)
-    s.track("pad", "pad", gain=0.7, reverb=0.4)
-    s.track("bell", "bell", gain=0.5, reverb=0.6)
-    prog = ["Dm", "Bb", "Gm", "A", "Dm", "F", "Gm", "A", "Bb", "Bb", "C", "C", "Dm", "Bb", "A", "A"]
-    for i, ch in enumerate(prog):
-        b = i * 4
-        r = midi(root(ch)) - 12
-        if r > midi("E2"):
-            r -= 12
-        for e in range(8):
-            s.note("bass", b + e * 0.5, r + (12 if e in (3, 7) else 0), 0.4, 0.8)
-            s.hit("hat", b + e * 0.5, 0.55)
-        for e in (0.5, 1.0, 2.5, 3.0):
-            s.chord("str", b + e, CHORDS[ch][1:], 0.35, 0.55)
-        s.hit("kick", b, 1.0)
-        s.hit("kick", b + 0.75, 0.6)
-        s.hit("kick", b + 2, 0.9)
-        s.hit("snare", b + 1, 0.8)
-        s.hit("snare", b + 3, 0.8)
-        if i % 2 == 0:
-            s.hit("timp", b, 0.8)
-        s.chord("pad", b, CHORDS[ch], 4, 0.45)
-        if i % 4 == 0:
-            s.note("bell", b, midi(root(ch)) + 24, 2, 0.4)
-    m = [("A4", 1), ("D5", 1), ("E5", 1), ("F5", 1), ("F5", 2), ("E5", 1), ("D5", 1),
-         ("Bb4", 1), ("D5", 1), ("G5", 1), ("F5", 1), ("E5", 2), ("C#5", 2),
-         ("A5", 1), ("D6", 1), ("E6", 1), ("F6", 1), ("F6", 2), ("E6", 1), ("D6", 1),
-         ("Bb5", 1), ("D6", 1), ("G6", 1.5), ("F6", .5), ("E6", 3), (None, 1)]
-    melody(s, "lead", 4, m, 0.75)
-    melody(s, "lead2", 4, m, 0.6, octave_shift=-1)
-    m2 = [("D5", 2), ("F5", 2), ("Bb5", 2), ("A5", 2), ("G5", 2), ("E5", 2), ("C5", 2), ("E5", 2),
-          ("F5", 1), ("E5", 1), ("D5", 1), ("A4", 1), ("Bb4", 2), ("D5", 2), ("C#5", 4), ("E5", 4)]
-    melody(s, "lead", 12, m2[:8], 0.7)
-    return s
-
-
-def epilogue():
-    s = Song(bpm=70, bars=16, seed=81)
-    s.track("pn", "piano", gain=1.0, pan=0.1, reverb=0.4)
-    s.track("lh", "piano", gain=0.7, pan=-0.15, reverb=0.35)
-    s.track("str", "strings", gain=0.7, reverb=0.6)
-    s.track("pad", "pad", gain=0.6, reverb=0.5)
-    s.track("bell", "bell", gain=0.5, pan=0.3, reverb=0.7)
-    prog = ["F", "C", "Dm", "Bb", "F", "C", "Bb", "C", "Dm", "Bb", "F", "C", "Bb", "C", "F", "F"]
-    for i, ch in enumerate(prog):
-        s.chord("pad", i * 4, CHORDS[ch], 4, 0.4)
-        arp(s, "lh", i, ch, [0, 2, 3, 2, 1, 2, 3, 2], 0.5, 0.3)
-        if i >= 8:
-            s.note("str", i * 4, midi(CHORDS[ch][-1]) + 12, 4, 0.35)
-    m = [("C5", 1.5), ("F5", .5), ("G5", 1), ("A5", 1), ("A5", 2), ("G5", 1), ("E5", 1),
-         ("F5", 1.5), ("D5", .5), ("F5", 1), ("A5", 1), ("Bb5", 2), ("A5", 1), ("F5", 1),
-         ("C5", 1.5), ("F5", .5), ("G5", 1), ("A5", 1), ("C6", 2), ("Bb5", 1), ("G5", 1),
-         ("F5", 1.5), ("G5", .5), ("A5", 1), ("Bb5", 1), ("G5", 4),
-         ("A5", 1.5), ("D6", .5), ("C6", 1), ("A5", 1), ("Bb5", 2), ("A5", 1), ("F5", 1),
-         ("A5", 1.5), ("G5", .5), ("F5", 1), ("C5", 1), ("E5", 2), ("G5", 2),
-         ("F5", 1.5), ("G5", .5), ("A5", 1), ("Bb5", 1), ("C6", 2), ("E5", 2),
-         ("F5", 4), (None, 4)]
-    melody(s, "pn", 0, m, 0.6)
-    echo(s, "bell", 0, m[:4], vel=0.25)
-    echo(s, "bell", 14, [("F5", 1), ("A5", 1), ("C6", 2)], delay=0, vel=0.3)
-    return s
-
-
-# --- Places and people (R10a) ---------------------------------------------------
-# Each keeps the echo (A-D-E-F, or its major-key shape 5-1-2-3) somewhere in
-# its tune, so the whole soundtrack still sounds like one town.
-
-def farm():
-    """Brook Farm: a fiddle-and-accordion waltz, the echo turned rustic."""
-    s = Song(bpm=138, bars=32, beats_per_bar=3, seed=91)
-    s.track("acc", "accordion", gain=0.9, pan=0.1, reverb=0.25)
-    s.track("gtr", "pluck", gain=0.9, pan=-0.25, reverb=0.2)
-    s.track("bass", "bass", gain=0.7, reverb=0.05)
-    s.track("fid", "strings", gain=0.55, pan=0.3, reverb=0.35)
-    s.track("bell", "bell", gain=0.35, pan=-0.4, reverb=0.6)
-    s.track("shk", "shaker", gain=0.3, pan=0.4, reverb=0.1)
-    prog = ["F", "F", "C", "C", "Dm", "Dm", "Bb", "C", "F", "F", "C", "C", "Bb", "C", "F", "F",
-            "Dm", "Dm", "Bb", "Bb", "F", "F", "C", "C", "Dm", "Bb", "F", "C", "Bb", "C", "F", "F"]
-    for i, ch in enumerate(prog):
-        b = i * 3
-        v = CHORDS[ch]
-        s.note("bass", b, midi(v[0]) - 12 + (7 if i % 2 else 0), 0.9, 0.7)
-        s.chord("gtr", b + 1, v[2:], 0.45, 0.4)
-        s.chord("gtr", b + 2, v[2:], 0.45, 0.35)
-        for e in range(3):
-            s.hit("shk", b + e, 0.6 if e == 0 else 0.35)
-    m = [("A4", 1), ("D5", 1), ("E5", 1), ("F5", 2), ("E5", 1), ("D5", 1), ("C5", 1), ("E5", 1), ("G5", 3),
-         ("F5", 1), ("A5", 1), ("G5", 1), ("F5", 1), ("D5", 2), ("D5", 1), ("E5", 1), ("F5", 1), ("E5", 2), ("C5", 1),
-         ("A4", 1), ("D5", 1), ("E5", 1), ("F5", 2), ("G5", 1), ("A5", 1), ("G5", 1), ("E5", 1), ("C5", 3),
-         ("D5", 1), ("F5", 1), ("Bb5", 1), ("A5", 2), ("G5", 1), ("F5", 3), ("F5", 2), (None, 1)]
-    b2 = [("D5", 1), ("F5", 1), ("A5", 1), ("D6", 2), ("C6", 1), ("Bb5", 1), ("A5", 1), ("G5", 1), ("F5", 3),
-          ("A5", 1), ("C6", 1), ("A5", 1), ("F5", 2), ("A5", 1), ("G5", 1), ("E5", 1), ("C5", 1), ("E5", 2), ("G5", 1),
-          ("F5", 1), ("E5", 1), ("D5", 1), ("D5", 2), ("F5", 1), ("C5", 1), ("F5", 1), ("A5", 1), ("G5", 2), ("E5", 1),
-          ("D5", 1), ("F5", 1), ("Bb5", 1), ("A5", 1), ("G5", 1), ("E5", 1), ("F5", 3), (None, 3)]
-    melody(s, "acc", 0, m, 0.7, bpb=3)
-    melody(s, "acc", 16, b2, 0.72, bpb=3)
-    melody(s, "fid", 16, b2, 0.4, octave_shift=-1, bpb=3)
-    echo(s, "bell", 0, m[:3], delay=1.5, vel=0.25, bpb=3)
-    echo(s, "bell", 8, m[:3], delay=1.5, vel=0.25, bpb=3)
-    return s
-
-
-def harbour():
-    """The quay: a slow shanty in 6/8, the echo on the squeezebox."""
-    s = Song(bpm=220, bars=16, beats_per_bar=6, seed=101)
-    s.track("acc", "accordion", gain=0.95, pan=0.15, reverb=0.3)
-    s.track("acc2", "accordion", gain=0.45, pan=-0.3, reverb=0.3)
-    s.track("bass", "bass", gain=0.75, reverb=0.05)
-    s.track("gtr", "pluck", gain=0.6, pan=-0.2, reverb=0.25)
-    s.track("kick", "kick", gain=0.55, reverb=0.1)
-    s.track("brush", "brush", gain=0.5, pan=0.2, reverb=0.2)
-    s.track("bell", "bell", gain=0.3, pan=0.4, reverb=0.8)
-    prog = ["Dm", "Dm", "C", "C", "Bb", "Bb", "A", "A", "Dm", "Dm", "C", "C", "Bb", "A", "Dm", "Dm"]
-    for i, ch in enumerate(prog):
-        b = i * 6
-        v = CHORDS[ch]
-        s.note("bass", b, midi(v[0]) - 12, 2.5, 0.75)
-        s.note("bass", b + 3, midi(v[0]) - 12 + 7, 2.5, 0.6)
-        s.chord("acc2", b, v[1:], 2.6, 0.35)
-        s.chord("acc2", b + 3, v[1:], 2.6, 0.3)
-        s.chord("gtr", b + 1, v[1:], 0.9, 0.3, strum=0.05)
-        s.chord("gtr", b + 4, v[1:], 0.9, 0.3, strum=0.05)
-        s.hit("kick", b, 0.7)
-        s.hit("brush", b + 3, 0.7)
-    m = [("A4", 2), ("D5", 1), ("E5", 2), ("F5", 1), ("F5", 3), ("E5", 2), ("D5", 1),
-         ("E5", 2), ("G5", 1), ("E5", 2), ("C5", 1), ("C5", 6),
-         ("D5", 2), ("F5", 1), ("Bb5", 2), ("A5", 1), ("G5", 2), ("F5", 1), ("D5", 3),
-         ("E5", 2), ("C#5", 1), ("E5", 2), ("A5", 1), ("A5", 6),
-         ("A5", 2), ("F5", 1), ("D5", 2), ("F5", 1), ("A5", 3), ("D6", 3),
-         ("C6", 2), ("A5", 1), ("G5", 2), ("E5", 1), ("C5", 3), ("E5", 3),
-         ("D5", 2), ("F5", 1), ("Bb5", 2), ("D6", 1), ("C#6", 2), ("A5", 1), ("E5", 3),
-         ("D5", 2), ("E5", 1), ("F5", 2), ("E5", 1), ("D5", 6)]
-    melody(s, "acc", 0, m, 0.75, bpb=6)
-    echo(s, "bell", 0, m[:4], delay=3, vel=0.22, bpb=6)
-    echo(s, "bell", 8, m[24:28], delay=3, vel=0.22, bpb=6)
-    return s
-
-
-def village():
-    """Mill Hill: flute over a nylon guitar, a Sunday afternoon."""
-    s = Song(bpm=84, bars=16, seed=111)
-    s.track("fl", "flute", gain=1.0, pan=0.1, reverb=0.35)
-    s.track("gtr", "pluck", gain=0.8, pan=-0.2, reverb=0.25)
-    s.track("bass", "bass", gain=0.55, reverb=0.05)
-    s.track("pad", "pad", gain=0.45, reverb=0.5)
-    s.track("bell", "bell", gain=0.3, pan=0.35, reverb=0.7)
-    prog = ["F", "C", "Dm", "Bb", "F", "C", "Bb", "C", "Dm", "Am", "Bb", "F", "Gm7", "C", "F", "F"]
-    for i, ch in enumerate(prog):
-        arp(s, "gtr", i, ch, [0, 2, 3, 1, 2, 3, 1, 2], 0.5, 0.35)
-        s.note("bass", i * 4, midi(root(ch)) - 12, 3.6, 0.5)
-        s.chord("pad", i * 4, CHORDS[ch], 4, 0.3)
-    m = [("A4", 1), ("D5", .5), ("E5", .5), ("F5", 2), ("G5", 1.5), ("E5", .5), ("C5", 2),
-         ("D5", 1), ("F5", 1), ("A5", 2), ("G5", 1), ("F5", 1), ("D5", 2),
-         ("C5", 1), ("F5", 1), ("A5", 1.5), ("G5", .5), ("E5", 3), (None, 1),
-         ("D5", 1), ("F5", 1), ("Bb5", 1), ("A5", 1), ("G5", 4),
-         ("A5", 1.5), ("D6", .5), ("C6", 1), ("A5", 1), ("C6", 2), ("E5", 2),
-         ("F5", 1), ("Bb5", 1), ("A5", 1), ("G5", 1), ("A5", 3), (None, 1),
-         ("Bb5", 1), ("A5", 1), ("G5", 1), ("F5", 1), ("E5", 1), ("G5", 1), ("C6", 2),
-         ("A5", 1.5), ("G5", .5), ("F5", 2), ("F5", 3), (None, 1)]
-    melody(s, "fl", 0, m, 0.6)
-    echo(s, "bell", 0, m[:4], delay=2, vel=0.22)
-    echo(s, "bell", 8, m[22:26], delay=2, vel=0.22)
-    return s
-
-
-def abbey():
-    """St Brigid's: the echo as plainchant over an organ pedal."""
-    s = Song(bpm=56, bars=12, seed=121)
-    s.track("ch", "choir", gain=0.9, reverb=0.8)
-    s.track("solo", "choir", gain=0.8, pan=0.1, reverb=0.85)
-    s.track("org", "organ", gain=0.6, pan=-0.1, reverb=0.7)
-    s.track("bell", "bell", gain=0.5, pan=-0.3, reverb=0.9)
-    prog = ["Dm", "Dm", "C", "Dm", "F", "C", "G", "Dm", "F", "Am", "C", "Dm"]
-    for i, ch in enumerate(prog):
-        s.chord("ch", i * 4, CHORDS[ch][1:], 4, 0.35)
-        s.note("org", i * 4, "D2", 4, 0.5)
-        s.chord("org", i * 4, CHORDS[ch][:3], 4, 0.3)
-        if i % 2 == 0:
-            s.note("bell", i * 4, "D3", 3, 0.45)
-    m = [("A4", 2), ("D5", 1), ("E5", 1), ("F5", 3), ("E5", 1), ("D5", 2), ("C5", 1), ("D5", 1), ("A4", 4),
-         ("F5", 1), ("G5", 1), ("A5", 2), ("G5", 1), ("F5", 1), ("E5", 2), ("D5", 1), ("E5", 1), ("F5", 1), ("E5", 1),
-         ("D5", 4), ("A5", 2), ("G5", 2), ("F5", 2), ("E5", 2), ("D5", 2), ("E5", 1), ("C5", 1), ("D5", 4)]
-    melody(s, "solo", 0, m, 0.55, octave_shift=-1)
-    return s
-
-
-def tunnels():
-    """The salt tunnels: drone, drips, and the echo very far away."""
-    s = Song(bpm=70, bars=16, seed=131)
-    s.track("drone", "bass", gain=0.6, reverb=0.4)
-    s.track("pad", "pad", gain=0.8, reverb=0.8)
-    s.track("str", "strings", gain=0.55, pan=-0.2, reverb=0.7)
-    s.track("box", "musicbox", gain=0.55, pan=0.3, reverb=0.9)
-    s.track("drip", "bell", gain=0.35, pan=0.0, reverb=0.9)
-    s.track("timp", "timpani", gain=0.7, reverb=0.6)
-    prog = ["Dm", "Dm", "Bb", "Bb", "Gm", "Gm", "A", "A"] * 2
-    for i, ch in enumerate(prog):
-        b = i * 4
-        s.note("drone", b, midi(root(ch)) - 12, 4, 0.55)
-        s.chord("pad", b, CHORDS[ch][:3], 4, 0.3)
-        if i % 2 == 0:
-            s.hit("timp", b, 0.55)
-        if i >= 8:
-            s.note("str", b, midi(CHORDS[ch][-1]), 4, 0.3)
-    drips = ["D6", "A6", "F6", "E6", "C6", "D7", "A5"]
-    for k in range(22):
-        b = float(s.rng.uniform(0, 16 * 4 - 1))
-        s.note("drip", b, drips[int(s.rng.integers(0, len(drips)))], 0.4, float(s.rng.uniform(0.12, 0.3)))
-    m = [("A4", 2), ("D5", 2), ("E5", 2), ("F5", 6), (None, 4), ("E5", 2), ("D5", 2), ("C#5", 4), (None, 8)]
-    melody(s, "box", 2, m, 0.45)
-    melody(s, "box", 10, m, 0.4, octave_shift=1)
-    return s
-
-
-def jonah():
-    """Jonah Rook: warm, a little swung, a valve set humming in a back room."""
-    s = Song(bpm=88, bars=16, seed=141)
-    s.track("ep", "epiano", gain=0.85, pan=-0.15, reverb=0.3)
-    s.track("mel", "epiano", gain=1.0, pan=0.15, reverb=0.35)
-    s.track("bass", "bass", gain=0.65, reverb=0.05)
-    s.track("brush", "brush", gain=0.45, pan=0.25, reverb=0.2)
-    s.track("bell", "bell", gain=0.3, pan=-0.35, reverb=0.6)
-    prog = ["Bb", "Gm", "Eb", "F", "Bb", "Gm", "Cm", "F", "Eb", "F", "Dm", "Gm", "Cm", "F", "Bb", "Bb"]
-    for i, ch in enumerate(prog):
-        b = i * 4
-        s.chord("ep", b, CHORDS[ch][1:], 1.6, 0.32, strum=0.02)
-        s.chord("ep", b + 2.66, CHORDS[ch][1:], 1.2, 0.26, strum=0.02)
-        r = midi(root(ch)) - 12
-        for k, iv in enumerate((0, 7, 12, 7)):
-            s.note("bass", b + k, r + iv, 0.9, 0.55)
-        s.hit("brush", b + 1, 0.55)
-        s.hit("brush", b + 3, 0.55)
-        s.hit("brush", b + 3.66, 0.3)
-    m = [("F4", 1), ("Bb4", .5), ("C5", .5), ("D5", 2), ("D5", 1), ("Bb4", 1), ("G4", 2),
-         ("G4", 1), ("Bb4", 1), ("Eb5", 1.5), ("D5", .5), ("C5", 4),
-         ("F4", 1), ("Bb4", .5), ("C5", .5), ("D5", 1.5), ("F5", .5), ("G5", 2), ("F5", 1), ("D5", 1),
-         ("Eb5", 1), ("D5", 1), ("C5", 1), ("Bb4", 1), ("C5", 3), (None, 1),
-         ("G5", 1.5), ("F5", .5), ("Eb5", 1), ("G5", 1), ("F5", 2), ("C5", 2),
-         ("D5", 1), ("F5", 1), ("A5", 1.5), ("F5", .5), ("G5", 2), ("D5", 2),
-         ("Eb5", 1), ("G5", 1), ("C5", 1.5), ("D5", .5), ("C5", 1), ("F5", 1), ("A4", 2),
-         ("Bb4", 1), ("D5", 1), ("F5", 2), ("Bb5", 3), (None, 1)]
-    melody(s, "mel", 0, m, 0.55)
-    echo(s, "bell", 0, m[:4], delay=2, vel=0.2)
-    return s
-
-
-def mara():
-    """Mara Venn: a music-box waltz, every note filed in its place."""
-    s = Song(bpm=104, bars=16, beats_per_bar=3, seed=151)
-    s.track("box", "musicbox", gain=1.0, pan=0.2, reverb=0.4)
-    s.track("pn", "piano", gain=0.7, pan=-0.15, reverb=0.3)
-    s.track("tick", "pluck", gain=0.35, pan=0.4, reverb=0.15)
-    s.track("str", "strings", gain=0.4, reverb=0.5)
-    prog = ["Dm", "Gm", "C", "F", "Bb", "Gm", "A7", "Dm", "F", "C", "Dm", "Bb", "Gm", "C", "A", "Dm"]
-    for i, ch in enumerate(prog):
-        b = i * 3
-        v = CHORDS[ch]
-        s.note("pn", b, midi(v[0]) - 12, 2.8, 0.45)
-        s.chord("pn", b + 1, v[1:], 0.8, 0.25)
-        s.chord("pn", b + 2, v[1:], 0.8, 0.22)
-        for e in range(3):
-            s.note("tick", b + e, midi(v[-1]) + 12, 0.15, 0.25)
-        if i >= 8:
-            s.note("str", b, midi(v[-1]), 3, 0.28)
-    m = [("A4", 1), ("D5", 1), ("E5", 1), ("F5", 1.5), ("E5", .5), ("D5", 1), ("E5", 1), ("G5", 1), ("C5", 1),
-         ("F5", 2), ("A5", 1), ("Bb5", 1), ("A5", .5), ("G5", .5), ("F5", 1), ("G5", 1), ("D5", 2),
-         ("C#5", 1), ("E5", 1), ("G5", 1), ("F5", 1), ("E5", 1), ("D5", 1),
-         ("A5", 1), ("C6", 1), ("A5", 1), ("G5", 2), ("E5", 1), ("F5", 1), ("A5", 1), ("D6", 1),
-         ("D6", 1.5), ("C6", .5), ("Bb5", 1), ("Bb5", 1), ("G5", 1), ("D5", 1), ("E5", 1), ("G5", 1), ("C6", 1),
-         ("C#6", 1), ("A5", 1), ("E5", 1), ("D5", 3)]
-    melody(s, "box", 0, m, 0.6, bpb=3)
-    return s
-
-
-def hester():
-    """Hester Ashby: the lighthouse counts eight; for a long time, only seven."""
-    s = Song(bpm=60, bars=16, seed=161)
-    s.track("org", "organ", gain=0.6, reverb=0.6)
-    s.track("fl", "flute", gain=0.9, pan=0.15, reverb=0.5)
-    s.track("count", "bell", gain=0.5, pan=-0.3, reverb=0.7)
-    s.track("bass", "bass", gain=0.5, reverb=0.2)
-    prog = ["Dm", "Bb", "Asus", "Dm", "F", "C", "Am", "Dm", "Dm", "F", "Gm", "Dm", "F", "F", "Gm", "Dm"]
-    for i, ch in enumerate(prog):
-        s.chord("org", i * 4, CHORDS[ch][1:], 4, 0.3)
-        s.note("bass", i * 4, midi(root(ch)) - 12, 4, 0.45)
-    for start, full in ((0, False), (4, False), (8, True), (12, True)):
-        for k in range(8):
-            if k == 7 and not full:
-                continue
-            s.note("count", start * 4 + k, "A5" if k < 7 else "D6", 0.8, 0.3 if k < 7 else 0.4)
-    m = [("A4", 2), ("D5", 2), ("E5", 2), ("F5", 2), ("E5", 4), ("D5", 4),
-         ("F5", 2), ("A5", 2), ("G5", 2), ("F5", 2), ("E5", 3), ("C5", 1), ("D5", 4),
-         ("A5", 2), ("D6", 2), ("C6", 2), ("A5", 2), ("Bb5", 2), ("G5", 2), ("A5", 4),
-         ("F5", 2), ("G5", 2), ("A5", 2), ("C6", 2), ("Bb5", 2), ("A5", 2), ("A5", 4)]
-    melody(s, "fl", 0, m, 0.55)
-    return s
-
-
-TRACKS = {"title": title, "day": day, "night": night, "interior": interior, "veil": veil,
-          "combat": combat, "boss": boss, "epilogue": epilogue,
-          "farm": farm, "harbour": harbour, "village": village, "abbey": abbey, "tunnels": tunnels,
-          "jonah": jonah, "mara": mara, "hester": hester}
-
-
-def write_ogg(name: str, audio: np.ndarray) -> str:
-    os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, name + ".ogg")
-    with tempfile.NamedTemporaryFile(suffix=".f32") as tmp:
-        audio.astype("<f4").tofile(tmp.name)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2",
-                        "-i", tmp.name, "-c:a", "libvorbis", "-q:a", "5", path], check=True)
-    return path
-
-
-if __name__ == "__main__":
-    names = sys.argv[1:] or list(TRACKS)
-    for n in names:
-        song = TRACKS[n]()
-        audio = song.render()
-        p = write_ogg(n, audio)
-        print(f"{n}: {song.length:.1f}s -> {os.path.relpath(p)}")
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('names',nargs='*')
+    args=parser.parse_args()
+    synthetic=[name for name in CHARTS if name!='title']
+    unknown=set(args.names)-set(synthetic)
+    if 'title' in unknown:
+        parser.error('the in-game title is licensed separately')
+    if unknown:
+        parser.error(f'unknown cue: {sorted(unknown)}')
+    OUT.mkdir(exist_ok=True, parents=True)
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        for report in pool.map(render,args.names or synthetic):
+            print(report,flush=True)

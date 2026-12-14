@@ -1,0 +1,11 @@
+{
+  "INV_WALLET": {"en": "£%d · Resonance %d", "ru": "£%d · Резонанс %d"},
+  "INV_LOADOUT": {"en": "Equipped gear", "ru": "Снаряжение"},
+  "INV_DETAILS": {"en": "Selected item", "ru": "Подробнее"},
+  "INV_LABEL_WEAPON": {"en": "Weapon", "ru": "Оружие"},
+  "INV_LABEL_TRINKET": {"en": "Amulet", "ru": "Амулет"},
+  "INV_EQUIPPED": {"en": "Equipped", "ru": "Экипировано"},
+  "PROG_STATS": {"en": "Attributes · %d points", "ru": "Характеристики · %d очк."},
+  "PROG_LEARN_ACTION": {"en": "Learn", "ru": "Изучить"},
+  "PROG_TALENT_COMPLETE": {"en": "All steps learned", "ru": "Все ступени изучены"}
+}

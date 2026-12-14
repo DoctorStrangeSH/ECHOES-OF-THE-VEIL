@@ -34,12 +34,12 @@ palette_id = "salt_tunnels"
 layout = "############
 #WWWWWWWWWW#
 #wwwwwwwwww#
-#ffffffffff#
-#ffffffffff#
-#ffffffffff#
-#ffffffffff#
-#ffffffffff#
-#####ff#####"
+#dddrrrrfff#
+#dddrrrrfff#
+#dddrrrrfff#
+#ffffrrffff#
+#ffffrrffff#
+#####rr#####"
 
 [node name="FloorDecor" type="Node2D" parent="."]
 
@@ -50,14 +50,24 @@ y_sort_enabled = true
 
 [node name="NpcAnchors" type="Node2D" parent="."]
 
+[node name="CacheLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(67, 52)
+texture_path = "res://assets/original/underpass-steel-lamp.png"
+placeholder_size = Vector2i(16, 23)
+placeholder_color = Color(0.447,0.420,0.400, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.98, 0.78, 0.58, 1)
+light_offset = Vector2(0, -9)
+light_radius = 27
+
 [node name="Chest" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(96, 72)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/11_Halloween_Singles_Shadowless/Halloween_Singles_Shadowless_95.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/rook-stamped-crate.png"
+placeholder_size = Vector2i(32, 22)
 placeholder_color = Color(0.478,0.439,0.408, 1)
 collision_size = Vector2(17, 10)
 collision_offset = Vector2(6.5, -15)
-casts_shadow = true
 
 [node name="Charm" parent="Entities" instance=ExtResource("16_pickup")]
 position = Vector2(96, 88)
@@ -74,11 +84,12 @@ lines = PackedStringArray("SALT_CACHE_1", "SALT_CACHE_2")
 
 [node name="Barrel" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(40, 72)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_1.png"
-placeholder_size = Vector2i(16, 16)
+texture_path = "res://assets/original/rook-open-ledger.png"
+placeholder_size = Vector2i(32, 25)
 placeholder_color = Color(0.478,0.439,0.408, 1)
 collision_size = Vector2(12, 8)
 collision_offset = Vector2(0, -4)
+casts_shadow = true
 
 [node name="Web" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(160, 64)
