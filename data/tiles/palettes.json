@@ -263,7 +263,10 @@
    ],
    "solid": true,
    "placeholder": "#23222c"
-  }
+  },
+  "c": {"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[34,33],[35,33],[34,34],[35,34]],"placeholder":"#ab8c73","grid":[2,2]},
+  "b": {"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[43,16]],"placeholder":"#aa817e","edging":"#e2c999"},
+  "t": {"texture":"modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png","tiles":[[43,13]],"placeholder":"#986d61","edging":"#e2c999"}
  },
  "ashbridge_museum": {
   "f": {

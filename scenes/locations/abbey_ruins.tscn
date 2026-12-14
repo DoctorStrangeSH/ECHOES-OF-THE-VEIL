@@ -43,18 +43,18 @@ gggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggg
+gggggggggggggggggooooooggggggggggggggggg
+ggggggggggggggggoooooooogggggggggggggggg
+ggggggggggggggggoooooooogggggggggggggggg
+ggggggggggggggggoooooooogggggggggggggggg
+gggggggggggggggggooooooggggggggggggggggg
+ddddggggddddddggoooooooggggggggggggggggg
+ddddddddddddddddoooooogggggggggggggggggg
+ddddddddddddddddoooooogggggggggggggggggg
+ddddggggggggggggggoooogggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggddggggggggggggggggggg
-gggggggggggggggggggddggggggggggggggggggg
-gggggggggggggggggggddggggggggggggggggggg
-gggggggggggggggggggddggggggggggggggggggg
-dddddddddddddddddddddddddddddddddddddddd
-dddddddddddddddddddddddddddddddddddddddd
-dddddddddddddddddddddddddddddddddddddddd
-dddddddddddddddddddddddddddddddddddddddd
-gggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggg
+gggggggdddddggggggggggggggggdddddggggggg
+ggggggggddddggggggggggggggggdddddggggggg
 gggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggg
@@ -88,7 +88,7 @@ interaction_priority = 20
 dialogue_id = &"abbey_altar"
 
 [node name="Rubble1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(120, 140)
+position = Vector2(52, 222)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Stone_1.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.439,0.439,0.439, 1)
@@ -96,7 +96,7 @@ collision_size = Vector2(12, 6)
 collision_offset = Vector2(0, -3)
 
 [node name="Rubble2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(160, 120)
+position = Vector2(50, 287)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Stone_2.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.439,0.439,0.439, 1)
@@ -104,7 +104,7 @@ collision_size = Vector2(12, 6)
 collision_offset = Vector2(0, -3)
 
 [node name="Rubble3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(500, 130)
+position = Vector2(245, 207)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Stone_3.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.439,0.439,0.439, 1)
@@ -112,7 +112,7 @@ collision_size = Vector2(12, 6)
 collision_offset = Vector2(0, -3)
 
 [node name="Rubble4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(540, 150)
+position = Vector2(393, 208)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Stone_4.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.439,0.439,0.439, 1)
@@ -120,7 +120,7 @@ collision_size = Vector2(12, 6)
 collision_offset = Vector2(0, -3)
 
 [node name="Rubble5" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(90, 360)
+position = Vector2(91, 346)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Stone_5.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.439,0.439,0.439, 1)
@@ -128,7 +128,7 @@ collision_size = Vector2(12, 6)
 collision_offset = Vector2(0, -3)
 
 [node name="Rubble6" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(560, 360)
+position = Vector2(560, 350)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Stone_6.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.439,0.439,0.439, 1)
@@ -219,26 +219,26 @@ collision_size = Vector2(12, 6)
 collision_offset = Vector2(0, -3)
 
 [node name="Candle1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(260, 190)
+position = Vector2(270, 187)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Big_Red_Candle.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.878,0.627,0.251, 1)
 collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
-light_color = Color(1.00, 0.65, 0.30, 1)
-light_offset = Vector2(0, -11)
-light_radius = 22
+light_color = Color(1.00, 0.67, 0.41, 1)
+light_offset = Vector2(0, -10)
+light_radius = 28
 
 [node name="Candle2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(380, 190)
+position = Vector2(371, 187)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Big_Brown_Candle.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.878,0.627,0.251, 1)
 collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
-light_color = Color(1.00, 0.65, 0.30, 1)
-light_offset = Vector2(0, -11)
-light_radius = 22
+light_color = Color(1.00, 0.67, 0.41, 1)
+light_offset = Vector2(0, -10)
+light_radius = 28
 
 [node name="Candle3" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(290, 200)
@@ -247,9 +247,9 @@ placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.878,0.627,0.251, 1)
 collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
-light_color = Color(1.00, 0.65, 0.30, 1)
-light_offset = Vector2(0, -11)
-light_radius = 22
+light_color = Color(1.00, 0.67, 0.41, 1)
+light_offset = Vector2(0, -10)
+light_radius = 28
 
 [node name="Candle4" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(350, 200)
@@ -258,9 +258,9 @@ placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.878,0.627,0.251, 1)
 collision_size = Vector2(6, 4)
 collision_offset = Vector2(0, -2)
-light_color = Color(1.00, 0.65, 0.30, 1)
-light_offset = Vector2(0, -11)
-light_radius = 22
+light_color = Color(1.00, 0.67, 0.41, 1)
+light_offset = Vector2(0, -10)
+light_radius = 28
 
 [node name="DeadTree1" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(60, 200)
@@ -287,15 +287,6 @@ placeholder_size = Vector2i(16, 32)
 placeholder_color = Color(0.125,0.125,0.125, 1)
 collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
-
-[node name="GateL" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(40, 250)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_High_Gate.png"
-placeholder_size = Vector2i(48, 80)
-placeholder_color = Color(0.251,0.251,0.251, 1)
-collision_size = Vector2(16, 8)
-collision_offset = Vector2(0, -4)
-casts_shadow = true
 
 [node name="Echo1" parent="Entities" instance=ExtResource("12_enemy")]
 position = Vector2(200, 250)
