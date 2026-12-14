@@ -20,7 +20,7 @@ NO_RELEASE_PREFIXES = ("tools/", "tests/", "docs/", "data/debug/")
 # Only LimeZu families covered by docs/art/limezu-inventory-2026-11-14.md.
 # 'derived' is the game's palette/atlas directory, not a third-party pack.
 REVIEWED_ART = {"derived", "modern_exteriors", "modern_interiors", "modern_farm", "modern_ui", "modern_office"}
-REQUIRED = {"project.binary", "data/audio/score.json"}
+REQUIRED = {"project.binary", "data/audio/score.json", "assets/original/greyford-item-icons.png.import"}
 
 
 def read_exact(stream, length):

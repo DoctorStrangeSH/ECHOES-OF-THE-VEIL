@@ -38,6 +38,32 @@ static func load_texture(path: String) -> Texture2D:
 	return load(full) as Texture2D
 
 
+## Item icon descriptors accept stand-alone textures or a 16 px atlas cell.
+## Both the inventory and the attack animation resolve the same descriptor.
+static func load_item_icon(path: String) -> Texture2D:
+	if not path.contains("#"):
+		return load_texture(path)
+	var parts := path.split("#")
+	if parts.size() != 2:
+		return null
+	var cell := parts[1].split(",")
+	if cell.size() != 2 or not cell[0].is_valid_int() or not cell[1].is_valid_int():
+		return null
+	var sheet := load_texture(parts[0])
+	if sheet == null:
+		return null
+	var col := int(cell[0])
+	var row := int(cell[1])
+	var grid_size := Vector2(sheet.get_size()) / float(TILE_SIZE)
+	if col < 0 or row < 0 or col + 1.0 > grid_size.x or row + 1.0 > grid_size.y:
+		return null
+	var icon := AtlasTexture.new()
+	icon.atlas = sheet
+	icon.region = Rect2(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE)
+	icon.filter_clip = true
+	return icon
+
+
 ## Character generator layer, e.g. layer="Hairstyles", id="Hairstyle_07_03".
 static func character_layer_path(layer: String, id: String) -> String:
 	if id.is_empty():

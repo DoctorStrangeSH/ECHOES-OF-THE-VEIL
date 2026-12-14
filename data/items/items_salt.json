@@ -6,7 +6,7 @@
   "color": "#a08040",
   "value": 0,
   "stack": 1,
-  "icon": "raven_icons/raven_16x16.png#2,11"
+  "icon": "res://assets/original/greyford-item-icons.png#8,1"
  },
  "salt_charm": {
   "category": "trinket",
@@ -18,7 +18,7 @@
    "dodge_cooldown_mult": 0.8,
    "speed_mult": 1.05
   },
-  "icon": "raven_icons/raven_16x16.png#14,23"
+  "icon": "res://assets/original/greyford-item-icons.png#9,1"
  },
  "silver_tally": {
   "category": "valuable",
@@ -27,6 +27,6 @@
   "color": "#c0c0d0",
   "value": 40,
   "stack": 1,
-  "icon": "raven_icons/raven_16x16.png#3,9"
+  "icon": "res://assets/original/greyford-item-icons.png#4,2"
  }
 }

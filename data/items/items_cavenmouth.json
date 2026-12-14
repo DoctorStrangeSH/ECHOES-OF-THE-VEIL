@@ -6,7 +6,7 @@
   "color": "#e0d0a0",
   "value": 0,
   "stack": 1,
-  "icon": "raven_icons/raven_16x16.png#13,5"
+  "icon": "res://assets/original/greyford-item-icons.png#6,3"
  },
  "letter_theo": {
   "category": "key",
@@ -15,7 +15,7 @@
   "color": "#e0d0a0",
   "value": 0,
   "stack": 1,
-  "icon": "raven_icons/raven_16x16.png#14,5"
+  "icon": "res://assets/original/greyford-item-icons.png#7,3"
  },
  "letter_jonah": {
   "category": "key",
@@ -24,7 +24,7 @@
   "color": "#e0d0a0",
   "value": 0,
   "stack": 1,
-  "icon": "raven_icons/raven_16x16.png#15,5"
+  "icon": "res://assets/original/greyford-item-icons.png#8,3"
  },
  "fish_and_chips": {
   "category": "consumable",
@@ -36,7 +36,7 @@
   "use": {
    "heal": 2
   },
-  "icon": "raven_icons/raven_16x16.png#13,25"
+  "icon": "res://assets/original/greyford-item-icons.png#9,4"
  },
  "seaside_rock": {
   "category": "consumable",
@@ -48,7 +48,7 @@
   "use": {
    "heal": 1
   },
-  "icon": "raven_icons/raven_16x16.png#0,17"
+  "icon": "res://assets/original/greyford-item-icons.png#7,5"
  },
  "car_keys": {
   "category": "key",
@@ -57,7 +57,7 @@
   "color": "#c0c0c0",
   "value": 0,
   "stack": 1,
-  "icon": "raven_icons/raven_16x16.png#1,11"
+  "icon": "res://assets/original/greyford-item-icons.png#0,2"
  },
  "agnes_card": {
   "category": "key",
@@ -66,6 +66,6 @@
   "color": "#e0d8c0",
   "value": 0,
   "stack": 1,
-  "icon": "raven_icons/raven_16x16.png#4,19"
+  "icon": "res://assets/original/greyford-item-icons.png#1,3"
  }
 }

@@ -9,7 +9,7 @@
   "use": {
    "heal": 1
   },
-  "icon": "raven_icons/raven_16x16.png#0,32"
+  "icon": "res://assets/original/greyford-item-icons.png#4,4"
  },
  "meat_pie": {
   "category": "consumable",
@@ -21,7 +21,7 @@
   "use": {
    "heal": 3
   },
-  "icon": "raven_icons/raven_16x16.png#5,32"
+  "icon": "res://assets/original/greyford-item-icons.png#6,4"
  },
  "ice_cream": {
   "category": "consumable",
@@ -33,7 +33,7 @@
   "use": {
    "heal": 1
   },
-  "icon": "raven_icons/raven_16x16.png#3,32"
+  "icon": "res://assets/original/greyford-item-icons.png#7,4"
  },
  "cocoa": {
   "category": "consumable",
@@ -45,7 +45,7 @@
   "use": {
    "heal": 2
   },
-  "icon": "raven_icons/raven_16x16.png#0,33"
+  "icon": "res://assets/original/greyford-item-icons.png#0,4"
  },
  "mooring_bread_basket": {
   "category": "key",
@@ -54,6 +54,6 @@
   "color": "#c79556",
   "value": 0,
   "stack": 1,
-  "icon": "raven_icons/raven_16x16.png#0,32"
+  "icon": "res://assets/original/greyford-item-icons.png#5,4"
  }
 }

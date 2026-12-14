@@ -42,6 +42,13 @@ func exercise() -> void:
 	for data_path in ["dialogue/harbour.json", "localization/jonah_quay.json", "localization/mara_green.json", "localization/last_round.json", "world/world_map.json", "economy/home_upgrades.json"]:
 		check(FileAccess.file_exists("res://data/" + data_path), "%s is included as runtime data" % data_path)
 	check(not ResourceLoader.exists("res://tests/archive_routes_test.tscn"), "development tests do not ship")
+	var inventory := root.get_node("Inventory")
+	for id in [&"brass_compass", &"sea_glass", &"lantern_blade", &"wrench", &"bell_carp"]:
+		var icon := inventory.call("icon_of", id) as AtlasTexture
+		check(icon != null and icon.region.size == Vector2(16, 16), "%s uses the shipped Greyford atlas" % id)
+	for folder in ["raven_icons", "rpg_arsenal", "shields_24"]:
+		check(ResourceLoader.list_directory("res://assets/limezu/" + folder).is_empty(),
+			"retired icon group is absent from the package: " + folder)
 	if "require-art" in OS.get_cmdline_user_args():
 		var art := load("res://systems/content/asset_library.gd")
 		check(art.has_limezu(), "the pinned character art is in the package")

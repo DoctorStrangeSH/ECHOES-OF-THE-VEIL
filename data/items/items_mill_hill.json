@@ -6,7 +6,7 @@
   "color": "#c0b090",
   "value": 0,
   "stack": 1,
-  "icon": "raven_icons/raven_16x16.png#15,7"
+  "icon": "res://assets/original/greyford-item-icons.png#1,1"
  },
  "brigid_rosary": {
   "category": "trinket",
@@ -17,7 +17,7 @@
   "mods": {
    "max_health": 1
   },
-  "icon": "raven_icons/raven_16x16.png#4,7"
+  "icon": "res://assets/original/greyford-item-icons.png#2,1"
  },
  "ploughmans": {
   "category": "consumable",
@@ -29,7 +29,7 @@
   "use": {
    "heal": 3
   },
-  "icon": "raven_icons/raven_16x16.png#0,31"
+  "icon": "res://assets/original/greyford-item-icons.png#6,5"
  },
  "cider": {
   "category": "consumable",
@@ -41,6 +41,6 @@
   "use": {
    "heal": 1
   },
-  "icon": "raven_icons/raven_16x16.png#6,31"
+  "icon": "res://assets/original/greyford-item-icons.png#2,4"
  }
 }

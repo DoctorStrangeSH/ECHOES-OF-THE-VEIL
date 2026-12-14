@@ -20,6 +20,7 @@ os.chdir(ROOT)
 ART = 'assets/limezu'
 errors, notes = [], []
 ORIGINAL_PROPS = {
+    'assets/original/greyford-item-icons.png': '9db7ecdb59f9e2ec6fdcb3ada0aaca25b1716440bc0fc5fe2dec07c76f6231cd',
     'assets/original/salt-cache-open.png': '79a9ac46872a707ef4583eafb95199f3b146e35e39010d897b91e0fea53161c4',
     'assets/original/salt-cache-crack.png': 'a754281f355aafaf11ad519e5d79b9762d44de254dc4e444e2718fbb18741146',
     'assets/original/rook-repair-toolkit.png': 'dd55bdbcce036682dde6d9f29fcc7a012f8594bb4290a7ec0bd7d49522cd69c5',

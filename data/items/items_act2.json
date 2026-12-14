@@ -5,7 +5,7 @@
   "desc": "ITEM_LAST_TICKET_DESC",
   "color": "#d0c080",
   "evidence": "e_last_ticket",
-  "icon": "raven_icons/raven_16x16.png#8,6"
+  "icon": "res://assets/original/greyford-item-icons.png#0,3"
  },
  "rook_stamp": {
   "category": "key",
@@ -13,6 +13,6 @@
   "desc": "ITEM_ROOK_STAMP_DESC",
   "color": "#806040",
   "evidence": "e_rook_stamp",
-  "icon": "raven_icons/raven_16x16.png#13,7"
+  "icon": "res://assets/original/greyford-item-icons.png#9,0"
  }
 }

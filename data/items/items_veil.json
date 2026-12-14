@@ -6,7 +6,7 @@
   "color": "#b0c8ff",
   "value": 0,
   "stack": 999,
-  "icon": "raven_icons/raven_16x16.png#12,10"
+  "icon": "res://assets/original/greyford-item-icons.png#3,1"
  },
  "shard_lantern": {
   "category": "trinket",
@@ -18,7 +18,7 @@
    "flash_cooldown_mult": 0.75,
    "flash_radius_mult": 1.15
   },
-  "icon": "raven_icons/raven_16x16.png#10,5"
+  "icon": "res://assets/original/greyford-item-icons.png#2,0"
  },
  "shard_ribbon": {
   "category": "trinket",
@@ -29,7 +29,7 @@
   "mods": {
    "max_health": 2
   },
-  "icon": "raven_icons/raven_16x16.png#4,16"
+  "icon": "res://assets/original/greyford-item-icons.png#4,1"
  },
  "shard_compass": {
   "category": "trinket",
@@ -41,7 +41,7 @@
    "dodge_cooldown_mult": 0.75,
    "dodge_distance_mult": 1.2
   },
-  "icon": "raven_icons/raven_16x16.png#15,20"
+  "icon": "res://assets/original/greyford-item-icons.png#3,2"
  },
  "bound_index": {
   "category": "trinket",
@@ -54,6 +54,6 @@
    "finisher_bonus": 1,
    "flash_cooldown_mult": 0.85
   },
-  "icon": "raven_icons/raven_16x16.png#3,18"
+  "icon": "res://assets/original/greyford-item-icons.png#7,2"
  }
 }

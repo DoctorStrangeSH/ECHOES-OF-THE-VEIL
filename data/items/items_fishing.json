@@ -9,7 +9,7 @@
   "use": {
    "heal": 1
   },
-  "icon": "raven_icons/raven_16x16.png#8,22"
+  "icon": "res://assets/original/greyford-item-icons.png#8,5"
  },
  "cod": {
   "category": "fish",
@@ -18,7 +18,7 @@
   "color": "#b0a070",
   "value": 9,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#9,22"
+  "icon": "res://assets/original/greyford-item-icons.png#9,5"
  },
  "plaice": {
   "category": "fish",
@@ -27,7 +27,7 @@
   "color": "#c09060",
   "value": 10,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#15,22"
+  "icon": "res://assets/original/greyford-item-icons.png#0,6"
  },
  "sea_bass": {
   "category": "fish",
@@ -36,7 +36,7 @@
   "color": "#a0b0c0",
   "value": 16,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#11,22"
+  "icon": "res://assets/original/greyford-item-icons.png#1,6"
  },
  "conger": {
   "category": "fish",
@@ -48,7 +48,7 @@
   "use": {
    "heal": 2
   },
-  "icon": "raven_icons/raven_16x16.png#5,21"
+  "icon": "res://assets/original/greyford-item-icons.png#2,6"
  },
  "harbour_crab": {
   "category": "fish",
@@ -57,7 +57,7 @@
   "color": "#d06040",
   "value": 5,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#2,22"
+  "icon": "res://assets/original/greyford-item-icons.png#9,6"
  },
  "herring_1962": {
   "category": "fish",
@@ -66,7 +66,7 @@
   "color": "#c0e8ff",
   "value": 40,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#12,22"
+  "icon": "res://assets/original/greyford-item-icons.png#3,6"
  },
  "perch": {
   "category": "fish",
@@ -75,7 +75,7 @@
   "color": "#90a050",
   "value": 5,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#13,21"
+  "icon": "res://assets/original/greyford-item-icons.png#4,6"
  },
  "roach": {
   "category": "fish",
@@ -84,7 +84,7 @@
   "color": "#b0b0c0",
   "value": 4,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#12,21"
+  "icon": "res://assets/original/greyford-item-icons.png#5,6"
  },
  "pike": {
   "category": "fish",
@@ -93,7 +93,7 @@
   "color": "#607a40",
   "value": 20,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#10,22"
+  "icon": "res://assets/original/greyford-item-icons.png#6,6"
  },
  "carp": {
   "category": "fish",
@@ -102,7 +102,7 @@
   "color": "#c0a050",
   "value": 15,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#14,21"
+  "icon": "res://assets/original/greyford-item-icons.png#7,6"
  },
  "bell_carp": {
   "category": "fish",
@@ -111,7 +111,7 @@
   "color": "#d0d8ff",
   "value": 50,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#14,22"
+  "icon": "res://assets/original/greyford-item-icons.png#8,6"
  },
  "fishing_rod": {
   "category": "key",
@@ -129,6 +129,6 @@
   "color": "#c04030",
   "value": 22,
   "stack": 20,
-  "icon": "raven_icons/raven_16x16.png#5,22"
+  "icon": "res://assets/original/greyford-item-icons.png#0,7"
  }
 }
