@@ -14,6 +14,7 @@ enum State { DORMANT, LOW, RISING, HIGH, RECEDING, STUNNED, DEAD }
 const MAX_HEALTH := 34
 const SHARD_SCENE := preload("res://scenes/combat/memory_shard.tscn")
 const MOTE_SCENE := preload("res://scenes/combat/resonance_mote.tscn")
+const SURFACE_SPOTS := [Vector2(0, 0), Vector2(-90, 20), Vector2(90, 20), Vector2(0, 40)]
 const TINT := Color(0.7, 0.85, 1.0, 0.92)
 
 @export var boss_id: StringName = &"archivist"
@@ -32,6 +33,8 @@ var _throw := 0.0
 var _hurt: Hurtbox
 var _flash := 0.0
 var _home := Vector2.ZERO
+var _next_surface := Vector2.ZERO
+var _surface_hint: Node2D
 
 @onready var sprite: LayeredCharacterSprite = $Sprite
 
@@ -67,6 +70,10 @@ func _ready() -> void:
 	water.z_index = 1
 	get_parent().add_child.call_deferred(water)
 	water.set_deferred("global_position", _home + arena_offset)
+	_surface_hint = Node2D.new()
+	_surface_hint.z_index = 2
+	_surface_hint.draw.connect(_draw_surface_hint)
+	add_child(_surface_hint)
 
 
 func _defeated_flag() -> StringName:
@@ -102,6 +109,7 @@ func stun(seconds: float) -> void:
 
 
 func _enter(s: State, t: float) -> void:
+	var prepared_resurface := state == State.RECEDING
 	state = s
 	_timer = t
 	_hurt.set_deferred("monitorable", not is_submerged())
@@ -111,13 +119,19 @@ func _enter(s: State, t: float) -> void:
 			Sfx.play(&"shard", 0.1, -4.0)
 		State.RECEDING:
 			water.set_target(0.0, 0.8)
+			_next_surface = _pick_surface()
 		State.LOW:
-			_surface()
+			_surface(prepared_resurface)
+	_surface_hint.queue_redraw()
 
 
-func _surface() -> void:
-	var spots := [Vector2(0, 0), Vector2(-90, 20), Vector2(90, 20), Vector2(0, 40)]
-	global_position = _home + spots[randi() % spots.size()]
+func _pick_surface() -> Vector2:
+	return _home + SURFACE_SPOTS[randi() % SURFACE_SPOTS.size()]
+
+
+func _surface(prepared: bool) -> void:
+	global_position = _next_surface if prepared else _pick_surface()
+	_next_surface = Vector2.ZERO
 	sprite.modulate.a = TINT.a
 
 
@@ -179,9 +193,21 @@ func _drop_ledger(player: Node2D) -> void:
 	var m := StampMarker.new()
 	m.delay = 0.95
 	m.radius = 15.0
+	m.ledger_warning = true
+	m.z_index = 2  # readable above water regardless of scene draw order
 	m.global_position = player.global_position
 	get_parent().add_child(m)
 	Sfx.play(&"stamp_warn", 0.05, -4.0)
+
+
+func _draw_surface_hint() -> void:
+	if state != State.RECEDING:
+		return
+	# Twin amber ripples mark where the Archivist will stand after the tide.
+	var point := _surface_hint.to_local(_next_surface)
+	_surface_hint.draw_set_transform(point, 0.0, Vector2(1.0, 0.58))
+	_surface_hint.draw_arc(Vector2.ZERO, 13.0, 0, TAU, 32, Color(1.0, 0.74, 0.33, 0.88), 1.5, true)
+	_surface_hint.draw_arc(Vector2.ZERO, 8.0, 0, TAU, 24, Color(1.0, 0.88, 0.57, 0.80), 1.0, true)
 
 
 func _on_hit(damage: int, _from: Vector2, _knockback: float) -> void:

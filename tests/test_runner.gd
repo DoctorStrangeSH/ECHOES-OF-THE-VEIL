@@ -848,6 +848,30 @@ func test_combat_depth() -> void:
 	await get_tree().process_frame
 
 
+func test_hit_impulse_does_not_accumulate_each_physics_tick() -> void:
+	GameState.reset_for_new_game()
+	GameState.is_playing = true
+	var player := (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
+	player.position = Vector2(10240.0, 10240.0)
+	add_child(player)
+	player.combat_enabled = true
+	for direction: StringName in [&"move_left", &"move_right", &"move_up", &"move_down"]:
+		Input.action_release(direction)
+	await get_tree().physics_frame
+	var start := player.global_position
+	var hp := player.health.health
+	check(player.hurtbox.receive(1, start + Vector2.LEFT * 10.0, 170.0), "ledger-strength hit connects")
+	for frame in 40:
+		await get_tree().physics_frame
+	var displacement := player.global_position - start
+	check(displacement.x > 12.0 and displacement.x < 22.0, "hit moves the player about one tile, not across the room (got %s)" % displacement)
+	check(is_zero_approx(displacement.y) and player.velocity.is_zero_approx(), "no drift perpendicular to the hit, or after it ends")
+	check(player.health.health == hp - 1, "same one-heart damage")
+	player.queue_free()
+	GameState.is_playing = false
+	await get_tree().process_frame
+
+
 func test_dodge_cancels_a_charged_blow_without_releasing_it() -> void:
 	GameState.reset_for_new_game()
 	GameState.is_playing = true
@@ -1126,8 +1150,26 @@ func test_flood_water_and_islands() -> void:
 	check(a.state == Archivist.State.LOW and not a.is_submerged(), "starts on the surface")
 	a._enter(Archivist.State.RISING, 1.0)
 	check(a.is_submerged() and a.water.target > 0.5, "sinks and the water rises")
+	check(a.water.incoming_water_top() > 0.0, "rising tide previews its final waterline")
+	check(is_equal_approx(a.water.incoming_water_top(), a.water.size.y * (1.0 - a.water.target)), "line shows the real future flood boundary")
+	var aim := Node2D.new()
+	add_child(aim)
+	aim.global_position = a.global_position + Vector2(30, 0)
+	a._drop_ledger(aim)
+	var ledger := get_child(get_child_count() - 1) as StampMarker
+	check(ledger != null and ledger.ledger_warning and ledger.z_index > a.water.z_index, "targeted marker renders above the water layer")
+	if ledger != null:
+		check(ledger.global_position == aim.global_position and ledger.impact_radius() == 19.0, "marker matches actual damage boundary and stays on target spot")
+		check(is_equal_approx(ledger.delay, 0.95) and ledger.damage == 1, "ledger timing and damage unchanged")
+		ledger.queue_free()
+	aim.queue_free()
 	a.stun(1.0)
 	check(a.state == Archivist.State.RISING, "the flash can't reach him under water")
+	a._enter(Archivist.State.RECEDING, 1.3)
+	check(a.water.incoming_water_top() < 0.0, "no rising watermark during recession")
+	var announced := a._next_surface
+	a._enter(Archivist.State.LOW, 3.6)
+	check(a.global_position == announced and a._next_surface == Vector2.ZERO, "boss emerges where the ripple announced")
 	a.water.queue_free()
 	a.queue_free()
 

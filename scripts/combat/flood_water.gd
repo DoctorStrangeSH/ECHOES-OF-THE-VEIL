@@ -90,7 +90,26 @@ func surface_rects() -> Array[Rect2]:
 	return regions
 
 
+## The incoming high-water mark, shown only while the water is rising.
+func incoming_water_top() -> float:
+	return size.y * (1.0 - target) if target > level + 0.02 else -1.0
+
+
 func _draw() -> void:
+	var incoming_top := incoming_water_top()
+	if incoming_top >= 0.0:
+		# Cyan dashed waterline, distinct in both shape and hue from the
+		# circular seal. Make the two lines distinguishable near high tide.
+		var tint := Color(0.55, 0.94, 1.0, 0.82)
+		for x in range(0, ceili(size.x), 12):
+			var start := Vector2(float(x), incoming_top)
+			var keep_dry := false
+			for island in islands:
+				if Rect2(start, Vector2(8, 2)).intersects(island):
+					keep_dry = true
+					break
+			if not keep_dry:
+				draw_line(start, Vector2(minf(x + 8.0, size.x), incoming_top), tint, 1.5)
 	var tile := SURFACE.get_size()
 	var alpha := 1.0 if level >= DEEP else 0.76
 	for piece in surface_rects():
