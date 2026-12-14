@@ -174,7 +174,8 @@ func _spawn(lane_idx: int, x: float, blockers: Array[Rect2] = []) -> void:
 	var sprite := Sprite2D.new()
 	sprite.texture = AssetLibrary.load_texture("modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_%s.png" % id)
 	if sprite.texture == null:
-		sprite.texture = AssetLibrary.placeholder(Vector2i(112, 64) if bus else Vector2i(72, 48), Color(0.4, 0.5, 0.7))
+		# Without the art pack, keep the same long, low vehicle proportions.
+		sprite.texture = AssetLibrary.placeholder(Vector2i(112, 44) if bus else Vector2i(72, 36), Color(0.4, 0.5, 0.7))
 	var raw := sprite.texture.get_size()
 	var key := sprite.texture.resource_path
 	var bounds: Rect2i = _painted_bounds.get(key, Rect2i())
