@@ -185,6 +185,12 @@ jobs:
           grep -Fx "ACT I ROUTES: 0 failed" act-one.log
           ! grep -E "SCRIPT ERROR|ACT I FAIL" act-one.log
 
+      - name: Walk Theo’s hallway and preserved mystery doorway
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/theo_hall_walk_test.tscn 2>&1 | tee theo-hall.log
+          grep -Eq '^THEO HALL: [1-9][0-9]* checks, 0 failed' theo-hall.log
+          ! grep -q 'SCRIPT ERROR' theo-hall.log
       - name: Physical tram stop in rain and dry evening
         run: |
           set -o pipefail
