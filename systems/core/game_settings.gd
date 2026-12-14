@@ -12,10 +12,12 @@ signal changed
 const PATH := "user://settings.cfg"
 const GUIDANCE_MODES: Array[String] = ["detailed", "standard", "minimal"]
 const VOLUME_STEPS := 10
-## Window sizes offered in windowed mode: whole multiples of the 480x270 base,
-## so every pixel stays square and nothing is letterboxed.
-const RESOLUTIONS: Array[Vector2i] = [Vector2i(960, 540), Vector2i(1440, 810), Vector2i(1920, 1080),
-	Vector2i(2400, 1350), Vector2i(2880, 1620), Vector2i(3360, 1890), Vector2i(3840, 2160)]
+## Common client sizes. Fit the saved choice inside the desktop work area.
+const BASE_WINDOW_SIZE := Vector2i(480, 270)
+const DEFAULT_WINDOW_SIZE := Vector2i(1440, 810)
+const RESOLUTIONS: Array[Vector2i] = [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1366, 768),
+	Vector2i(1440, 810), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2400, 1350),
+	Vector2i(2560, 1440), Vector2i(2880, 1620), Vector2i(3360, 1890), Vector2i(3840, 2160)]
 const WINDOW_MODES: Array[String] = ["windowed", "fullscreen", "borderless"]
 ## Characters per second for dialogue; 0 = the whole line at once.
 const TEXT_SPEEDS := {"slow": 30.0, "normal": 50.0, "fast": 90.0, "instant": 0.0}
@@ -28,7 +30,7 @@ var volume := 8  # 0..VOLUME_STEPS
 var music := 7  # 0..VOLUME_STEPS, relative to the master volume
 var fullscreen := false
 var window_mode := "windowed"
-var resolution := Vector2i(1440, 810)
+var resolution := DEFAULT_WINDOW_SIZE
 var text_speed := "normal"
 var _loaded_locale := ""
 
@@ -116,30 +118,43 @@ func _apply_window() -> void:
 		_:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
-			var screen := DisplayServer.screen_get_size()
-			var size := fitted_window_size(resolution, screen)
-			get_tree().root.size = size
-			if screen.x > 0:
-				get_tree().root.position = DisplayServer.screen_get_position() + (screen - size) / 2
+			var root := get_tree().root
+			var work := DisplayServer.screen_get_usable_rect(root.current_screen)
+			if not work.has_area():
+				root.size = fitted_window_size(resolution, DisplayServer.screen_get_size(root.current_screen))
+				return
+			# Window size is the client area: its frame and title bar also have
+			# to fit alongside the taskbar, including on a secondary display.
+			var frame := DisplayServer.window_get_size_with_decorations(root.get_window_id()) - root.size
+			frame = frame.max(Vector2i.ZERO)
+			var client_inset := root.position - DisplayServer.window_get_position_with_decorations(root.get_window_id())
+			client_inset = client_inset.clamp(Vector2i.ZERO, frame)
+			var size := fitted_window_size(resolution, (work.size - frame).max(Vector2i.ONE))
+			root.size = size
+			root.position = work.position + (work.size - size - frame) / 2 + client_inset
 
 
-## Keep the integer-scaled base frame whole on screens too small for the
-## saved size. An arbitrary percentage can cut off menus on a compact display.
-static func fitted_window_size(preferred: Vector2i, screen: Vector2i) -> Vector2i:
-	if screen.x <= 0 or screen.y <= 0:
+## Prefer a near-full 16:9 client rather than dropping a small screen down
+## a full integer step (e.g. 1366x768 -> 960x540). Exact presets are retained.
+static func fitted_window_size(preferred: Vector2i, available: Vector2i) -> Vector2i:
+	if preferred.x <= 0 or preferred.y <= 0:
+		preferred = DEFAULT_WINDOW_SIZE
+	if available.x <= 0 or available.y <= 0:
 		return preferred
-	if preferred.x > 0 and preferred.y > 0 and preferred.x <= screen.x and preferred.y <= screen.y:
+	if preferred.x <= available.x and preferred.y <= available.y:
 		return preferred
-	var base := Vector2i(480, 270)
-	if screen.x < base.x or screen.y < base.y:
-		return screen
-	var multiple := mini(floori(float(screen.x) / base.x), floori(float(screen.y) / base.y))
-	return base * multiple
+	var multiple := mini(floori(available.x / 16.0), floori(available.y / 9.0))
+	return Vector2i(16, 9) * multiple if multiple > 0 else available
 
 
-## Resolutions that fit the current screen (all of them if it is unknown).
+func effective_resolution() -> Vector2i:
+	return resolution if DisplayServer.get_name() == "headless" else get_tree().root.size
+
+
+## Offer the nominal monitor resolutions. The windowed version can be a
+## little smaller to leave room for the system frame and taskbar.
 func resolutions() -> Array[Vector2i]:
-	var screen := DisplayServer.screen_get_size() if DisplayServer.get_name() != "headless" else Vector2i.ZERO
+	var screen := DisplayServer.screen_get_size(get_tree().root.current_screen) if DisplayServer.get_name() != "headless" else Vector2i.ZERO
 	var out: Array[Vector2i] = []
 	for r in RESOLUTIONS:
 		if screen.x <= 0 or (r.x <= screen.x and r.y <= screen.y):

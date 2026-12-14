@@ -51,7 +51,7 @@ func exercise() -> void:
 
 	var bag := game.get_node("Inventory") as InventoryScreen
 	var hero := game.find_child("CharacterScreen", false, false) as CharacterScreen
-	for mode in [["ru", Vector2i(1366, 768)], ["en", Vector2i(1920, 1080)]]:
+	for mode in [["ru", Vector2i(960, 540)], ["ru", Vector2i(1366, 768)], ["en", Vector2i(1366, 768)], ["ru", Vector2i(1920, 1080)], ["en", Vector2i(1920, 1080)]]:
 		var locale: String = mode[0]
 		var size: Vector2i = mode[1]
 		get_window().size = size
@@ -69,7 +69,13 @@ func exercise() -> void:
 		await settle()
 		expect(bag.is_open() and get_tree().paused, "%s I opens inventory" % locale)
 		var view := get_viewport().get_visible_rect()
-		expect(view.encloses(bag._filters.get_global_rect()) and view.encloses(bag._detail_scroll.get_global_rect()), "%s filters and inspector fit" % locale)
+		expect(view.encloses(bag._panel.get_global_rect())
+			and bag._panel.get_global_rect().encloses(bag._filters.get_global_rect())
+			and bag._panel.get_global_rect().encloses(bag._detail_scroll.get_global_rect()),
+			"%s %s bag, filters and inspector fit the viewport" % [locale, size])
+		expect(bag._panel.get_global_rect().encloses(bag._detail_actions.get_global_rect())
+			and bag._panel.get_global_rect().encloses((bag._equip["weapon"] as Control).get_global_rect()),
+			"%s %s equip buttons stay within the panel" % [locale, size])
 		var wrench: InvSlot = bag._slots[&"wrench"]
 		click(wrench)
 		await settle()

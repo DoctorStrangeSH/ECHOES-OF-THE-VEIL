@@ -10,6 +10,7 @@ const FILTERS: PackedStringArray = ["", "weapon", "trinket", "consumable", "mate
 const GRID_COLUMNS := 6
 const RARITY_COLORS := {"common": Desk.MUTED, "uncommon": Desk.SEA, "rare": Color("a3c9ff"), "epic": Color("dbb9fb"), "legendary": Desk.BRASS}
 var _dim: ColorRect
+var _panel: PanelContainer
 var _hero: LayeredCharacterSprite
 var _hero_name: Label
 var _hero_gear: Label
@@ -298,13 +299,13 @@ func _build() -> void:
 	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_dim.theme = UiTheme.get_theme()
 	add_child(_dim)
-	var panel := PanelContainer.new()
-	_dim.add_child(panel)
-	GameMenu.place_window(panel)
-	panel.add_theme_stylebox_override("panel", Desk.desk_style(Desk.DESK, Desk.EDGE, 9, 8))
+	_panel = PanelContainer.new()
+	_dim.add_child(_panel)
+	GameMenu.place_window(_panel)
+	_panel.add_theme_stylebox_override("panel", Desk.desk_style(Desk.DESK, Desk.EDGE, 9, 8))
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 4)
-	panel.add_child(root)
+	_panel.add_child(root)
 	var head := HBoxContainer.new()
 	root.add_child(head)
 	_title = Label.new()
@@ -345,11 +346,11 @@ func _build() -> void:
 	doll.size_flags_horizontal = Control.SIZE_FILL
 	doll.custom_minimum_size.x = 104
 	var stage := Control.new()
-	stage.custom_minimum_size = Vector2(84, 78)
+	stage.custom_minimum_size = Vector2(84, 67)
 	doll_box.add_child(stage)
 	_hero = LayeredCharacterSprite.new()
 	_hero.scale = Vector2(2, 2)
-	_hero.position = Vector2(42, 75)
+	_hero.position = Vector2(42, 66)
 	stage.add_child(_hero)
 	_hero_name = Label.new()
 	_hero_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -409,4 +410,5 @@ func _build() -> void:
 	_detail.add_theme_constant_override("separation", 4)
 	_detail_scroll.add_child(_detail)
 	_detail_actions = VBoxContainer.new()
+	_detail_actions.add_theme_constant_override("separation", 2)
 	inspector.add_child(_detail_actions)

@@ -18,6 +18,7 @@ func _ready() -> void:
 	layer = 32
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build()
+	get_tree().root.size_changed.connect(_refresh_resolution)
 	visible = false
 
 
@@ -198,10 +199,15 @@ func _refresh() -> void:
 	for id: String in ["volume", "music"]:
 		_refresh_mix(id)
 	(_rows["window_mode"] as Button).text = tr("SETTINGS_WINDOW_MODE") % tr("SETTINGS_WINDOW_" + GameSettings.window_mode.to_upper())
-	var res := GameSettings.resolution
+	_refresh_resolution()
+	(_rows["text_speed"] as Button).text = tr("SETTINGS_TEXT_SPEED") % tr("SETTINGS_TEXT_" + GameSettings.text_speed.to_upper())
+	(_rows["language"] as Button).text = tr("SETTINGS_LANGUAGE") % ("Русский" if Localization.get_locale().begins_with("ru") else "English")
+
+
+func _refresh_resolution() -> void:
+	var res := GameSettings.effective_resolution()
 	var size_button := _rows["resolution"] as Button
 	size_button.text = tr("SETTINGS_RESOLUTION") % ("%d × %d" % [res.x, res.y])
 	size_button.disabled = GameSettings.window_mode != "windowed"
 	size_button.focus_mode = Control.FOCUS_NONE if size_button.disabled else Control.FOCUS_ALL
-	(_rows["text_speed"] as Button).text = tr("SETTINGS_TEXT_SPEED") % tr("SETTINGS_TEXT_" + GameSettings.text_speed.to_upper())
-	(_rows["language"] as Button).text = tr("SETTINGS_LANGUAGE") % ("Русский" if Localization.get_locale().begins_with("ru") else "English")
+
