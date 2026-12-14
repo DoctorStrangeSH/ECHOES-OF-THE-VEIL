@@ -103,6 +103,56 @@ func resolve_rosalind(tell: bool) -> void:
 	expect(Journal.case_stage(&"case_radio") == &"deliver" and GameState.has_flag(&"has_radio"), "the separate delivery stays pending")
 
 
+func inspect_storeroom_after_shift() -> void:
+	await finish_dialogue()
+	var road := SceneFlow.current_location as Location
+	var hero := SceneFlow.open_world.player
+	var origin := road.global_position
+	var store_door := road.get_node("Entities/StoreroomDoor") as DoorInteractable
+	Journal.start_case(&"case_storeroom")
+	WorldClock.wait_until_hour(14)
+	await get_tree().process_frame
+	expect(not store_door.enabled, "the stockroom remains inaccessible during the day")
+	WorldClock.wait_until_hour(19)
+	# Restore the encounter's post-fight state, not the evidence or pickups.
+	for id in ["storeroom_hollow", "storeroom_clinger_1", "storeroom_clinger_2"]:
+		GameState.set_flag(StringName("defeated." + id))
+	GameState.set_flag(&"storeroom.cleared")
+	await walk_axis(hero, 0, origin.x + 422)
+	await walk_axis(hero, 1, origin.y + 263)
+	expect(await focus(hero, &"door_rook_storeroom"), "the rear doorway can be reached from the shop frontage")
+	await use_key()
+	if not await entered(&"rook_storeroom"):
+		expect(false, "the actual evening door opens the stockroom")
+		return
+	await finish_dialogue()
+	var pl := (SceneFlow.current_location as Location).player
+	await walk_axis(pl, 1, 154)
+	await walk_axis(pl, 0, 88)
+	expect(await focus(pl, &"inspect_storeroom_ledger"), "the ledger table is reachable from the central lane")
+	await use_key()
+	await finish_dialogue()
+	expect(Journal.has_evidence(&"e_rook_ledger"), "the physical ledger adds the existing clue")
+	await walk_axis(pl, 0, 163)
+	await walk_axis(pl, 1, 146)
+	expect(await focus(pl, &"inspect_storeroom_crate"), "the stamped crate remains approachable from the clear aisle")
+	await use_key()
+	await finish_dialogue()
+	expect(Journal.has_evidence(&"e_storeroom_mark"), "the physical crate adds its independent clue")
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"rook_storeroom"),
+		"the post-fight stockroom can be saved and loaded")
+	pl = (SceneFlow.current_location as Location).player
+	expect(Journal.has_evidence(&"e_rook_ledger") and Journal.has_evidence(&"e_storeroom_mark"),
+		"both physical clues survive reload")
+	await walk_axis(pl, 1, 155)
+	await walk_axis(pl, 0, 128)
+	await walk_axis(pl, 1, 158)
+	expect(await focus(pl, &"door_storeroom_exit"), "the door is still reachable after collecting both clues")
+	await use_key()
+	expect(await entered(&"greyford_block") and GameState.current_spawn_id == &"storeroom_front",
+		"the route returns to the rear exit, not the front display")
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://rook-shop-test-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -182,5 +232,6 @@ func exercise() -> void:
 	expect(await focus(pl, &"door_shop_exit"), "the exit is reachable by normal movement")
 	await use_key()
 	expect(await entered(&"greyford_block") and GameState.current_spawn_id == &"shop_front", "the exit returns to the original facade")
+	await inspect_storeroom_after_shift()
 	print("ROOK SHOP: %d failed" % failed)
 	get_tree().quit(int(failed > 0))

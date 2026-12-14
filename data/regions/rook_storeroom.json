@@ -1,7 +1,7 @@
 {
  "id": "rook_storeroom",
  "name_key": "LOC_ROOK_STOREROOM",
- "palette": "echo_corridor",
+ "palette": "rook_stockroom",
  "options": {
   "outdoors": false,
   "combat_enabled": true,
@@ -18,38 +18,24 @@
    "not_flag": "storeroom.entered"
   }
  },
- "layout": {
-  "generator": "room",
-  "width": 16,
-  "height": 11,
-  "door_x": 7
- },
+ "layout": [
+  "################",
+  "#WWWWWWWWWWWWWW#",
+  "#wwwwwwwwwwwwww#",
+  "#tttttttttttttt#",
+  "#tttttttttttttt#",
+  "#tttttttttttttt#",
+  "#ffffffffffffff#",
+  "#tttttffffttttt#",
+  "#tttttffffttttt#",
+  "#tttttffffttttt#",
+  "#######ff#######"
+ ],
  "nodes": [
-  {
-   "template": "row",
-   "prop": {
-    "tex": "@basement/64.png",
-    "color": "#8a6a40",
-    "col": [
-     28,
-     10
-    ],
-    "off": [
-     0,
-     -5
-    ]
-   },
-   "at": {
-    "xs": [
-     40,
-     88,
-     168,
-     216
-    ],
-    "y": 64
-   },
-   "name": "Rack"
-  },
+  {"tex": "res://assets/original/rook-parts-rack.png", "color": "#8a6a40", "col": [28, 10], "off": [0, -5], "keep_col": true, "kind": "prop", "name": "Rack1", "region": [0, 0, 34, 36], "x": 40, "y": 64},
+  {"tex": "res://assets/original/rook-parts-rack.png", "color": "#8a6a40", "col": [28, 10], "off": [0, -5], "keep_col": true, "kind": "prop", "name": "Rack2", "region": [34, 0, 34, 36], "x": 88, "y": 64},
+  {"tex": "res://assets/original/rook-parts-rack.png", "color": "#8a6a40", "col": [28, 10], "off": [0, -5], "keep_col": true, "kind": "prop", "name": "Rack3", "region": [68, 0, 34, 36], "x": 168, "y": 64},
+  {"tex": "res://assets/original/rook-parts-rack.png", "color": "#8a6a40", "col": [28, 10], "off": [0, -5], "keep_col": true, "kind": "prop", "name": "Rack4", "region": [102, 0, 34, 36], "x": 216, "y": 64},
   {
    "template": "scatter",
    "tex": "@basement/41.png",
@@ -105,7 +91,7 @@
   {
    "kind": "prop",
    "name": "StencilCrate",
-   "tex": "@basement/43.png",
+   "tex": "res://assets/original/rook-stamped-crate.png",
    "x": 176,
    "y": 136,
    "col": [
@@ -116,6 +102,7 @@
     0,
     -5
    ],
+   "keep_col": true,
    "color": "#a07a40"
   },
   {
@@ -136,7 +123,7 @@
   {
    "kind": "prop",
    "name": "Ledger",
-   "tex": "@basement/44.png",
+   "tex": "res://assets/original/rook-open-ledger.png",
    "x": 72,
    "y": 144,
    "col": [
@@ -147,6 +134,7 @@
     0,
     -5
    ],
+   "keep_col": true,
    "color": "#a07a40"
   },
   {
@@ -260,9 +248,28 @@
    "furn": "stool",
    "x": 104,
    "y": 144
+  },
+  {
+   "kind": "prop",
+   "name": "RookStorageLamp",
+   "tex": "res://assets/original/underpass-steel-lamp.png",
+   "x": 131,
+   "y": 58,
+   "layer": "FloorDecor",
+   "col": [
+    0,
+    0
+   ],
+   "color": "#bc9867",
+   "light": {
+    "color": [
+     0.99,
+     0.81,
+     0.56
+    ],
+    "radius": 37,
+    "height": 15
+   }
   }
- ],
- "dress": {
-  "theme": "bare"
- }
+ ]
 }

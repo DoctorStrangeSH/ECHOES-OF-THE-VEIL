@@ -40,8 +40,8 @@ layout = "###############
 #ooooooooccccc#
 #ooooooooooooo#
 #ooooooooooooo#
-#ttttttttttttt#
-#ttttteetttttt#
+#oooooeeoooooo#
+#oooooeeoooooo#
 ###############"
 
 [node name="FloorDecor" type="Node2D" parent="."]
@@ -72,8 +72,8 @@ collision_offset = Vector2(4, -5)
 
 [node name="DisplayHardware" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(47, 124)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Tool_Box_1.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/rook-hardware-stand.png"
+placeholder_size = Vector2i(27, 27)
 placeholder_color = Color(0.573,0.427,0.286, 1)
 collision_size = Vector2(21, 9)
 collision_offset = Vector2(0, -4)
@@ -81,12 +81,11 @@ casts_shadow = true
 
 [node name="RepairToolkit" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(210, 154)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Tool_Box_1.png"
-placeholder_size = Vector2i(32, 32)
+texture_path = "res://assets/original/rook-repair-toolkit.png"
+placeholder_size = Vector2i(29, 19)
 placeholder_color = Color(0.573,0.427,0.286, 1)
 collision_size = Vector2(23, 7)
 collision_offset = Vector2(0.5, -3)
-casts_shadow = true
 
 [node name="BookcaseJars_66_73" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(66, 73)
@@ -107,27 +106,27 @@ collision_offset = Vector2(0, 0)
 
 [node name="Radiogram_155_73" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(155, 73)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_89.png"
-placeholder_size = Vector2i(16, 48)
-placeholder_color = Color(0.541,0.478,0.416, 1)
+texture_path = "res://assets/original/rook-radio-console.png"
+placeholder_size = Vector2i(20, 32)
+placeholder_color = Color(0.478,0.353,0.267, 1)
 collision_size = Vector2(13, 8)
 collision_offset = Vector2(0.5, -13)
 casts_shadow = true
 
 [node name="CheckoutLow_101_111" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(101, 111)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/16_Grocery_Store_Singles_Shadowless/Grocery_Store_Singles_Shadowless_170.png"
-placeholder_size = Vector2i(32, 32)
-placeholder_color = Color(0.541,0.478,0.416, 1)
+texture_path = "res://assets/original/rook-checkout.png"
+placeholder_size = Vector2i(33, 32)
+placeholder_color = Color(0.545,0.416,0.306, 1)
 collision_size = Vector2(26, 12)
 collision_offset = Vector2(2, -7)
 casts_shadow = true
 
 [node name="Workbench_187_112" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(187, 112)
-texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_28.png"
-placeholder_size = Vector2i(32, 48)
-placeholder_color = Color(0.541,0.478,0.416, 1)
+texture_path = "res://assets/original/rook-repair-bench.png"
+placeholder_size = Vector2i(32, 29)
+placeholder_color = Color(0.584,0.447,0.341, 1)
 collision_size = Vector2(22, 10)
 collision_offset = Vector2(3, -8)
 casts_shadow = true
@@ -209,3 +208,14 @@ area_size = Vector2(30, 10)
 prompt_key = "PROMPT_EXIT"
 target_scene_id = &"greyford_block"
 target_spawn_id = &"shop_front"
+
+[node name="RookWorkbenchLamp" parent="FloorDecor" instance=ExtResource("3_prop")]
+position = Vector2(214, 59)
+texture_path = "res://assets/original/ropeworks-work-lamp.png"
+placeholder_size = Vector2i(11, 19)
+placeholder_color = Color(0.761,0.604,0.408, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(0.96, 0.79, 0.53, 1)
+light_offset = Vector2(0, -8)
+light_radius = 34

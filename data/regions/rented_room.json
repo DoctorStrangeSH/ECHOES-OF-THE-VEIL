@@ -14,8 +14,8 @@
   "########",
   "#WWWWWW#",
   "#wwwwww#",
-  "#ffffff#",
-  "#ffffff#",
+  "#fffftt#",
+  "#fffftt#",
   "#ffffff#",
   "#ffffff#",
   "#ffffff#",
@@ -25,11 +25,21 @@
  ],
  "nodes": [
   {
-   "kind": "furn",
-   "furn": "reading_desk",
+   "kind": "prop",
+   "name": "Desk",
+   "tex": "res://assets/original/greyford-landlord-desk.png",
    "x": 96,
    "y": 104,
-   "name": "Desk"
+   "col": [
+    26,
+    10
+   ],
+   "off": [
+    0,
+    -6
+   ],
+   "keep_col": true,
+   "color": "#8d684e"
   },
   {
    "kind": "prop",
@@ -68,7 +78,7 @@
    "name": "Rug",
    "tex": "@bedroom/385.png",
    "x": 64,
-   "y": 132,
+   "y": 146,
    "col": [
     0,
     0
@@ -270,10 +280,21 @@
    }
   },
   {
-   "kind": "furn",
-   "furn": "stove",
+   "kind": "prop",
+   "name": "Stove_104_64",
+   "tex": "res://assets/original/greyford-enamel-stove.png",
    "x": 104,
-   "y": 64
+   "y": 64,
+   "col": [
+    14,
+    10
+   ],
+   "off": [
+    0,
+    -11
+   ],
+   "keep_col": true,
+   "color": "#b1aa94"
   },
   {
    "kind": "screen",
@@ -283,6 +304,27 @@
    "y": 74,
    "screen": "cook",
    "prompt": "PROMPT_COOK"
+  },
+  {
+   "kind": "prop",
+   "name": "deskLamp",
+   "tex": "res://assets/original/ropeworks-work-lamp.png",
+   "x": 105,
+   "y": 89,
+   "col": [
+    0,
+    0
+   ],
+   "color": "#ccaa73",
+   "light": {
+    "color": [
+     1.0,
+     0.79,
+     0.49
+    ],
+    "radius": 24,
+    "height": 7
+   }
   }
  ],
  "dress": {
