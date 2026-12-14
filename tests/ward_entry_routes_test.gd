@@ -43,6 +43,56 @@ func talk_to(ward: Location, id: StringName) -> bool:
 	return DialogueService.is_active
 
 
+func walk_to(pl: Player, action: StringName, axis: int, target: float) -> void:
+	var positive := pl.position[axis] < target
+	Input.action_press(action)
+	for i in 440:
+		if (pl.position[axis] >= target) if positive else (pl.position[axis] <= target):
+			break
+		await get_tree().physics_frame
+	Input.action_release(action)
+	for i in 8:
+		await get_tree().physics_frame
+
+
+func door_key(pl: Player, id: StringName, destination: StringName) -> bool:
+	if not is_instance_valid(pl._focused) or pl._focused.interaction_id != id:
+		print("WARD door diagnostic: ", id, " at ", pl.position, " has ", pl._focused)
+		return false
+	var event := InputEventAction.new()
+	event.action = &"interact"
+	event.pressed = true
+	Input.parse_input_event(event)
+	await get_tree().process_frame
+	event = InputEventAction.new()
+	event.action = &"interact"
+	event.pressed = false
+	Input.parse_input_event(event)
+	return await entered(destination)
+
+
+func cross_depot(ward: Location) -> bool:
+	# The fixture has already resolved the encounter. Exercise ordinary walking,
+	# not combat, from Ward Hall to the depot, between its doors, and back.
+	var pl := ward.player
+	pl.place(Vector2(136, 286), Vector2.RIGHT)
+	await walk_to(pl, &"move_right", 0, 584)
+	await walk_to(pl, &"move_up", 1, 274)
+	if not await door_key(pl, &"door_ward_depot", &"ward_depot"):
+		return false
+	for i in 12:
+		await get_tree().process_frame
+	await finish_dialogue()
+	var depot := SceneFlow.current_location as Location
+	pl = depot.player
+	await walk_to(pl, &"move_up", 1, 145)
+	await walk_to(pl, &"move_right", 0, 469)
+	if not await door_key(pl, &"door_depot_platform", &"depot_platform"):
+		return false
+	await finish_dialogue()
+	return true
+
+
 func exercise() -> void:
 	SaveService.save_dir = "user://ward-fixture-%s" % Time.get_ticks_usec()
 	add_child(ROOT.instantiate())
@@ -126,13 +176,35 @@ func exercise() -> void:
 	DialogueService.end()
 	await get_tree().process_frame
 	expect(Journal.case_stage(&"case_misplaced") == &"depot" and depot != null and depot.enabled, "reporting opens the depot without any optional choices")
-	# Start at the end of the fight, as if the player came without a companion.
+	# Reproduce the actual persisted post-fight state, including the individual
+	# removals that stop live actors from attacking a path-only test.
+	for id in ["depot_hollow_1", "depot_hollow_2", "depot_wailer", "depot_clinger_1", "depot_clinger_2"]:
+		GameState.set_flag(StringName("defeated." + id))
 	GameState.set_flag(&"depot.cleared")
 	GameState.set_flag(&"boss.conductor.defeated")
 	GameState.set_flag(&"met.jonah_rook")
 	WorldClock.wait_until_hour(23)
-	SceneFlow.travel(&"depot_platform", &"from_hall")
-	expect(await entered(&"depot_platform"), "the platform can be revisited without Jonah")
+	var crossed := await cross_depot(ward)
+	expect(crossed, "a continuous walk from Ward Hall crosses both depot doors")
+	if not crossed:
+		get_tree().quit(1)
+		return
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"depot_platform"),
+		"the platform returns to the same entry after saving")
+	var pl := (SceneFlow.current_location as Location).player
+	await walk_to(pl, &"move_left", 0, 9)
+	var returned := await door_key(pl, &"door_platform_hall", &"ward_depot")
+	expect(returned, "the way back remains walkable after reload")
+	if not returned:
+		get_tree().quit(1)
+		return
+	pl = (SceneFlow.current_location as Location).player
+	await walk_to(pl, &"move_right", 0, 469)
+	var reopened := await door_key(pl, &"door_depot_platform", &"depot_platform")
+	expect(reopened, "the platform can be revisited without Jonah")
+	if not reopened:
+		get_tree().quit(1)
+		return
 	await finish_dialogue()
 	expect(talk_to(SceneFlow.current_location as Location, &"rosalind_rook") and choose_current("ROS_SAY_BRING"),
 		"Rosalind lets the player choose to bring Jonah after arriving alone")
