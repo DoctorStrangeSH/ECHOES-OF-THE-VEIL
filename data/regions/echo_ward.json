@@ -17,40 +17,32 @@
    "not_flag": "ward.open"
   }
  },
- "layout": {
-  "generator": "bands",
-  "width": 40,
-  "bands": [
-   [
-    "w",
-    3
-   ],
-   [
-    "o",
-    1
-   ],
-   [
-    "s",
-    2
-   ],
-   [
-    "s",
-    10
-   ],
-   [
-    "s",
-    2
-   ],
-   [
-    "r",
-    3
-   ],
-   [
-    "s",
-    3
-   ]
-  ]
- },
+ "layout": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "oooooooooooooooooooooooooooooooooooooooo",
+  "oooooooooooooooooooooooooooooooooooooooo",
+  "oooooooooooooooooooooooooooooooooooooooo",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss",
+  "ssssssooooosssoooossssssoooosssssoooooos",
+  "ssssssooooosssoooossssssoooosssssoooooos",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "sssssssssssssssssoooosssssssssssssssssss",
+  "sssssssssssssssssoooosssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssss"
+ ],
  "nodes": [
   {
    "template": "building",
@@ -62,7 +54,7 @@
   },
   {
    "template": "building",
-   "tex": "@building/Condo_4_1.png",
+   "tex": "@building/Condo_5_3.png",
    "x": 136,
    "y": 256,
    "name": "WardHall",
@@ -100,8 +92,8 @@
   },
   {
    "template": "building",
-   "tex": "@building/Condo_4_10.png",
-   "x": 416,
+   "tex": "@building/Condo_3_45.png",
+   "x": 414,
    "y": 256,
    "name": "NumberEleven",
    "color": "#a05040",
@@ -110,7 +102,8 @@
     "lines": [
      "WARD_NO11_LOOK"
     ],
-    "width": 24
+    "width": 24,
+    "x": 416
    }
   },
   {
@@ -124,10 +117,68 @@
   {
    "kind": "prop",
    "name": "TramShelter",
-   "tex": "@vehicle/Bus_Stop_1.png",
+   "tex": "res://assets/original/ward-depot-entry.png",
    "x": 584,
    "y": 262,
-   "color": "#607080"
+   "color": "#607080",
+   "col": [
+    76,
+    8
+   ],
+   "off": [
+    0,
+    -4
+   ],
+   "light": {
+    "color": [
+     0.84,
+     0.65,
+     0.43
+    ],
+    "height": 29,
+    "radius": 52,
+    "show_if": {
+     "any": [
+      {
+       "quest_stage": [
+        "case_misplaced",
+        "depot"
+       ]
+      },
+      {
+       "quest_stage": [
+        "case_misplaced",
+        "rosalind"
+       ]
+      },
+      {
+       "quest_stage": [
+        "case_misplaced",
+        "bring"
+       ]
+      },
+      {
+       "quest_done": "case_misplaced"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "DepotPavingPost",
+   "tex": "@vehicle/Bus_Stop_Sign_1.png",
+   "x": 544,
+   "y": 283,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79"
   },
   {
    "kind": "door",
@@ -214,11 +265,11 @@
    },
    "at": {
     "xs": [
-     96,
+     80,
      288,
      544
     ],
-    "y": 92
+    "y": 85
    },
    "name": "WardLamp"
   },

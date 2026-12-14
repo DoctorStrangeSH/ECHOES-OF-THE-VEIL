@@ -18,49 +18,41 @@
    "not_flag": "depot.entered"
   }
  },
- "layout": {
-  "generator": "bands",
-  "width": 30,
-  "bands": [
-   [
-    "#",
-    2
-   ],
-   [
-    "r",
-    2
-   ],
-   [
-    "y",
-    1
-   ],
-   [
-    "g",
-    8
-   ],
-   [
-    "#",
-    1
-   ]
-  ],
-  "carve": [
-   [
-    "p",
-    14,
-    13,
-    2,
-    1
-   ],
-   [
-    "g",
-    29,
-    8,
-    1,
-    2
-   ]
-  ]
- },
+ "layout": [
+  "##############################",
+  "##############################",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+  "ggggggggggggaaaaaagggggggggggg",
+  "ggggggggggggaaaaaagggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "##############pp##############"
+ ],
  "nodes": [
+  {
+   "kind": "prop",
+   "name": "RailBed",
+   "tex": "res://assets/original/ward-track-bed.png",
+   "x": 240,
+   "y": 64,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79",
+   "layer": "FloorDecor",
+   "ground_veneer": true
+  },
   {
    "kind": "prop",
    "name": "TramCar",
@@ -132,6 +124,66 @@
     -5
    ],
    "color": "#407050"
+  },
+  {
+   "kind": "prop",
+   "name": "BenchBaggage",
+   "tex": "@subway/Green_Baggage.png",
+   "x": 278,
+   "y": 105,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79",
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "WorkBaggage",
+   "tex": "@subway/Brown_Baggage_2.png",
+   "x": 400,
+   "y": 196,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79",
+   "layer": "FloorDecor"
+  },
+  {
+   "kind": "prop",
+   "name": "FirstAid",
+   "tex": "@subway/SOS_Box.png",
+   "x": 446,
+   "y": 113,
+   "col": [
+    0,
+    0
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "color": "#686f79",
+   "layer": "FloorDecor",
+   "light": {
+    "color": [
+     0.72,
+     0.75,
+     0.89
+    ],
+    "height": 12,
+    "radius": 30
+   }
   },
   {
    "kind": "enemy",
@@ -228,8 +280,5 @@
     "flag": "depot.cleared"
    }
   }
- ],
- "scatter": {
-  "kit": "station"
- }
+ ]
 }
