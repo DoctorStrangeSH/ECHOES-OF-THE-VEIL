@@ -1,5 +1,5 @@
 extends Node
-## Verify the visible mail clue and route through Cavenmouth post.
+## Walk the Cavenmouth post and inn route and verify mail, cards, and rest.
 const ROOT := preload("res://scenes/bootstrap/game_root.tscn")
 var failed := 0
 
@@ -113,5 +113,65 @@ func exercise() -> void:
 	expect(await focus(pl, &"door_cav_post_exit"), "parcels do not block the way back")
 	await use_key()
 	expect(await entered(&"cavenmouth") and GameState.current_spawn_id == &"post_front", "the door returns to the same facade")
+	# Walk the street route rather than skipping from one room to the other.
+	street = SceneFlow.current_location as Location
+	if street.location_id != &"cavenmouth":
+		get_tree().quit(1)
+		return
+	pl = street.player
+	var origin := street.global_position
+	await walk_axis(pl, 1, origin.y + 280)
+	await walk_axis(pl, 0, origin.x + 72)
+	await walk_axis(pl, 1, origin.y + 269)
+	expect(await focus(pl, &"door_cavenmouth_inn"), "walk from the post to the inn without leaving the pavement")
+	await use_key()
+	if not await entered(&"cavenmouth_inn"):
+		get_tree().quit(1)
+		return
+	room = SceneFlow.current_location as Location
+	pl = room.player
+	await walk_axis(pl, 0, 220)
+	await walk_axis(pl, 1, 145)
+	expect(await focus(pl, &"use_cav_cards"), "seating leaves the regular card-table approach open")
+	await use_key()
+	var cards := get_tree().root.find_children("*", "CardTable", true, false)
+	var card_open := false
+	for candidate in cards:
+		var table := candidate as CardTable
+		if table != null and table.is_open():
+			card_open = table.house == "gull"
+			table.close()
+	expect(card_open, "normal interaction opens the Gull card table without placing a bet")
+	await walk_axis(pl, 1, 152)
+	await walk_axis(pl, 0, 262)
+	await walk_axis(pl, 1, 101)
+	expect(await focus(pl, &"rest_cav_inn"), "the bed recess has a clear path from the tavern")
+	await use_key()
+	expect(DialogueService.current_id == &"rest", "the original rest dialogue still opens")
+	DialogueService.end()
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"cavenmouth_inn"),
+		"save and load while at the guest berth")
+	room = SceneFlow.current_location as Location
+	pl = room.player
+	expect(await focus(pl, &"rest_cav_inn"), "rest remains reachable after restoring the room pose")
+	await walk_axis(pl, 1, 156)
+	await walk_axis(pl, 0, 136)
+	await walk_axis(pl, 1, 164)
+	expect(await focus(pl, &"door_cav_inn_exit"), "return through the same inn door")
+	await use_key()
+	expect(await entered(&"cavenmouth") and GameState.current_spawn_id == &"inn_front", "inn returns to its own facade")
+	street = SceneFlow.current_location as Location
+	if street.location_id != &"cavenmouth":
+		get_tree().quit(1)
+		return
+	pl = street.player
+	await walk_axis(pl, 1, origin.y + 280)
+	await walk_axis(pl, 0, origin.x + 384)
+	await walk_axis(pl, 1, origin.y + 375)
+	expect(absf(pl.global_position.x - (origin.x + 384)) < 5 and absf(pl.global_position.y - (origin.y + 375)) < 6,
+		"the crossing links the shop side to the coach apron")
+	await walk_axis(pl, 0, origin.x + 590)
+	await walk_axis(pl, 1, origin.y + 477)
+	expect(await focus(pl, &"fish_cav_pier"), "the beach approach joins the working jetty without blocking fishing")
 	print("POST: %d failed" % failed)
 	get_tree().quit(int(failed > 0))

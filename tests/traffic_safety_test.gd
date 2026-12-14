@@ -30,7 +30,7 @@ func exercise() -> void:
 	expect(zebra[2].get_center().x == 320.0, "center stripe aligns with crossing coordinate")
 	expect(marks.filter(func(mark: Rect2) -> bool: return mark.size.y == 2.0 and mark.intersects(Rect2(300, 128, 40, 64))).is_empty(),
 		"center line never touches the zebra")
-	for region in ["greyford_block", "market_street"]:
+	for region in ["greyford_block", "market_street", "cavenmouth"]:
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/regions/" + region + ".json"))
 		var road: Array = data.layout
 		var first := -1

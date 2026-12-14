@@ -5,7 +5,7 @@
  "options": {
   "outdoors": true,
   "music": "harbour",
-  "traffic": {"top": 288, "bottom": 336, "crossing": -1}
+  "traffic": {"top": 288, "bottom": 336, "crossing": 384}
  },
  "layout": [
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
@@ -24,18 +24,18 @@
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssbbbbbbbbbsssssbbbbbsssssssssssssssssssssssssss",
+  "ssssbbbbbbbbbsssssbbbbbsssssssssssssssssssssssssss",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
   "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssssssssssssssssssssssss",
-  "dddddddddddddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddddddddddddddddddddd",
-  "dddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "ssssssssssssssssssssssooooossooooooossssssssssssss",
+  "ssssssssssssssssssssssooooossooooooossssssssssssss",
+  "dddddddddddddbbbbbddddooooodddddddoooooddddddddddd",
+  "ddddddddddddddddddddddddddddddddddoooooddddddddddd",
+  "dddddddddddddddddddddddddddddddddddppddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddppddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddppddddddddddddd",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwww",
@@ -141,7 +141,7 @@
    "name": "PostBox",
    "tex": "@city/Mailbox_1.png",
    "x": 300,
-   "y": 272,
+   "y": 269,
    "color": "#c03030",
    "col": [
     8,
@@ -157,7 +157,7 @@
    "name": "Lamp1",
    "tex": "@city/Street_Lamp_5.png",
    "x": 16,
-   "y": 282,
+   "y": 271,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -173,7 +173,7 @@
    "name": "Lamp2",
    "tex": "@city/Street_Lamp_5.png",
    "x": 136,
-   "y": 282,
+   "y": 271,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -189,7 +189,7 @@
    "name": "Lamp3",
    "tex": "@city/Street_Lamp_5.png",
    "x": 264,
-   "y": 282,
+   "y": 271,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -205,7 +205,7 @@
    "name": "Lamp4",
    "tex": "@city/Street_Lamp_5.png",
    "x": 392,
-   "y": 282,
+   "y": 271,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -221,7 +221,7 @@
    "name": "Lamp5",
    "tex": "@city/Street_Lamp_5.png",
    "x": 520,
-   "y": 282,
+   "y": 271,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -237,7 +237,7 @@
    "name": "Lamp6",
    "tex": "@city/Street_Lamp_5.png",
    "x": 648,
-   "y": 282,
+   "y": 271,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -253,7 +253,7 @@
    "name": "Lamp7",
    "tex": "@city/Street_Lamp_5.png",
    "x": 776,
-   "y": 282,
+   "y": 271,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -284,8 +284,8 @@
    "kind": "prop",
    "name": "Lamp9",
    "tex": "@city/Street_Lamp_5.png",
-   "x": 248,
-   "y": 364,
+   "x": 270,
+   "y": 373,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -300,8 +300,8 @@
    "kind": "prop",
    "name": "Lamp10",
    "tex": "@city/Street_Lamp_5.png",
-   "x": 600,
-   "y": 364,
+   "x": 617,
+   "y": 368,
    "color": "#8a8a8a",
    "col": [
     6,
@@ -332,8 +332,8 @@
    "kind": "prop",
    "name": "Bench1",
    "tex": "@city/Bench_2.png",
-   "x": 120,
-   "y": 362,
+   "x": 111,
+   "y": 361,
    "color": "#8a8a8a",
    "col": [
     44,
@@ -348,8 +348,8 @@
    "kind": "prop",
    "name": "Bench2",
    "tex": "@city/Bench_2.png",
-   "x": 520,
-   "y": 362,
+   "x": 235,
+   "y": 378,
    "color": "#8a8a8a",
    "col": [
     44,
@@ -364,8 +364,8 @@
    "kind": "prop",
    "name": "Bench3",
    "tex": "@city/Bench_2.png",
-   "x": 690,
-   "y": 362,
+   "x": 692,
+   "y": 355,
    "color": "#8a8a8a",
    "col": [
     44,
@@ -462,26 +462,10 @@
   },
   {
    "kind": "prop",
-   "name": "Umbrella3",
-   "tex": "@beachp/Green_Beach_Umbrella_Opened.png",
-   "x": 470,
-   "y": 412,
-   "color": "#4080c0",
-   "col": [
-    6,
-    4
-   ],
-   "off": [
-    0,
-    -2
-   ]
-  },
-  {
-   "kind": "prop",
    "name": "Umbrella4",
    "tex": "@beachp/Lightblue_Beach_Umbrella_Opened.png",
-   "x": 700,
-   "y": 416,
+   "x": 704,
+   "y": 428,
    "color": "#4080c0",
    "col": [
     6,
@@ -496,8 +480,8 @@
    "kind": "prop",
    "name": "SandCastle",
    "tex": "@beachp/Sand_Castle_Red_Flag_Vers_1.png",
-   "x": 300,
-   "y": 420,
+   "x": 232,
+   "y": 429,
    "color": "#d0b070",
    "col": [
     20,
@@ -512,8 +496,8 @@
    "kind": "prop",
    "name": "Bucket",
    "tex": "@beachp/Small_Red_Bucket_Sand.png",
-   "x": 326,
-   "y": 424,
+   "x": 257,
+   "y": 433,
    "color": "#c04040",
    "col": [
     0,
@@ -523,74 +507,6 @@
     0,
     0
    ]
-  },
-  {
-   "kind": "prop",
-   "name": "Starfish1",
-   "tex": "@beachp/Blue_Small_Starfish.png",
-   "x": 240,
-   "y": 400,
-   "color": "#d07040",
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "layer": "FloorDecor"
-  },
-  {
-   "kind": "prop",
-   "name": "Starfish2",
-   "tex": "@beachp/Purple_Big_Starfish.png",
-   "x": 410,
-   "y": 440,
-   "color": "#d07040",
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "layer": "FloorDecor"
-  },
-  {
-   "kind": "prop",
-   "name": "Starfish3",
-   "tex": "@beachp/Yellow_Small_Starfish.png",
-   "x": 640,
-   "y": 400,
-   "color": "#d07040",
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "layer": "FloorDecor"
-  },
-  {
-   "kind": "prop",
-   "name": "Starfish4",
-   "tex": "@beachp/Green_Small_Starfish.png",
-   "x": 760,
-   "y": 436,
-   "color": "#d07040",
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "layer": "FloorDecor"
   },
   {
    "kind": "prop",
@@ -644,8 +560,8 @@
    "kind": "prop",
    "name": "Sign",
    "tex": "@beachp/Beach_Sign.png",
-   "x": 560,
-   "y": 384,
+   "x": 552,
+   "y": 389,
    "color": "#a07040",
    "col": [
     6,
@@ -761,23 +677,6 @@
    "color": "#4080c0"
   },
   {
-   "kind": "prop",
-   "name": "Towel3",
-   "tex": "@beachp/Green_Beach_Towel_1.png",
-   "x": 494,
-   "y": 424,
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "layer": "FloorDecor",
-   "color": "#4080c0"
-  },
-  {
    "kind": "screen",
    "name": "FishSpot",
    "id": "fish_cav_pier",
@@ -790,8 +689,8 @@
    "kind": "prop",
    "name": "FishBucket",
    "tex": "@camp/Fish_Bucket_1.png",
-   "x": 610,
-   "y": 496,
+   "x": 607,
+   "y": 489,
    "col": [
     10,
     6
@@ -837,6 +736,49 @@
    "show_if": {
     "flag": "car.owned",
     "not_flag": "car.away"
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "PierRescueRing",
+   "tex": "@camp/Life_Buoy_1.png",
+   "x": 614,
+   "y": 454,
+   "color": "#a9624c",
+   "col": [
+    0,
+    0
+   ],
+   "layer": "FloorDecor",
+   "off": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "PierEntryLamp",
+   "tex": "@camp/Lantern_1.png",
+   "x": 564,
+   "y": 433,
+   "color": "#88928b",
+   "col": [
+    6,
+    4
+   ],
+   "layer": "Entities",
+   "off": [
+    0,
+    -2
+   ],
+   "light": {
+    "color": [
+     1,
+     0.77,
+     0.53
+    ],
+    "height": 12,
+    "radius": 46
    }
   }
  ]
