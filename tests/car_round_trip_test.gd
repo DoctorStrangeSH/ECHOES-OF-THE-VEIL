@@ -106,6 +106,7 @@ func exercise() -> void:
 		get_tree().quit(1)
 		return
 	await drive(OUT, &"move_left")
+	expect(not pl.sprite.visible and is_instance_valid(pl._car), "per-frame blink never redraws the driver below the car")
 	var in_motion_at := pl.global_position
 	var pause := game.get_node("PauseMenu") as PauseMenu
 	await key(KEY_ESCAPE)
@@ -137,7 +138,7 @@ func exercise() -> void:
 		body.queue_free()
 	await wait_frames()
 	await key(KEY_E)
-	expect(not pl.driving and is_instance_valid(world._parked), "E parks and leaves the car")
+	expect(not pl.driving and is_instance_valid(world._parked) and pl.sprite.visible, "E parks and restores the pedestrian sprite")
 	if not is_instance_valid(world._parked):
 		get_tree().quit(1)
 		return

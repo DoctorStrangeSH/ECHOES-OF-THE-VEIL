@@ -716,6 +716,9 @@ func _on_health_changed(_h: int, _m: int) -> void:
 
 
 func _update_blink() -> void:
+	if driving:
+		sprite.hide()
+		return
 	if health != null and health.is_invulnerable() and not health.is_dead() and _dodge_time <= 0.0:
 		sprite.visible = int(Time.get_ticks_msec() / 80) % 2 == 0
 	else:
