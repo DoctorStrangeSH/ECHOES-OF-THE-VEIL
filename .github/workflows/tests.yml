@@ -356,6 +356,13 @@ jobs:
           grep -Fx "ROPE ROUTE: 0 failed" ropeworks.log
           ! grep -E "SCRIPT ERROR|ROPE ROUTE FAIL" ropeworks.log
 
+      - name: Brook Farm on foot, well repair and house save
+        run: |
+          set -o pipefail
+          ./godot --headless --fixed-fps 60 --path . res://tests/brook_farm_route_test.tscn 2>&1 | tee brook-route.log
+          grep -Fx "BROOK ROUTE: 0 failed" brook-route.log
+          ! grep -E "SCRIPT ERROR|BROOK ROUTE FAIL" brook-route.log
+
       - name: Greyford title and save choice
         run: |
           set -o pipefail
