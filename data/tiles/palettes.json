@@ -647,6 +647,165 @@
    "placeholder": "#e2b467"
   }
  },
+ "flooded_passage": {
+  "p": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "placeholder": "#797971"
+  },
+  "g": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "placeholder": "#50595b"
+  },
+  "i": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "placeholder": "#46575a"
+  },
+  "m": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "placeholder": "#555a58",
+   "solid": true
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#15141c"
+  },
+  "w": {
+   "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/1_Terrains_and_Fences_16x16.png",
+   "tiles": [
+    [
+     25,
+     5
+    ],
+    [
+     26,
+     5
+    ],
+    [
+     27,
+     5
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#3f8fb4"
+  }
+ },
+ "dry_archive": {
+  "p": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "placeholder": "#797971"
+  },
+  "g": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "placeholder": "#626265"
+  },
+  "b": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "placeholder": "#5d655f"
+  },
+  "m": {
+   "texture": "res://assets/original/underpass-stone-iron.png",
+   "tiles": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "placeholder": "#555a58",
+   "solid": true
+  },
+  "#": {
+   "texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png",
+   "tiles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "solid": true,
+   "placeholder": "#15141c"
+  }
+ },
  "underpass": {
   "p": {
    "texture": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_16x16.png",

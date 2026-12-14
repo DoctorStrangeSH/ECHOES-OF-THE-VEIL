@@ -78,9 +78,12 @@ func exercise() -> void:
 	var loc := SceneFlow.current_location as Location
 	var inspect := inspect_resonator()
 	expect(inspect != null and not inspect.enabled, "the table can't be searched during the boss encounter")
+	var displayed_device := loc.get_node("Entities/ShownResonator") as CanvasItem
+	expect(not displayed_device.visible, "the table does not reveal the device before defeat")
 	GameState.set_flag(&"boss.archivist.defeated")
 	await get_tree().process_frame
 	expect(inspect != null and inspect.enabled, "the real inspection unlocks on defeat")
+	expect(displayed_device.visible, "the device becomes visible exactly where the search unlocks")
 	if inspect == null:
 		get_tree().quit(1)
 		return
@@ -100,6 +103,7 @@ func exercise() -> void:
 	expect(Journal.has_evidence(&"e_resonator") and Journal.case_stage(&"case_kindness") == &"truth",
 		"the physical inspection records evidence and progresses the case")
 	expect(Inventory.count(&"resonator") == 1, "the resonator is awarded once")
+	expect(not displayed_device.visible, "the device no longer lies on the table after collection")
 	await interact()
 	await finish_dialogue()
 	expect(not inspect.enabled and Inventory.count(&"resonator") == 1, "the second interaction cannot duplicate the item")

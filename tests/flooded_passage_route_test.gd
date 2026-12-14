@@ -101,7 +101,10 @@ func exercise() -> void:
 	var player := loc.player as Player
 	var origin := loc.global_position
 	var rows := (loc.get_node("Ground") as TilePainter).layout.split("\n")
-	expect(rows[7].substr(3, 26) == "p".repeat(26) and rows[8][8] == "w" and rows[6][19] == "w", "a continuous dry band without draining channels")
+	var bridges := rows[7].substr(3, 26)
+	expect(bridges.replace("i", "p") == "p".repeat(26) and rows[7].substr(8, 2) == "ii"
+		and rows[7].substr(19, 2) == "ii" and rows[8][8] == "w" and rows[6][19] == "w",
+		"two iron bridges cross the intact channels along the dry stone band")
 	var exit_door := loc.get_node("Entities/WayBack") as DoorInteractable
 	var archive := loc.get_node("Entities/ToArchive") as DoorInteractable
 	expect(exit_door.prompt_key == "PROMPT_UNDERPASS_TO_QUAY", "return sign names North Quay, not the plaza")

@@ -1,15 +1,15 @@
 {
  "id": "underpass_archive",
  "name_key": "LOC_UNDERPASS_ARCHIVE",
- "palette": "underpass",
+ "palette": "dry_archive",
  "options": {
   "outdoors": false,
   "combat_enabled": true,
   "fixed_tint": {
    "color": [
-    0.72,
-    0.82,
-    1.0,
+    0.88,
+    0.9,
+    0.95,
     1.0
    ]
   },
@@ -37,65 +37,58 @@
    ]
   ],
   "carve": [
-   ["p", 2, 8, 12, 1],
+   [
+    "m",
+    0,
+    1,
+    28,
+    1
+   ],
+   [
+    "b",
+    1,
+    2,
+    8,
+    2
+   ],
+   [
+    "b",
+    19,
+    2,
+    8,
+    2
+   ],
+   [
+    "b",
+    2,
+    11,
+    6,
+    3
+   ],
+   [
+    "b",
+    20,
+    11,
+    6,
+    3
+   ],
+   [
+    "p",
+    0,
+    8,
+    14,
+    1
+   ],
    [
     "g",
     0,
-    8,
+    9,
     1,
-    2
+    1
    ]
   ]
  },
  "nodes": [
-  {
-   "kind": "prop",
-   "name": "FilesWest",
-   "tex": "@basement/41.png",
-   "x": 96,
-   "y": 190,
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "color": "#b08a50"
-  },
-  {
-   "kind": "prop",
-   "name": "FilesNorth",
-   "tex": "@basement/41.png",
-   "x": 224,
-   "y": 116,
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "color": "#b08a50"
-  },
-  {
-   "kind": "prop",
-   "name": "FilesEast",
-   "tex": "@basement/41.png",
-   "x": 352,
-   "y": 190,
-   "col": [
-    0,
-    0
-   ],
-   "off": [
-    0,
-    0
-   ],
-   "color": "#b08a50"
-  },
   {
    "kind": "prop",
    "name": "Gate",
@@ -176,9 +169,110 @@
    "scene": "flooded_underpass",
    "spawn": "from_archive",
    "prompt": "PROMPT_ARCHIVE_TO_UNDERPASS"
+  },
+  {
+   "kind": "prop",
+   "name": "RecordsWest",
+   "tex": "res://assets/original/dry-archive-index-cabinets.png",
+   "x": 85,
+   "y": 60,
+   "color": "#56665b",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "RecordsEast",
+   "tex": "res://assets/original/dry-archive-shelves.png",
+   "x": 366,
+   "y": 60,
+   "color": "#56665b",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "SortingWest",
+   "tex": "res://assets/original/dry-archive-record-table.png",
+   "x": 80,
+   "y": 206,
+   "color": "#937758",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "CardCabinets",
+   "tex": "res://assets/original/dry-archive-index-cabinets.png",
+   "x": 358,
+   "y": 206,
+   "color": "#64756d",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "FilesNorth",
+   "tex": "res://assets/original/dry-archive-record-table.png",
+   "x": 224,
+   "y": 117,
+   "color": "#937758",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "prop",
+   "name": "DeskLamp",
+   "tex": "res://assets/original/underpass-steel-lamp.png",
+   "x": 242,
+   "y": 110,
+   "color": "#ad8b59",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.8,
+     0.51
+    ],
+    "radius": 48,
+    "height": 14
+   }
+  },
+  {
+   "kind": "prop",
+   "name": "ShownResonator",
+   "tex": "res://assets/original/dry-archive-resonator.png",
+   "x": 222,
+   "y": 110,
+   "color": "#ac875b",
+   "layer": "Entities",
+   "col": [
+    0,
+    0
+   ],
+   "show_if": {
+    "flag": "boss.archivist.defeated",
+    "not_evidence": "e_resonator"
+   }
   }
- ],
- "scatter": {
-  "kit": "archive"
- }
+ ]
 }
