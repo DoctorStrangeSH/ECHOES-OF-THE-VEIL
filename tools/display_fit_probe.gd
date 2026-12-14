@@ -53,7 +53,9 @@ func exercise() -> void:
 		inv.add(item, 1, false)
 	inv.equip(&"lantern_blade")
 	inv.equip(&"brass_compass")
-	for dims in [Vector2i(1366, 768), Vector2i(1920, 1080)]:
+	for mode: Vector3i in [Vector3i(1366, 768, 0), Vector3i(1920, 1080, 0), Vector3i(1920, 1080, 1)]:
+		var dims := Vector2i(mode.x, mode.y)
+		var borderless_client := mode.z == 1
 		for lang in ["ru", "en"]:
 			loc.set_locale(lang)
 			root.current_screen = screen_index
@@ -62,13 +64,20 @@ func exercise() -> void:
 			settings.apply()
 			var desktop := DisplayServer.screen_get_usable_rect(screen_index)
 			var body := DisplayServer.window_get_size_with_decorations(root.get_window_id())
-			_check(not desktop.has_area() or (body.x <= desktop.size.x and body.y <= desktop.size.y),
-				"%s %s window including its frame fits %s" % [lang, dims, desktop.size])
+			if borderless_client:
+				# Exercise a real FHD client without changing the user’s desktop mode.
+				root.borderless = true
+				root.size = dims
+			else:
+				_check(not desktop.has_area() or (body.x <= desktop.size.x and body.y <= desktop.size.y),
+					"%s %s window including its frame fits %s" % [lang, dims, desktop.size])
 			# Avoid holding focus or leaving a game window on the user's display.
 			root.position = Vector2i(-4000, -1800)
 			await _frames(14)
-			var stamp := "%s-%dx%d" % [lang, dims.x, dims.y]
+			var stamp := "%s-%dx%d%s" % [lang, dims.x, dims.y, "-exact" if borderless_client else ""]
 			print("DISPLAY CLIENT: ", stamp, " actual=", root.size, " logical=", root.get_visible_rect().size)
+			if borderless_client:
+				_check(root.size == dims, stamp + " has the exact FHD client size")
 			_check(root.content_scale_stretch == Window.CONTENT_SCALE_STRETCH_FRACTIONAL, stamp + " fills the client without forcing an integer step")
 			for tab in ["journal", "inventory", "character", "map", "game"]:
 				menu.open(tab)
@@ -84,7 +93,9 @@ func exercise() -> void:
 					if lang == "ru":
 						await RenderingServer.frame_post_draw
 						var png := root.get_texture().get_image()
-						_check(png.get_size() == root.size, stamp + " captured actual client pixels")
+						# Keep-aspect may leave a single black pixel outside the rendered frame.
+						var delta := (root.size - png.get_size()).abs()
+						_check(delta.x <= 1 and delta.y <= 1, stamp + " captured actual client pixels (one-pixel aspect tolerance)")
 						_check(png.save_png(out.path_join("Echoes-Inventory-" + stamp + ".png")) == OK, stamp + " saved a frame")
 			menu.close()
 			await _frames(5)
