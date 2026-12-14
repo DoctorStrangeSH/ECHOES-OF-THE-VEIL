@@ -57,7 +57,7 @@ y_sort_enabled = true
 [node name="NpcAnchors" type="Node2D" parent="."]
 
 [node name="WestBay" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(66, 61)
+position = Vector2(66, 56)
 texture_path = "res://assets/original/mooring-window-town.png"
 placeholder_size = Vector2i(80, 44)
 placeholder_color = Color(0.451,0.608,0.608, 1)
@@ -65,7 +65,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="EastBay" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(272, 61)
+position = Vector2(272, 56)
 texture_path = "res://assets/original/mooring-window-sea.png"
 placeholder_size = Vector2i(80, 44)
 placeholder_color = Color(0.451,0.608,0.608, 1)
@@ -126,7 +126,7 @@ collision_offset = Vector2(0, -6)
 casts_shadow = true
 
 [node name="BackMenu" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(164, 49)
+position = Vector2(163, 46)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/5_Classroom_and_Library_Singles_Shadowless/Classroom_and_Library_Singles_Shadowless_36.png"
 placeholder_size = Vector2i(32, 32)
 placeholder_color = Color(0.541,0.478,0.416, 1)
@@ -177,7 +177,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="WestLamp" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(91, 99)
+position = Vector2(99, 98)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_82.png"
 placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.541,0.498,0.600, 1)
@@ -197,7 +197,7 @@ collision_offset = Vector2(0.5, -13)
 casts_shadow = true
 
 [node name="RadioLamp" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(232, 157)
+position = Vector2(234, 153)
 texture_path = "modern_interiors/1_Interiors/16x16/Theme_Sorter_Shadowless_Singles/2_Living_Room_Singles_Shadowless/Living_Room_Singles_Shadowless_87.png"
 placeholder_size = Vector2i(16, 48)
 placeholder_color = Color(0.541,0.498,0.600, 1)

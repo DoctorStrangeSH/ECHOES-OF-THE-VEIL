@@ -331,10 +331,10 @@
   "#": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[12, 0]], "solid": true, "placeholder": "#1c1b24"},
   "W": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 33]], "placeholder": "#efe0b4", "solid": true},
   "w": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[23, 34]], "placeholder": "#b79b68", "solid": true},
-  "o": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 39], [35, 39], [34, 40], [35, 40]], "placeholder": "#ab8c73", "grid": [2, 2]},
+  "o": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 33], [35, 33], [34, 34], [35, 34]], "placeholder": "#ab8c73", "grid": [2, 2]},
   "c": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[38, 15]], "placeholder": "#cdbda8", "edging": "#805d4f"},
-  "r": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 39], [35, 39], [34, 40], [35, 40]], "placeholder": "#ab8c73", "grid": [2, 2]},
-  "t": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 39], [35, 39], [34, 40], [35, 40]], "placeholder": "#ab8c73", "grid": [2, 2]},
+  "r": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 26]], "placeholder": "#818397", "edging": "#d6bf93"},
+  "t": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[34, 33], [35, 33], [34, 34], [35, 34]], "placeholder": "#ab8c73", "grid": [2, 2]},
   "e": {"texture": "modern_interiors/1_Interiors/16x16/Room_Builder_16x16.png", "tiles": [[43, 13]], "placeholder": "#986d61", "edging": "#e2c999"}
  },
  "rook_shop": {

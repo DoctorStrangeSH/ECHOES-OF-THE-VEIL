@@ -141,7 +141,7 @@ casts_shadow = true
 
 [node name="CafeGround" parent="Entities" instance=ExtResource("3_prop")]
 position = Vector2(200, 256)
-texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Ground_Floor_Ice_Cream_Shop_1.png"
+texture_path = "res://assets/original/mooring-storefront.png"
 placeholder_size = Vector2i(112, 80)
 placeholder_color = Color(0.627,0.314,0.251, 1)
 collision_size = Vector2(128, 76)

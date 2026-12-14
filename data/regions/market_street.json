@@ -94,7 +94,7 @@
   {
    "kind": "prop",
    "name": "CafeGround",
-   "tex": "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Ground_Floor_Ice_Cream_Shop_1.png",
+   "tex": "res://assets/original/mooring-storefront.png",
    "x": 200,
    "y": 256,
    "col": [

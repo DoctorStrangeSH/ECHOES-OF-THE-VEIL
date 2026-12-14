@@ -68,25 +68,29 @@ def harbour():
 def window(view, start, name):
     im = Image.new("RGBA", (80, 44))
     d = ImageDraw.Draw(im)
-    box(d, 1, 4, 78, 35, "#213337")
-    box(d, 2, 5, 76, 33, "#435b58")
-    box(d, 4, 7, 72, 29, "#253b42")
-    im.paste(view.crop((start, 0, start + 68, 26)), (6, 8))
-    # Narrow mullions shadow the glass; reflections are short, never tiled.
-    for x in (28, 51):
-        box(d, x, 7, 2, 28, "#344c4d")
-        box(d, x, 8, 1, 25, "#677972")
-    if start == 0:
-        d.line([(8, 9), (20, 9)], fill="#c6cabb")
-        d.line([(53, 9), (60, 9)], fill="#bac5b5")
-    else:
-        d.line([(12, 9), (24, 9)], fill="#bbc7b7")
-        d.line([(55, 9), (68, 9)], fill="#c0cbbb")
-    box(d, 1, 4, 78, 1, "#748178")
-    box(d, 1, 35, 78, 3, "#293f41")
-    box(d, 0, 38, 80, 3, "#6f553d")
-    box(d, 1, 38, 78, 1, "#ad8861")
-    box(d, 3, 41, 74, 1, "#453b33")
+    # Keep the transparent 80×44 canvas for existing scene anchors. The
+    # inset casing fits the wall above the skirting, not the room floor.
+    box(d, 5, 6, 70, 32, "#41443a")
+    box(d, 6, 6, 68, 30, "#ad9873")
+    box(d, 7, 7, 66, 28, "#d4c396")
+    box(d, 9, 9, 62, 24, "#776e58")
+    box(d, 10, 10, 60, 22, "#334748")
+    im.paste(view.crop((start + 4, 3, start + 62, 23)), (11, 11))
+    # Casement, slim meeting rail, and handles in sheltered timber.
+    box(d, 39, 9, 3, 24, "#8c8066")
+    box(d, 39, 10, 1, 22, "#c2b48a")
+    box(d, 11, 19, 58, 2, "#6a7165")
+    box(d, 11, 19, 58, 1, "#a9aa93")
+    box(d, 35, 23, 3, 1, "#d2b579")
+    box(d, 43, 23, 3, 1, "#d2b579")
+    # Reflections follow each pane rather than drawing over the mullions.
+    for x, w in ([(13, 9), (44, 4)] if start == 0 else [(25, 8), (51, 10)]):
+        box(d, x, 12, w, 1, "#bfceba")
+        box(d, x, 13, w - 3, 1, "#aebcac")
+    # Deep stone sill: top face, front lip, then a short contact shadow.
+    box(d, 3, 34, 74, 3, "#e0c99a")
+    box(d, 3, 37, 74, 2, "#b99b71")
+    box(d, 5, 39, 70, 2, "#565647")
     im.save(OUT / name)
 
 
@@ -211,10 +215,72 @@ def booth():
     im.save(OUT / "mooring-booth.png")
 
 
+def storefront():
+    """The actual café front, with a centered door and harbour-green joinery."""
+    im = Image.new("RGBA", (112, 80))
+    d = ImageDraw.Draw(im)
+    box(d, 1, 0, 110, 75, "#513c3b")
+    box(d, 3, 0, 106, 34, "#80584d")
+    # Staggered courses only above the shopfront. Use restrained tones.
+    for y in range(0, 34, 6):
+        box(d, 3, y + 5, 106, 1, "#6e4b43")
+        for x in range(4 + (y // 6 % 2) * 5, 107, 11):
+            box(d, x, y, 1, 5, "#765049")
+            if (x + y) % 4:
+                box(d, x + 1, y + 1, 5, 1, "#8c5f52")
+    box(d, 3, 2, 106, 2, "#916b5b")
+    box(d, 1, 28, 110, 4, "#534047")
+    box(d, 1, 28, 110, 1, "#ad8367")
+    box(d, 3, 33, 106, 43, "#355b57")
+    box(d, 3, 33, 106, 2, "#7b9985")
+    for x in (4, 105):
+        box(d, x, 35, 3, 38, "#688273")
+        box(d, x + 2, 35, 1, 38, "#3d534b")
+    # Both display bays are walk-up windows, with warmer light towards the bar.
+    for x, left in ((9, True), (68, False)):
+        box(d, x, 40, 35, 24, "#ad9774")
+        box(d, x + 2, 42, 31, 20, "#314b4c")
+        box(d, x + 3, 43, 29, 17, "#6b918e")
+        box(d, x + 4, 50, 27, 8, "#7c8871")
+        box(d, x + 4, 56, 27, 1, "#d0b386")
+        for y, ww in ((44, 8), (45, 5)):
+            box(d, x + (5 if left else 23), y, ww, 1, "#adc0ac")
+        for dx, dy in ([(8, 52), (12, 52), (19, 53)] if left else [(9, 53), (19, 51), (24, 51)]):
+            box(d, x + dx, dy, 3, 3, "#e0c999")
+            box(d, x + dx + 1, dy + 3, 2, 1, "#b29269")
+        box(d, x + 17, 41, 2, 22, "#917d60")
+        box(d, x - 1, 63, 37, 2, "#c8ac83")
+        box(d, x + 2, 69, 31, 4, "#416b65")
+    box(d, 45, 39, 22, 38, "#262f36")
+    box(d, 46, 39, 20, 38, "#aa9575")
+    box(d, 48, 41, 16, 36, "#456b65")
+    box(d, 50, 43, 12, 20, "#34555a")
+    box(d, 51, 44, 10, 17, "#78a096")
+    box(d, 53, 46, 6, 1, "#b2c4ac")
+    box(d, 50, 66, 12, 7, "#557972")
+    box(d, 59, 64, 3, 1, "#d4b68c")
+    box(d, 44, 77, 24, 2, "#b29476")
+    box(d, 46, 79, 20, 1, "#dbc4a2")
+    # Scale the shop sign to its doorway; a distinct name, not a giant mascot.
+    box(d, 25, 16, 62, 13, "#3e4543")
+    box(d, 26, 17, 60, 10, "#718274")
+    box(d, 27, 18, 58, 8, "#365452")
+    marks = {"M": ("101", "111", "111", "101", "101"), "O": ("111", "101", "101", "101", "111"),
+             "R": ("110", "101", "110", "101", "101"), "I": ("111", "010", "010", "010", "111"),
+             "N": ("101", "111", "111", "111", "101"), "G": ("111", "100", "111", "101", "111")}
+    for i, char in enumerate("MOORING"):
+        for y, row in enumerate(marks[char]):
+            for x, value in enumerate(row):
+                if value == "1":
+                    box(d, 42 + i * 4 + x, 20 + y, 1, 1, "#ecd6a5")
+    im.save(OUT / "mooring-storefront.png")
+
+
 if __name__ == "__main__":
     vista = harbour()
     window(vista, 0, "mooring-window-town.png")
     window(vista, 80, "mooring-window-sea.png")
+    storefront()
     serving_counter()
     armchairs()
     back_bar()
