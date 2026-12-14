@@ -47,26 +47,26 @@ gggggggggggggggggggggggggggggggggggggggggggggggggg
 ggggggggggggggggggggggddgggggggggggggggggggggggggg
 ggggggggggggggggggggggddgggggggggggggggggggggggggg
 ggggggggggggggggggggggddgggggggggggggggggggggggggg
-ggggggggggggggggggggggddgggggggggggggggggggggggggg
-ggggggggggggggggggggggddgggggggggggggggggggggggggg
+ggggggggggggggggggggggddgbbbgggggggggggggggggggggg
+ggssssssssgggggggggggsssssbbgggggggggsssssgggggggg
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 ssssssssssssssssssssssssssssssssssssssssssssssssss
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg"
+ggggggggggggggggggggggggoogggggggggggggggggggggggg
+ggggggggggggggggggggggggoogggggggggggggggggggggggg
+ggggggggggggggggggggoooooooooogggggggggggggggggggg
+gggggggggggggggggggooooooooooooggggggggggggggggggg
+gggggggggggggggggggooooooooooooggggggggggggggggggg
+gggggggggggggggggggoooooooooooosssssssgggggggggggg
+ggggggggggggggggggggoooooooooossssssssgggggggggggg
+ggggggggggggggggggggooooooooooggggggssgggggggggggg
+ggggggggggggggggggggggggssggggggggggssgggggggggggg
+ggggggggggoossssssssssssssggggggggggssgggggggggggg
+ggggggggggssssssssssssssssggggggggggssgggggggoooog
+ggggggggggssggggggggggggssgggggggbbbbbbbbggggoooog
+ggggggggggggggggggggggggddgggggggbbbbbbbbggggggggg"
 
 [node name="FloorDecor" type="Node2D" parent="."]
 
@@ -190,7 +190,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Bench1" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(320, 424)
+position = Vector2(314, 441)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.541,0.416,0.290, 1)
@@ -199,7 +199,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Bench2" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(430, 417)
+position = Vector2(425, 441)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.541,0.416,0.290, 1)
@@ -208,7 +208,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Bench3" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(320, 534)
+position = Vector2(313, 487)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.541,0.416,0.290, 1)
@@ -217,7 +217,7 @@ collision_offset = Vector2(0, -5)
 casts_shadow = true
 
 [node name="Bench4" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(428, 534)
+position = Vector2(425, 484)
 texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png"
 placeholder_size = Vector2i(48, 32)
 placeholder_color = Color(0.541,0.416,0.290, 1)
@@ -296,7 +296,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Flowers3" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(380, 394)
+position = Vector2(359, 393)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Grass_Tufts_Flowers_3.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.353,0.604,0.290, 1)
@@ -320,7 +320,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Flowers6" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(110, 364)
+position = Vector2(113, 376)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Grass_Tufts_Flowers_6.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.353,0.604,0.290, 1)
@@ -336,7 +336,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Flowers8" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(250, 304)
+position = Vector2(253, 279)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Grass_Tufts_Flowers_8.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.353,0.604,0.290, 1)
@@ -417,3 +417,27 @@ anchor_id = &"green"
 position = Vector2(620, 304)
 script = ExtResource("11_anchor")
 anchor_id = &"vicarage_gate"
+
+[node name="MillstoneDoorLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(336, 298)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.627,0.459,0.337, 1)
+collision_size = Vector2(9, 4)
+collision_offset = Vector2(0.5, -3)
+light_color = Color(1.00, 0.72, 0.44, 1)
+light_offset = Vector2(0, -13)
+light_radius = 48
+light_show_if = {"period": ["evening", "night"]}
+
+[node name="VillageWellLamp" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(459, 466)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.627,0.459,0.337, 1)
+collision_size = Vector2(9, 4)
+collision_offset = Vector2(0.5, -3)
+light_color = Color(1.00, 0.72, 0.44, 1)
+light_offset = Vector2(0, -11)
+light_radius = 48
+light_show_if = {"period": ["evening", "night"]}

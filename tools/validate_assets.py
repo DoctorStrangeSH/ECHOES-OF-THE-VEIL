@@ -20,6 +20,8 @@ os.chdir(ROOT)
 ART = 'assets/limezu'
 errors, notes = [], []
 ORIGINAL_PROPS = {
+    'assets/original/millstone-bar.png': 'b9c746d282b62bcf63ea6c554b92969a0e14ccafa0e5f03c9067e5cf735c947e',
+    'assets/original/millstone-split-stone.png': '180df4bc4f07d55f29208c2976043905f571e4f4bdda9d9554309dadf7e71de0',
     'assets/original/greyford-photo-notice.png': '634623b5a7df206ebc5b706139c2a8aab339f880638191ab05a3cf8e0a11de9b',
     'assets/original/mooring-dominoes.png': 'f5c5bc8cd3b0eb4e3ef1a30cca76dcf52e4e53ee2e94a1e177f2b82fbc59360d',
     'assets/original/millwood-buoy-red.png': 'c216d04b328b37d81cdf4c7264fef72674861b63f686e9f0a76b0ff11b1decdd',

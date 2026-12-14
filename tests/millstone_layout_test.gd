@@ -1,5 +1,5 @@
 extends Node
-## The restyled Millstone keeps its playable furniture and original return door.
+## Walk from the Millstone to the abbey, using the existing services and story doors.
 const ROOT := preload("res://scenes/bootstrap/game_root.tscn")
 var failed := 0
 
@@ -26,7 +26,7 @@ func walk_axis(pl: Player, axis: int, target: float) -> void:
 	var actions := [&"move_left", &"move_right"] if axis == 0 else [&"move_up", &"move_down"]
 	var action: StringName = actions[int(positive)]
 	Input.action_press(action)
-	for i in 260:
+	for i in 420:
 		if (pl.position[axis] >= target) if positive else (pl.position[axis] <= target):
 			break
 		await get_tree().physics_frame
@@ -76,6 +76,14 @@ func exercise() -> void:
 		get_tree().quit(1)
 		return
 	await finish_dialogue()
+	# Start as if the vicar has given the case and the encounter has been won.
+	# Place the flags before walking near the abbey so streaming receives them.
+	Journal.start_case(&"case_abbey_lights")
+	Journal.set_case_stage(&"case_abbey_lights", &"ask")
+	GameState.set_flag(&"abbey.cleared")
+	GameState.set_flag(&"abbey.entered")
+	for i in range(1, 7):
+		GameState.set_flag(StringName("defeated.abbey_%d" % i))
 	SceneFlow.travel(&"mill_hill", &"pub_front")
 	if not await entered(&"mill_hill"):
 		get_tree().quit(1)
@@ -112,6 +120,13 @@ func exercise() -> void:
 				expected.convert(Image.FORMAT_RGBA8)
 			expect(expected != null and actual.get_data() == expected.get_data(),
 				"the real displayed right jamb matches the pinned licensed sprite")
+	var bar := room.get_node_or_null("Entities/MillstoneBar") as WorldProp
+	var landlord := room._npcs.get(&"bess_thorne") as Npc
+	expect(bar != null and landlord != null and bar.position.y - landlord.position.y >= 24,
+		"the landlord stands in the service aisle, not inside the oak bar")
+	var hearth := room.get_node_or_null("FloorDecor/SplitMillstone") as WorldProp
+	expect(hearth != null and room.get_node_or_null("Entities/FireLook") != null,
+		"the two millstone halves illustrate the original fireplace dialogue")
 	await walk_axis(pl, 1, 119)
 	expect(await focus(pl, &"use_mh_bar"), "the actual bar remains reachable")
 	await use_key()
@@ -134,5 +149,44 @@ func exercise() -> void:
 	expect(await focus(pl, &"door_mh_pub_exit"), "the exit stays reachable after a reload")
 	await use_key()
 	expect(await entered(&"mill_hill") and GameState.current_spawn_id == &"pub_front", "returns to the same facade")
+	if SceneFlow.current_location.location_id != &"mill_hill":
+		get_tree().quit(1)
+		return
+	await check_abbey()
 	print("MILLSTONE: %d failed" % failed)
 	get_tree().quit(int(failed > 0))
+
+func walk_local(loc: Location, axis: int, target: float) -> void:
+	var base: Vector2 = loc.global_position - loc.player.global_position + loc.player.position
+	await walk_axis(loc.player, axis, base[axis] + target)
+
+
+func check_abbey() -> void:
+	WorldClock.wait_until_hour(23)
+	var village := SceneFlow.current_location as Location
+	var pl := village.player
+	await walk_local(village, 1, 297)
+	await walk_local(village, 0, 725)
+	await walk_local(village, 1, 328)
+	await walk_local(village, 0, 824)
+	var in_abbey := await entered(&"abbey_ruins")
+	expect(in_abbey, "walks from the same pub facade into the abbey without using an edge prompt")
+	if not in_abbey:
+		return
+	var abbey := SceneFlow.current_location as Location
+	pl = abbey.player
+	await walk_local(abbey, 0, 320)
+	await walk_local(abbey, 1, 184)
+	expect(await focus(pl, &"inspect_abbey_altar"), "turn from the lane onto the stone processional path")
+	await use_key()
+	await finish_dialogue()
+	expect(Inventory.has(&"abbess_rosary") and Journal.case_stage(&"case_abbey_lights") == &"rosary",
+		"the original altar interaction advances the case")
+	expect(SaveService.save_game() == OK and SaveService.load_game() and await entered(&"abbey_ruins"),
+		"save and reopen at the abbey without starting the fight again")
+	abbey = SceneFlow.current_location as Location
+	pl = abbey.player
+	await walk_local(abbey, 1, 256)
+	await walk_local(abbey, 0, -16)
+	expect(await entered(&"mill_hill") and Inventory.has(&"abbess_rosary"),
+		"walks back into the village with the saved clue")
