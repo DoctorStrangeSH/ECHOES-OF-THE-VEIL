@@ -80,6 +80,8 @@ func cross_depot(ward: Location) -> bool:
 	await walk_to(pl, &"move_up", 1, 274)
 	if not await door_key(pl, &"door_ward_depot", &"ward_depot"):
 		return false
+	for i in 12:
+		await get_tree().process_frame
 	await finish_dialogue()
 	var depot := SceneFlow.current_location as Location
 	pl = depot.player
@@ -174,7 +176,10 @@ func exercise() -> void:
 	DialogueService.end()
 	await get_tree().process_frame
 	expect(Journal.case_stage(&"case_misplaced") == &"depot" and depot != null and depot.enabled, "reporting opens the depot without any optional choices")
-	# Start at the end of the fight, as if the player came without a companion.
+	# Reproduce the actual persisted post-fight state, including the individual
+	# removals that stop live actors from attacking a path-only test.
+	for id in ["depot_hollow_1", "depot_hollow_2", "depot_wailer", "depot_clinger_1", "depot_clinger_2"]:
+		GameState.set_flag(StringName("defeated." + id))
 	GameState.set_flag(&"depot.cleared")
 	GameState.set_flag(&"boss.conductor.defeated")
 	GameState.set_flag(&"met.jonah_rook")
