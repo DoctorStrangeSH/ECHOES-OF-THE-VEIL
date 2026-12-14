@@ -41,27 +41,27 @@ gggggggggggggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggggggggggggg
-gggggggggggggggggggggggggggggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
+ggggggggggggddgggggggggooooogggggggggggggggggggggg
+ggggggggggggddgggggggggooooogggggggggggggggggggggg
+ggggggggggggddgggggggggooooogggggggggggggggggggggg
+ggggggggggggddggggggooggdddggggggggggggggggggggggg
+ggggggggggggdddddggddddddddggggggggggggggggggggggg
+ggggggggggggdddddddddddddddddddddddddddddddddddggg
+gggggggggggggggddddddgggdddddddddddddddddddddddggg
+ggggggggggggggggggggggggdddddddddddddddddddddddggg
+ggggggggggggggggggggggggdddggdddddddddddddddddgggg
+ggggggggggggggggggggggggddggooodddddddddddddddgggg
+ggggggggggggggggggggggggddggoooggggggggggdddgggggg
+ggggggggggggggggggggggggddgggggggggggggggdddgggggg
+ggggggggggggggggggggggggddgggggggggggggggdddgggggg
 ggwwwwwwggggggggggggggggddgggggggggggggggggggggggg
-ggwwwwwwggggggggggggggggddgggggggggggggggggggggggg
-ggwwwwwwggggggggggggggggddgggggggggggggggggggggggg
-ggwwwwwwggggggggggggggggddgggggggggggggggggggggggg
-ggwwwwwwggggggggggggggggddgggggggggggggggggggggggg
+ggwwwwwwggggggggggggggggddddgggggggggggggggggggggg
+ggwwwwwwggggggggggggggggddddggggggggggddgggggggggg
+ggwwwwwwggggggggggggggggddggggggggggggddgggggggggg
+ggwwwwwwggggggggggggggggddggggggggggggddgggggggggg
+ggggggggggggggggggggggggddggggggggggggddgggggggggg
 ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
-ggggggggggggggggggggggggddgggggggggggggggggggggggg
+gggggggggggggggggggggggsddsssggggggggggggggggggggg
 ssssssssssssssssssssssssssssssssssssssssssssssssss
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
@@ -585,7 +585,7 @@ position = Vector2(90, 110)
 script = ExtResource("21_critter")
 texture_path = "modern_farm/16x16/Animals_16x16/Cows/Cow_16x16.png"
 frame_size = 48
-pen = Rect2(-50, -40, 100, 70)
+pen = Rect2(-39, -59, 159, 92)
 speed = 8
 
 [node name="Cow2" type="Node2D" parent="Entities"]
@@ -593,7 +593,7 @@ position = Vector2(150, 90)
 script = ExtResource("21_critter")
 texture_path = "modern_farm/16x16/Animals_16x16/Cows/Cow_Caramel_16x16.png"
 frame_size = 48
-pen = Rect2(-50, -40, 100, 70)
+pen = Rect2(-99, -39, 159, 92)
 speed = 8
 
 [node name="Cow3" type="Node2D" parent="Entities"]
@@ -601,7 +601,7 @@ position = Vector2(170, 140)
 script = ExtResource("21_critter")
 texture_path = "modern_farm/16x16/Animals_16x16/Cows/Cow_Big_White_16x16.png"
 frame_size = 48
-pen = Rect2(-50, -40, 100, 70)
+pen = Rect2(-119, -89, 159, 92)
 speed = 8
 
 [node name="CowSign" parent="Entities" instance=ExtResource("3_prop")]
@@ -1065,11 +1065,11 @@ collision_size = Vector2(14, 4)
 collision_offset = Vector2(0, -2)
 
 [node name="Hen1" type="Node2D" parent="Entities"]
-position = Vector2(684, 410)
+position = Vector2(691, 385)
 script = ExtResource("21_critter")
 texture_path = "modern_farm/16x16/Animals_16x16/Chickens_and_Roosters/Chicken_White_16x16.png"
 frame_size = 16
-pen = Rect2(-16, -12, 40, 30)
+pen = Rect2(0, -17, 27, 30)
 speed = 12
 hen = 1
 
@@ -1078,7 +1078,7 @@ position = Vector2(720, 460)
 script = ExtResource("21_critter")
 texture_path = "modern_farm/16x16/Animals_16x16/Chickens_and_Roosters/Chicken_Brown_16x16.png"
 frame_size = 16
-pen = Rect2(-16, -12, 40, 30)
+pen = Rect2(-13, -10, 28, 12)
 speed = 12
 hen = 2
 
@@ -1087,16 +1087,16 @@ position = Vector2(760, 460)
 script = ExtResource("21_critter")
 texture_path = "modern_farm/16x16/Animals_16x16/Chickens_and_Roosters/Chicken_Golden_16x16.png"
 frame_size = 16
-pen = Rect2(-16, -12, 40, 30)
+pen = Rect2(-14, -10, 28, 12)
 speed = 12
 hen = 3
 
 [node name="Hen4" type="Node2D" parent="Entities"]
-position = Vector2(700, 440)
+position = Vector2(697, 440)
 script = ExtResource("21_critter")
 texture_path = "modern_farm/16x16/Animals_16x16/Chickens_and_Roosters/Rooster_Brown_16x16.png"
 frame_size = 16
-pen = Rect2(-16, -12, 40, 30)
+pen = Rect2(-16, -13, 17, 18)
 speed = 12
 hen = 4
 
@@ -1214,7 +1214,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Flowers4" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(452, 214)
+position = Vector2(451, 202)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Grass_Tufts_Flowers_4.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.353,0.604,0.290, 1)
@@ -1238,7 +1238,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Flowers7" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(260, 380)
+position = Vector2(265, 392)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Grass_Tufts_Flowers_7.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.353,0.604,0.290, 1)
@@ -1262,7 +1262,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="Flowers10" parent="FloorDecor" instance=ExtResource("3_prop")]
-position = Vector2(520, 450)
+position = Vector2(524, 454)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Grass_Tufts_Flowers_10.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.353,0.604,0.290, 1)
@@ -1452,7 +1452,7 @@ spawn_id = &"from_millwood"
 facing = Vector2(-1, 0)
 
 [node name="MillwoodSign" parent="Entities" instance=ExtResource("3_prop")]
-position = Vector2(770, 272)
+position = Vector2(767, 486)
 texture_path = "modern_farm/16x16/Single_Files_16x16/Props_and_Buildings_16x16/Sign_2_16x16.png"
 placeholder_size = Vector2i(16, 16)
 placeholder_color = Color(0.816,0.816,0.816, 1)
@@ -1460,7 +1460,7 @@ collision_size = Vector2(0, 0)
 collision_offset = Vector2(0, 0)
 
 [node name="MillwoodSignRead" type="Area2D" parent="Entities"]
-position = Vector2(770, 278)
+position = Vector2(767, 492)
 script = ExtResource("5_inspect")
 interaction_id = &"read_farm_millwood_sign"
 area_size = Vector2(20, 16)
@@ -1491,3 +1491,36 @@ dialogue_id = &"car"
 [node name="Condition" type="Node" parent="Entities/MyCarUse"]
 script = ExtResource("10_cond")
 show_if = {"flag": "car.owned", "not_flag": "car.away"}
+
+[node name="PorchLantern" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(435, 146)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.533,0.573,0.545, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(1.00, 0.77, 0.51, 1)
+light_offset = Vector2(0, -9)
+light_radius = 45
+
+[node name="BarnLantern" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(673, 218)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.533,0.573,0.545, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(1.00, 0.77, 0.51, 1)
+light_offset = Vector2(0, -9)
+light_radius = 42
+
+[node name="RoadLantern" parent="Entities" instance=ExtResource("3_prop")]
+position = Vector2(448, 478)
+texture_path = "modern_exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Lantern_1.png"
+placeholder_size = Vector2i(16, 16)
+placeholder_color = Color(0.533,0.573,0.545, 1)
+collision_size = Vector2(0, 0)
+collision_offset = Vector2(0, 0)
+light_color = Color(1.00, 0.77, 0.51, 1)
+light_offset = Vector2(0, -9)
+light_radius = 41
